@@ -32,6 +32,18 @@ Crypto calculator site. **Astro 5 + React 19**, multilingual (`src/pages/[lang]`
      `MiningRoiCalculator`, `ValidatorCalculator`, `StockToFlowCalculator`, `DustAttackCalculator`,
      `StakingRewardsCalculator` (block reward, halving schedule, 21M supply, 32-ETH validator, dust 546).
 
+### Kaspa месяц 55 — 06.12.2026 (задача `cryptocalk-kaspa-emission-2026-12` отработала В СРОК), ЗАДЕПЛОЕНО + OTA 1.7.15
+- API 1.8354048 = `SUBSIDY_BY_MONTH_TABLE[55]` 1835404799 / 10 (div_ceil) = **1.83540480**; DAA 611 248 882 > 610 101 000.
+  Коммит `73f4e66c6`, `deploy.sh --no-build` (IndexNow 13, чанки 200, sitemap 294/294 = 200, живые острова сверены с `?cb=`).
+  **OTA 1.7.15** (sha256 `997e8442…9818d12d`, ключ в 28 чанках; `updates.php`: 1.0/1.7.14 → 1.7.15, 1.7.15 → `{}`).
+  **Следующая OTA — 1.7.16+.** Монитор: value + `--verify` 2026-12-06 (бэкап `.bak-20261206-kaspa55`), dry-run due 0.
+- Свитчер пере-выведен: KAS 0.005773009 (хешрейт 2.747e17, −19% к ноябрю), RVN 4.862774 (370 GH/s, −30%), ERG 0.003697359,
+  ALPH 0.004524233, BTC 4.3328095e-7; **BTC $43 890 (было $65 230, −33%)**. **Рейтинг: на RTX 4090 теперь Ergo впереди RVN
+  (<$0,005/день)**; S21 безубыточен при $0,045 (было 0,072), при $0,05 уже −$0,43. FAQ/проза 6 языков пересчитаны.
+- ⚠️ Падение BTC до ~$43,9k НЕ разнесено по остальным калькуляторам (примеры на $65 000 из прохода 17.11) — нужен рыночный проход.
+- 🗓 Следующая: **`cryptocalk-kaspa-emission-2027-01`** — 06.01.2027 10:00 NZDT (месяц 56, DAA 636 399 000 ≈ 04.01 11:00 UTC
+  → 1.73239145). За несколько дней до срока проверить, что она ещё есть в `list_scheduled_tasks`.
+
 ### Зависимости + CI 17.11 — npm audit 0, actions v5, ЗАДЕПЛОЕНО + OTA 1.7.14
 - CI падал с сентября ТОЛЬКО на шаге `npm audit --omit=dev --audit-level=high` (12 уязвимостей: astro, capacitor, vite, zod,
   undici, devalue…). `9596f6525`: всё в пределах semver (astro 7.4.12, capacitor 8.6.2, devalue 5.9.4). ⚠️ vite закреплён
