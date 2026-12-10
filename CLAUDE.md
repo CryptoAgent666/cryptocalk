@@ -1,14 +1,16 @@
 # CRYPTOCALK (cryptocalk.com) — project context
 
-Crypto calculator site. **Astro 5 + React 19**, multilingual (`src/pages/[lang]`, `src/i18n/ui-strings/*`).
+Crypto calculator site. **Astro 5 + React 19**, **EN + RU only since 2026-12-11** (`src/pages/[lang]` = ru, `src/i18n/ui-strings/ru.ts`;
+ES/PT/TR/HI retired and 301 to English — see «Консолидация, фаза 2»).
 55 calculator pages since 2026-12-11 (was 128; 30 more tools live as tabs — see «Консолидация» below). Hosting: static (Astro build). 9th fleet site on the constants pipeline.
 
 ## Changelog / updates page (ALWAYS keep current)
 - **After every user-facing data fix or new feature on the site, add a short changelog entry** (if
   appropriate — i.e. users would notice/care; skip purely internal/infra changes). Two surfaces, keep in sync:
   - **EN:** `src/pages/updates.astro` — plain-HTML `<article class="update-entry">`, newest at the top.
-  - **Locales (es/pt/tr/hi/ru):** `src/pages/[lang]/updates.astro` — add an `UpdateEntry` object
-    (`{date, dateLabel, title, body, items?, footer?}`) at the top of EACH locale's `updates: [` array (translate).
+  - **RU:** `src/pages/[lang]/updates.astro` — add an `UpdateEntry` object
+    (`{date, dateLabel, title, body, items?, footer?}`) at the top of the `ru` `updates: [` array (translate).
+    (Until 2026-12-11 there were also es/pt/tr/hi arrays; those editions are retired.)
   - Bump `dateModified` in `updates.astro`'s `webPageSchema`. Write for end users (plain language), not devs.
   - Do NOT falsify historical totals/dates; add a new dated entry rather than rewriting old ones.
 
@@ -31,6 +33,28 @@ Crypto calculator site. **Astro 5 + React 19**, multilingual (`src/pages/[lang]`
   2. **BTC/ETH/altcoin PROTOCOL facts**: `MiningCalculator`, `HalvingCalculator`, `Asic/GpuMiningCalculator`,
      `MiningRoiCalculator`, `ValidatorCalculator`, `StockToFlowCalculator`, `DustAttackCalculator`,
      `StakingRewardsCalculator` (block reward, halving schedule, 21M supply, 32-ETH validator, dust 546).
+
+### Консолидация, фаза 2 — 11.12.2026: ES/PT/TR/HI сняты, остались EN + RU, ЗАДЕПЛОЕНО + OTA 1.7.21, запушено
+- Коммиты `4fa3b999a` (маршруты, hreflang, sitemap, 301), `51bb6579d` (переводы вычищены), `14d88792b` (тексты «6 языков»,
+  журнал), `3996e11ee` (Worker). ES тоже снят (дефолт плана). Сборка **194 HTML** (было 674), sitemap **124** (72 EN + 52 RU).
+- **301:** 480 страниц es/pt/tr/hi → английская страница, которую называл их же `hreflang="en"` (карта из собранного
+  `dist`, а не из таблиц слагов); 582 правила фазы 1 для этих языков переписаны сразу на EN-цель (один переход);
+  `^(es|pt|tr|hi)/calculators/?$` → `/#categories`; в конце фолбэк `^(es|pt|tr|hi)/(.*)$ → /$2`. Проверено на локальном
+  Apache со СТАРЫМИ папками языков на диске (2 264 случая, 0 ошибок) и вживую: **1 282 старых адреса = 301 на ожидаемую цель**.
+- 🔴 **`/es|pt|tr|hi/contact*` маршрутизируются в Cloudflare Worker** (`wrangler.toml`), до `.htaccess` не доходят —
+  Worker отдавал старые страницы из своих ассетов (200). Редирект теперь в `worker.js` (`RETIRED_LOCALE_CONTACT`), тест
+  `worker-retired-locales.test.ts`, `npx wrangler deploy` (версия `90994b77`; у wrangler теперь есть workers write).
+  ⚠️ Правило на будущее: любой снятый адрес проверять ВЖИВУЮ — локальный Apache Worker-маршрутов не видит.
+- Данные: 1 172 языковых свойства удалены AST-проходом TypeScript (объект с ключом `ru` и `en` или ≥2 снятыми языками),
+  12 `case`, 4 словаря `ui-strings/{es,pt,tr,hi}.ts`, тернарники в шаблонах. HTML всех 194 страниц EN/RU побайтно равен
+  сборке до чистки, кроме двух встроенных словарей. `calculator-*.ts` 3,7 → 1,3 МБ. `prune-noindex.json` 233 → 19.
+- В RU остаются 68 noindex-страниц (легаси-алиасы `/ru/<en-slug>/` + подрезанные) — кандидаты на фазу 3.
+- Деплой `--no-build` (CF purge, прогрето 124, IndexNow 99) + отдельно в IndexNow отправлены 1 282 снятых адреса фаз 1–2
+  (HTTP 200). **OTA 1.7.21** (sha256 `4851a0c6…ce97dc12`, 5,2 МБ, 194 html, только `ru`, ключ в 25 чанках; `updates.php`:
+  1.7.20 → 1.7.21, 1.7.21 → `{}`). **Следующая OTA — 1.7.22+.**
+- ⏸ Юзеру: в Play Console листинг всё ещё «128 калькуляторов, 6 языков» (текст в репо исправлен —
+  `play-store-assets/listing.md`, скриншоты `01-hero`/`06-categories` со старыми цифрами); локализованные ES/PT/TR/HI
+  листинги в Console, если есть, убрать. Задачи Kaspa/Кореи/Dash переведены на журнал только EN + RU.
 
 ### Консолидация, фаза 1 — 11.12.2026: 128 страниц калькуляторов → 55, ЗАДЕПЛОЕНО + OTA 1.7.20, запушено
 - `deploy.sh --no-build` из `e603dde3e` (~20 мин; CF purge, прогрето 194, IndexNow 156, чанки 200). Живой сайт:

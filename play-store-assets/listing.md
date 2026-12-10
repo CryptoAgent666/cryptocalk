@@ -1,5 +1,9 @@
 # CryptoCalk — Google Play listing (copy-paste into Play Console → Main store listing)
 
+> Updated 2026-12-11 after consolidation phases 1–2: 128 → 55 calculators, 9 → 8 categories, six languages → English
+> and Russian. The live Play Console text must be pasted by hand; localized ES/PT/TR/HI store listings, if any,
+> should be removed there because the app no longer contains those languages.
+
 ## App details
 - **App name** (30 chars): `CryptoCalk: Crypto Calculators`  *(30 — at the limit)*
 - **Package:** `com.cryptocalk.calculator`
@@ -10,13 +14,13 @@
 
 ## Short description (80 chars max)
 ```
-128 free crypto calculators: P&L, DeFi, mining, tax. Offline, no sign-up.
+55 free crypto calculators: P&L, DeFi, mining, tax. Offline, no sign-up.
 ```
-*(73 chars)*
+*(72 chars)*
 
 ## Full description (4000 chars max)
 ```
-CryptoCalk puts 128 free cryptocurrency calculators in your pocket — for trading, DeFi, mining, taxes and portfolio planning. No sign-up and no paywall.
+CryptoCalk puts 55 free cryptocurrency calculators in your pocket — for trading, DeFi, mining, taxes and portfolio planning. No sign-up and no paywall.
 
 Everything runs entirely on your device, so it works 100% offline — crunch numbers on the train, in a meeting or out of range. And when a formula or network parameter changes, the app updates itself automatically, so your numbers stay current without waiting for a store update.
 
@@ -41,18 +45,20 @@ Everything runs entirely on your device, so it works 100% offline — crunch num
 • Portfolio rebalancing and correlation
 • Crypto tax estimates
 • Converter across coins and fiat
-• And many more across 9 categories
+• And many more across 8 categories
 
 ✨ MADE FOR MOBILE
 • 100% offline — your numbers never leave your device
 • Light and dark mode
 • Clean breakdowns that show exactly how each number is worked out
-• Available in 6 languages (English, Spanish, Portuguese, Turkish, Hindi, Russian)
+• Available in English and Russian
 
 CryptoCalk is free to use. It provides estimates for general information only and is not financial, investment or tax advice. It does not connect to any exchange or wallet, and it never holds or moves your funds or crypto.
 ```
 
 ## Graphics (upload separately in Play Console)
+> ⚠️ 2026-12-11: the screenshots below still say "128 calculators"; since the consolidation the app has 55
+> calculator pages (30 more tools as tabs) in English and Russian only. Regenerate `01-hero` and `06-categories`.
 - **App icon (512×512):** `hi-res-icon-512x512.png`
 - **Feature graphic (1024×500):** `feature-graphic-1024x500.png`  *(regenerate to match the new brand/count if desired)*
 - **Phone screenshots (1242×2208, 9:16):** `screenshots-android/` — 6 shots:
@@ -97,12 +103,12 @@ What's new in 1.6
 
 **Short description (80 chars max)**
 ```
-128 бесплатных крипто-калькуляторов: P&L, DeFi, майнинг, налоги. Офлайн.
+55 бесплатных крипто-калькуляторов: P&L, DeFi, майнинг, налоги. Офлайн.
 ```
 
 **Full description (4000 chars max)**
 ```
-CryptoCalk — 128 бесплатных калькуляторов для всего, что связано с криптовалютами: прибыль и убыток, майнинг, DCA, налоги, стейкинг, газовые комиссии, ликвидация, конвертеры и многое другое.
+CryptoCalk — 55 бесплатных калькуляторов для всего, что связано с криптовалютами: прибыль и убыток, майнинг, DCA, налоги, стейкинг, газовые комиссии, ликвидация, конвертеры и многое другое.
 
 Без регистрации и без платных тарифов. Все вычисления выполняются прямо на вашем устройстве, поэтому приложение работает полностью офлайн. Когда меняется формула или сетевой параметр, приложение обновляет себя автоматически.
 
@@ -127,13 +133,13 @@ CryptoCalk — 128 бесплатных калькуляторов для все
 • Ребалансировка портфеля и корреляция
 • Оценка налога на криптовалюту
 • Конвертер монет и фиатных валют
-• И многое другое — всего 9 категорий
+• И многое другое — всего 8 категорий
 
 ДЛЯ МОБИЛЬНЫХ
 • Полностью офлайн — ваши цифры не покидают устройство
 • Светлая и тёмная темы
 • Подробная разбивка: видно, как получено каждое число
-• 6 языков: английский, испанский, португальский, турецкий, хинди, русский
+• Два языка: русский и английский
 
 РЕКЛАМА И ДАННЫЕ
 Приложение бесплатное и содержит рекламу (AdMob: баннер и межстраничная). Рекламный идентификатор используется для показа рекламы. Введённые вами значения расчётов остаются на устройстве и никуда не отправляются.

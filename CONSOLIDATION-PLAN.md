@@ -40,6 +40,12 @@ footprint in a YMYL niche. The plan shrinks it to a site that is small, deep and
   ledger and the DATA_HUB monitor (dust 546, MSTR, on-chain, crypto-inheritance merge).
 
 ## Phase 2 — languages: keep EN + RU, retire ES / PT / TR / HI (same or next session)
+> **Done 2026-12-11** (commits `4fa3b999a`, `51bb6579d`, `14d88792b`): ES retired as well (default kept).
+> 480 locale pages 301 to the English page their own `hreflang="en"` named; the 582 Phase-1 locale rules now go
+> straight to the English target; anything else under /es|pt|tr|hi/ drops the prefix. 2,264 redirect cases passed
+> on a local Apache with the old locale folders still on disk. 1,172 language-keyed properties stripped from
+> data/pages/components by a TypeScript-AST pass; EN/RU HTML byte-identical apart from two inline dictionaries.
+> Build 194 HTML (was 674), sitemap 124 (72 EN + 52 RU, was 194); calculator-*.ts 3.7 MB → 1.3 MB.
 - 301 every ES/PT/TR/HI page to its EN equivalent; remove the language switcher entries, hreflang, locale hubs.
 - Cuts translation maintenance from 6 editions to 2. RU stays: it is the only non-EN locale with real demand.
 - **Decision for you:** ES is the one borderline case (24 engaged visits in 2026, but a big market). Default: retire.
