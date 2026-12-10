@@ -59,6 +59,13 @@ Crypto calculator site. **Astro 5 + React 19**, multilingual (`src/pages/[lang]`
   `sync_retired` САМ (`constants_monitor_sync.py`) — руками не трогать.
 - Задача `cryptocalk-kaspa-emission-2027-01` переписана: свитчер = вкладка `/gpu-mining-calculator/#mining-coin-switcher-calculator`,
   его FAQ/проза удалены (бэкап SKILL.md `.bak-20261211-consolidation`).
+- 🔴 **Задача `cryptocalk-dash-emission-2027-09` тоже пропадала из планировщика** (вторая после ноябрьской Kaspa): папка
+  с SKILL.md от 18.08 на диске, в `list_scheduled_tasks` её нет. Перерегистрирована 11.12 на **07.09.2027 10:00 NZST**
+  (эра 13 — блок 2 733 121, по 157,6 с/блок ≈ 04.09 03:30–08:00 UTC), инструкция обновлена: перепланирование и
+  отметка монитора ДО деплоя, запрет ScheduleWakeup, пин D9 в `asic-mining.test.ts`, OTA, ключ в ≥ 25 чанках, монитор
+  (`NETWORK_DATA.DASH.blockReward`, source_url bitinfocharts → docs.dash.org). Старая — `SKILL.md.bak-20261211-restore`.
+  В задаче Kaspa (январь) исправлено: ключ ≥ 28 → ≥ 25 (иначе ложный стоп), выдуманные `ota-publish.sh --verify` и
+  exit 2 убраны (в main их нет), добавлена проверка, что Dash-задача ещё в планировщике.
 
 ### Zcash NU7 — 25-секундные блоки, ПРОВЕРЕНО по первоисточнику и цепи 10–11.12.2026, ЗАДЕПЛОЕНО + OTA 1.7.19, запушено
 - **ZIP 259 (Final) «Deployment of the NU7 Network Upgrade»**: target spacing **75 → 25 с**, субсидия за блок ÷3 (выпуск в сутки
@@ -1077,7 +1084,7 @@ freed L1 validators but left the Primary Network minimum).
   DASH −7.14% every 210,240 blocks (~383 days). **Era 12 APPLIED + DEPLOYED 2026-08-18**: block 2,522,881
   was mined 2026-08-16T16:05:22Z, miner **0.4426 → 0.4109**. Next block 2,733,121 (~4 Sep 2027) → miner
   ~0.3816, handled by scheduled task `cryptocalk-dash-emission-2027-09` (verify-first, self-reschedules to
-  ~Sep 2028); ETC era 7 at block 30,000,001 (~2028) → 1.31072; ZEC 3rd halving at block 6,132,390 (~Nov 2028; NU7 moved it from 4,406,400 when blocks went 75 → 25 s on 6 Nov 2026).
+  ~Sep 2028; vanished from the scheduler once, re-registered 2026-12-11 for 2027-09-07 10:00 NZST); ETC era 7 at block 30,000,001 (~2028) → 1.31072; ZEC 3rd halving at block 6,132,390 (~Nov 2028; NU7 moved it from 4,406,400 when blocks went 75 → 25 s on 6 Nov 2026).
   **How to derive the Dash value (proven 2026-08-18, reuse it):** blockchair is unreachable from this
   machine — use `chainz.cryptoid.info/dash/api.dws?q=getblockhash&height=N` + `insight.dash.org/insight-api/`.
   `in_block_subsidy = coinbase valueOut − Σ fees of the block's non-coinbase txs` (identical across blocks =
