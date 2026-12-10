@@ -24,30 +24,31 @@ interface Results {
     totalFees: number;
 }
 
-// Prices: spot ~$65,000 BTC / ~$1,800 ETH, 17 Nov 2026 (CoinGecko/Binance). Deribit BTC quarterlies then traded at
-// ~5.5% annualized basis, so the default and 'BTC Quarterly' sit near 5.6%; 'Contango Hot' keeps the old ~37% to show
-// an overheated market.
+// Prices: spot moved to ~$50,000 BTC / ~$1,500 ETH on 10 Dec 2026 (CoinGecko/CoinPaprika; was $65,000 / $1,800 on
+// 17 Nov). No new futures quotes were taken: each futures price keeps the basis % of the 17 Nov 2026 reading, when
+// Deribit BTC quarterlies traded at ~5.5% annualized basis, so the default and 'BTC Quarterly' sit near 5.6%, 'ETH
+// Monthly' near 5.4%, and 'Contango Hot' keeps the old ~37% to show an overheated market.
 const SCENARIOS = [
     {
         label: 'BTC Quarterly',
-        spotPrice: '65000',
-        futuresPrice: '65900',
+        spotPrice: '50000',
+        futuresPrice: '50690',
         daysToExpiry: '90',
         positionSize: '10000',
         tradingFee: '0.05',
     },
     {
         label: 'ETH Monthly',
-        spotPrice: '1800',
-        futuresPrice: '1808',
+        spotPrice: '1500',
+        futuresPrice: '1506.7',
         daysToExpiry: '30',
         positionSize: '10000',
         tradingFee: '0.05',
     },
     {
         label: 'Contango Hot',
-        spotPrice: '65000',
-        futuresPrice: '69000',
+        spotPrice: '50000',
+        futuresPrice: '53080',
         daysToExpiry: '60',
         positionSize: '10000',
         tradingFee: '0.05',
@@ -57,8 +58,8 @@ const SCENARIOS = [
 const POSITION_PILLS = ['5000', '10000', '25000', '50000'];
 
 function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
-    const [spotPrice, setSpotPrice] = useState('65000');
-    const [futuresPrice, setFuturesPrice] = useState('65300');
+    const [spotPrice, setSpotPrice] = useState('50000');
+    const [futuresPrice, setFuturesPrice] = useState('50230');
     const [daysToExpiry, setDaysToExpiry] = useState('30');
     const [positionSize, setPositionSize] = useState('10000');
     const [tradingFee, setTradingFee] = useState('0.05');
@@ -122,8 +123,8 @@ function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
     }, [spotPrice, futuresPrice, daysToExpiry, positionSize, tradingFee]);
 
     const reset = () => {
-        setSpotPrice('65000');
-        setFuturesPrice('65300');
+        setSpotPrice('50000');
+        setFuturesPrice('50230');
         setDaysToExpiry('30');
         setPositionSize('10000');
         setTradingFee('0.05');

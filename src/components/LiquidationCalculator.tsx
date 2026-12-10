@@ -45,7 +45,7 @@ const EXCHANGES = [
 
 const LEVERAGE_PRESETS = [1, 2, 3, 5, 10, 20, 25, 50, 75, 100, 125];
 const MARGIN_TYPES = ['isolated', 'cross'] as const;
-const ENTRY_PRICE_PILLS = ['1000', '30000', '65000', '100000'];
+const ENTRY_PRICE_PILLS = ['1000', '30000', '50000', '100000'];
 const POSITION_SIZE_PILLS = ['1000', '5000', '10000', '25000'];
 const WALLET_BALANCE_PILLS = ['1000', '5000', '10000', '25000'];
 const LIQUIDATION_SCENARIOS = [
@@ -54,7 +54,7 @@ const LIQUIDATION_SCENARIOS = [
         exchange: 'binance',
         isShort: false,
         leverage: '10',
-        entryPrice: '65000',
+        entryPrice: '50000',
         positionSize: '10000',
         marginType: 'isolated',
         walletBalance: '',
@@ -64,7 +64,7 @@ const LIQUIDATION_SCENARIOS = [
         exchange: 'bybit',
         isShort: true,
         leverage: '10',
-        entryPrice: '65000',
+        entryPrice: '50000',
         positionSize: '10000',
         marginType: 'isolated',
         walletBalance: '',
@@ -74,7 +74,7 @@ const LIQUIDATION_SCENARIOS = [
         exchange: 'binance',
         isShort: false,
         leverage: '20',
-        entryPrice: '65000',
+        entryPrice: '50000',
         positionSize: '10000',
         marginType: 'cross',
         walletBalance: '10000',

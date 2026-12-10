@@ -5,24 +5,24 @@ import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
 
 const IC_SCENARIOS = [
-  { label: 'Tight Wings', spot: '77000', shortPut: '70000', longPut: '65000', shortCall: '85000', longCall: '90000',
-    putPremiumShort: '1500', putPremiumLong: '700', callPremiumShort: '1400', callPremiumLong: '600', contracts: '1' },
-  { label: 'Wide Wings', spot: '77000', shortPut: '60000', longPut: '50000', shortCall: '95000', longCall: '105000',
-    putPremiumShort: '700', putPremiumLong: '300', callPremiumShort: '650', callPremiumLong: '250', contracts: '1' },
-  { label: 'High IV Crush', spot: '77000', shortPut: '67000', longPut: '60000', shortCall: '88000', longCall: '95000',
-    putPremiumShort: '2500', putPremiumLong: '1100', callPremiumShort: '2300', callPremiumLong: '1000', contracts: '1' },
+  { label: 'Tight Wings', spot: '50000', shortPut: '45000', longPut: '42000', shortCall: '55000', longCall: '58000',
+    putPremiumShort: '950', putPremiumLong: '450', callPremiumShort: '900', callPremiumLong: '440', contracts: '1' },
+  { label: 'Wide Wings', spot: '50000', shortPut: '40000', longPut: '34000', shortCall: '60000', longCall: '66000',
+    putPremiumShort: '450', putPremiumLong: '200', callPremiumShort: '420', callPremiumLong: '190', contracts: '1' },
+  { label: 'High IV Crush', spot: '50000', shortPut: '43500', longPut: '39000', shortCall: '57000', longCall: '61500',
+    putPremiumShort: '1600', putPremiumLong: '700', callPremiumShort: '1500', callPremiumLong: '650', contracts: '1' },
 ] as const;
 
 function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
-  const [spot, setSpot] = useState('77000');
-  const [shortPut, setShortPut] = useState('70000');
-  const [longPut, setLongPut] = useState('65000');
-  const [shortCall, setShortCall] = useState('85000');
-  const [longCall, setLongCall] = useState('90000');
-  const [putPremiumShort, setPutPremiumShort] = useState('1500');
-  const [putPremiumLong, setPutPremiumLong] = useState('700');
-  const [callPremiumShort, setCallPremiumShort] = useState('1400');
-  const [callPremiumLong, setCallPremiumLong] = useState('600');
+  const [spot, setSpot] = useState('50000');
+  const [shortPut, setShortPut] = useState('45000');
+  const [longPut, setLongPut] = useState('42000');
+  const [shortCall, setShortCall] = useState('55000');
+  const [longCall, setLongCall] = useState('58000');
+  const [putPremiumShort, setPutPremiumShort] = useState('950');
+  const [putPremiumLong, setPutPremiumLong] = useState('450');
+  const [callPremiumShort, setCallPremiumShort] = useState('900');
+  const [callPremiumLong, setCallPremiumLong] = useState('440');
   const [contracts, setContracts] = useState('1');
 
   const applyScenario = (s: (typeof IC_SCENARIOS)[number]) => {
@@ -115,10 +115,10 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
   }, [spot, shortPut, longPut, shortCall, longCall, putPremiumShort, putPremiumLong, callPremiumShort, callPremiumLong, contracts]);
 
   const reset = () => {
-    setSpot('77000'); setShortPut('70000'); setLongPut('65000');
-    setShortCall('85000'); setLongCall('90000');
-    setPutPremiumShort('1500'); setPutPremiumLong('700');
-    setCallPremiumShort('1400'); setCallPremiumLong('600');
+    setSpot('50000'); setShortPut('45000'); setLongPut('42000');
+    setShortCall('55000'); setLongCall('58000');
+    setPutPremiumShort('950'); setPutPremiumLong('450');
+    setCallPremiumShort('900'); setCallPremiumLong('440');
     setContracts('1');
   };
 

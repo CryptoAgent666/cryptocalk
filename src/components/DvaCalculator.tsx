@@ -5,7 +5,7 @@ import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
 
 const SCENARIOS = [
-  { label: 'Steady BTC', budget: '12000', period: '12', baseMo: '1000', volatility: 'low' as const, startPrice: '65000', targetPath: 'linear' as const },
+  { label: 'Steady BTC', budget: '12000', period: '12', baseMo: '1000', volatility: 'low' as const, startPrice: '50000', targetPath: 'linear' as const },
   { label: 'Volatile ALT', budget: '6000', period: '12', baseMo: '500', volatility: 'high' as const, startPrice: '5', targetPath: 'aggressive' as const },
   { label: 'Bear Market', budget: '12000', period: '12', baseMo: '1000', volatility: 'med' as const, startPrice: '30000', targetPath: 'linear' as const },
 ] as const;
@@ -38,7 +38,7 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
   const [targetPath, setTargetPath] = useState<TargetPath>('linear');
   const [baseMo, setBaseMo] = useState('1000');
   const [volatility, setVolatility] = useState<Volatility>('low');
-  const [startPrice, setStartPrice] = useState('65000');
+  const [startPrice, setStartPrice] = useState('50000');
 
   const applyScenario = (s: (typeof SCENARIOS)[number]) => {
     setBudget(s.budget); setPeriod(s.period); setBaseMo(s.baseMo);
@@ -119,7 +119,7 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
 
   const reset = () => {
     setBudget('12000'); setPeriod('12'); setBaseMo('1000');
-    setVolatility('low'); setStartPrice('65000'); setTargetPath('linear');
+    setVolatility('low'); setStartPrice('50000'); setTargetPath('linear');
   };
 
   return (

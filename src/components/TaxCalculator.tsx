@@ -261,14 +261,14 @@ const METHODS = [
 ];
 
 const BUY_PRICE_PILLS = ['10000', '30000', '60000', '100000'];
-const SELL_PRICE_PILLS = ['30000', '65000', '90000', '120000'];
+const SELL_PRICE_PILLS = ['30000', '50000', '90000', '120000'];
 const QUANTITY_PILLS = ['0.1', '0.5', '1', '2'];
 const TAX_SCENARIOS = [
     {
         label: 'US Short-Term',
         country: 'us',
         buyPrice: '30000',
-        sellPrice: '65000',
+        sellPrice: '50000',
         quantity: '1',
         holdingPeriod: 'short' as const,
         bracketIndex: 1,
@@ -278,7 +278,7 @@ const TAX_SCENARIOS = [
         label: 'DE 1Y+ Exempt',
         country: 'de',
         buyPrice: '30000',
-        sellPrice: '65000',
+        sellPrice: '50000',
         quantity: '1',
         holdingPeriod: 'long' as const,
         bracketIndex: 1,
@@ -288,7 +288,7 @@ const TAX_SCENARIOS = [
         label: 'PT 365D Free',
         country: 'pt_country',
         buyPrice: '30000',
-        sellPrice: '65000',
+        sellPrice: '50000',
         quantity: '1',
         holdingPeriod: 'long' as const,
         bracketIndex: 0,
@@ -298,7 +298,7 @@ const TAX_SCENARIOS = [
         label: 'CH 0% Tax',
         country: 'ch',
         buyPrice: '30000',
-        sellPrice: '65000',
+        sellPrice: '50000',
         quantity: '1',
         holdingPeriod: 'short' as const,
         bracketIndex: 0,

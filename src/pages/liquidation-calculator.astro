@@ -105,19 +105,19 @@ const buildDate = '2026-07-03'; // honest last-content-change date from git hist
         <p>Let's calculate the liquidation price for a realistic scenario on Binance:</p>
         <ul>
           <li><strong>Position:</strong> Long BTC/USDT</li>
-          <li><strong>Entry Price:</strong> $60,000</li>
+          <li><strong>Entry Price:</strong> $50,000</li>
           <li><strong>Leverage:</strong> 20x</li>
           <li><strong>Exchange:</strong> Binance (MMR = 0.4% = 0.004)</li>
           <li><strong>Margin Mode:</strong> Isolated</li>
         </ul>
         <p>Using the formula:</p>
         <div class="formula-block">
-          <code>Liquidation Price = $60,000 × (1 − 1/20 + 0.004)</code><br>
-          <code>= $60,000 × (1 − 0.05 + 0.004)</code><br>
-          <code>= $60,000 × 0.954</code><br>
-          <code>= $57,240</code>
+          <code>Liquidation Price = $50,000 × (1 − 1/20 + 0.004)</code><br>
+          <code>= $50,000 × (1 − 0.05 + 0.004)</code><br>
+          <code>= $50,000 × 0.954</code><br>
+          <code>= $47,700</code>
         </div>
-        <p>This means if BTC drops to $57,240 (a 4.6% decline), your position will be liquidated. At 20x leverage, you have very little room for price movement. Lowering leverage to 10x would push the liquidation price down to $54,240, giving you nearly double the buffer.</p>
+        <p>This means if BTC drops to $47,700 (a 4.6% decline), your position will be liquidated. At 20x leverage, you have very little room for price movement. Lowering leverage to 10x would push the liquidation price down to $45,200, giving you nearly double the buffer.</p>
 
         <h2>Isolated vs Cross Margin</h2>
         <p>Understanding the difference between isolated and cross margin is essential for managing liquidation risk. Both modes have distinct advantages and use cases depending on your trading strategy and risk tolerance.</p>
@@ -244,7 +244,7 @@ const buildDate = '2026-07-03'; // honest last-content-change date from git hist
 
         <details>
           <summary>At what price will my Bitcoin futures position get liquidated?</summary>
-          <p>Your liquidation price depends on your entry price, leverage, and the exchange's maintenance margin rate. For example, a 10x long BTC position entered at $70,000 on Binance (0.4% MMR) gets liquidated at approximately $63,280, a 9.6% drop. At 20x leverage, liquidation moves to $66,640, only a 4.8% drop. Enter your exact parameters in this liquidation calculator to get a precise number for your specific trade.</p>
+          <p>Your liquidation price depends on your entry price, leverage, and the exchange's maintenance margin rate. For example, a 10x long BTC position entered at $50,000 on Binance (0.4% MMR) gets liquidated at approximately $45,200, a 9.6% drop. At 20x leverage, liquidation moves to $47,700, only a 4.6% drop. Enter your exact parameters in this liquidation calculator to get a precise number for your specific trade.</p>
         </details>
 
         <details>
@@ -337,7 +337,7 @@ const buildDate = '2026-07-03'; // honest last-content-change date from git hist
         "name": "At what price will my Bitcoin futures position get liquidated?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Your liquidation price depends on your entry price, leverage, and the exchange's maintenance margin rate. For example, a 10x long BTC position entered at $70,000 on Binance (0.4% MMR) gets liquidated at approximately $63,280, a 9.6% drop. At 20x leverage, liquidation moves to $66,640, only a 4.8% drop."
+          "text": "Your liquidation price depends on your entry price, leverage, and the exchange's maintenance margin rate. For example, a 10x long BTC position entered at $50,000 on Binance (0.4% MMR) gets liquidated at approximately $45,200, a 9.6% drop. At 20x leverage, liquidation moves to $47,700, only a 4.6% drop."
         }
       },
       {

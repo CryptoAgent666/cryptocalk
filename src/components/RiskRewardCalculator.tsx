@@ -38,23 +38,23 @@ interface SimRow {
 
 const WIN_RATES = [30, 40, 50, 60, 70, 80];
 const TRADE_COUNT = 100;
-const ENTRY_PRICE_PILLS = ['1000', '30000', '65000', '100000'];
+const ENTRY_PRICE_PILLS = ['1000', '30000', '50000', '100000'];
 const POSITION_SIZE_PILLS = ['1000', '5000', '10000', '25000'];
 const STOP_LOSS_PERCENT_PRESETS = [1, 2, 3];
 const TP_RR_PRESETS = [1, 2, 3];
 const RISK_REWARD_SCENARIOS = [
     {
         label: 'Long 1:2',
-        entryPrice: '65000',
-        stopLoss: '63000',
-        takeProfit: '69000',
+        entryPrice: '50000',
+        stopLoss: '48000',
+        takeProfit: '54000',
         positionSize: '10000',
     },
     {
         label: 'Short 1:2',
-        entryPrice: '65000',
-        stopLoss: '67000',
-        takeProfit: '61000',
+        entryPrice: '50000',
+        stopLoss: '52000',
+        takeProfit: '46000',
         positionSize: '10000',
     },
     {

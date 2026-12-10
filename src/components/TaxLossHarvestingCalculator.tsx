@@ -40,9 +40,9 @@ const SCENARIOS = [
     {
         label: 'Bear Market Portfolio',
         positions: [
-            { coin: 'BTC', buyPrice: '65000', currentPrice: '42000', quantity: '0.5' },
-            { coin: 'ETH', buyPrice: '3800', currentPrice: '1900', quantity: '5' },
-            { coin: 'SOL', buyPrice: '180', currentPrice: '85', quantity: '50' },
+            { coin: 'BTC', buyPrice: '65000', currentPrice: '50000', quantity: '0.5' },
+            { coin: 'ETH', buyPrice: '3800', currentPrice: '1500', quantity: '5' },
+            { coin: 'SOL', buyPrice: '180', currentPrice: '61', quantity: '50' },
         ],
         taxBracket: '24',
         filingStatus: 'single' as const,
@@ -50,9 +50,9 @@ const SCENARIOS = [
     {
         label: 'Mixed Bag',
         positions: [
-            { coin: 'BTC', buyPrice: '30000', currentPrice: '67500', quantity: '0.2' },
-            { coin: 'ETH', buyPrice: '4000', currentPrice: '2400', quantity: '3' },
-            { coin: 'AVAX', buyPrice: '50', currentPrice: '22', quantity: '100' },
+            { coin: 'BTC', buyPrice: '30000', currentPrice: '50000', quantity: '0.2' },
+            { coin: 'ETH', buyPrice: '4000', currentPrice: '1500', quantity: '3' },
+            { coin: 'AVAX', buyPrice: '50', currentPrice: '5.72', quantity: '100' },
         ],
         taxBracket: '22',
         filingStatus: 'single' as const,
@@ -60,9 +60,9 @@ const SCENARIOS = [
     {
         label: 'Recovery Dip',
         positions: [
-            { coin: 'BTC', buyPrice: '72000', currentPrice: '67500', quantity: '0.3' },
-            { coin: 'LINK', buyPrice: '25', currentPrice: '14', quantity: '200' },
-            { coin: 'DOT', buyPrice: '12', currentPrice: '5.50', quantity: '500' },
+            { coin: 'BTC', buyPrice: '53500', currentPrice: '50000', quantity: '0.3' },
+            { coin: 'LINK', buyPrice: '9.50', currentPrice: '7.46', quantity: '200' },
+            { coin: 'DOT', buyPrice: '0.70', currentPrice: '0.53', quantity: '500' },
         ],
         taxBracket: '32',
         filingStatus: 'married' as const,

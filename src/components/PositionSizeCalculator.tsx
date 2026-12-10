@@ -42,16 +42,16 @@ interface Results {
 const RISK_PRESETS = [0.5, 1, 2, 3, 5];
 const LEVERAGE_PRESETS = [1, 2, 5, 10, 25, 50, 100];
 const ACCOUNT_BALANCE_PILLS = ['1000', '5000', '10000', '25000'];
-const ENTRY_PRICE_PILLS = ['1000', '30000', '65000', '100000'];
+const ENTRY_PRICE_PILLS = ['1000', '30000', '50000', '100000'];
 const EXCHANGE_FEE_PILLS = ['0.02', '0.05', '0.1', '0.2'];
 const POSITION_SIZE_SCENARIOS = [
     {
         label: 'BTC Swing Long',
         accountBalance: '10000',
         riskPercent: '2',
-        entryPrice: '65000',
-        stopLoss: '63000',
-        takeProfit: '70000',
+        entryPrice: '50000',
+        stopLoss: '48000',
+        takeProfit: '55000',
         leverage: '1',
         exchangeFee: '0.1',
         isShort: false,
@@ -60,9 +60,9 @@ const POSITION_SIZE_SCENARIOS = [
         label: 'BTC Short Setup',
         accountBalance: '5000',
         riskPercent: '1',
-        entryPrice: '65000',
-        stopLoss: '67000',
-        takeProfit: '62000',
+        entryPrice: '50000',
+        stopLoss: '52000',
+        takeProfit: '47000',
         leverage: '3',
         exchangeFee: '0.05',
         isShort: true,
@@ -71,9 +71,9 @@ const POSITION_SIZE_SCENARIOS = [
         label: 'Leveraged Long 10x',
         accountBalance: '25000',
         riskPercent: '1',
-        entryPrice: '65000',
-        stopLoss: '64000',
-        takeProfit: '68000',
+        entryPrice: '50000',
+        stopLoss: '49000',
+        takeProfit: '53000',
         leverage: '10',
         exchangeFee: '0.1',
         isShort: false,

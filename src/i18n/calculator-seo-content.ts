@@ -143,7 +143,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'converter': {
     en: {
-      quickAnswer: 'Enter any cryptocurrency amount to instantly convert between coins and fiat currencies using real-time CoinGecko prices. For example, 1 BTC ≈ $65,000 USD (November 2026).',
+      quickAnswer: 'Enter any cryptocurrency amount to instantly convert between coins and fiat currencies using real-time CoinGecko prices. For example, 1 BTC ≈ $50,000 USD (December 2026).',
       how: [
       `The Crypto Converter translates any cryptocurrency amount into one of 10 fiat currencies using real-time market prices. Select your source asset, type an amount, choose your target currency, and the result updates instantly. Use it before placing an order to confirm exactly how much of one asset equals your intended position in another, eliminating manual arithmetic and rounding errors.`,
       `To size an order, open the converter alongside your exchange order form, enter the coin amount you plan to buy or sell, and copy its fiat value directly into your trade ticket. The converter supports 500+ cryptocurrencies and 10 fiat currencies (USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR and RUB), making it equally useful for spot conversions, invoice calculations, and portfolio bookkeeping.`
@@ -154,7 +154,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Introduce cualquier cantidad de criptomoneda para convertir entre monedas y divisas fiat al instante con precios en tiempo real de CoinGecko. Por ejemplo, 1 BTC ≈ $65.000 USD (noviembre de 2026).',
+      quickAnswer: 'Introduce cualquier cantidad de criptomoneda para convertir entre monedas y divisas fiat al instante con precios en tiempo real de CoinGecko. Por ejemplo, 1 BTC ≈ $50.000 USD (diciembre de 2026).',
       how: [
       `El Conversor Cripto traduce cualquier cantidad de criptomoneda a una de 10 monedas fiat usando precios de mercado en tiempo real. Selecciona tu activo de origen, escribe un importe, elige la moneda objetivo y el resultado se actualiza al instante. Úsalo antes de colocar una orden para confirmar exactamente cuánto equivale tu posición objetivo, eliminando errores aritméticos manuales.`,
       `Para dimensionar una orden, abre el conversor junto con el formulario de orden de tu exchange, introduce la cantidad de monedas que piensas comprar o vender y copia su valor en fiat directamente en tu ticket de trading. El conversor soporta más de 500 criptomonedas y 10 monedas fiat (USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR y RUB), siendo útil para conversiones spot, cálculos de facturas y contabilidad de cartera.`
@@ -165,7 +165,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Insira qualquer quantidade de criptomoeda para converter entre moedas e moedas fiat instantaneamente com preços em tempo real do CoinGecko. Por exemplo, 1 BTC ≈ $65.000 USD (novembro de 2026).',
+      quickAnswer: 'Insira qualquer quantidade de criptomoeda para converter entre moedas e moedas fiat instantaneamente com preços em tempo real do CoinGecko. Por exemplo, 1 BTC ≈ $50.000 USD (dezembro de 2026).',
       how: [
       `O Conversor Cripto traduz qualquer valor de criptomoeda para uma de 10 moedas fiat usando preços de mercado em tempo real. Selecione seu ativo de origem, insira um valor, escolha a moeda de destino e o resultado é atualizado instantaneamente. Use-o antes de fazer um pedido para confirmar exatamente quanto equivale sua posição desejada.`,
       `Para dimensionar uma ordem, abra o conversor junto ao formulário de ordem da sua exchange, insira a quantidade de moedas que pretende comprar ou vender e copie o valor em fiat diretamente para o ticket de negociação. O conversor suporta mais de 500 criptomoedas e 10 moedas fiat (USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR e RUB).`
@@ -176,7 +176,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Herhangi bir kripto para miktarını girerek CoinGecko gerçek zamanlı fiyatlarıyla coinler ve fiat para birimleri arasında anında dönüştürün. Örneğin, 1 BTC ≈ $65.000 USD (Kasım 2026).',
+      quickAnswer: 'Herhangi bir kripto para miktarını girerek CoinGecko gerçek zamanlı fiyatlarıyla coinler ve fiat para birimleri arasında anında dönüştürün. Örneğin, 1 BTC ≈ $50.000 USD (Aralık 2026).',
       how: [
       `Kripto Dönüştürücü, gerçek zamanlı piyasa fiyatlarını kullanarak herhangi bir kripto para miktarını 10 fiat para biriminden birine çevirir. Kaynak varlığınızı seçin, bir miktar girin, hedef para birimini belirleyin ve sonuç anında güncellenir. Bir emir vermeden önce, hedef pozisyonunuzun tam karşılığını doğrulamak için kullanın.`,
       `Bir emri boyutlandırmak için dönüştürücüyü exchange emir formuyla birlikte açın, alıp satmayı planladığınız coin miktarını girin ve fiat karşılığını doğrudan işlem biletinize kopyalayın. Dönüştürücü 500'den fazla kripto parayı ve 10 fiat para birimini (USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR ve RUB) destekler.`
@@ -187,7 +187,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'CoinGecko के रियल-टाइम प्राइस का उपयोग करके किसी भी क्रिप्टोकरेंसी राशि को कॉइन और फिएट करेंसी के बीच तुरंत कन्वर्ट करें। उदाहरण: 1 BTC ≈ $65,000 USD (नवंबर 2026)।',
+      quickAnswer: 'CoinGecko के रियल-टाइम प्राइस का उपयोग करके किसी भी क्रिप्टोकरेंसी राशि को कॉइन और फिएट करेंसी के बीच तुरंत कन्वर्ट करें। उदाहरण: 1 BTC ≈ $50,000 USD (दिसंबर 2026)।',
       how: [
       `क्रिप्टो कन्वर्टर रियल-टाइम मार्केट प्राइस का उपयोग करके किसी भी क्रिप्टोकरेंसी को 10 फिएट करेंसी में से किसी एक में बदलता है। अपना सोर्स एसेट चुनें, राशि टाइप करें, टार्गेट करेंसी चुनें और रिजल्ट तुरंत अपडेट हो जाता है। ऑर्डर देने से पहले इसका उपयोग करें।`,
       `ऑर्डर का साइज तय करने के लिए, कन्वर्टर को अपने एक्सचेंज ऑर्डर फॉर्म के साथ खोलें, जितनी कॉइन खरीदना या बेचना चाहते हैं वह मात्रा दर्ज करें और उसकी फिएट वैल्यू सीधे ट्रेड टिकट में कॉपी करें। कन्वर्टर 500+ क्रिप्टोकरेंसी और 10 फिएट करेंसी (USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR और RUB) सपोर्ट करता है।`
@@ -198,7 +198,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Введите любое количество криптовалюты для мгновенной конвертации между монетами и фиатными валютами по ценам CoinGecko в реальном времени. Например, 1 BTC ≈ $65 000 USD (ноябрь 2026).',
+      quickAnswer: 'Введите любое количество криптовалюты для мгновенной конвертации между монетами и фиатными валютами по ценам CoinGecko в реальном времени. Например, 1 BTC ≈ $50 000 USD (декабрь 2026).',
       how: [
       `Крипто-конвертер переводит любую сумму криптовалюты в одну из 10 фиатных валют по актуальным рыночным ценам в реальном времени. Выберите исходный актив, введите сумму, укажите целевую валюту — результат обновляется мгновенно. Используйте перед размещением ордера, чтобы точно знать, сколько одного актива эквивалентно нужной позиции в другом.`,
       `Чтобы рассчитать размер ордера, откройте конвертер рядом с формой ордера на бирже, введите количество монет, которое собираетесь купить или продать, и скопируйте их стоимость в фиате прямо в тикет сделки. Конвертер поддерживает 500+ криптовалют и 10 фиатных валют (USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR и RUB).`
@@ -279,7 +279,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'mining-calculator': {
     en: {
-      quickAnswer: 'Enter your hash rate, power consumption, and electricity cost to estimate daily Bitcoin mining revenue. At 140 TH/s (an Antminer S19 XP, 3,010 W) and $0.06/kWh, revenue is about $4.25/day, which no longer covers the roughly $4.35/day power bill, at November 2026 difficulty and price (BTC ~$65,000).',
+      quickAnswer: 'Enter your hash rate, power consumption, and electricity cost to estimate daily Bitcoin mining revenue. At 140 TH/s (an Antminer S19 XP, 3,010 W) and $0.06/kWh, revenue is about $3.03/day, well short of the roughly $4.33/day power bill (a loss of about $1.30/day), at December 2026 difficulty and price (BTC ~$50,000).',
       how: [
       `The Mining Calculator shows whether your hardware setup is profitable by comparing estimated daily revenue against your electricity and operational costs. Enter your hashrate, power consumption in watts, electricity rate per kWh, and pool fee percentage, the calculator returns daily, weekly, and monthly profit or loss projections alongside a break-even timeline.`,
       `Use it to evaluate hardware purchases before buying: enter the specs and price of the ASIC you're considering and your local electricity rate to see the payback period. The Bitcoin price is pulled live and cannot be edited, so to stress-test a 30% lower price, take 70% of the USD revenue figure and subtract the electricity cost. Revisit the calculator whenever difficulty adjusts or your power rate changes.`
@@ -290,7 +290,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Introduce tu hash rate, consumo eléctrico y coste de electricidad para estimar los ingresos diarios de minería de Bitcoin. A 140 TH/s (un Antminer S19 XP, 3.010 W) y $0,06/kWh, los ingresos son de unos $4,25/día, que ya no cubren los aproximadamente $4,35/día de electricidad, con la dificultad y el precio de noviembre de 2026 (BTC ~$65.000).',
+      quickAnswer: 'Introduce tu hash rate, consumo eléctrico y coste de electricidad para estimar los ingresos diarios de minería de Bitcoin. A 140 TH/s (un Antminer S19 XP, 3.010 W) y $0,06/kWh, los ingresos son de unos $3,03/día, muy por debajo de los aproximadamente $4,33/día de electricidad (una pérdida de unos $1,30/día), con la dificultad y el precio de diciembre de 2026 (BTC ~$50.000).',
       how: [
       `La Calculadora de Minería muestra si tu configuración de hardware es rentable comparando los ingresos diarios estimados con tus costos de electricidad y operativos. Introduce tu hashrate, consumo de energía en vatios, tarifa eléctrica por kWh y porcentaje de comisión del pool para obtener proyecciones de ganancias o pérdidas.`,
       `Úsala para evaluar compras de hardware antes de adquirirlas: introduce las especificaciones y el precio del ASIC que estás considerando y tu tarifa eléctrica local para ver el período de recuperación de la inversión. El precio de Bitcoin se obtiene en tiempo real y no se puede editar; para simular un precio un 30% más bajo, toma el 70% de los ingresos en USD y réstale el costo de electricidad.`
@@ -301,7 +301,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Insira seu hash rate, consumo de energia e custo de eletricidade para estimar a receita diária de mineração de Bitcoin. A 140 TH/s (um Antminer S19 XP, 3.010 W) e $0,06/kWh, a receita é de cerca de $4,25/dia, que já não cobre os aproximadamente $4,35/dia de energia, com a dificuldade e o preço de novembro de 2026 (BTC ~$65.000).',
+      quickAnswer: 'Insira seu hash rate, consumo de energia e custo de eletricidade para estimar a receita diária de mineração de Bitcoin. A 140 TH/s (um Antminer S19 XP, 3.010 W) e $0,06/kWh, a receita é de cerca de $3,03/dia, bem abaixo dos aproximadamente $4,33/dia de energia (um prejuízo de cerca de $1,30/dia), com a dificuldade e o preço de dezembro de 2026 (BTC ~$50.000).',
       how: [
       `A Calculadora de Mineração mostra se sua configuração de hardware é lucrativa comparando a receita diária estimada com seus custos de eletricidade e operacionais. Insira seu hashrate, consumo de energia em watts, tarifa de eletricidade por kWh e porcentagem de taxa do pool.`,
       `Use-a para avaliar compras de hardware: insira as especificações e o preço do ASIC que está considerando e sua tarifa elétrica local para ver o período de retorno do investimento. O preço do Bitcoin vem ao vivo e não pode ser editado; para simular um preço 30% mais baixo, pegue 70% da receita em USD e subtraia o custo de eletricidade.`
@@ -312,7 +312,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Hash rate, güç tüketimi ve elektrik maliyetinizi girerek günlük Bitcoin madencilik gelirini tahmin edin. 140 TH/s (3.010 W\'lık bir Antminer S19 XP) ve $0,06/kWh ile günlük gelir yaklaşık $4,25\'tir ve Kasım 2026 zorluk ve fiyatında (BTC ~$65.000) günde yaklaşık $4,35\'lik elektrik faturasını artık karşılamaz.',
+      quickAnswer: 'Hash rate, güç tüketimi ve elektrik maliyetinizi girerek günlük Bitcoin madencilik gelirini tahmin edin. 140 TH/s (3.010 W\'lık bir Antminer S19 XP) ve $0,06/kWh ile günlük gelir yaklaşık $3,03\'tür ve Aralık 2026 zorluk ve fiyatında (BTC ~$50.000) günde yaklaşık $4,33\'lük elektrik faturasının çok altında kalır (günde yaklaşık $1,30 zarar).',
       how: [
       `Madencilik Hesaplayıcısı, tahmini günlük geliri elektrik ve operasyonel maliyetlerinizle karşılaştırarak donanım kurulumunuzun kârlı olup olmadığını gösterir. Hashrate'inizi, watt cinsinden güç tüketiminizi, kWh başına elektrik tarifinizi ve havuz ücreti yüzdesini girin.`,
       `Donanım satın almadan önce değerlendirmek için kullanın: düşündüğünüz ASIC'in özelliklerini ve fiyatını, yerel elektrik tarifinizle birlikte girerek geri ödeme süresini görün. Bitcoin fiyatı canlı olarak alınır ve düzenlenemez; %30 daha düşük bir fiyatı test etmek için USD gelirinin %70'ini alıp elektrik maliyetini çıkarın.`
@@ -323,7 +323,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'अपना हैश रेट, बिजली खपत और बिजली लागत दर्ज करके दैनिक Bitcoin माइनिंग राजस्व का अनुमान लगाएं। 140 TH/s (Antminer S19 XP, 3,010 W) और $0.06/kWh पर नवंबर 2026 की डिफिकल्टी और कीमत (BTC ~$65,000) पर राजस्व लगभग $4.25/दिन है, जो लगभग $4.35/दिन के बिजली बिल को अब नहीं निकाल पाता।',
+      quickAnswer: 'अपना हैश रेट, बिजली खपत और बिजली लागत दर्ज करके दैनिक Bitcoin माइनिंग राजस्व का अनुमान लगाएं। 140 TH/s (Antminer S19 XP, 3,010 W) और $0.06/kWh पर दिसंबर 2026 की डिफिकल्टी और कीमत (BTC ~$50,000) पर राजस्व लगभग $3.03/दिन है, जो लगभग $4.33/दिन के बिजली बिल से काफी कम है (लगभग $1.30/दिन का घाटा)।',
       how: [
       `माइनिंग कैलकुलेटर अनुमानित दैनिक राजस्व की तुलना आपकी बिजली और परिचालन लागत से करके दिखाता है कि आपका हार्डवेयर सेटअप लाभदायक है या नहीं। अपना हैशरेट, वाट में पावर कंजम्प्शन, प्रति kWh बिजली दर और पूल फीस प्रतिशत दर्ज करें।`,
       `हार्डवेयर खरीदने से पहले मूल्यांकन के लिए उपयोग करें: जिस ASIC पर विचार कर रहे हैं उसकी स्पेसिफिकेशन और कीमत तथा अपनी स्थानीय बिजली दर दर्ज करें। Bitcoin मूल्य लाइव आता है और बदला नहीं जा सकता; 30% कम मूल्य की जांच के लिए USD राजस्व का 70% लें और उसमें से बिजली लागत घटाएं।`
@@ -334,7 +334,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Введите хешрейт, энергопотребление и стоимость электричества для оценки суточного дохода от майнинга Bitcoin. При 140 TH/s (Antminer S19 XP, 3010 Вт) и $0,06/кВт·ч выручка — около $4,25 в день, и она уже не покрывает примерно $4,35 в день за электричество (сложность и цена ноября 2026, BTC ~$65 000).',
+      quickAnswer: 'Введите хешрейт, энергопотребление и стоимость электричества для оценки суточного дохода от майнинга Bitcoin. При 140 TH/s (Antminer S19 XP, 3010 Вт) и $0,06/кВт·ч выручка — около $3,03 в день, заметно меньше примерно $4,33 в день за электричество (убыток около $1,30 в день; сложность и цена декабря 2026, BTC ~$50 000).',
       how: [
       `Калькулятор майнинга показывает, прибыльна ли ваша конфигурация оборудования, сравнивая расчётный суточный доход с затратами на электроэнергию и операционными расходами. Введите хешрейт, потребляемую мощность в ваттах, тариф на электричество и процент комиссии пула.`,
       `Используйте для оценки покупки оборудования: введите характеристики и цену рассматриваемого ASIC и ваш тариф на электроэнергию, чтобы увидеть срок окупаемости. Цена Bitcoin подтягивается в реальном времени и не редактируется, поэтому для стресс-теста при цене на 30% ниже возьмите 70% дохода в USD и вычтите стоимость электричества.`
@@ -551,7 +551,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'position-size-calculator': {
     en: {
-      quickAnswer: 'Position size = (Account Balance × Risk %) / (Entry − Stop Loss). Risking 2% of a $10,000 account with a $500 stop distance means a $400 position, this keeps you in the game long-term.',
+      quickAnswer: 'Position size = (Account Balance × Risk %) / (Entry − Stop Loss). Risking 2% of a $10,000 account with a $500 stop distance means 0.4 BTC ($200 ÷ $500), a $20,000 position at a $50,000 entry, this keeps you in the game long-term.',
       how: [
       `The Position Size Calculator tells you exactly how many coins or dollars to deploy per trade based on how much of your account you're willing to risk. Enter your account balance, your risk percentage per trade (typically 1–2%), your entry price, and your stop-loss price, the calculator returns the exact position size in both USD and coin quantity.`,
       `Use it before every trade to maintain consistent risk discipline regardless of market conditions or conviction level. For trades with tight stops close to the entry, the position size will be larger; for trades with wide stops, it will be smaller, ensuring each trade risks the same dollar amount. This prevents one bad trade from significantly damaging your account.`
@@ -562,7 +562,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Tamaño de posición = (Saldo × % Riesgo) / (Entrada − Stop Loss). Arriesgando el 2% de una cuenta de $10.000 con una distancia de stop de $500 resulta en una posición de $400 — esto te mantiene en el juego a largo plazo.',
+      quickAnswer: 'Tamaño de posición = (Saldo × % Riesgo) / (Entrada − Stop Loss). Arriesgando el 2% de una cuenta de $10.000 con una distancia de stop de $500 resulta en 0,4 BTC ($200 ÷ $500), una posición de $20.000 con entrada a $50.000 — esto te mantiene en el juego a largo plazo.',
       how: [
       `La Calculadora de Tamaño de Posición te dice exactamente cuántas monedas o dólares desplegar por operación según cuánto de tu cuenta estás dispuesto a arriesgar. Introduce tu saldo de cuenta, tu porcentaje de riesgo por operación, tu precio de entrada y tu precio de stop-loss.`,
       `Úsala antes de cada operación para mantener una disciplina de riesgo consistente. Para operaciones con stops ajustados cerca de la entrada, el tamaño de posición será mayor; para operaciones con stops amplios, será menor.`
@@ -573,7 +573,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Tamanho da posição = (Saldo × % Risco) / (Entrada − Stop Loss). Arriscando 2% de uma conta de $10.000 com distância de stop de $500, a posição é de $400 — isso mantém você no jogo a longo prazo.',
+      quickAnswer: 'Tamanho da posição = (Saldo × % Risco) / (Entrada − Stop Loss). Arriscando 2% de uma conta de $10.000 com distância de stop de $500, a posição é de 0,4 BTC ($200 ÷ $500), ou $20.000 com entrada a $50.000 — isso mantém você no jogo a longo prazo.',
       how: [
       `A Calculadora de Tamanho de Posição diz exatamente quantas moedas ou dólares implantar por negociação com base em quanto de sua conta você está disposto a arriscar. Insira seu saldo de conta, porcentagem de risco por negociação, preço de entrada e stop-loss.`,
       `Use-a antes de cada negociação para manter disciplina de risco consistente. Para negociações com stops próximos à entrada, o tamanho da posição será maior; para negociações com stops amplos, será menor.`
@@ -584,7 +584,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Pozisyon boyutu = (Hesap Bakiyesi × Risk %) / (Giriş − Stop Loss). $10.000\'lık bir hesabın %2\'sini $500 stop mesafesiyle riske atmak $400 pozisyon anlamına gelir — bu sizi uzun vadede oyunda tutar.',
+      quickAnswer: 'Pozisyon boyutu = (Hesap Bakiyesi × Risk %) / (Giriş − Stop Loss). $10.000\'lık bir hesabın %2\'sini $500 stop mesafesiyle riske atmak 0,4 BTC ($200 ÷ $500), yani $50.000 girişte $20.000\'lık pozisyon anlamına gelir — bu sizi uzun vadede oyunda tutar.',
       how: [
       `Pozisyon Boyutu Hesaplayıcısı, hesabınızın ne kadarını riske atmak istediğinize göre işlem başına tam olarak kaç coin veya dolar konuşlandıracağınızı söyler. Hesap bakiyenizi, işlem başına risk yüzdenizi, giriş fiyatınızı ve stop-loss fiyatınızı girin.`,
       `Tutarlı risk disiplinini korumak için her işlemden önce kullanın. Girişe yakın sıkı stopu olan işlemler için pozisyon boyutu daha büyük olacak; geniş stoplu işlemler için daha küçük olacaktır.`
@@ -595,7 +595,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'पोजीशन साइज = (अकाउंट बैलेंस × रिस्क %) / (एंट्री − स्टॉप लॉस)। $10,000 अकाउंट का 2% $500 स्टॉप दूरी के साथ रिस्क करने का मतलब है $400 की पोजीशन — यह आपको लंबे समय तक गेम में रखता है।',
+      quickAnswer: 'पोजीशन साइज = (अकाउंट बैलेंस × रिस्क %) / (एंट्री − स्टॉप लॉस)। $10,000 अकाउंट का 2% $500 स्टॉप दूरी के साथ रिस्क करने का मतलब है 0.4 BTC ($200 ÷ $500), यानी $50,000 एंट्री पर $20,000 की पोजीशन — यह आपको लंबे समय तक गेम में रखता है।',
       how: [
       `पोजीशन साइज कैलकुलेटर आपको बताता है कि आप अपने अकाउंट का कितना हिस्सा रिस्क करने को तैयार हैं, उसके आधार पर प्रति ट्रेड कितने कॉइन या डॉलर लगाने हैं। अपना अकाउंट बैलेंस, प्रति ट्रेड रिस्क प्रतिशत, एंट्री प्राइस और स्टॉप-लॉस प्राइस दर्ज करें।`,
       `हर ट्रेड से पहले सुसंगत रिस्क डिसिप्लिन बनाए रखने के लिए इसका उपयोग करें। एंट्री के करीब टाइट स्टॉप वाले ट्रेड के लिए पोजीशन साइज बड़ा होगा; वाइड स्टॉप वाले ट्रेड के लिए छोटा।`
@@ -606,7 +606,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Размер позиции = (Баланс × % риска) / (Вход − Стоп-лосс). Рискуя 2% от счёта $10 000 при стопе в $500, размер позиции составит $400 — это сохраняет вас в игре надолго.',
+      quickAnswer: 'Размер позиции = (Баланс × % риска) / (Вход − Стоп-лосс). Рискуя 2% от счёта $10 000 при стопе в $500, размер позиции составит 0,4 BTC ($200 ÷ $500), то есть $20 000 при входе по $50 000 — это сохраняет вас в игре надолго.',
       how: [
       `Калькулятор размера позиции показывает, сколько монет или долларов выставлять на сделку, исходя из того, какой процент счёта вы готовы рискнуть. Введите баланс счёта, процент риска на сделку, цену входа и уровень стоп-лосса.`,
       `Используйте перед каждой сделкой для поддержания дисциплины риска. Для сделок с тесным стопом размер позиции будет больше; с широким — меньше. Это гарантирует одинаковую долларовую потерю при любом стопе.`
@@ -841,7 +841,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'break-even-calculator': {
     en: {
-      quickAnswer: 'Break-even price = Buy Price × (1 + Total Fee %). After buying BTC at $73,000 with 0.2% total fees, you need the price to reach $73,146 just to break even.',
+      quickAnswer: 'Break-even price = Buy Price × (1 + Total Fee %). After buying BTC at $50,000 with 0.2% total fees, you need the price to reach $50,100 just to break even.',
       how: [
       `The Break-Even Calculator finds the exact price at which a trade becomes profitable after its entry and exit fees. In Trade Break-Even mode, choose Long or Short, then enter your entry price, position size in USD and the separate entry and exit fee percentages, and the calculator returns the minimum exit price required to break even before making any profit.`,
       `Use it to set realistic minimum profit targets. Many traders overlook that exchange fees of 0.1% each way mean you need a 0.2% price move just to cover costs. For leveraged positions, break-even is further affected by funding rates and interest. Run the calculator with your actual fee tier to understand your true profitability threshold.`
@@ -852,7 +852,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Precio de equilibrio = Precio de Compra × (1 + % Comisión Total). Al comprar BTC a $73.000 con 0,2% de comisiones totales, necesitas que el precio llegue a $73.146 solo para empatar.',
+      quickAnswer: 'Precio de equilibrio = Precio de Compra × (1 + % Comisión Total). Al comprar BTC a $50.000 con 0,2% de comisiones totales, necesitas que el precio llegue a $50.100 solo para empatar.',
       how: [
       `La Calculadora de Punto de Equilibrio encuentra el precio exacto al que una operación se vuelve rentable después de todos los costos. En el modo Punto de Equilibrio de Trade, elige largo o corto e introduce tu precio de entrada, el tamaño de posición en USD y las comisiones de entrada y de salida por separado, y la calculadora devuelve el precio mínimo de salida necesario para alcanzar el punto de equilibrio.`,
       `Úsala para establecer objetivos de beneficio mínimos realistas. Muchos traders olvidan que las comisiones del exchange del 0.1% en cada sentido significan que necesitas un movimiento de precio del 0.2% solo para cubrir costos.`
@@ -863,7 +863,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Preço de equilíbrio = Preço de Compra × (1 + % Taxa Total). Ao comprar BTC a $73.000 com 0,2% de taxas totais, o preço precisa chegar a $73.146 apenas para empatar.',
+      quickAnswer: 'Preço de equilíbrio = Preço de Compra × (1 + % Taxa Total). Ao comprar BTC a $50.000 com 0,2% de taxas totais, o preço precisa chegar a $50.100 apenas para empatar.',
       how: [
       `A Calculadora de Ponto de Equilíbrio encontra o preço exato em que uma negociação se torna lucrativa após todos os custos. No modo Ponto de Equilíbrio da Operação, escolha comprado ou vendido e insira o preço de entrada, o tamanho da posição em USD e as taxas de entrada e de saída separadamente, e a calculadora retorna o preço mínimo de saída necessário para atingir o ponto de equilíbrio.`,
       `Use-a para definir alvos mínimos de lucro realistas. Muitos traders esquecem que taxas de exchange de 0,1% em cada direção significam que você precisa de um movimento de preço de 0,2% apenas para cobrir custos.`
@@ -874,7 +874,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Başa baş fiyatı = Alış Fiyatı × (1 + Toplam Ücret %). BTC\'yi $73.000\'den %0,2 toplam ücretle aldıktan sonra, sadece başa baş olmak için fiyatın $73.146\'ya ulaşması gerekir.',
+      quickAnswer: 'Başa baş fiyatı = Alış Fiyatı × (1 + Toplam Ücret %). BTC\'yi $50.000\'den %0,2 toplam ücretle aldıktan sonra, sadece başa baş olmak için fiyatın $50.100\'e ulaşması gerekir.',
       how: [
       `Başa Baş Hesaplayıcısı, tüm maliyetlerden sonra bir işlemin kârlı hale geldiği tam fiyatı bulur. İşlem Başa Baş Noktası modunda long veya short seçin; giriş fiyatını, USD cinsinden pozisyon büyüklüğünü ve giriş ile çıkış ücretlerini ayrı ayrı girin.`,
       `Gerçekçi minimum kâr hedefleri belirlemek için kullanın. Birçok trader, her yönde %0.1 exchange ücreti sadece maliyetleri karşılamak için %0.2'lik bir fiyat hareketine ihtiyaç duyduğunuzu unutur.`
@@ -885,7 +885,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'ब्रेक-ईवन प्राइस = खरीद मूल्य × (1 + कुल फीस %)। BTC को $73,000 पर 0.2% कुल फीस के साथ खरीदने के बाद, सिर्फ ब्रेक-ईवन के लिए प्राइस को $73,146 तक पहुंचना होगा।',
+      quickAnswer: 'ब्रेक-ईवन प्राइस = खरीद मूल्य × (1 + कुल फीस %)। BTC को $50,000 पर 0.2% कुल फीस के साथ खरीदने के बाद, सिर्फ ब्रेक-ईवन के लिए प्राइस को $50,100 तक पहुंचना होगा।',
       how: [
       `ब्रेक-ईवन कैलकुलेटर वह सटीक मूल्य खोजता है जिस पर सभी लागतों के बाद एक ट्रेड लाभदायक बन जाती है। ट्रेड ब्रेक-ईवन मोड में Long या Short चुनें, फिर एंट्री प्राइस, USD में पोजीशन साइज और एंट्री व एग्जिट फीस प्रतिशत अलग-अलग दर्ज करें।`,
       `यथार्थवादी न्यूनतम प्रॉफिट टार्गेट सेट करने के लिए इसका उपयोग करें। कई ट्रेडर भूल जाते हैं कि प्रत्येक दिशा में 0.1% एक्सचेंज फीस का मतलब है केवल लागत को कवर करने के लिए 0.2% मूल्य चाल की जरूरत है।`
@@ -896,7 +896,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Цена безубыточности = Цена покупки × (1 + % общей комиссии). Купив BTC по $73 000 при комиссии 0,2%, для выхода в ноль цена должна достичь $73 146.',
+      quickAnswer: 'Цена безубыточности = Цена покупки × (1 + % общей комиссии). Купив BTC по $50 000 при комиссии 0,2%, для выхода в ноль цена должна достичь $50 100.',
       how: [
       `Калькулятор безубыточности находит точную цену, при которой сделка становится прибыльной после всех затрат. В режиме «Безубыточность сделки» выберите лонг или шорт и введите цену входа, размер позиции в USD и комиссии за вход и за выход — каждую в своём поле.`,
       `Используйте для установки реалистичных минимальных целей прибыли. Многие трейдеры забывают, что комиссии биржи 0,1% в каждую сторону означают необходимость движения цены на 0,2% только для покрытия издержек.`
@@ -1267,7 +1267,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'satoshi-converter': {
     en: {
-      quickAnswer: 'Convert between Bitcoin and satoshis instantly. 1 BTC = 100,000,000 satoshis. At $65,000/BTC (November 2026), one satoshi equals $0.00065, useful for pricing micro-transactions and Lightning Network payments.',
+      quickAnswer: 'Convert between Bitcoin and satoshis instantly. 1 BTC = 100,000,000 satoshis. At $50,000/BTC (December 2026), one satoshi equals $0.0005, useful for pricing micro-transactions and Lightning Network payments.',
       how: [
       `The Satoshi Converter translates Bitcoin amounts between satoshis and BTC, and converts either into its current USD or EUR equivalent. Pick an input mode (Satoshi, BTC or USD), type an amount, and the satoshi, BTC and fiat values update together, making it fast to see that 1 satoshi equals 0.00000001 BTC, or that 100,000 satoshis equal 0.001 BTC.`,
       `Use it when reading Bitcoin transaction amounts quoted in satoshis (common in Lightning Network and on-chain inscriptions), or when setting fee rates quoted in sat/vByte. The calculator also converts to and from USD or EUR using the live BTC price so you always know the real-world cost.`
@@ -1278,7 +1278,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Convierte entre Bitcoin y satoshis al instante. 1 BTC = 100.000.000 satoshis. A $65.000/BTC (noviembre de 2026), un satoshi equivale a $0,00065 — útil para micropagos y pagos de Lightning Network.',
+      quickAnswer: 'Convierte entre Bitcoin y satoshis al instante. 1 BTC = 100.000.000 satoshis. A $50.000/BTC (diciembre de 2026), un satoshi equivale a $0,0005 — útil para micropagos y pagos de Lightning Network.',
       how: [
       `El Conversor de Satoshi traduce cantidades de Bitcoin entre satoshis y BTC, y convierte ambas unidades a su equivalente actual en USD o EUR.`,
       `Úsalo al leer cantidades de transacciones de Bitcoin cotizadas en satoshis, o al establecer tasas de comisión cotizadas en sat/vByte.`
@@ -1289,7 +1289,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Converta entre Bitcoin e satoshis instantaneamente. 1 BTC = 100.000.000 satoshis. A $65.000/BTC (novembro de 2026), um satoshi equivale a $0,00065 — útil para microtransações e pagamentos Lightning Network.',
+      quickAnswer: 'Converta entre Bitcoin e satoshis instantaneamente. 1 BTC = 100.000.000 satoshis. A $50.000/BTC (dezembro de 2026), um satoshi equivale a $0,0005 — útil para microtransações e pagamentos Lightning Network.',
       how: [
       `O Conversor de Satoshi traduz quantias de Bitcoin entre satoshis e BTC, e converte ambas as unidades para seu equivalente atual em USD ou EUR.`,
       `Use-o ao ler valores de transações Bitcoin cotados em satoshis, ou ao definir taxas de comissão cotadas em sat/vByte.`
@@ -1300,7 +1300,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Bitcoin ve satoshi arasında anında dönüştürün. 1 BTC = 100.000.000 satoshi. $65.000/BTC\'de (Kasım 2026) bir satoshi $0,00065\'e eşittir — mikro işlemler ve Lightning Network ödemeleri için kullanışlıdır.',
+      quickAnswer: 'Bitcoin ve satoshi arasında anında dönüştürün. 1 BTC = 100.000.000 satoshi. $50.000/BTC\'de (Aralık 2026) bir satoshi $0,0005\'e eşittir — mikro işlemler ve Lightning Network ödemeleri için kullanışlıdır.',
       how: [
       `Satoshi Dönüştürücüsü, Bitcoin miktarlarını satoshi ve BTC arasında dönüştürür ve her iki birimi de güncel USD veya EUR karşılığına çevirir.`,
       `Lightning Network ve zincir üstü yazıtlarda satoshi cinsinden belirtilen Bitcoin işlem tutarlarını okurken kullanın.`
@@ -1311,7 +1311,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'Bitcoin और satoshis के बीच तुरंत कन्वर्ट करें। 1 BTC = 100,000,000 satoshis। $65,000/BTC पर (नवंबर 2026), एक satoshi = $0.00065 — माइक्रो-ट्रांजेक्शन और Lightning Network पेमेंट के लिए उपयोगी।',
+      quickAnswer: 'Bitcoin और satoshis के बीच तुरंत कन्वर्ट करें। 1 BTC = 100,000,000 satoshis। $50,000/BTC पर (दिसंबर 2026), एक satoshi = $0.0005 — माइक्रो-ट्रांजेक्शन और Lightning Network पेमेंट के लिए उपयोगी।',
       how: [
       `सतोशी कन्वर्टर Bitcoin राशियों को satoshis और BTC के बीच ट्रांसलेट करता है, और दोनों को उनके वर्तमान USD या EUR इक्विवेलेंट में कन्वर्ट करता है।`,
       `Lightning Network और ऑन-चेन इंस्क्रिप्शन में satoshis में उद्धृत Bitcoin ट्रांजेक्शन राशियों को पढ़ते समय इसका उपयोग करें।`
@@ -1322,7 +1322,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Мгновенная конвертация между Bitcoin и сатоши. 1 BTC = 100 000 000 сатоши. При цене $65 000/BTC (ноябрь 2026) один сатоши равен $0,00065 — удобно для микроплатежей и Lightning Network.',
+      quickAnswer: 'Мгновенная конвертация между Bitcoin и сатоши. 1 BTC = 100 000 000 сатоши. При цене $50 000/BTC (декабрь 2026) один сатоши равен $0,0005 — удобно для микроплатежей и Lightning Network.',
       how: [
       `Конвертер сатоши переводит суммы Bitcoin между сатоши и BTC, а также конвертирует их в текущий эквивалент в USD или EUR.`,
       `Используйте при чтении сумм транзакций Bitcoin в сатошах (распространено в Lightning Network и надписях), или при установке комиссий в сат/vByte.`
@@ -1335,7 +1335,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'gwei-converter': {
     en: {
-      quickAnswer: 'Convert between ETH, Gwei, and Wei instantly. 1 ETH = 1,000,000,000 Gwei = 10^18 Wei. At 1 Gwei gas price and $2,419/ETH, a standard 21,000-gas transfer costs about $0.05.',
+      quickAnswer: 'Convert between ETH, Gwei, and Wei instantly. 1 ETH = 1,000,000,000 Gwei = 10^18 Wei. At 1 Gwei gas price and $1,500/ETH, a standard 21,000-gas transfer costs about $0.03.',
       how: [
       `The Gwei Converter translates Ethereum gas price units between wei, gwei, and ETH, shows the amount's current USD value, and adds a reference table of what typical transactions cost at 1 to 100 gwei. Understanding gwei is essential for Ethereum users, when you set a gas price of 20 gwei, you're specifying 20 × 10⁻⁹ ETH per unit of gas consumed.`,
       `Use it when MetaMask or your wallet shows a gas price in gwei and you want to understand the actual dollar cost. For EIP-1559 transactions, add your priority fee (tip) to the base fee yourself and enter the total as one gwei amount. The calculator also shows the total transaction cost for standard ETH transfers (21,000 gas) and ERC-20 token transfers (≈65,000 gas).`
@@ -1346,7 +1346,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Convierte entre ETH, Gwei y Wei al instante. 1 ETH = 1.000.000.000 Gwei = 10^18 Wei. Con gas a 1 Gwei y ETH a $2.327, una transferencia estándar de 21.000 de gas cuesta unos $0,05.',
+      quickAnswer: 'Convierte entre ETH, Gwei y Wei al instante. 1 ETH = 1.000.000.000 Gwei = 10^18 Wei. Con gas a 1 Gwei y ETH a $1.500, una transferencia estándar de 21.000 de gas cuesta unos $0,03.',
       how: [
       `El Conversor de Gwei traduce las unidades de precio de gas de Ethereum entre wei, gwei y ETH, muestra el valor actual en USD de la cantidad e incluye una tabla de referencia con el costo de transacciones típicas entre 1 y 100 gwei.`,
       `Úsalo cuando MetaMask u otra cartera muestre un precio de gas en gwei y quieras entender el costo real en dólares.`
@@ -1357,7 +1357,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Converta entre ETH, Gwei e Wei instantaneamente. 1 ETH = 1.000.000.000 Gwei = 10^18 Wei. Com gas a 1 Gwei e ETH a $2.327, uma transferência padrão de 21.000 gas custa cerca de $0,05.',
+      quickAnswer: 'Converta entre ETH, Gwei e Wei instantaneamente. 1 ETH = 1.000.000.000 Gwei = 10^18 Wei. Com gas a 1 Gwei e ETH a $1.500, uma transferência padrão de 21.000 gas custa cerca de $0,03.',
       how: [
       `O Conversor de Gwei traduz unidades de preço de gas do Ethereum entre wei, gwei e ETH, e converte qualquer denominação para seu custo atual em USD.`,
       `Use-o quando MetaMask ou sua carteira mostrar um preço de gas em gwei e você quiser entender o custo real em dólares.`
@@ -1368,7 +1368,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'ETH, Gwei ve Wei arasında anında dönüştürün. 1 ETH = 1.000.000.000 Gwei = 10^18 Wei. 1 Gwei gas fiyatı ve $2.327/ETH ile standart 21.000 gas transferi yaklaşık $0,05\'tir.',
+      quickAnswer: 'ETH, Gwei ve Wei arasında anında dönüştürün. 1 ETH = 1.000.000.000 Gwei = 10^18 Wei. 1 Gwei gas fiyatı ve $1.500/ETH ile standart 21.000 gas transferi yaklaşık $0,03\'tür.',
       how: [
       `Gwei Dönüştürücüsü, Ethereum gas fiyatı birimlerini wei, gwei ve ETH arasında dönüştürür, miktarın güncel USD değerini gösterir ve tipik işlemlerin 1 ile 100 gwei arasındaki maliyetini bir referans tablosunda sunar.`,
       `MetaMask veya cüzdanınız gwei cinsinden bir gas fiyatı gösterdiğinde ve gerçek dolar maliyetini anlamak istediğinizde kullanın.`
@@ -1379,7 +1379,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'ETH, Gwei और Wei के बीच तुरंत कन्वर्ट करें। 1 ETH = 1,000,000,000 Gwei = 10^18 Wei। 1 Gwei गैस प्राइस और $2,419/ETH पर, स्टैंडर्ड 21,000-गैस ट्रांसफर की लागत लगभग $0.05 है।',
+      quickAnswer: 'ETH, Gwei और Wei के बीच तुरंत कन्वर्ट करें। 1 ETH = 1,000,000,000 Gwei = 10^18 Wei। 1 Gwei गैस प्राइस और $1,500/ETH पर, स्टैंडर्ड 21,000-गैस ट्रांसफर की लागत लगभग $0.03 है।',
       how: [
       `Gwei कन्वर्टर Ethereum गैस प्राइस यूनिट को wei, gwei और ETH के बीच ट्रांसलेट करता है, राशि का वर्तमान USD मूल्य दिखाता है, और 1 से 100 gwei तक के गैस प्राइस पर सामान्य ट्रांजेक्शन की लागत की एक संदर्भ तालिका देता है।`,
       `इसका उपयोग तब करें जब MetaMask या आपका वॉलेट gwei में गैस प्राइस दिखाए और आप वास्तविक डॉलर लागत समझना चाहें।`
@@ -1390,7 +1390,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Мгновенная конвертация между ETH, Gwei и Wei. 1 ETH = 1 000 000 000 Gwei = 10^18 Wei. При цене газа 1 Gwei и $2 327/ETH стандартный перевод (21 000 газа) стоит около $0,05.',
+      quickAnswer: 'Мгновенная конвертация между ETH, Gwei и Wei. 1 ETH = 1 000 000 000 Gwei = 10^18 Wei. При цене газа 1 Gwei и $1 500/ETH стандартный перевод (21 000 газа) стоит около $0,03.',
       how: [
       `Конвертер Gwei переводит единицы цены газа Ethereum между wei, gwei и ETH, показывает текущую стоимость суммы в USD и приводит справочную таблицу стоимости типичных транзакций при цене газа от 1 до 100 gwei.`,
       `Используйте, когда MetaMask или ваш кошелёк показывает цену газа в gwei и вы хотите понять реальную стоимость в долларах.`
@@ -1403,7 +1403,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'gas-calculator': {
     en: {
-      quickAnswer: 'Ethereum gas fee = Gas Price (Gwei) × Gas Limit × ETH Price. A standard ETH transfer (21,000 gas) at 1 Gwei costs about $0.05. At the ~0.1 Gwei base fee of October 2026 a DeFi swap costs only a few cents; it takes a congestion spike to 10–20 Gwei to push a complex swap to $3–15.',
+      quickAnswer: 'Ethereum gas fee = Gas Price (Gwei) × Gas Limit × ETH Price. A standard ETH transfer (21,000 gas) at 1 Gwei and ETH at $1,500 costs about $0.03. At the ~0.1 Gwei base fee of October 2026 a DeFi swap costs only a few cents; it takes a congestion spike to 10–20 Gwei to push a complex swap to $2–9.',
       how: [
       `The Gas Calculator estimates the total transaction fee in USD for Ethereum and EVM-compatible network transactions. Enter the current gas price in gwei, the gas limit for your transaction type, and the current ETH price to instantly see the total fee, allowing you to decide whether to proceed now or wait for network congestion to ease.`,
       `Use it to compare transaction costs across different networks: enter the same gas limit with the native token price for Polygon, BNB Chain, or Arbitrum to see how much cheaper layer-2 transactions are compared to Ethereum mainnet. For time-sensitive trades, use the 'fast' gas preset; for non-urgent transfers, 'standard' saves significant fees during peak hours.`
@@ -1414,7 +1414,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Comisión de gas Ethereum = Precio del Gas (Gwei) × Límite de Gas × Precio ETH. Una transferencia ETH estándar (21.000 gas) a 1 Gwei cuesta unos $0,05. Con la tarifa base de ~0,1 Gwei de octubre de 2026 un swap DeFi cuesta apenas unos centavos; hace falta un pico de congestión de 10–20 Gwei para que un swap complejo llegue a $3–15.',
+      quickAnswer: 'Comisión de gas Ethereum = Precio del Gas (Gwei) × Límite de Gas × Precio ETH. Una transferencia ETH estándar (21.000 gas) a 1 Gwei y ETH a $1.500 cuesta unos $0,03. Con la tarifa base de ~0,1 Gwei de octubre de 2026 un swap DeFi cuesta apenas unos centavos; hace falta un pico de congestión de 10–20 Gwei para que un swap complejo llegue a $2–9.',
       how: [
       `La Calculadora de Gas estima la comisión total de transacción en USD para transacciones en Ethereum y redes compatibles con EVM.`,
       `Úsala para comparar costos de transacción entre diferentes redes: introduce el mismo límite de gas con el precio del token nativo para Polygon, BNB Chain o Arbitrum.`
@@ -1425,7 +1425,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Taxa de gas Ethereum = Preço do Gas (Gwei) × Limite de Gas × Preço ETH. Uma transferência ETH padrão (21.000 gas) a 1 Gwei custa cerca de $0,05. Com a taxa base de ~0,1 Gwei de outubro de 2026 um swap DeFi custa só alguns centavos; é preciso um pico de congestionamento de 10–20 Gwei para um swap complexo chegar a $3–15.',
+      quickAnswer: 'Taxa de gas Ethereum = Preço do Gas (Gwei) × Limite de Gas × Preço ETH. Uma transferência ETH padrão (21.000 gas) a 1 Gwei e ETH a $1.500 custa cerca de $0,03. Com a taxa base de ~0,1 Gwei de outubro de 2026 um swap DeFi custa só alguns centavos; é preciso um pico de congestionamento de 10–20 Gwei para um swap complexo chegar a $2–9.',
       how: [
       `A Calculadora de Gas estima a taxa de transação total em USD para transações Ethereum e redes compatíveis com EVM.`,
       `Use-a para comparar custos de transação entre diferentes redes: insira o mesmo limite de gas com o preço do token nativo para Polygon, BNB Chain ou Arbitrum.`
@@ -1436,7 +1436,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Ethereum gas ücreti = Gas Fiyatı (Gwei) × Gas Limiti × ETH Fiyatı. Standart bir ETH transferi (21.000 gas) 1 Gwei\'de yaklaşık $0,05\'tir. Ekim 2026\'daki ~0,1 Gwei taban ücretle bir DeFi swap\'ı yalnızca birkaç sente mal olur; karmaşık bir swap\'ın $3–15\'e çıkması için 10–20 Gwei\'lik bir yoğunluk zirvesi gerekir.',
+      quickAnswer: 'Ethereum gas ücreti = Gas Fiyatı (Gwei) × Gas Limiti × ETH Fiyatı. Standart bir ETH transferi (21.000 gas) 1 Gwei ve $1.500 ETH ile yaklaşık $0,03\'tür. Ekim 2026\'daki ~0,1 Gwei taban ücretle bir DeFi swap\'ı yalnızca birkaç sente mal olur; karmaşık bir swap\'ın $2–9\'a çıkması için 10–20 Gwei\'lik bir yoğunluk zirvesi gerekir.',
       how: [
       `Gas Hesaplayıcısı, Ethereum ve EVM uyumlu ağ işlemleri için USD cinsinden toplam işlem ücretini tahmin eder.`,
       `Farklı ağlar arasındaki işlem maliyetlerini karşılaştırmak için kullanın: Polygon, BNB Chain veya Arbitrum için yerel token fiyatıyla aynı gas limitini girin.`
@@ -1447,7 +1447,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'Ethereum गैस फीस = गैस प्राइस (Gwei) × गैस लिमिट × ETH प्राइस। स्टैंडर्ड ETH ट्रांसफर (21,000 gas) 1 Gwei पर लगभग $0.05 खर्च करता है। अक्टूबर 2026 की ~0.1 Gwei बेस फीस पर एक DeFi स्वैप केवल कुछ सेंट का होता है; जटिल स्वैप को $3–15 तक पहुँचने के लिए 10–20 Gwei का कंजेशन चाहिए।',
+      quickAnswer: 'Ethereum गैस फीस = गैस प्राइस (Gwei) × गैस लिमिट × ETH प्राइस। स्टैंडर्ड ETH ट्रांसफर (21,000 gas) 1 Gwei और $1,500 ETH पर लगभग $0.03 खर्च करता है। अक्टूबर 2026 की ~0.1 Gwei बेस फीस पर एक DeFi स्वैप केवल कुछ सेंट का होता है; जटिल स्वैप को $2–9 तक पहुँचने के लिए 10–20 Gwei का कंजेशन चाहिए।',
       how: [
       `गैस कैलकुलेटर Ethereum और EVM-compatible नेटवर्क ट्रांजेक्शन के लिए USD में कुल ट्रांजेक्शन फीस का अनुमान लगाता है।`,
       `विभिन्न नेटवर्क पर ट्रांजेक्शन लागत की तुलना करने के लिए इसका उपयोग करें: Polygon, BNB Chain, या Arbitrum के लिए नेटिव टोकन मूल्य के साथ समान गैस लिमिट दर्ज करें।`
@@ -1458,7 +1458,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Комиссия газа Ethereum = Цена газа (Gwei) × Лимит газа × Цена ETH. Стандартный перевод ETH (21 000 газа) при 1 Gwei стоит около $0,05. При базовой плате ~0,1 Gwei, как в октябре 2026, DeFi-своп стоит считанные центы; чтобы сложный своп обошёлся в $3–15, нужен всплеск загрузки до 10–20 Gwei.',
+      quickAnswer: 'Комиссия газа Ethereum = Цена газа (Gwei) × Лимит газа × Цена ETH. Стандартный перевод ETH (21 000 газа) при 1 Gwei и ETH $1 500 стоит около $0,03. При базовой плате ~0,1 Gwei, как в октябре 2026, DeFi-своп стоит считанные центы; чтобы сложный своп обошёлся в $2–9, нужен всплеск загрузки до 10–20 Gwei.',
       how: [
       `Калькулятор газа оценивает общую стоимость транзакции в USD для Ethereum и EVM-совместимых сетей. Введите текущую цену газа в gwei, лимит газа и цену ETH.`,
       `Используйте для сравнения стоимости транзакций в разных сетях: введите одинаковый лимит газа с ценой нативного токена для Polygon, BNB Chain или Arbitrum.`
@@ -1811,7 +1811,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'risk-reward-calculator': {
     en: {
-      quickAnswer: 'Risk-reward ratio = (Target Price − Entry) / (Entry − Stop Loss). A trade entering BTC at $70,000 with a $68,000 stop and $76,000 target has a 3:1 R:R, most pros aim for 2:1 minimum.',
+      quickAnswer: 'Risk-reward ratio = (Target Price − Entry) / (Entry − Stop Loss). A trade entering BTC at $50,000 with a $48,000 stop and $56,000 target has a 3:1 R:R, most pros aim for 2:1 minimum.',
       how: [
       `The Risk/Reward Calculator measures the ratio between your potential profit and potential loss for any trade setup. Enter your entry price, take profit target, and stop-loss level to instantly see the risk/reward ratio and whether the trade meets a minimum acceptable threshold. Most professional traders require at least a 1:2 risk/reward ratio before entering a trade.`,
       `Use it to filter out low-quality setups before they consume capital. A trade risking 5% to potentially gain 5% is a 1:1 ratio, break-even at best after fees. A trade risking 3% to potentially gain 12% is a 1:4 ratio, meaning you can be wrong 3 times and still profit from 1 win. Run every planned entry through this calculator before opening a position.`
@@ -1822,7 +1822,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Ratio riesgo-recompensa = (Precio Objetivo − Entrada) / (Entrada − Stop Loss). Un trade de BTC con entrada a $70.000, stop en $68.000 y objetivo en $76.000 tiene un R:R de 3:1 — la mayoría de profesionales apuntan a mínimo 2:1.',
+      quickAnswer: 'Ratio riesgo-recompensa = (Precio Objetivo − Entrada) / (Entrada − Stop Loss). Un trade de BTC con entrada a $50.000, stop en $48.000 y objetivo en $56.000 tiene un R:R de 3:1 — la mayoría de profesionales apuntan a mínimo 2:1.',
       how: [
       `La Calculadora de Riesgo/Recompensa mide la relación entre tu ganancia potencial y pérdida potencial para cualquier configuración de operación.`,
       `Úsala para filtrar configuraciones de baja calidad antes de que consuman capital. La mayoría de los traders profesionales requieren al menos una relación riesgo/recompensa de 1:2.`
@@ -1833,7 +1833,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Relação risco-recompensa = (Preço Alvo − Entrada) / (Entrada − Stop Loss). Um trade de BTC com entrada a $70.000, stop em $68.000 e alvo em $76.000 tem R:R de 3:1 — a maioria dos profissionais visa no mínimo 2:1.',
+      quickAnswer: 'Relação risco-recompensa = (Preço Alvo − Entrada) / (Entrada − Stop Loss). Um trade de BTC com entrada a $50.000, stop em $48.000 e alvo em $56.000 tem R:R de 3:1 — a maioria dos profissionais visa no mínimo 2:1.',
       how: [
       `A Calculadora de Risco/Recompensa mede a relação entre seu lucro potencial e perda potencial para qualquer configuração de negociação.`,
       `Use-a para filtrar configurações de baixa qualidade antes que consumam capital.`
@@ -1844,7 +1844,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Risk-ödül oranı = (Hedef Fiyat − Giriş) / (Giriş − Stop Loss). BTC\'ye $70.000\'den giriş, $68.000 stop ve $76.000 hedefle açılan işlemin R:R oranı 3:1\'dir — profesyonellerin çoğu minimum 2:1 hedefler.',
+      quickAnswer: 'Risk-ödül oranı = (Hedef Fiyat − Giriş) / (Giriş − Stop Loss). BTC\'ye $50.000\'den giriş, $48.000 stop ve $56.000 hedefle açılan işlemin R:R oranı 3:1\'dir — profesyonellerin çoğu minimum 2:1 hedefler.',
       how: [
       `Risk/Ödül Hesaplayıcısı, herhangi bir işlem kurulumu için potansiyel kârınız ile potansiyel kaybınız arasındaki oranı ölçer.`,
       `Sermaye tüketmeden önce düşük kaliteli kurulumları filtrelemek için kullanın.`
@@ -1855,7 +1855,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'रिस्क-रिवॉर्ड अनुपात = (टार्गेट प्राइस − एंट्री) / (एंट्री − स्टॉप लॉस)। BTC में $70,000 एंट्री, $68,000 स्टॉप और $76,000 टार्गेट वाले ट्रेड का R:R 3:1 है — ज्यादातर प्रो ट्रेडर्स न्यूनतम 2:1 का लक्ष्य रखते हैं।',
+      quickAnswer: 'रिस्क-रिवॉर्ड अनुपात = (टार्गेट प्राइस − एंट्री) / (एंट्री − स्टॉप लॉस)। BTC में $50,000 एंट्री, $48,000 स्टॉप और $56,000 टार्गेट वाले ट्रेड का R:R 3:1 है — ज्यादातर प्रो ट्रेडर्स न्यूनतम 2:1 का लक्ष्य रखते हैं।',
       how: [
       `रिस्क/रिवॉर्ड कैलकुलेटर किसी भी ट्रेड सेटअप के लिए आपके संभावित प्रॉफिट और संभावित लॉस के बीच अनुपात को मापता है।`,
       `पूंजी खर्च करने से पहले कम-गुणवत्ता वाले सेटअप को फ़िल्टर करने के लिए इसका उपयोग करें।`
@@ -1866,7 +1866,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Соотношение риск/прибыль = (Целевая цена − Вход) / (Вход − Стоп-лосс). Сделка по BTC с входом $70 000, стопом $68 000 и целью $76 000 имеет R:R 3:1 — большинство профессионалов ориентируются минимум на 2:1.',
+      quickAnswer: 'Соотношение риск/прибыль = (Целевая цена − Вход) / (Вход − Стоп-лосс). Сделка по BTC с входом $50 000, стопом $48 000 и целью $56 000 имеет R:R 3:1 — большинство профессионалов ориентируются минимум на 2:1.',
       how: [
       `Калькулятор риска/прибыли измеряет соотношение потенциальной прибыли к потенциальному убытку для любой торговой идеи.`,
       `Используйте для отсева низкокачественных сетапов до того, как они израсходуют капитал. Большинство профессиональных трейдеров требуют минимального соотношения 1:2.`
@@ -2083,7 +2083,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'tp-sl-calculator': {
     en: {
-      quickAnswer: 'Set take-profit and stop-loss levels based on your risk tolerance. For a BTC long at $73,000 with 2:1 R:R, a $71,000 stop-loss means your take-profit should be at $77,000.',
+      quickAnswer: 'Set take-profit and stop-loss levels based on your risk tolerance. For a BTC long at $50,000 with 2:1 R:R, a $48,000 stop-loss means your take-profit should be at $54,000.',
       how: [
       `The Take Profit / Stop Loss Calculator helps you set precise exit levels for your trades, turning your entry price, stop-loss price and risk:reward ratio into an exact take-profit target. Enter your entry price, a stop-loss price (or tap one of the 1–5% presets), your position size and an R:R ratio, and the calculator returns the take-profit price, the distance of each level from entry in dollars and percent, and the potential profit and loss in US dollars.`,
       `Use it to pre-calculate exit levels before entering a position, then place the orders immediately after opening the trade. Setting both exit orders simultaneously eliminates the emotional decision-making that causes traders to hold losing positions too long or exit winners too early. For multiple take-profit levels, switch Take-Profit Levels to 2 or 3 TPs: the position is split 50/50 or 50/30/20 and each tier gets its own price and potential profit.`
@@ -2094,7 +2094,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Establece niveles de take-profit y stop-loss según tu tolerancia al riesgo. Para un long de BTC a $73.000 con R:R de 2:1, un stop-loss de $71.000 implica que tu take-profit debe estar en $77.000.',
+      quickAnswer: 'Establece niveles de take-profit y stop-loss según tu tolerancia al riesgo. Para un long de BTC a $50.000 con R:R de 2:1, un stop-loss de $48.000 implica que tu take-profit debe estar en $54.000.',
       how: [
       `La Calculadora de Take Profit / Stop Loss te ayuda a establecer niveles de salida precisos para tus operaciones: a partir del precio de entrada, el precio de stop-loss y el ratio riesgo:recompensa, calcula el precio exacto del take-profit y el beneficio o la pérdida potencial en dólares.`,
       `Úsala para precalcular niveles de salida antes de entrar en una posición, luego coloca las órdenes inmediatamente después de abrir la operación.`
@@ -2105,7 +2105,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Defina níveis de take-profit e stop-loss com base na sua tolerância ao risco. Para um long de BTC a $73.000 com R:R de 2:1, um stop-loss de $71.000 significa que seu take-profit deve estar em $77.000.',
+      quickAnswer: 'Defina níveis de take-profit e stop-loss com base na sua tolerância ao risco. Para um long de BTC a $50.000 com R:R de 2:1, um stop-loss de $48.000 significa que seu take-profit deve estar em $54.000.',
       how: [
       `A Calculadora de Take Profit / Stop Loss ajuda você a definir níveis precisos de saída para suas negociações.`,
       `Use-a para pré-calcular níveis de saída antes de entrar em uma posição, depois coloque as ordens imediatamente após abrir a negociação.`
@@ -2116,7 +2116,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Risk toleransınıza göre take-profit ve stop-loss seviyelerini belirleyin. $73.000\'dan BTC long pozisyonda 2:1 R:R ile $71.000 stop-loss, take-profit\'in $77.000\'da olması gerektiği anlamına gelir.',
+      quickAnswer: 'Risk toleransınıza göre take-profit ve stop-loss seviyelerini belirleyin. $50.000\'den BTC long pozisyonda 2:1 R:R ile $48.000 stop-loss, take-profit\'in $54.000\'de olması gerektiği anlamına gelir.',
       how: [
       `Take Profit / Stop Loss Hesaplayıcısı, işlemleriniz için kesin çıkış seviyeleri belirlemenize yardımcı olur: giriş fiyatı, stop-loss fiyatı ve risk:ödül oranından tam take-profit fiyatını ve dolar cinsinden potansiyel kâr ile zararı hesaplar.`,
       `Pozisyona girmeden önce çıkış seviyelerini önceden hesaplamak için kullanın, ardından işlemi açtıktan hemen sonra emirleri verin.`
@@ -2127,7 +2127,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'अपनी रिस्क टॉलरेंस के आधार पर टेक-प्रॉफिट और स्टॉप-लॉस लेवल सेट करें। $73,000 पर BTC लॉन्ग में 2:1 R:R के साथ, $71,000 स्टॉप-लॉस का मतलब है आपका टेक-प्रॉफिट $77,000 पर होना चाहिए।',
+      quickAnswer: 'अपनी रिस्क टॉलरेंस के आधार पर टेक-प्रॉफिट और स्टॉप-लॉस लेवल सेट करें। $50,000 पर BTC लॉन्ग में 2:1 R:R के साथ, $48,000 स्टॉप-लॉस का मतलब है आपका टेक-प्रॉफिट $54,000 पर होना चाहिए।',
       how: [
       `टेक प्रॉफिट / स्टॉप लॉस कैलकुलेटर आपको अपने ट्रेड के लिए सटीक एग्जिट लेवल सेट करने में मदद करता है।`,
       `पोजीशन में प्रवेश करने से पहले एग्जिट लेवल की पूर्व-गणना करने के लिए इसका उपयोग करें, फिर ट्रेड खोलने के तुरंत बाद ऑर्डर दें।`
@@ -2138,7 +2138,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Установите уровни тейк-профита и стоп-лосса на основе допустимого риска. Для лонга BTC по $73 000 с R:R 2:1 стоп-лосс $71 000 означает, что тейк-профит должен быть на $77 000.',
+      quickAnswer: 'Установите уровни тейк-профита и стоп-лосса на основе допустимого риска. Для лонга BTC по $50 000 с R:R 2:1 стоп-лосс $48 000 означает, что тейк-профит должен быть на $54 000.',
       how: [
       `Калькулятор тейк-профита и стоп-лосса помогает установить точные уровни выхода из сделки, показывая целевые цены для тейк-профита и стоп-лосса в процентах от цены входа.`,
       `Используйте для предварительного расчёта уровней выхода перед открытием позиции, а затем сразу выставляйте ордера после открытия сделки.`
@@ -2577,7 +2577,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'salary-calculator': {
     en: {
-      quickAnswer: 'Convert a salary between fiat and crypto at the live price. A $100,000/year salary paid in BTC at ~$65,000 (November 2026) means receiving ~0.059 BTC biweekly before taxes; the tool does not estimate tax withholding.',
+      quickAnswer: 'Convert a salary between fiat and crypto at the live price. A $100,000/year salary paid in BTC at ~$50,000 (December 2026) means receiving ~0.077 BTC biweekly before taxes; the tool does not estimate tax withholding.',
       how: [
       `The Crypto Salary Calculator converts a traditional fiat salary into its cryptocurrency equivalent, or shows how much fiat a given crypto salary is worth. Enter your annual salary, the share to convert, the target coin (BTC, ETH or USDT), the conversion fee and your pay frequency to see the crypto you receive per pay period at today's price, useful for employees or contractors paid in cryptocurrency or businesses offering crypto salary packages.`,
       `Use it to understand your real purchasing power when offered a salary in BTC, ETH, or stablecoins. For volatile assets like BTC or ETH, keep in mind that the calculator uses today's live price only, so a 20% price drop would cut the fiat value of the same coins by 20%. For stablecoin salaries (USDC, USDT), the conversion is near 1:1 with USD, providing predictable income.`
@@ -2588,7 +2588,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Convierte un salario entre fíat y cripto al precio en vivo. Un salario de $100.000/año pagado en BTC a ~$65.000 (noviembre de 2026) significa recibir ~0,059 BTC quincenal antes de impuestos; la herramienta no estima retenciones.',
+      quickAnswer: 'Convierte un salario entre fíat y cripto al precio en vivo. Un salario de $100.000/año pagado en BTC a ~$50.000 (diciembre de 2026) significa recibir ~0,077 BTC quincenal antes de impuestos; la herramienta no estima retenciones.',
       how: [
       `La Calculadora de Salario Cripto convierte un salario fiat tradicional a su equivalente en criptomoneda, o muestra cuánto fiat vale un salario cripto dado.`,
       `Úsala para entender tu poder adquisitivo real cuando se te ofrece un salario en BTC, ETH o stablecoins.`
@@ -2599,7 +2599,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Converta um salário entre moeda fiduciária e cripto ao preço ao vivo. Um salário de $100.000/ano pago em BTC a ~$65.000 (novembro de 2026) significa receber ~0,059 BTC quinzenalmente antes dos impostos; a ferramenta não estima retenções.',
+      quickAnswer: 'Converta um salário entre moeda fiduciária e cripto ao preço ao vivo. Um salário de $100.000/ano pago em BTC a ~$50.000 (dezembro de 2026) significa receber ~0,077 BTC quinzenalmente antes dos impostos; a ferramenta não estima retenções.',
       how: [
       `A Calculadora de Salário Cripto converte um salário fiat tradicional para seu equivalente em criptomoeda, ou mostra quanto fiat um determinado salário cripto vale.`,
       `Use-a para entender seu poder de compra real quando oferecido um salário em BTC, ETH ou stablecoins.`
@@ -2610,7 +2610,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Maaşı canlı fiyattan itibari para ile kripto arasında çevirin. ~$65.000/BTC\'de (Kasım 2026) yılda $100.000 maaş, vergi öncesi iki haftada bir ~0,059 BTC almak anlamına gelir; araç vergi kesintisini hesaplamaz.',
+      quickAnswer: 'Maaşı canlı fiyattan itibari para ile kripto arasında çevirin. ~$50.000/BTC\'de (Aralık 2026) yılda $100.000 maaş, vergi öncesi iki haftada bir ~0,077 BTC almak anlamına gelir; araç vergi kesintisini hesaplamaz.',
       how: [
       `Kripto Maaş Hesaplayıcısı, geleneksel bir fiat maaşını kripto para eşdeğerine dönüştürür veya belirli bir kripto para maaşının ne kadar fiat değerinde olduğunu gösterir.`,
       `BTC, ETH veya stablecoin cinsinden bir maaş teklif edildiğinde gerçek satın alma gücünüzü anlamak için kullanın.`
@@ -2621,7 +2621,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'लाइव कीमत पर सैलरी को fiat और crypto के बीच कन्वर्ट करें। ~$65,000/BTC (नवंबर 2026) पर $100,000/वर्ष सैलरी का मतलब है टैक्स से पहले हर दो सप्ताह ~0.059 BTC; टूल टैक्स विदहोल्डिंग का अनुमान नहीं लगाता।',
+      quickAnswer: 'लाइव कीमत पर सैलरी को fiat और crypto के बीच कन्वर्ट करें। ~$50,000/BTC (दिसंबर 2026) पर $100,000/वर्ष सैलरी का मतलब है टैक्स से पहले हर दो सप्ताह ~0.077 BTC; टूल टैक्स विदहोल्डिंग का अनुमान नहीं लगाता।',
       how: [
       `क्रिप्टो सैलरी कैलकुलेटर एक पारंपरिक फिएट सैलरी को उसके क्रिप्टोकरेंसी इक्विवेलेंट में कन्वर्ट करता है, या दिखाता है कि दिए गए क्रिप्टो सैलरी की कितनी फिएट वैल्यू है।`,
       `BTC, ETH, या स्टेबलकॉइन में सैलरी ऑफर किए जाने पर अपनी वास्तविक क्रय शक्ति समझने के लिए इसका उपयोग करें।`
@@ -2632,7 +2632,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Переводите зарплату между фиатом и криптой по текущему курсу. Зарплата $100 000/год в BTC по ~$65 000 (ноябрь 2026) означает ~0,059 BTC раз в две недели до вычета налогов; налоговые удержания инструмент не рассчитывает.',
+      quickAnswer: 'Переводите зарплату между фиатом и криптой по текущему курсу. Зарплата $100 000/год в BTC по ~$50 000 (декабрь 2026) означает ~0,077 BTC раз в две недели до вычета налогов; налоговые удержания инструмент не рассчитывает.',
       how: [
       `Калькулятор зарплаты в криптовалюте переводит традиционную фиатную зарплату в её криптовалютный эквивалент, или показывает, сколько фиата стоит указанная крипто-зарплата.`,
       `Используйте для понимания реальной покупательной способности при зарплате в BTC, ETH или стейблкоинах.`
@@ -2781,7 +2781,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'reverse-roi': {
     en: {
-      quickAnswer: 'Find the price a coin must reach for you to hit a target profit. Example: $1,000 of BTC bought at $65,000 (November 2026) with a $1,000 profit target (100% ROI) needs BTC at $130,000, a 2x move.',
+      quickAnswer: 'Find the price a coin must reach for you to hit a target profit. Example: $1,000 of BTC bought at $50,000 (December 2026) with a $1,000 profit target (100% ROI) needs BTC at $100,000, a 2x move.',
       how: [
       `The Reverse ROI Calculator works backwards from a profit goal to the price a token has to reach. Instead of asking 'what is my ROI if the price hits X?', it asks 'what price does the token need to hit for my investment to earn $Y?' Enter the current token price, your investment amount and your target profit in dollars, and the calculator returns the required token price and the growth multiple needed to get there.`,
       `Use it to sanity-check a profit target before you buy: the results show how many coins your investment buys, what the position would be worth at the target, and a rough likelihood label based on the growth multiple needed. If you pick a coin from the search, it also compares the market cap the token would need with today's, which makes it easy to spot a goal that implies a market cap above Bitcoin's.`
@@ -2792,7 +2792,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Encuentra el precio que debe alcanzar una moneda para lograr tu ganancia objetivo. Ejemplo: $1.000 en BTC comprados a $65.000 (noviembre de 2026) con un objetivo de $1.000 de ganancia (ROI del 100%) necesitan que BTC llegue a $130.000, un movimiento de 2x.',
+      quickAnswer: 'Encuentra el precio que debe alcanzar una moneda para lograr tu ganancia objetivo. Ejemplo: $1.000 en BTC comprados a $50.000 (diciembre de 2026) con un objetivo de $1.000 de ganancia (ROI del 100%) necesitan que BTC llegue a $100.000, un movimiento de 2x.',
       how: [
       `La Calculadora ROI Inversa parte de una meta de beneficio y calcula el precio que debe alcanzar un token. En lugar de preguntar '¿cuál es mi ROI si el precio llega a X?', pregunta '¿qué precio debe alcanzar el token para que mi inversión gane Y dólares?'`,
       `Úsala para comprobar si una meta de beneficio es realista antes de comprar: muestra cuántas monedas compra tu inversión, cuánto valdría la posición en el objetivo y el crecimiento necesario; si eliges una moneda en el buscador, también compara la capitalización de mercado requerida con la actual.`
@@ -2803,7 +2803,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Descubra o preço que uma moeda precisa atingir para você alcançar o lucro desejado. Exemplo: $1.000 em BTC comprados a $65.000 (novembro de 2026) com meta de $1.000 de lucro (ROI de 100%) exigem BTC a $130.000, uma alta de 2x.',
+      quickAnswer: 'Descubra o preço que uma moeda precisa atingir para você alcançar o lucro desejado. Exemplo: $1.000 em BTC comprados a $50.000 (dezembro de 2026) com meta de $1.000 de lucro (ROI de 100%) exigem BTC a $100.000, uma alta de 2x.',
       how: [
       `A Calculadora de ROI Inverso parte de uma meta de lucro e calcula o preço que um token precisa atingir. Em vez de perguntar 'qual é meu ROI se o preço chegar a X?', pergunta 'a que preço o token precisa chegar para meu investimento render Y dólares?'`,
       `Use-a para verificar se uma meta de lucro é realista antes de comprar: ela mostra quantas moedas seu investimento compra, quanto a posição valeria no alvo e o crescimento necessário; se você escolher uma moeda na busca, também compara a capitalização de mercado necessária com a atual.`
@@ -2814,7 +2814,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Hedef kârınıza ulaşmak için bir coinin hangi fiyata çıkması gerektiğini bulun. Örnek: $65.000\'dan (Kasım 2026) alınan $1.000\'lık BTC, $1.000 kâr hedefiyle (%100 ROI) BTC\'nin $130.000\'e çıkmasını gerektirir, yani 2 katlık bir hareket.',
+      quickAnswer: 'Hedef kârınıza ulaşmak için bir coinin hangi fiyata çıkması gerektiğini bulun. Örnek: $50.000\'dan (Aralık 2026) alınan $1.000\'lık BTC, $1.000 kâr hedefiyle (%100 ROI) BTC\'nin $100.000\'e çıkmasını gerektirir, yani 2 katlık bir hareket.',
       how: [
       `Ters ROI Hesaplayıcısı, bir kâr hedefinden geriye doğru giderek bir tokenın ulaşması gereken fiyatı hesaplar. 'Fiyat X'e çıkarsa ROI'm ne olur?' yerine 'Yatırımımın Y dolar kazandırması için token hangi fiyata ulaşmalı?' sorusunu sorar.`,
       `Satın almadan önce bir kâr hedefinin gerçekçi olup olmadığını kontrol etmek için kullanın: yatırımınızın kaç coin aldığını, pozisyonun hedefte ne kadar edeceğini ve gereken büyümeyi gösterir; aramadan bir coin seçerseniz gereken piyasa değerini mevcut değerle de karşılaştırır.`
@@ -2825,7 +2825,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'वह मूल्य खोजें जहाँ तक कॉइन को पहुँचना होगा ताकि आपका टार्गेट मुनाफ़ा पूरा हो। उदाहरण: $65,000 (नवंबर 2026) पर खरीदे गए $1,000 के BTC पर $1,000 मुनाफ़े (100% ROI) के लिए BTC को $130,000 तक पहुँचना होगा, यानी 2x बढ़त।',
+      quickAnswer: 'वह मूल्य खोजें जहाँ तक कॉइन को पहुँचना होगा ताकि आपका टार्गेट मुनाफ़ा पूरा हो। उदाहरण: $50,000 (दिसंबर 2026) पर खरीदे गए $1,000 के BTC पर $1,000 मुनाफ़े (100% ROI) के लिए BTC को $100,000 तक पहुँचना होगा, यानी 2x बढ़त।',
       how: [
       `रिवर्स ROI कैलकुलेटर प्रॉफिट लक्ष्य से पीछे की ओर चलकर बताता है कि टोकन को किस कीमत तक पहुंचना होगा। 'प्राइस X पर पहुंचे तो मेरा ROI क्या होगा?' पूछने के बजाय, यह पूछता है 'मेरे निवेश पर Y डॉलर कमाने के लिए टोकन को किस कीमत तक पहुंचना होगा?'`,
       `खरीदने से पहले यह जांचने के लिए इसका उपयोग करें कि प्रॉफिट लक्ष्य यथार्थवादी है या नहीं: यह दिखाता है कि आपके निवेश से कितने कॉइन आते हैं, लक्ष्य पर पोजीशन की कीमत कितनी होगी और कितनी वृद्धि चाहिए; सर्च से कॉइन चुनने पर यह आवश्यक मार्केट कैप की तुलना मौजूदा मार्केट कैप से भी करता है।`
@@ -2836,7 +2836,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Найдите цену, до которой должна вырасти монета, чтобы получить целевую прибыль. Пример: $1 000 в BTC, купленных по $65 000 (ноябрь 2026), при цели $1 000 прибыли (ROI 100%) требуют роста BTC до $130 000 — то есть в 2 раза.',
+      quickAnswer: 'Найдите цену, до которой должна вырасти монета, чтобы получить целевую прибыль. Пример: $1 000 в BTC, купленных по $50 000 (декабрь 2026), при цели $1 000 прибыли (ROI 100%) требуют роста BTC до $100 000 — то есть в 2 раза.',
       how: [
       `Обратный калькулятор ROI идёт от целевой прибыли к цене, которой должен достичь токен. Вместо вопроса «каков мой ROI, если цена дойдёт до X?» он отвечает на вопрос «до какой цены должен вырасти токен, чтобы мои вложения принесли Y долларов?»`,
       `Используйте, чтобы до покупки проверить, реалистична ли целевая прибыль: калькулятор показывает, сколько монет вы купите, сколько будет стоить позиция при целевой цене и какой нужен рост, а если выбрать монету в поиске, ещё и сравнивает требуемую рыночную капитализацию с текущей.`
@@ -3756,7 +3756,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'gas-fee-calculator': {
     en: {
-      quickAnswer: 'Gas fee = Gas Price × Gas Limit × Token Price. For Ethereum, a basic transfer costs ~21,000 gas units. At 1 Gwei and $2,419/ETH, that\'s about $0.05 per transaction.',
+      quickAnswer: 'Gas fee = Gas Price × Gas Limit × Token Price. For Ethereum, a basic transfer costs ~21,000 gas units. At 1 Gwei and $1,500/ETH, that\'s about $0.03 per transaction.',
       how: [
         `The Gas Fee Calculator estimates the transaction cost on Ethereum and other EVM-compatible blockchains before you submit a transaction. Enter the current gas price in Gwei, the gas limit for your transaction type, and the native token's USD price to see the total fee in both the native currency and dollars. The calculator includes standard gas benchmarks for common transaction types and lets you enter the current gas price manually for accurate estimates.`,
         `Use it to time transactions for lower fees, gas prices fluctuate throughout the day, often dropping 60-80% during off-peak hours. The calculator supports common transaction types (simple transfer, ERC-20 transfer, Uniswap swap, NFT mint) with pre-set gas limits, or enter a custom gas limit for contract interactions. Compare costs across networks like Ethereum, Polygon, Arbitrum, and BSC to find the cheapest execution path.`
@@ -3766,11 +3766,11 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         `The ETH price field converts the gas cost from ETH into USD for easier comparison. The calculator does not split an EIP-1559 fee into base fee and priority tip: it multiplies a single gas price by the Transaction Speed setting (Slow 0.8×, Standard 1×, Fast 1.3×, Instant 1.8×). During network congestion, actual gas prices may exceed the oracle reading, add a 10-20% buffer to estimates for time-sensitive transactions to avoid stuck pending transactions.`
       ],
     },
-    es: { quickAnswer: 'Comisión gas = Precio Gas (Gwei) × Límite Gas × Precio ETH. Una transferencia ETH estándar (21.000 gas) a 1 Gwei cuesta alrededor de $0,05. Swaps DeFi complejos pueden costar $2–15 según la congestión.', how: [`La Calculadora de Comisiones de Gas estima el costo de transacción en Ethereum y otras blockchains compatibles con EVM. Introduce el precio del gas en Gwei, el límite de gas y el precio del token nativo en USD para ver la comisión total en moneda nativa y en dólares.`, `Úsala para programar transacciones en horarios de menor costo — los precios del gas fluctúan durante el día, cayendo un 60-80% en horas valle. Compara costos entre Ethereum, Polygon, Arbitrum y BSC para encontrar la ruta más barata.`], inputs: [`El precio del gas en Gwei es el costo por unidad de computación. El límite de gas es el máximo de unidades que tu transacción puede consumir: 21.000 para una transferencia simple, 65.000 para ERC-20, 150.000-300.000 para swaps en DEX.`, `El campo de precio ETH convierte el costo de gas de ETH a USD. La calculadora no separa la tarifa base y la propina de prioridad de EIP-1559: multiplica un único precio del gas por la velocidad de transacción elegida (Lento 0,8×, Estándar 1×, Rápido 1,3×, Instantáneo 1,8×). Añade un 10-20% de margen en transacciones urgentes.`] },
-    pt: { quickAnswer: 'Taxa gas = Preço Gas (Gwei) × Limite Gas × Preço ETH. Uma transferência ETH padrão (21.000 gas) a 1 Gwei custa cerca de $0,05. Swaps DeFi complexos podem custar $2–15 dependendo da congestão.', how: [`A Calculadora de Taxas de Gas estima o custo de transação no Ethereum e outras blockchains compatíveis com EVM. Insira o preço do gas em Gwei, o limite de gas e o preço do token nativo em USD para ver a taxa total em moeda nativa e em dólares.`, `Use-a para programar transações em horários de menor custo — os preços do gas flutuam ao longo do dia, caindo 60-80% nos horários de menor demanda. Compare custos entre Ethereum, Polygon, Arbitrum e BSC.`], inputs: [`O preço do gas em Gwei é o custo por unidade de computação. O limite de gas é o máximo de unidades que sua transação pode consumir: 21.000 para transferência simples, 65.000 para ERC-20, 150.000-300.000 para swaps em DEX.`, `O campo de preço ETH converte o custo de gas de ETH para USD. A calculadora não separa a taxa base e a gorjeta de prioridade do EIP-1559: multiplica um único preço do gas pela velocidade da transação escolhida (Lento 0,8×, Padrão 1×, Rápido 1,3×, Instantâneo 1,8×). Adicione 10-20% de margem em transações urgentes.`] },
-    tr: { quickAnswer: 'Gas ücreti = Gas Fiyatı (Gwei) × Gas Limiti × ETH Fiyatı. Standart bir ETH transferi (21.000 gas) 1 Gwei\'de yaklaşık $0,05\'tir. Karmaşık DeFi swapları yoğunluğa göre $2–15 arasında olabilir.', how: [`Gas Ücreti Hesaplayıcı, Ethereum ve diğer EVM uyumlu blokzincirlerde işlem maliyetini tahmin eder. Gwei cinsinden gas fiyatını, gas limitini ve yerel tokenin USD fiyatını girerek toplam ücreti hem yerel para hem dolar cinsinden görün.`, `İşlemleri daha düşük ücret dönemlerinde zamanlamak için kullanın — gas fiyatları gün içinde dalgalanır ve yoğun olmayan saatlerde %60-80 düşer. Ethereum, Polygon, Arbitrum ve BSC arasında maliyetleri karşılaştırın.`], inputs: [`Gwei cinsinden gas fiyatı, ağdaki hesaplama birimi başına maliyettir. Gas limiti, işleminizin tüketebileceği maksimum birimdir: basit transfer 21.000, ERC-20 transfer 65.000, DEX swap 150.000-300.000.`, `ETH fiyat alanı gas maliyetini ETH'den USD'ye dönüştürür. Hesaplayıcı EIP-1559 ücretini baz ücret ve öncelik bahşişi olarak ayırmaz: tek bir gas fiyatını seçilen işlem hızıyla çarpar (Yavaş 0,8×, Standart 1×, Hızlı 1,3×, Anlık 1,8×). Acil işlemlerde %10-20 tampon ekleyin.`] },
-    hi: { quickAnswer: 'गैस फीस = गैस प्राइस (Gwei) × गैस लिमिट × ETH प्राइस। एक स्टैंडर्ड ETH ट्रांसफर (21,000 gas) 1 Gwei पर लगभग $0.05 खर्च होता है। जटिल DeFi स्वैप कंजेशन के अनुसार $2–15 तक हो सकते हैं।', how: [`गैस फी कैलकुलेटर Ethereum और अन्य EVM-संगत ब्लॉकचेन पर ट्रांजैक्शन कॉस्ट का अनुमान लगाता है। Gwei में गैस प्राइस, गैस लिमिट और नेटिव टोकन का USD प्राइस दर्ज करके नेटिव करेंसी और डॉलर दोनों में कुल फीस देखें।`, `कम फीस के लिए ट्रांजैक्शन टाइमिंग तय करने हेतु उपयोग करें — गैस प्राइस दिन भर बदलते हैं और ऑफ-पीक घंटों में 60-80% गिर सकते हैं। Ethereum, Polygon, Arbitrum और BSC में कॉस्ट की तुलना करें।`], inputs: [`Gwei में गैस प्राइस नेटवर्क पर कंप्यूटेशन की प्रति-यूनिट लागत है। गैस लिमिट आपके ट्रांजैक्शन द्वारा उपभोग किए जाने वाले अधिकतम यूनिट है: सिंपल ट्रांसफर 21,000, ERC-20 ट्रांसफर 65,000, DEX स्वैप 150,000-300,000।`, `ETH प्राइस फील्ड गैस कॉस्ट को ETH से USD में कन्वर्ट करता है। कैलकुलेटर EIP-1559 फीस को बेस फीस और प्रायोरिटी टिप में नहीं बांटता: यह एक ही गैस प्राइस को चुनी गई लेनदेन गति से गुणा करता है (धीमा 0.8×, मानक 1×, तेज़ 1.3×, तत्काल 1.8×)। अर्जेंट ट्रांजैक्शन में 10-20% बफर जोड़ें।`] },
-    ru: { quickAnswer: 'Комиссия gas = Цена газа (Gwei) × Лимит газа × Цена ETH. Стандартный перевод ETH (21 000 gas) при 1 Gwei стоит около $0,05. Сложные DeFi-свопы могут стоить $2–15 в зависимости от загрузки сети.', how: [`Калькулятор комиссий Gas оценивает стоимость транзакции в Ethereum и других EVM-совместимых блокчейнах. Введите цену газа в Gwei, лимит газа и цену нативного токена в USD, чтобы увидеть общую комиссию в нативной валюте и долларах.`, `Используйте для выбора времени транзакций с минимальными комиссиями — цены на газ колеблются в течение дня, снижаясь на 60-80% в непиковые часы. Сравнивайте стоимость между Ethereum, Polygon, Arbitrum и BSC.`], inputs: [`Цена газа в Gwei — стоимость единицы вычислений в сети. Лимит газа — максимум единиц, которые может потребить транзакция: 21 000 для простого перевода, 65 000 для ERC-20, 150 000–300 000 для свопов на DEX.`, `Поле цены ETH конвертирует стоимость газа из ETH в USD. Калькулятор не разделяет комиссию EIP-1559 на базовую часть и приоритетные чаевые: он умножает единую цену газа на выбранную скорость транзакции (Медленно 0,8×, Стандарт 1×, Быстро 1,3×, Мгновенно 1,8×). Для срочных транзакций добавляйте 10-20% запаса к оценкам.`] },
+    es: { quickAnswer: 'Comisión gas = Precio Gas (Gwei) × Límite Gas × Precio ETH. Una transferencia ETH estándar (21.000 gas) a 1 Gwei y ETH a $1.500 cuesta alrededor de $0,03. Swaps DeFi complejos pueden costar $2–15 según la congestión.', how: [`La Calculadora de Comisiones de Gas estima el costo de transacción en Ethereum y otras blockchains compatibles con EVM. Introduce el precio del gas en Gwei, el límite de gas y el precio del token nativo en USD para ver la comisión total en moneda nativa y en dólares.`, `Úsala para programar transacciones en horarios de menor costo — los precios del gas fluctúan durante el día, cayendo un 60-80% en horas valle. Compara costos entre Ethereum, Polygon, Arbitrum y BSC para encontrar la ruta más barata.`], inputs: [`El precio del gas en Gwei es el costo por unidad de computación. El límite de gas es el máximo de unidades que tu transacción puede consumir: 21.000 para una transferencia simple, 65.000 para ERC-20, 150.000-300.000 para swaps en DEX.`, `El campo de precio ETH convierte el costo de gas de ETH a USD. La calculadora no separa la tarifa base y la propina de prioridad de EIP-1559: multiplica un único precio del gas por la velocidad de transacción elegida (Lento 0,8×, Estándar 1×, Rápido 1,3×, Instantáneo 1,8×). Añade un 10-20% de margen en transacciones urgentes.`] },
+    pt: { quickAnswer: 'Taxa gas = Preço Gas (Gwei) × Limite Gas × Preço ETH. Uma transferência ETH padrão (21.000 gas) a 1 Gwei e ETH a $1.500 custa cerca de $0,03. Swaps DeFi complexos podem custar $2–15 dependendo da congestão.', how: [`A Calculadora de Taxas de Gas estima o custo de transação no Ethereum e outras blockchains compatíveis com EVM. Insira o preço do gas em Gwei, o limite de gas e o preço do token nativo em USD para ver a taxa total em moeda nativa e em dólares.`, `Use-a para programar transações em horários de menor custo — os preços do gas flutuam ao longo do dia, caindo 60-80% nos horários de menor demanda. Compare custos entre Ethereum, Polygon, Arbitrum e BSC.`], inputs: [`O preço do gas em Gwei é o custo por unidade de computação. O limite de gas é o máximo de unidades que sua transação pode consumir: 21.000 para transferência simples, 65.000 para ERC-20, 150.000-300.000 para swaps em DEX.`, `O campo de preço ETH converte o custo de gas de ETH para USD. A calculadora não separa a taxa base e a gorjeta de prioridade do EIP-1559: multiplica um único preço do gas pela velocidade da transação escolhida (Lento 0,8×, Padrão 1×, Rápido 1,3×, Instantâneo 1,8×). Adicione 10-20% de margem em transações urgentes.`] },
+    tr: { quickAnswer: 'Gas ücreti = Gas Fiyatı (Gwei) × Gas Limiti × ETH Fiyatı. Standart bir ETH transferi (21.000 gas) 1 Gwei ve $1.500 ETH ile yaklaşık $0,03\'tür. Karmaşık DeFi swapları yoğunluğa göre $2–15 arasında olabilir.', how: [`Gas Ücreti Hesaplayıcı, Ethereum ve diğer EVM uyumlu blokzincirlerde işlem maliyetini tahmin eder. Gwei cinsinden gas fiyatını, gas limitini ve yerel tokenin USD fiyatını girerek toplam ücreti hem yerel para hem dolar cinsinden görün.`, `İşlemleri daha düşük ücret dönemlerinde zamanlamak için kullanın — gas fiyatları gün içinde dalgalanır ve yoğun olmayan saatlerde %60-80 düşer. Ethereum, Polygon, Arbitrum ve BSC arasında maliyetleri karşılaştırın.`], inputs: [`Gwei cinsinden gas fiyatı, ağdaki hesaplama birimi başına maliyettir. Gas limiti, işleminizin tüketebileceği maksimum birimdir: basit transfer 21.000, ERC-20 transfer 65.000, DEX swap 150.000-300.000.`, `ETH fiyat alanı gas maliyetini ETH'den USD'ye dönüştürür. Hesaplayıcı EIP-1559 ücretini baz ücret ve öncelik bahşişi olarak ayırmaz: tek bir gas fiyatını seçilen işlem hızıyla çarpar (Yavaş 0,8×, Standart 1×, Hızlı 1,3×, Anlık 1,8×). Acil işlemlerde %10-20 tampon ekleyin.`] },
+    hi: { quickAnswer: 'गैस फीस = गैस प्राइस (Gwei) × गैस लिमिट × ETH प्राइस। एक स्टैंडर्ड ETH ट्रांसफर (21,000 gas) 1 Gwei और $1,500 ETH पर लगभग $0.03 खर्च होता है। जटिल DeFi स्वैप कंजेशन के अनुसार $2–15 तक हो सकते हैं।', how: [`गैस फी कैलकुलेटर Ethereum और अन्य EVM-संगत ब्लॉकचेन पर ट्रांजैक्शन कॉस्ट का अनुमान लगाता है। Gwei में गैस प्राइस, गैस लिमिट और नेटिव टोकन का USD प्राइस दर्ज करके नेटिव करेंसी और डॉलर दोनों में कुल फीस देखें।`, `कम फीस के लिए ट्रांजैक्शन टाइमिंग तय करने हेतु उपयोग करें — गैस प्राइस दिन भर बदलते हैं और ऑफ-पीक घंटों में 60-80% गिर सकते हैं। Ethereum, Polygon, Arbitrum और BSC में कॉस्ट की तुलना करें।`], inputs: [`Gwei में गैस प्राइस नेटवर्क पर कंप्यूटेशन की प्रति-यूनिट लागत है। गैस लिमिट आपके ट्रांजैक्शन द्वारा उपभोग किए जाने वाले अधिकतम यूनिट है: सिंपल ट्रांसफर 21,000, ERC-20 ट्रांसफर 65,000, DEX स्वैप 150,000-300,000।`, `ETH प्राइस फील्ड गैस कॉस्ट को ETH से USD में कन्वर्ट करता है। कैलकुलेटर EIP-1559 फीस को बेस फीस और प्रायोरिटी टिप में नहीं बांटता: यह एक ही गैस प्राइस को चुनी गई लेनदेन गति से गुणा करता है (धीमा 0.8×, मानक 1×, तेज़ 1.3×, तत्काल 1.8×)। अर्जेंट ट्रांजैक्शन में 10-20% बफर जोड़ें।`] },
+    ru: { quickAnswer: 'Комиссия gas = Цена газа (Gwei) × Лимит газа × Цена ETH. Стандартный перевод ETH (21 000 gas) при 1 Gwei и ETH $1 500 стоит около $0,03. Сложные DeFi-свопы могут стоить $2–15 в зависимости от загрузки сети.', how: [`Калькулятор комиссий Gas оценивает стоимость транзакции в Ethereum и других EVM-совместимых блокчейнах. Введите цену газа в Gwei, лимит газа и цену нативного токена в USD, чтобы увидеть общую комиссию в нативной валюте и долларах.`, `Используйте для выбора времени транзакций с минимальными комиссиями — цены на газ колеблются в течение дня, снижаясь на 60-80% в непиковые часы. Сравнивайте стоимость между Ethereum, Polygon, Arbitrum и BSC.`], inputs: [`Цена газа в Gwei — стоимость единицы вычислений в сети. Лимит газа — максимум единиц, которые может потребить транзакция: 21 000 для простого перевода, 65 000 для ERC-20, 150 000–300 000 для свопов на DEX.`, `Поле цены ETH конвертирует стоимость газа из ETH в USD. Калькулятор не разделяет комиссию EIP-1559 на базовую часть и приоритетные чаевые: он умножает единую цену газа на выбранную скорость транзакции (Медленно 0,8×, Стандарт 1×, Быстро 1,3×, Мгновенно 1,8×). Для срочных транзакций добавляйте 10-20% запаса к оценкам.`] },
   },
   'sharpe-calculator': {
     en: {
@@ -3975,7 +3975,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     en: {
       quickAnswer: 'Convert between BTC, mBTC, bits, and satoshis instantly. 1 BTC = 1,000 mBTC = 1,000,000 bits = 100,000,000 satoshis. Essential for Lightning Network and micro-transaction pricing.',
       how: [
-        `The Bitcoin Unit Converter instantly translates between BTC, millibitcoin (mBTC), microbitcoin (μBTC), satoshis, and USD equivalents. Enter an amount, pick the From Unit and To Unit, and the converted amount, its USD value and a table of all four units update in real time. With 1 BTC = 100,000,000 satoshis and prices above $73,000, even small fractions carry meaningful dollar value — 10,000 sats ≈ $7.37 at current rates.`,
+        `The Bitcoin Unit Converter instantly translates between BTC, millibitcoin (mBTC), microbitcoin (μBTC), satoshis, and USD equivalents. Enter an amount, pick the From Unit and To Unit, and the converted amount, its USD value and a table of all four units update in real time. With 1 BTC = 100,000,000 satoshis and prices around $50,000, even small fractions carry meaningful dollar value — 10,000 sats ≈ $5.00 at $50,000/BTC.`,
         `Use the converter when quoting Lightning Network invoices (typically denominated in sats), comparing on-chain fees across wallets that display different units, or converting merchant prices shown in mBTC back to full BTC for portfolio tracking. The tool eliminates the most common decimal-place errors that cost traders real money.`
       ],
       inputs: [
@@ -3987,7 +3987,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       quickAnswer: 'Convierte entre BTC, mBTC, bits y satoshis al instante. 1 BTC = 1.000 mBTC = 1.000.000 bits = 100.000.000 satoshis. Esencial para Lightning Network y precios de microtransacciones.',
 
       how: [
-        `El Conversor de Unidades Bitcoin traduce instantáneamente entre BTC, milibitcoin (mBTC), microbitcoin (μBTC), satoshis y equivalentes en USD. Ingresa un monto, elige la unidad origen y la unidad destino, y el resultado, su valor en USD y una tabla con las cuatro unidades se actualizan en tiempo real. Con 1 BTC = 100.000.000 satoshis y precios por encima de $73.000, incluso fracciones pequeñas tienen valor significativo — 10.000 sats ≈ $7,37.`,
+        `El Conversor de Unidades Bitcoin traduce instantáneamente entre BTC, milibitcoin (mBTC), microbitcoin (μBTC), satoshis y equivalentes en USD. Ingresa un monto, elige la unidad origen y la unidad destino, y el resultado, su valor en USD y una tabla con las cuatro unidades se actualizan en tiempo real. Con 1 BTC = 100.000.000 satoshis y precios en torno a $50.000, incluso fracciones pequeñas tienen valor significativo — 10.000 sats ≈ $5,00.`,
         `Usa el conversor al cotizar facturas de Lightning Network (generalmente en sats), comparar comisiones on-chain entre wallets que muestran diferentes unidades, o convertir precios comerciales en mBTC a BTC completo para seguimiento de cartera.`
       ],
       inputs: [
@@ -3999,7 +3999,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       quickAnswer: 'Converta entre BTC, mBTC, bits e satoshis instantaneamente. 1 BTC = 1.000 mBTC = 1.000.000 bits = 100.000.000 satoshis. Essencial para Lightning Network e preços de microtransações.',
 
       how: [
-        `O Conversor de Unidades Bitcoin traduz instantaneamente entre BTC, milibitcoin (mBTC), microbitcoin (μBTC), satoshis e equivalentes em USD. Insira um montante, escolha a unidade de origem e a unidade de destino, e o resultado, o valor em USD e uma tabela com as quatro unidades se atualizam em tempo real. Com 1 BTC = 100.000.000 satoshis e preços acima de $73.000, até frações pequenas têm valor significativo.`,
+        `O Conversor de Unidades Bitcoin traduz instantaneamente entre BTC, milibitcoin (mBTC), microbitcoin (μBTC), satoshis e equivalentes em USD. Insira um montante, escolha a unidade de origem e a unidade de destino, e o resultado, o valor em USD e uma tabela com as quatro unidades se atualizam em tempo real. Com 1 BTC = 100.000.000 satoshis e preços em torno de $50.000, até frações pequenas têm valor significativo.`,
         `Use o conversor ao cotar faturas da Lightning Network (geralmente em sats), comparar taxas on-chain entre carteiras que exibem unidades diferentes, ou converter preços em mBTC para BTC completo no acompanhamento do portfólio.`
       ],
       inputs: [
@@ -4011,7 +4011,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       quickAnswer: 'BTC, mBTC, bit ve satoshi arasında anında dönüştürün. 1 BTC = 1.000 mBTC = 1.000.000 bit = 100.000.000 satoshi. Lightning Network ve mikro işlem fiyatlandırması için gereklidir.',
 
       how: [
-        `Bitcoin Birim Dönüştürücü, BTC, milibitcoin (mBTC), microbitcoin (μBTC), satoshi ve USD karşılıkları arasında anında çeviri yapar. Bir miktar girin, kaynak ve hedef birimi seçin; dönüştürülmüş miktar, USD değeri ve dört birimin tamamını gösteren tablo gerçek zamanlı güncellenir. 1 BTC = 100.000.000 satoshi ve fiyatlar $73.000 üzerindeyken küçük kesirler bile önemli dolar değeri taşır.`,
+        `Bitcoin Birim Dönüştürücü, BTC, milibitcoin (mBTC), microbitcoin (μBTC), satoshi ve USD karşılıkları arasında anında çeviri yapar. Bir miktar girin, kaynak ve hedef birimi seçin; dönüştürülmüş miktar, USD değeri ve dört birimin tamamını gösteren tablo gerçek zamanlı güncellenir. 1 BTC = 100.000.000 satoshi ve fiyatlar $50.000 civarındayken küçük kesirler bile önemli dolar değeri taşır.`,
         `Lightning Network faturalarını (genellikle sat cinsinden), farklı birimler gösteren cüzdanlar arasındaki on-chain ücretlerini karşılaştırırken veya mBTC'deki fiyatları portföy takibi için tam BTC'ye çevirirken kullanın.`
       ],
       inputs: [
@@ -4023,7 +4023,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       quickAnswer: 'BTC, mBTC, bits और satoshis के बीच तुरंत कन्वर्ट करें। 1 BTC = 1,000 mBTC = 1,000,000 bits = 100,000,000 satoshis। Lightning Network और माइक्रो-ट्रांजैक्शन प्राइसिंग के लिए आवश्यक।',
 
       how: [
-        `बिटकॉइन यूनिट कन्वर्टर BTC, मिलीबिटकॉइन (mBTC), माइक्रोबिटकॉइन (μBTC), सातोशी और USD समकक्ष के बीच तुरंत रूपांतरण करता है। राशि दर्ज करें, स्रोत इकाई और लक्ष्य इकाई चुनें — रूपांतरित राशि, उसका USD मूल्य और चारों यूनिट वाली तालिका रियल-टाइम अपडेट होती है। 1 BTC = 100,000,000 सातोशी और $73,000+ कीमतों पर छोटे अंश भी महत्वपूर्ण डॉलर मूल्य रखते हैं।`,
+        `बिटकॉइन यूनिट कन्वर्टर BTC, मिलीबिटकॉइन (mBTC), माइक्रोबिटकॉइन (μBTC), सातोशी और USD समकक्ष के बीच तुरंत रूपांतरण करता है। राशि दर्ज करें, स्रोत इकाई और लक्ष्य इकाई चुनें — रूपांतरित राशि, उसका USD मूल्य और चारों यूनिट वाली तालिका रियल-टाइम अपडेट होती है। 1 BTC = 100,000,000 सातोशी और ~$50,000 कीमतों पर छोटे अंश भी महत्वपूर्ण डॉलर मूल्य रखते हैं।`,
         `Lightning Network इनवॉइस (आमतौर पर sats में), अलग-अलग यूनिट दिखाने वाले वॉलेट के बीच ऑन-चेन फीस की तुलना, या पोर्टफोलियो ट्रैकिंग के लिए mBTC को पूर्ण BTC में बदलने के लिए उपयोग करें।`
       ],
       inputs: [
@@ -4035,7 +4035,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       quickAnswer: 'Конвертируйте между BTC, mBTC, битами и сатоши мгновенно. 1 BTC = 1 000 mBTC = 1 000 000 битов = 100 000 000 сатоши. Необходимо для Lightning Network и микротранзакций.',
 
       how: [
-        `Конвертер единиц биткоина мгновенно переводит между BTC, милибиткоинами (mBTC), микробиткоинами (μBTC), сатоши и долларовым эквивалентом. Введите количество, выберите исходную и целевую единицу — результат, его стоимость в USD и таблица со всеми четырьмя единицами обновятся в реальном времени. При 1 BTC = 100 000 000 сатоши и цене выше $73 000 даже мелкие доли несут значительную долларовую стоимость.`,
+        `Конвертер единиц биткоина мгновенно переводит между BTC, милибиткоинами (mBTC), микробиткоинами (μBTC), сатоши и долларовым эквивалентом. Введите количество, выберите исходную и целевую единицу — результат, его стоимость в USD и таблица со всеми четырьмя единицами обновятся в реальном времени. При 1 BTC = 100 000 000 сатоши и цене около $50 000 даже мелкие доли несут значительную долларовую стоимость.`,
         `Используйте конвертер при выставлении счетов в Lightning Network (обычно в сатоши), сравнении on-chain комиссий между кошельками с разными единицами или пересчёте цен в mBTC обратно в полные BTC для учёта портфеля.`
       ],
       inputs: [
@@ -5292,68 +5292,68 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'options-calculator': {
     en: {
-      quickAnswer: 'Enter the option you actually bought or sold — spot, strike, the premium you paid, contracts and days to expiry — to see break-even, maximum loss and P&L at expiry across price levels. A $65,000 BTC call bought for $2,000 breaks even at $67,000; below the strike it expires worthless and you lose the $2,000 premium.',
+      quickAnswer: 'Enter the option you actually bought or sold — spot, strike, the premium you paid, contracts and days to expiry — to see break-even, maximum loss and P&L at expiry across price levels. A $50,000 BTC call bought for $2,000 breaks even at $52,000; below the strike it expires worthless and you lose the $2,000 premium.',
       how: [
         `The Options Calculator works out what a crypto call or put actually pays you. You enter the trade you are looking at — spot price, strike, the premium quoted or paid, number of contracts and days to expiry — and it returns break-even, maximum loss, and profit or loss at expiry across a range of underlying prices. It does not price the option for you: the premium is an input, taken from the exchange's order book.`,
         `Use it before committing capital to a Deribit or OKX position: check how far the underlying has to move before the trade breaks even, what the worst case costs you, and how the payoff changes if you buy a different strike or a longer expiry. Because the premium is your input, you can also compare two live quotes side by side and see which one needs the smaller move to pay off.`
       ],
       inputs: [
-        `Spot price is the current market price of the underlying asset (e.g., BTC at $77,000). Strike price is the level at which the option can be exercised. Premium Paid is what you pay per contract (the tool models a bought option, not a written one) — copy it from the exchange quote. Days to expiration accepts any value from 1 to 365+. Implied volatility is entered as a percentage — BTC's 30-day IV typically ranges from 40% to 90%.`,
+        `Spot price is the current market price of the underlying asset (e.g., BTC at $50,000). Strike price is the level at which the option can be exercised. Premium Paid is what you pay per contract (the tool models a bought option, not a written one) — copy it from the exchange quote. Days to expiration accepts any value from 1 to 365+. Implied volatility is entered as a percentage — BTC's 30-day IV typically ranges from 40% to 90%.`,
         `Implied volatility is recorded alongside the trade for context — it is what the market is charging for the option, not something the calculator re-derives. The output shows break-even price, maximum loss (the premium paid, for a long option), maximum profit (unlimited for a call), intrinsic and time value per contract, P&L at expiry for the spot level you enter across all your contracts, and a payoff table for spot moves from -50% to +50%.`
       ],
     },
     es: {
-      quickAnswer: 'Introduce la opción que realmente compras o vendes — precio spot, strike, la prima pagada, número de contratos y días hasta el vencimiento — para ver el punto de equilibrio, la pérdida máxima y el P&L al vencimiento en distintos precios. Una call de BTC a $65.000 comprada por $2.000 equilibra en $67.000; por debajo del strike expira sin valor y pierdes la prima.',
+      quickAnswer: 'Introduce la opción que realmente compras o vendes — precio spot, strike, la prima pagada, número de contratos y días hasta el vencimiento — para ver el punto de equilibrio, la pérdida máxima y el P&L al vencimiento en distintos precios. Una call de BTC a $50.000 comprada por $2.000 equilibra en $52.000; por debajo del strike expira sin valor y pierdes la prima.',
       how: [
         `La Calculadora de Opciones muestra lo que realmente paga una call o una put cripto. Introduces la operación que estás mirando — precio spot, strike, la prima cotizada o pagada, número de contratos y días hasta el vencimiento — y devuelve el punto de equilibrio, la pérdida máxima y el P&L al vencimiento en un rango de precios. No valora la opción por ti: la prima es un dato de entrada, tomado del libro de órdenes.`,
         `Úsala antes de abrir posición en Deribit u OKX: cuánto debe moverse el subyacente para salir en tablas, cuánto cuesta el peor caso y cómo cambia el pago con otro strike o un vencimiento más largo. Como la prima es tu dato de entrada, puedes comparar dos cotizaciones reales y ver cuál necesita el movimiento más pequeño.`
       ],
       inputs: [
-        `El precio spot es el precio de mercado actual del activo subyacente (BTC a $77.000). El precio de ejercicio es el nivel al que se puede ejercer la opción. Los días hasta el vencimiento aceptan valores de 1 a 365+. La volatilidad implícita se introduce como porcentaje — la IV de 30 días de BTC varía típicamente entre 40% y 90%.`,
+        `El precio spot es el precio de mercado actual del activo subyacente (BTC a $50.000). El precio de ejercicio es el nivel al que se puede ejercer la opción. Los días hasta el vencimiento aceptan valores de 1 a 365+. La volatilidad implícita se introduce como porcentaje — la IV de 30 días de BTC varía típicamente entre 40% y 90%.`,
         `La volatilidad implícita y los días hasta el vencimiento se anotan junto a la operación como contexto: no modifican los resultados, porque la prima la introduces tú. La salida muestra el precio de equilibrio, la pérdida máxima (la prima pagada), la ganancia máxima (ilimitada en una call), el valor intrínseco y el valor temporal por contrato, el P&L al vencimiento al precio spot indicado para todos tus contratos y una tabla de pagos para movimientos del spot de -50% a +50%.`
       ],
     },
     pt: {
-      quickAnswer: 'Insira a opção que realmente comprou ou vendeu — preço spot, strike, o prémio pago, número de contratos e dias até ao vencimento — para ver o ponto de equilíbrio, a perda máxima e o P&L no vencimento em vários preços. Uma call de BTC a $65.000 comprada por $2.000 equilibra em $67.000; abaixo do strike expira sem valor e perde o prémio.',
+      quickAnswer: 'Insira a opção que realmente comprou ou vendeu — preço spot, strike, o prémio pago, número de contratos e dias até ao vencimento — para ver o ponto de equilíbrio, a perda máxima e o P&L no vencimento em vários preços. Uma call de BTC a $50.000 comprada por $2.000 equilibra em $52.000; abaixo do strike expira sem valor e perde o prémio.',
       how: [
         `A Calculadora de Opções mostra o que uma call ou put cripto realmente paga. Insere a operação que está a avaliar — preço spot, strike, o prémio cotado ou pago, número de contratos e dias até ao vencimento — e devolve o ponto de equilíbrio, a perda máxima e o P&L no vencimento numa gama de preços. Não precifica a opção por si: o prémio é um dado de entrada, retirado do livro de ordens.`,
         `Use-a antes de abrir posição na Deribit ou OKX: veja quanto o ativo subjacente precisa se mover para a operação empatar, quanto custa o pior cenário e como o pagamento muda com outro strike ou outro prêmio. Como o prêmio é você quem informa, dá para comparar duas cotações reais lado a lado e ver qual precisa do menor movimento para compensar. A calculadora avalia uma única opção comprada por vez; spreads com várias pernas não são combinados.`
       ],
       inputs: [
-        `O preço spot é o preço atual de mercado do ativo subjacente (BTC a $77.000). O preço de exercício é o nível em que a opção pode ser exercida. Dias até o vencimento aceita valores de 1 a 365+. A volatilidade implícita deve ser inserida como porcentagem — a IV de 30 dias do BTC varia tipicamente entre 40% e 90%.`,
+        `O preço spot é o preço atual de mercado do ativo subjacente (BTC a $50.000). O preço de exercício é o nível em que a opção pode ser exercida. Dias até o vencimento aceita valores de 1 a 365+. A volatilidade implícita deve ser inserida como porcentagem — a IV de 30 dias do BTC varia tipicamente entre 40% e 90%.`,
         `A volatilidade implícita e os dias até o vencimento ficam registrados junto à operação como contexto: não alteram os resultados, porque o prêmio é você quem informa. A saída mostra o preço de equilíbrio, a perda máxima (o prêmio pago), o lucro máximo (ilimitado numa call), o valor intrínseco e o valor temporal por contrato, o P&L no vencimento ao preço spot informado para todos os contratos e uma tabela de payoff para movimentos do spot de -50% a +50%.`
       ],
     },
     tr: {
-      quickAnswer: 'Gerçekten aldığınız veya sattığınız opsiyonu girin — spot fiyat, kullanım fiyatı, ödediğiniz prim, kontrat sayısı ve vadeye kalan gün — başabaş noktasını, azami zararı ve farklı fiyatlarda vade sonu kâr/zararını görün. 2.000 dolara alınan 65.000 dolar kullanım fiyatlı BTC call opsiyonu 67.000 dolarda başabaşa gelir; kullanım fiyatının altında değersiz sona erer ve primi kaybedersiniz.',
+      quickAnswer: 'Gerçekten aldığınız veya sattığınız opsiyonu girin — spot fiyat, kullanım fiyatı, ödediğiniz prim, kontrat sayısı ve vadeye kalan gün — başabaş noktasını, azami zararı ve farklı fiyatlarda vade sonu kâr/zararını görün. 2.000 dolara alınan 50.000 dolar kullanım fiyatlı BTC call opsiyonu 52.000 dolarda başabaşa gelir; kullanım fiyatının altında değersiz sona erer ve primi kaybedersiniz.',
       how: [
         `Opsiyon Hesaplayıcısı, bir kripto call ya da put opsiyonunun gerçekte ne kazandırdığını gösterir. Değerlendirdiğiniz işlemi girersiniz — spot fiyat, kullanım fiyatı, borsadan aldığınız prim, kontrat sayısı ve vadeye kalan gün — ve başabaş noktasını, azami zararı ve farklı dayanak fiyatlarında vade sonu kâr/zararını alırsınız. Opsiyonu sizin için fiyatlamaz: prim, borsa kotasyonundan aldığınız bir giriştir.`,
         `Deribit veya OKX'te pozisyon açmadan önce kullanın: işlemin başabaşa gelmesi için dayanak varlığın ne kadar hareket etmesi gerektiğini, en kötü senaryonun size neye mal olacağını ve farklı bir kullanım fiyatı ya da primle getirinin nasıl değiştiğini görün. Prim sizin girdiğiniz bir değer olduğundan iki canlı kotasyonu yan yana karşılaştırıp hangisinin daha küçük bir hareketle kâra geçtiğini görebilirsiniz. Hesaplayıcı tek seferde yalnızca bir alınmış opsiyonu değerlendirir; çok bacaklı spreadleri birleştirmez.`
       ],
       inputs: [
-        `Spot fiyat, dayanak varlığın mevcut piyasa fiyatıdır (ör. BTC $77.000). Kullanım fiyatı, opsiyonun uygulanabileceği seviyedir. Vadeye kalan gün 1 ile 365+ arasında değer kabul eder. Zımni oynaklık yüzde olarak girilir — BTC'nin 30 günlük IV'si genellikle %40 ile %90 arasındadır.`,
+        `Spot fiyat, dayanak varlığın mevcut piyasa fiyatıdır (ör. BTC $50.000). Kullanım fiyatı, opsiyonun uygulanabileceği seviyedir. Vadeye kalan gün 1 ile 365+ arasında değer kabul eder. Zımni oynaklık yüzde olarak girilir — BTC'nin 30 günlük IV'si genellikle %40 ile %90 arasındadır.`,
         `Zımni oynaklık ve vadeye kalan gün işlemin yanında bağlam olarak kaydedilir; prim sizin girdiğiniz bir değer olduğundan sonuçları değiştirmez. Çıktı: başabaş fiyatı, azami zarar (ödenen prim), azami kâr (call için sınırsız), kontrat başına içsel değer ve zaman değeri, girdiğiniz spot fiyatta tüm kontratlar için vade sonu kâr/zararı ve spot fiyatın %50 düşüşünden %50 yükselişine kadar hareketler için getiri tablosu.`
       ],
     },
     hi: {
-      quickAnswer: 'वह ऑप्शन दर्ज करें जो आप वास्तव में खरीद या बेच रहे हैं — स्पॉट प्राइस, स्ट्राइक, चुकाया गया प्रीमियम, कॉन्ट्रैक्ट की संख्या और एक्सपायरी तक दिन — और ब्रेक-ईवन, अधिकतम नुकसान तथा अलग-अलग कीमतों पर एक्सपायरी का P&L देखें। $2,000 में खरीदा गया $65,000 स्ट्राइक वाला BTC कॉल $67,000 पर ब्रेक-ईवन होता है; स्ट्राइक से नीचे वह बेकार समाप्त होता है और प्रीमियम चला जाता है।',
+      quickAnswer: 'वह ऑप्शन दर्ज करें जो आप वास्तव में खरीद या बेच रहे हैं — स्पॉट प्राइस, स्ट्राइक, चुकाया गया प्रीमियम, कॉन्ट्रैक्ट की संख्या और एक्सपायरी तक दिन — और ब्रेक-ईवन, अधिकतम नुकसान तथा अलग-अलग कीमतों पर एक्सपायरी का P&L देखें। $2,000 में खरीदा गया $50,000 स्ट्राइक वाला BTC कॉल $52,000 पर ब्रेक-ईवन होता है; स्ट्राइक से नीचे वह बेकार समाप्त होता है और प्रीमियम चला जाता है।',
       how: [
         `ऑप्शन कैलकुलेटर दिखाता है कि कोई क्रिप्टो कॉल या पुट वास्तव में क्या देता है। आप जिस ट्रेड पर विचार कर रहे हैं उसे दर्ज करें — स्पॉट प्राइस, स्ट्राइक, एक्सचेंज से लिया गया प्रीमियम, कॉन्ट्रैक्ट की संख्या और एक्सपायरी तक दिन — और ब्रेक-ईवन, अधिकतम नुकसान तथा अलग-अलग कीमतों पर एक्सपायरी का लाभ/हानि पाएं। यह ऑप्शन की कीमत खुद नहीं निकालता: प्रीमियम आपका इनपुट है, जो एक्सचेंज की क्वोट से लिया जाता है।`,
         `Deribit या OKX पर पोजीशन लेने से पहले इसका उपयोग करें: देखें कि ट्रेड ब्रेक-ईवन होने के लिए अंडरलाइंग को कितना हिलना होगा, सबसे बुरी स्थिति में कितना खर्च होगा और दूसरा स्ट्राइक या प्रीमियम लेने पर पेऑफ कैसे बदलता है। प्रीमियम आपका इनपुट है, इसलिए आप दो लाइव क्वोट की तुलना करके देख सकते हैं कि किसे मुनाफ़े में आने के लिए कम मूव चाहिए। कैलकुलेटर एक बार में एक ही खरीदा गया ऑप्शन देखता है; कई लेग वाले स्प्रेड को जोड़कर नहीं दिखाता।`
       ],
       inputs: [
-        `स्पॉट प्राइस अंडरलाइंग एसेट का करंट मार्केट प्राइस है (जैसे BTC $77,000)। स्ट्राइक प्राइस वह लेवल है जिस पर ऑप्शन एक्सरसाइज किया जा सकता है। एक्सपायरी तक दिन 1 से 365+ कोई भी वैल्यू स्वीकार करता है। इम्प्लाइड वोलैटिलिटी परसेंटेज में दर्ज करें — BTC की 30-दिन IV 40% से 90% के बीच होती है।`,
+        `स्पॉट प्राइस अंडरलाइंग एसेट का करंट मार्केट प्राइस है (जैसे BTC $50,000)। स्ट्राइक प्राइस वह लेवल है जिस पर ऑप्शन एक्सरसाइज किया जा सकता है। एक्सपायरी तक दिन 1 से 365+ कोई भी वैल्यू स्वीकार करता है। इम्प्लाइड वोलैटिलिटी परसेंटेज में दर्ज करें — BTC की 30-दिन IV 40% से 90% के बीच होती है।`,
         `इम्प्लाइड वोलैटिलिटी और एक्सपायरी तक दिन ट्रेड के साथ संदर्भ के लिए दर्ज होते हैं; प्रीमियम आपका इनपुट है, इसलिए ये नतीजे नहीं बदलते। आउटपुट दिखाता है: ब्रेक-ईवन प्राइस, अधिकतम नुकसान (चुकाया गया प्रीमियम), अधिकतम लाभ (कॉल में असीमित), प्रति कॉन्ट्रैक्ट इंट्रिंसिक और टाइम वैल्यू, आपके दर्ज किए स्पॉट प्राइस पर सभी कॉन्ट्रैक्ट का एक्सपायरी P&L, और स्पॉट में -50% से +50% तक के बदलाव के लिए पेऑफ टेबल।`
       ],
     },
     ru: {
-      quickAnswer: 'Введите опцион, который реально покупаете или продаёте — спот, страйк, уплаченную премию, число контрактов и дни до экспирации — и получите точку безубыточности, максимальный убыток и P&L на экспирации по разным ценам. Колл на BTC со страйком $65 000, купленный за $2 000, окупается при $67 000; ниже страйка он сгорает, и вы теряете премию.',
+      quickAnswer: 'Введите опцион, который реально покупаете или продаёте — спот, страйк, уплаченную премию, число контрактов и дни до экспирации — и получите точку безубыточности, максимальный убыток и P&L на экспирации по разным ценам. Колл на BTC со страйком $50 000, купленный за $2 000, окупается при $52 000; ниже страйка он сгорает, и вы теряете премию.',
       how: [
         `Опционный калькулятор показывает, что реально принесёт крипто-колл или пут. Вы вводите сделку, которую рассматриваете: спот-цену, страйк, премию из стакана биржи, число контрактов и дни до экспирации — и получаете точку безубыточности, максимальный убыток и прибыль или убыток на экспирации при разных ценах базового актива. Он не оценивает справедливую стоимость опциона: премия — это ваш ввод, взятый из котировок биржи.`,
         `Используйте до входа в позицию на Deribit или OKX: насколько должен сдвинуться базовый актив, чтобы сделка вышла в ноль, во что обойдётся худший сценарий и как изменится выплата при другом страйке или более длинном сроке. Поскольку премия — ваш ввод, можно сравнить две живые котировки и увидеть, какой из них нужен меньший ход цены.`
       ],
       inputs: [
-        `Спот-цена — текущая рыночная цена базового актива (напр., BTC по $77 000). Цена страйка — уровень исполнения опциона. Премия — сколько вы платите за контракт (калькулятор считает купленный опцион, а не проданный); возьмите её из котировки биржи. Дни до экспирации — от 1 до 365+. Подразумеваемая волатильность вводится в процентах — 30-дневная IV биткоина обычно в диапазоне 40–90%.`,
+        `Спот-цена — текущая рыночная цена базового актива (напр., BTC по $50 000). Цена страйка — уровень исполнения опциона. Премия — сколько вы платите за контракт (калькулятор считает купленный опцион, а не проданный); возьмите её из котировки биржи. Дни до экспирации — от 1 до 365+. Подразумеваемая волатильность вводится в процентах — 30-дневная IV биткоина обычно в диапазоне 40–90%.`,
         `Подразумеваемая волатильность записывается рядом со сделкой как контекст — это то, сколько рынок берёт за опцион, а не величина, которую калькулятор пересчитывает. Результат: цена безубыточности, максимальный убыток (для купленного опциона — уплаченная премия), максимальная прибыль (у колла не ограничена), внутренняя и временная стоимость на контракт, P&L на экспирации для указанной вами цены по всем контрактам и таблица выплат при движении спота от −50% до +50%.`
       ],
     },
@@ -5564,7 +5564,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'perpetual-futures-calculator': {
     en: {
-      quickAnswer: 'Calculate P&L, liquidation price, and funding costs for perpetual futures positions. A 10x long BTC at $77,000 with $5,000 margin has a liquidation at ~$69,930 and pays/receives funding every 8 hours based on the current rate.',
+      quickAnswer: 'Calculate P&L, liquidation price, and funding costs for perpetual futures positions. A 10x long BTC at $50,000 with $5,000 margin has a liquidation at ~$45,035 and pays/receives funding every 8 hours based on the current rate.',
       how: [
         `The Perpetual Futures Calculator models the complete economics of a perp position including entry, leverage, liquidation price, and cumulative funding rate costs. Enter the direction, entry and exit price, position size in dollars, leverage, funding rate, holding period and maker/taker fees, and the tool computes your net P&L and return on equity, the liquidation price and the total funding cost over your expected holding period.`,
         `Perps have no expiry date but charge a funding rate every 8 hours that can significantly erode profits on longer holds. The calculator shows the total funding cost over your holding period and, for holds longer than a day, a Funding Cost by Day table with a running total, so you can see how fast funding eats into your margin.`
@@ -5575,7 +5575,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Calcula P&L, precio de liquidación y costos de funding para posiciones de futuros perpetuos. Un long 10x BTC a $77.000 con $5.000 de margen tiene liquidación en ~$69.930 y paga/recibe funding cada 8 horas según la tasa vigente.',
+      quickAnswer: 'Calcula P&L, precio de liquidación y costos de funding para posiciones de futuros perpetuos. Un long 10x BTC a $50.000 con $5.000 de margen tiene liquidación en ~$45.035 y paga/recibe funding cada 8 horas según la tasa vigente.',
       how: [
         `La Calculadora de Futuros Perpetuos modela la economía completa de una posición perp incluyendo entrada, apalancamiento, precio de liquidación y costos acumulados de funding rate. Introduce la dirección, los precios de entrada y salida, el tamaño de posición en dólares, el apalancamiento, la tasa de financiamiento, el período de tenencia y las comisiones maker/taker — la herramienta calcula tu P&L neto y el ROE, el precio de liquidación y proyecta el costo de funding.`,
         `Los perps no tienen fecha de vencimiento pero cobran un funding rate cada 8 horas que puede erosionar significativamente las ganancias en posiciones largas. La calculadora muestra el costo total de funding del período y, si mantienes la posición más de un día, una tabla de costo de financiación por día con el acumulado, para ver qué tan rápido el funding consume tu margen.`
@@ -5586,7 +5586,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Calcule P&L, preço de liquidação e custos de funding para posições de futuros perpétuos. Um long 10x BTC a $77.000 com $5.000 de margem tem liquidação em ~$69.930 e paga/recebe funding a cada 8 horas conforme a taxa vigente.',
+      quickAnswer: 'Calcule P&L, preço de liquidação e custos de funding para posições de futuros perpétuos. Um long 10x BTC a $50.000 com $5.000 de margem tem liquidação em ~$45.035 e paga/recebe funding a cada 8 horas conforme a taxa vigente.',
       how: [
         `A Calculadora de Futuros Perpétuos modela a economia completa de uma posição perp incluindo entrada, alavancagem, preço de liquidação e custos acumulados de funding rate. Insira a direção, os preços de entrada e saída, o tamanho da posição em dólares, a alavancagem, a taxa de financiamento, o período de retenção e as taxas maker/taker — a ferramenta calcula seu P&L líquido e o ROE, o preço de liquidação e projeta o custo total de funding.`,
         `Perps não têm data de vencimento, mas cobram uma taxa de funding a cada 8 horas que pode corroer significativamente os lucros em posições mais longas. A calculadora mostra o custo total de funding no período e, para posições de mais de um dia, uma tabela de custo de financiamento por dia com o acumulado, para você ver com que rapidez o funding consome sua margem.`
@@ -5597,7 +5597,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Süresiz vadeli işlem pozisyonları için P&L, likidasyon fiyatı ve fonlama maliyetlerini hesaplayın. $5.000 marjinle $77.000\'den 10x long BTC pozisyonunun likidasyonu ~$69.930 ve mevcut orana göre her 8 saatte fonlama ödenir/alınır.',
+      quickAnswer: 'Süresiz vadeli işlem pozisyonları için P&L, likidasyon fiyatı ve fonlama maliyetlerini hesaplayın. $5.000 marjinle $50.000\'den 10x long BTC pozisyonunun likidasyonu ~$45.035 ve mevcut orana göre her 8 saatte fonlama ödenir/alınır.',
       how: [
         `Süresiz Vadeli İşlem Hesaplayıcısı, giriş, kaldıraç, likidasyon fiyatı ve kümülatif fonlama oranı maliyetleri dahil bir perp pozisyonunun tam ekonomisini modeller. Yönü, giriş ve çıkış fiyatlarını, dolar cinsinden pozisyon büyüklüğünü, kaldıracı, fonlama oranını, tutma süresini ve maker/taker ücretlerini girin — araç net P&L ile ROE'yi, likidasyon fiyatını ve beklenen tutma süresi boyunca toplam fonlama maliyetini hesaplar.`,
         `Perp'lerin vade tarihi yoktur ancak 8 saatte bir fonlama oranı alır ve bu uzun pozisyonlarda kârı önemli ölçüde aşındırabilir. Hesaplayıcı tutma süresi boyunca toplam fonlama maliyetini ve bir günden uzun pozisyonlarda kümülatif toplamıyla birlikte günlük fonlama maliyeti tablosunu gösterir; böylece fonlamanın marjininizi ne kadar hızlı erittiğini görürsünüz.`
@@ -5608,7 +5608,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'परपेचुअल फ्यूचर्स पोजीशन के लिए P&L, लिक्विडेशन प्राइस और फंडिंग कॉस्ट कैलकुलेट करें। $77,000 पर 10x लॉन्ग BTC $5,000 मार्जिन के साथ ~$69,930 पर लिक्विडेट होता है और करंट रेट पर हर 8 घंटे फंडिंग पे/रिसीव करता है।',
+      quickAnswer: 'परपेचुअल फ्यूचर्स पोजीशन के लिए P&L, लिक्विडेशन प्राइस और फंडिंग कॉस्ट कैलकुलेट करें। $50,000 पर 10x लॉन्ग BTC $5,000 मार्जिन के साथ ~$45,035 पर लिक्विडेट होता है और करंट रेट पर हर 8 घंटे फंडिंग पे/रिसीव करता है।',
       how: [
         `परपेचुअल फ्यूचर्स कैलकुलेटर एक perp पोजीशन की पूरी इकोनॉमिक्स मॉडल करता है जिसमें एंट्री, लेवरेज, लिक्विडेशन प्राइस और क्यूमुलेटिव फंडिंग रेट कॉस्ट शामिल हैं। दिशा, एंट्री और एग्ज़िट प्राइस, डॉलर में पोजीशन आकार, लेवरेज, फंडिंग रेट, होल्डिंग पीरियड और मेकर/टेकर फीस दर्ज करें — टूल नेट P&L और ROE, लिक्विडेशन प्राइस और एक्स्पेक्टेड होल्डिंग पीरियड में टोटल फंडिंग कॉस्ट कैलकुलेट करता है।`,
         `Perps की कोई एक्सपायरी डेट नहीं होती लेकिन हर 8 घंटे फंडिंग रेट चार्ज करते हैं जो लंबी होल्डिंग में प्रॉफिट काफी कम कर सकता है। कैलकुलेटर होल्डिंग पीरियड की टोटल फंडिंग कॉस्ट और एक दिन से लंबी होल्डिंग पर रनिंग टोटल के साथ दैनिक फंडिंग लागत टेबल दिखाता है, ताकि आप देख सकें कि फंडिंग आपका मार्जिन कितनी तेज़ी से खाती है।`
@@ -5619,7 +5619,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Рассчитайте P&L, цену ликвидации и затраты на фандинг для бессрочных фьючерсных позиций. Лонг 10x BTC по $77 000 с маржой $5 000 ликвидируется при ~$69 930 и платит/получает фандинг каждые 8 часов по текущей ставке.',
+      quickAnswer: 'Рассчитайте P&L, цену ликвидации и затраты на фандинг для бессрочных фьючерсных позиций. Лонг 10x BTC по $50 000 с маржой $5 000 ликвидируется при ~$45 035 и платит/получает фандинг каждые 8 часов по текущей ставке.',
       how: [
         `Калькулятор бессрочных фьючерсов моделирует полную экономику перп-позиции: вход, плечо, цену ликвидации и кумулятивные затраты на ставку фандинга. Введите направление, цены входа и выхода, размер позиции в долларах, плечо, ставку фандинга, период удержания и комиссии мейкера/тейкера — инструмент рассчитает чистый P&L и ROE, цену ликвидации и спрогнозирует суммарные затраты на фандинг за период удержания.`,
         `Бессрочные фьючерсы не имеют даты экспирации, но каждые 8 часов взимают ставку фандинга, которая может существенно съесть прибыль при длительном удержании. Калькулятор показывает общие затраты на фандинг за период удержания, а при удержании дольше суток — таблицу стоимости фандинга по дням с накопленным итогом, чтобы было видно, как быстро фандинг съедает маржу.`
@@ -5904,7 +5904,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'grid-trading-calculator': {
     en: {
-      quickAnswer: 'Configure grid trading bot parameters: price range, grid count, and investment amount. A 20-grid bot on BTC between $60,000 and $70,000 (around the November 2026 price of ~$65,000) with $10,000 capital places orders $500 apart; each completed grid earns about $3.84 after 0.1% fees, or 0.77% of the $500 behind it, and all 20 grids together about $77.',
+      quickAnswer: 'Configure grid trading bot parameters: price range, grid count, and investment amount. A 20-grid bot on BTC between $45,000 and $55,000 (around the December 2026 price of ~$50,000) with $10,000 capital places orders $500 apart; each completed grid earns about $4.99 after 0.1% fees, or about 1% of the $500 behind it, and all 20 grids together about $100.',
       how: [
         `The Grid Trading Calculator helps you configure an automated grid bot by computing order spacing, capital per grid level, and projected returns in a range-bound market. Enter the upper and lower price bounds, number of grid levels, and total capital, the tool lists the grid price levels (the first ten, plus a count of the rest), the investment per grid and the profit per grid when a buy-then-sell cycle completes.`,
         `Grid trading profits from sideways volatility by placing staggered buy and sell orders across a price range. Each completed grid cycle captures the price difference as profit. The calculator models arithmetic (equal spacing) and geometric (percentage spacing) grids, and projects annualized returns based on historical volatility and fill frequency estimates.`
@@ -5915,7 +5915,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Configura los parámetros de un bot de grid trading: rango de precios, cantidad de grids e inversión. Un bot de 20 grids en BTC entre $60.000 y $70.000 (en torno al precio de ~$65.000 de noviembre de 2026) con $10.000 coloca órdenes cada $500; cada grid completado gana unos $3,84 tras comisiones del 0,1%, el 0,77% de los $500 asignados, y los 20 grids juntos unos $77.',
+      quickAnswer: 'Configura los parámetros de un bot de grid trading: rango de precios, cantidad de grids e inversión. Un bot de 20 grids en BTC entre $45.000 y $55.000 (en torno al precio de ~$50.000 de diciembre de 2026) con $10.000 coloca órdenes cada $500; cada grid completado gana unos $4,99 tras comisiones del 0,1%, cerca del 1% de los $500 asignados, y los 20 grids juntos unos $100.',
       how: [
         `La Calculadora de Grid Trading ayuda a configurar un bot automatizado calculando el espaciado de órdenes, capital por nivel y rendimientos proyectados en mercados laterales. Introduce los límites superior e inferior de precio, el número de niveles y el capital total — la herramienta lista los niveles de precio de la grilla (los diez primeros y cuántos quedan), la inversión por grid y el beneficio por ciclo completado.`,
         `El grid trading genera beneficios de la volatilidad lateral colocando órdenes escalonadas de compra y venta. Cada ciclo completado captura la diferencia de precio como ganancia. La calculadora modela grids aritméticos y geométricos, y proyecta retornos anualizados basados en volatilidad histórica.`
@@ -5926,7 +5926,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Configure parâmetros de grid trading: faixa de preço, número de grids e valor investido. Um bot de 20 grids no BTC entre $60.000 e $70.000 (em torno do preço de ~$65.000 de novembro de 2026) com $10.000 coloca ordens a cada $500; cada grid completado rende cerca de $3,84 após taxas de 0,1%, 0,77% dos $500 alocados, e os 20 grids juntos cerca de $77.',
+      quickAnswer: 'Configure parâmetros de grid trading: faixa de preço, número de grids e valor investido. Um bot de 20 grids no BTC entre $45.000 e $55.000 (em torno do preço de ~$50.000 de dezembro de 2026) com $10.000 coloca ordens a cada $500; cada grid completado rende cerca de $4,99 após taxas de 0,1%, cerca de 1% dos $500 alocados, e os 20 grids juntos cerca de $100.',
       how: [
         `A Calculadora de Grid Trading ajuda a configurar um bot automatizado calculando o espaçamento de ordens, capital por nível e retornos projetados em mercado lateral. Insira os limites superior e inferior de preço, número de níveis de grid e capital total — a ferramenta lista os níveis de preço da grade (os dez primeiros e quantos restam), o investimento por grid e o lucro por ciclo completado.`,
         `Grid trading lucra com volatilidade lateral colocando ordens escalonadas de compra e venda. Cada ciclo completado captura a diferença de preço como lucro. A calculadora modela grids aritméticos e geométricos, e projeta retornos anualizados baseados em volatilidade histórica.`
@@ -5937,7 +5937,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Grid trading bot parametrelerini yapılandırın: fiyat aralığı, grid sayısı ve yatırım tutarı. $60.000 ile $70.000 arasında (Kasım 2026 fiyatı ~$65.000 civarı) 20 gridli BTC botu $10.000 sermayeyle her $500\'de emir yerleştirir; tamamlanan her grid %0,1 komisyon sonrası yaklaşık $3,84, yani ayrılan $500\'ün %0,77\'sini kazandırır, 20 gridin tamamı ise yaklaşık $77.',
+      quickAnswer: 'Grid trading bot parametrelerini yapılandırın: fiyat aralığı, grid sayısı ve yatırım tutarı. $45.000 ile $55.000 arasında (Aralık 2026 fiyatı ~$50.000 civarı) 20 gridli BTC botu $10.000 sermayeyle her $500\'de emir yerleştirir; tamamlanan her grid %0,1 komisyon sonrası yaklaşık $4,99, yani ayrılan $500\'ün yaklaşık %1\'ini kazandırır, 20 gridin tamamı ise yaklaşık $100.',
       how: [
         `Grid Trading Hesaplayıcısı, emir aralığını, grid seviyesi başına sermayeyi ve yatay piyasada öngörülen getirileri hesaplayarak otomatik grid bot yapılandırmanıza yardımcı olur. Üst ve alt fiyat sınırlarını, grid sayısını ve toplam sermayeyi girin — araç ızgara fiyat seviyelerini (ilk onunu ve kalanların sayısını), grid başına yatırımı ve alım-satım döngüsü tamamlandığında grid başına kârı gösterir.`,
         `Grid trading, bir fiyat aralığında kademeli alım-satım emirleri yerleştirerek yatay oynaklıktan kâr eder. Her tamamlanan grid döngüsü fiyat farkını kâr olarak yakalar. Hesaplayıcı aritmetik ve geometrik gridleri modeller ve tarihsel oynaklığa dayalı yıllık getiri projeksiyonu yapar.`
@@ -5948,7 +5948,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'ग्रिड ट्रेडिंग बॉट पैरामीटर कॉन्फिगर करें: प्राइस रेंज, ग्रिड काउंट और इन्वेस्टमेंट अमाउंट। $60,000 और $70,000 के बीच (नवंबर 2026 के ~$65,000 मूल्य के आसपास) 20-ग्रिड BTC बॉट $10,000 कैपिटल के साथ हर $500 पर ऑर्डर लगाता है; हर पूरा ग्रिड 0.1% फ़ीस के बाद लगभग $3.84 कमाता है, यानी उसके $500 का 0.77%, और सभी 20 ग्रिड मिलाकर लगभग $77।',
+      quickAnswer: 'ग्रिड ट्रेडिंग बॉट पैरामीटर कॉन्फिगर करें: प्राइस रेंज, ग्रिड काउंट और इन्वेस्टमेंट अमाउंट। $45,000 और $55,000 के बीच (दिसंबर 2026 के ~$50,000 मूल्य के आसपास) 20-ग्रिड BTC बॉट $10,000 कैपिटल के साथ हर $500 पर ऑर्डर लगाता है; हर पूरा ग्रिड 0.1% फ़ीस के बाद लगभग $4.99 कमाता है, यानी उसके $500 का लगभग 1%, और सभी 20 ग्रिड मिलाकर लगभग $100।',
       how: [
         `ग्रिड ट्रेडिंग कैलकुलेटर ऑर्डर स्पेसिंग, प्रति ग्रिड लेवल कैपिटल और रेंज-बाउंड मार्केट में प्रोजेक्टेड रिटर्न कैलकुलेट करके ऑटोमेटेड ग्रिड बॉट कॉन्फिगर करने में मदद करता है। अपर और लोअर प्राइस बाउंड, ग्रिड लेवल की संख्या और टोटल कैपिटल दर्ज करें।`,
         `ग्रिड ट्रेडिंग प्राइस रेंज में स्टैगर्ड बाय-सेल ऑर्डर लगाकर साइडवेज वोलैटिलिटी से प्रॉफिट करती है। हर कम्प्लीटेड ग्रिड साइकल प्राइस डिफरेंस को प्रॉफिट के रूप में कैप्चर करता है। कैलकुलेटर अरिथमेटिक और जियोमेट्रिक ग्रिड मॉडल करता है।`
@@ -5959,7 +5959,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Настройте параметры грид-бота: ценовой диапазон, количество уровней и сумму инвестиции. 20-уровневый бот на BTC от $60 000 до $70 000 (вокруг цены ~$65 000 в ноябре 2026) с капиталом $10 000 размещает ордера каждые $500; каждый отработавший грид приносит около $3,84 после комиссий 0,1%, то есть 0,77% от выделенных на него $500, а все 20 гридов вместе — около $77.',
+      quickAnswer: 'Настройте параметры грид-бота: ценовой диапазон, количество уровней и сумму инвестиции. 20-уровневый бот на BTC от $45 000 до $55 000 (вокруг цены ~$50 000 в декабре 2026) с капиталом $10 000 размещает ордера каждые $500; каждый отработавший грид приносит около $4,99 после комиссий 0,1%, то есть около 1% от выделенных на него $500, а все 20 гридов вместе — около $100.',
       how: [
         `Калькулятор грид-трейдинга помогает настроить автоматического бота, рассчитывая интервал ордеров, капитал на каждый уровень и прогнозируемую доходность в боковом рынке. Введите верхнюю и нижнюю границы цены, количество уровней и общий капитал — инструмент покажет ценовые уровни сетки (первые десять и сколько осталось), инвестицию на сетку и прибыль за завершённый цикл.`,
         `Грид-трейдинг извлекает прибыль из бокового движения, размещая ступенчатые ордера на покупку и продажу. Каждый завершённый цикл фиксирует ценовую разницу как прибыль. Калькулятор моделирует арифметические и геометрические сетки и проецирует годовую доходность на основе исторической волатильности.`
@@ -6176,10 +6176,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'if-i-had-bought': {
     en: {
-      quickAnswer: 'See what your investment would be worth today if you had bought a cryptocurrency at a past date. $1,000 invested in Bitcoin on January 1, 2020 ($7,200) would be worth ~$9,000 today (BTC ~$65,000), a ~800% return in under 7 years.',
+      quickAnswer: 'See what your investment would be worth today if you had bought a cryptocurrency at a past date. $1,000 invested in Bitcoin on January 1, 2020 ($7,200) would be worth ~$6,900 today (BTC ~$50,000), a ~590% return in under 7 years.',
       how: [
         `The "If I Had Bought" Calculator shows the hypothetical value of a past cryptocurrency investment using approximate historical prices stored in the tool. Select one of seven coins, enter the amount you would have invested, and pick one of nine preset moments (from Bitcoin's 2009 launch to six months ago); the tool takes the stored price for that moment, calculates how many coins you would have purchased, and multiplies by a stored recent price to show your gain or loss.`,
-        `Use it to analyze missed opportunities or validate your past decisions. It's also a powerful educational tool: seeing that $100 in ETH in January 2017 would be worth about $25,000 today illustrates crypto's asymmetric return potential. The calculator includes a percentage return, the annualized return (CAGR) and two fun comparisons: the equivalent in Tesla shares and in months of rent.`
+        `Use it to analyze missed opportunities or validate your past decisions. It's also a powerful educational tool: seeing that $100 in ETH in January 2017 would be worth about $18,000 today illustrates crypto's asymmetric return potential. The calculator includes a percentage return, the annualized return (CAGR) and two fun comparisons: the equivalent in Tesla shares and in months of rent.`
       ],
       inputs: [
         `The Investment Amount in USD is what you hypothetically would have spent; quick buttons fill in $100 to $10,000. The coin selector covers seven coins (BTC, ETH, SOL, BNB, ADA, DOT, DOGE). Purchase Date is a choice of nine preset moments, from Bitcoin Launch 2009 and BTC $1 (2011) through the ETH ICO, the COVID crash and the 2021 peak to six months ago; coins that did not exist yet at the chosen moment are greyed out.`,
@@ -6187,10 +6187,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Descubre cuánto valdría hoy tu inversión si hubieras comprado una criptomoneda en una fecha pasada. $1.000 invertidos en Bitcoin el 1 de enero de 2020 ($7.200) valdrían ~$9.000 hoy (BTC ~$65.000) — un retorno de ~800% en menos de 7 años.',
+      quickAnswer: 'Descubre cuánto valdría hoy tu inversión si hubieras comprado una criptomoneda en una fecha pasada. $1.000 invertidos en Bitcoin el 1 de enero de 2020 ($7.200) valdrían ~$6.900 hoy (BTC ~$50.000) — un retorno de ~590% en menos de 7 años.',
       how: [
         `La Calculadora "Si Hubiera Comprado" muestra el valor hipotético de una inversión pasada en criptomonedas usando precios históricos aproximados guardados en la herramienta. Selecciona una de siete monedas, introduce el monto que habrías invertido y elige uno de nueve momentos predefinidos (del lanzamiento de Bitcoin en 2009 a hace seis meses) — la herramienta toma el precio guardado de ese momento, calcula cuántas monedas habrías comprado y, con un precio reciente de referencia, muestra tu ganancia o pérdida.`,
-        `Úsala para analizar oportunidades perdidas o validar decisiones pasadas. También es una herramienta educativa: ver que $100 en ETH en enero de 2017 valdrían unos $25.000 hoy ilustra el potencial asimétrico del cripto. Incluye retorno porcentual, retorno anualizado (CAGR) y dos comparaciones divertidas: el equivalente en acciones de Tesla y en meses de alquiler.`
+        `Úsala para analizar oportunidades perdidas o validar decisiones pasadas. También es una herramienta educativa: ver que $100 en ETH en enero de 2017 valdrían unos $18.000 hoy ilustra el potencial asimétrico del cripto. Incluye retorno porcentual, retorno anualizado (CAGR) y dos comparaciones divertidas: el equivalente en acciones de Tesla y en meses de alquiler.`
       ],
       inputs: [
         `El monto de inversión en USD es lo que hipotéticamente habrías gastado. El selector cubre siete monedas (BTC, ETH, SOL, BNB, ADA, DOT, DOGE) y hay botones rápidos de $100 a $10.000. La fecha de compra se elige entre nueve momentos predefinidos, del Lanzamiento de Bitcoin 2009 y BTC $1 (2011), pasando por la ICO de ETH, el crash COVID y el máximo de 2021, hasta hace seis meses; las monedas que aún no existían en ese momento aparecen desactivadas.`,
@@ -6198,10 +6198,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Veja quanto seu investimento valeria hoje se tivesse comprado uma criptomoeda em uma data passada. $1.000 investidos em Bitcoin em 1 de janeiro de 2020 ($7.200) valeriam ~$9.000 hoje (BTC ~$65.000) — retorno de ~800% em menos de 7 anos.',
+      quickAnswer: 'Veja quanto seu investimento valeria hoje se tivesse comprado uma criptomoeda em uma data passada. $1.000 investidos em Bitcoin em 1 de janeiro de 2020 ($7.200) valeriam ~$6.900 hoje (BTC ~$50.000) — retorno de ~590% em menos de 7 anos.',
       how: [
         `A Calculadora "E Se Eu Tivesse Comprado" mostra o valor hipotético de um investimento passado em criptomoedas usando preços históricos aproximados armazenados na ferramenta. Selecione uma de sete moedas, insira o valor que teria investido e escolha um de nove momentos predefinidos (do lançamento do Bitcoin em 2009 a seis meses atrás) — a ferramenta usa o preço armazenado daquele momento, calcula quantas moedas teria comprado e, com um preço recente de referência, mostra o ganho ou a perda.`,
-        `Use para analisar oportunidades perdidas ou validar decisões passadas. É uma ferramenta educacional poderosa: ver que $100 em ETH em janeiro de 2017 valeriam cerca de $25.000 hoje ilustra o potencial assimétrico do cripto. Inclui retorno percentual, retorno anualizado (CAGR) e duas comparações divertidas: o equivalente em ações da Tesla e em meses de aluguel.`
+        `Use para analisar oportunidades perdidas ou validar decisões passadas. É uma ferramenta educacional poderosa: ver que $100 em ETH em janeiro de 2017 valeriam cerca de $18.000 hoje ilustra o potencial assimétrico do cripto. Inclui retorno percentual, retorno anualizado (CAGR) e duas comparações divertidas: o equivalente em ações da Tesla e em meses de aluguel.`
       ],
       inputs: [
         `O valor do investimento em USD é o que hipoteticamente teria gasto. O seletor cobre sete moedas (BTC, ETH, SOL, BNB, ADA, DOT, DOGE) e há botões rápidos de $100 a $10.000. A data de compra é escolhida entre nove momentos predefinidos, do Lançamento do Bitcoin 2009 e BTC $1 (2011), passando pela ICO do ETH, o crash da COVID e o pico de 2021, até seis meses atrás; moedas que ainda não existiam naquele momento ficam desativadas.`,
@@ -6209,10 +6209,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Geçmişte bir kripto para satın almış olsaydınız yatırımınızın bugün ne kadar değerli olacağını görün. 1 Ocak 2020\'de Bitcoin\'e yatırılan $1.000 ($7.200) bugün ~$9.000 eder (BTC ~$65.000) — 7 yıldan kısa sürede ~%800 getiri.',
+      quickAnswer: 'Geçmişte bir kripto para satın almış olsaydınız yatırımınızın bugün ne kadar değerli olacağını görün. 1 Ocak 2020\'de Bitcoin\'e yatırılan $1.000 ($7.200) bugün ~$6.900 eder (BTC ~$50.000) — 7 yıldan kısa sürede ~%590 getiri.',
       how: [
         `"Alsaydım Ne Olurdu" Hesaplayıcısı, araçta saklanan yaklaşık tarihsel fiyatları kullanarak geçmişteki varsayımsal bir kripto yatırımının değerini gösterir. Yedi coinden birini seçin, yatırım yapacağınız tutarı girin ve dokuz hazır andan birini seçin (2009'daki Bitcoin lansmanından altı ay öncesine kadar) — araç o anın kayıtlı fiyatını alır, kaç coin alacağınızı hesaplar ve kayıtlı güncel bir referans fiyatla çarparak kazanç veya kaybınızı gösterir.`,
-        `Kaçırılan fırsatları analiz etmek veya geçmiş kararlarınızı değerlendirmek için kullanın. Aynı zamanda güçlü bir eğitim aracıdır: Ocak 2017'de ETH'ye $100 yatırmanın bugün yaklaşık $25.000 edeceğini görmek kripto'nun asimetrik getiri potansiyelini gösterir. Yüzde getiri, yıllık getiri (CAGR) ve iki eğlenceli karşılaştırma içerir: Tesla hisse eşdeğeri ve kaç aylık kiraya denk geldiği.`
+        `Kaçırılan fırsatları analiz etmek veya geçmiş kararlarınızı değerlendirmek için kullanın. Aynı zamanda güçlü bir eğitim aracıdır: Ocak 2017'de ETH'ye $100 yatırmanın bugün yaklaşık $18.000 edeceğini görmek kripto'nun asimetrik getiri potansiyelini gösterir. Yüzde getiri, yıllık getiri (CAGR) ve iki eğlenceli karşılaştırma içerir: Tesla hisse eşdeğeri ve kaç aylık kiraya denk geldiği.`
       ],
       inputs: [
         `USD cinsinden yatırım tutarı varsayımsal olarak harcayacağınız miktardır. Kripto seçici yedi coini kapsar (BTC, ETH, SOL, BNB, ADA, DOT, DOGE) ve $100 ile $10.000 arası hızlı tutar düğmeleri vardır. Satın alma tarihi dokuz hazır an arasından seçilir: Bitcoin Lansmanı 2009 ve BTC $1 (2011) ile başlayıp ETH ICO, COVID çöküşü ve 2021 zirvesi üzerinden altı ay öncesine uzanır; o tarihte henüz var olmayan coinler devre dışı görünür.`,
@@ -6220,10 +6220,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'देखें कि अगर आपने किसी पिछली तारीख पर क्रिप्टोकरेंसी खरीदी होती तो आज आपका निवेश कितना होता। 1 जनवरी 2020 को Bitcoin में $1,000 ($7,200) इन्वेस्ट किए होते तो आज ~$9,000 होते (BTC ~$65,000) — 7 साल से कम में ~800% रिटर्न।',
+      quickAnswer: 'देखें कि अगर आपने किसी पिछली तारीख पर क्रिप्टोकरेंसी खरीदी होती तो आज आपका निवेश कितना होता। 1 जनवरी 2020 को Bitcoin में $1,000 ($7,200) इन्वेस्ट किए होते तो आज ~$6,900 होते (BTC ~$50,000) — 7 साल से कम में ~590% रिटर्न।',
       how: [
         `"अगर मैंने खरीदा होता" कैलकुलेटर टूल में सेव किए गए अनुमानित हिस्टोरिकल प्राइस से पास्ट क्रिप्टो इन्वेस्टमेंट की हाइपोथेटिकल वैल्यू दिखाता है। सात कॉइन में से एक सेलेक्ट करें, इन्वेस्ट की जाने वाली राशि दर्ज करें और नौ प्रीसेट मौकों में से एक चुनें (2009 के Bitcoin लॉन्च से छह महीने पहले तक) — टूल उस मौके की सेव की गई कीमत लेता है, कैलकुलेट करता है कितने कॉइन खरीदे होते, और एक सेव की गई हालिया कीमत से गेन/लॉस दिखाता है।`,
-        `मिस्ड ऑपर्च्युनिटीज एनालाइज करने या पास्ट डिसीजन वैलिडेट करने के लिए उपयोग करें। यह एक शक्तिशाली एजुकेशनल टूल भी है: जनवरी 2017 में ETH में $100 आज लगभग $25,000 होते, यह देखना क्रिप्टो की एसिमेट्रिक रिटर्न पोटेंशियल दर्शाता है। परसेंटेज रिटर्न, वार्षिक रिटर्न (CAGR) और दो मज़ेदार तुलनाएँ शामिल हैं: Tesla शेयर समकक्ष और किराए के महीने।`
+        `मिस्ड ऑपर्च्युनिटीज एनालाइज करने या पास्ट डिसीजन वैलिडेट करने के लिए उपयोग करें। यह एक शक्तिशाली एजुकेशनल टूल भी है: जनवरी 2017 में ETH में $100 आज लगभग $18,000 होते, यह देखना क्रिप्टो की एसिमेट्रिक रिटर्न पोटेंशियल दर्शाता है। परसेंटेज रिटर्न, वार्षिक रिटर्न (CAGR) और दो मज़ेदार तुलनाएँ शामिल हैं: Tesla शेयर समकक्ष और किराए के महीने।`
       ],
       inputs: [
         `USD में इन्वेस्टमेंट अमाउंट वह है जो आपने हाइपोथेटिकली खर्च किया होता। क्रिप्टोकरेंसी सिलेक्टर में सात कॉइन हैं (BTC, ETH, SOL, BNB, ADA, DOT, DOGE) और $100 से $10,000 तक के क्विक बटन हैं। खरीद तिथि नौ प्रीसेट मौकों में से चुनी जाती है — Bitcoin लॉन्च 2009 और BTC $1 (2011) से लेकर ETH ICO, COVID गिरावट और 2021 के शिखर होते हुए छह महीने पहले तक; जो कॉइन उस समय मौजूद नहीं थे, वे डिसेबल दिखते हैं।`,
@@ -6231,10 +6231,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Узнайте, сколько бы стоила ваша инвестиция сегодня, если бы вы купили криптовалюту в прошлом. $1 000, вложенные в Bitcoin 1 января 2020 ($7 200), сейчас стоили бы ~$9 000 (BTC ~$65 000) — доходность ~800% меньше чем за 7 лет.',
+      quickAnswer: 'Узнайте, сколько бы стоила ваша инвестиция сегодня, если бы вы купили криптовалюту в прошлом. $1 000, вложенные в Bitcoin 1 января 2020 ($7 200), сейчас стоили бы ~$6 900 (BTC ~$50 000) — доходность ~590% меньше чем за 7 лет.',
       how: [
         `Калькулятор «Если бы я купил» показывает гипотетическую стоимость прошлой криптоинвестиции по приблизительным историческим ценам, сохранённым в инструменте. Выберите одну из семи монет, введите сумму вложения и один из девяти готовых моментов (от запуска Bitcoin в 2009 году до полугода назад) — инструмент возьмёт сохранённую цену этого момента, рассчитает количество купленных монет и по сохранённой недавней цене покажет прибыль или убыток.`,
-        `Анализируйте упущенные возможности или проверяйте прошлые решения. Это мощный образовательный инструмент: $100 в ETH в январе 2017 года сейчас стоили бы около $25 000, что наглядно демонстрирует асимметричный потенциал криптовалют. Включает процент доходности, годовую доходность (CAGR) и два занимательных сравнения: эквивалент в акциях Tesla и в месяцах аренды.`
+        `Анализируйте упущенные возможности или проверяйте прошлые решения. Это мощный образовательный инструмент: $100 в ETH в январе 2017 года сейчас стоили бы около $18 000, что наглядно демонстрирует асимметричный потенциал криптовалют. Включает процент доходности, годовую доходность (CAGR) и два занимательных сравнения: эквивалент в акциях Tesla и в месяцах аренды.`
       ],
       inputs: [
         `Сумма инвестиции в USD — гипотетические расходы. На выбор семь монет (BTC, ETH, SOL, BNB, ADA, DOT, DOGE), а кнопки быстрого ввода подставляют суммы от $100 до $10 000. Дата покупки выбирается из девяти готовых моментов — от «Запуск Bitcoin 2009» и «BTC $1 (2011)» через ICO ETH, COVID-обвал и пик 2021 года до полугода назад; монеты, которых в тот момент ещё не было, неактивны.`,
@@ -6244,7 +6244,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'millionaire-calculator': {
     en: {
-      quickAnswer: 'Calculate how much crypto you need, or how long you must hold, to reach $1,000,000. At current prices, you need ~15.4 BTC (~$65,000 each) or ~550 ETH (~$1,820 each) to be a crypto millionaire today.',
+      quickAnswer: 'Calculate how much crypto you need, or how long you must hold, to reach $1,000,000. At current prices, you need ~20 BTC (~$50,000 each) or ~670 ETH (~$1,500 each) to be a crypto millionaire today.',
       how: [
         `The Millionaire Calculator works from a target (default $1,000,000) to determine how long your portfolio needs to grow to reach it, how much you would need to invest each month to get there in 5 or 10 years, and what annual return your current plan would require over 10 years. Enter your current portfolio, a monthly investment, an expected annual return and your crypto allocation, and the tool compounds the balance month by month until the target is reached.`,
         `The calculator also models the impact of regular contributions, monthly DCA into your position accelerates the timeline dramatically. A $500/month BTC investment at 30% annual growth (an aggressive assumption) projects millionaire status in about 13 years. Compare different scenarios: all-in BTC vs. diversified portfolio vs. high-risk altcoin bets.`
@@ -6255,7 +6255,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Calcula cuánto cripto necesitas — o cuánto tiempo debes mantener — para alcanzar $1.000.000. A precios actuales, necesitas ~15,4 BTC (~$65.000 cada uno) o ~550 ETH (~$1.820 cada uno) para ser millonario cripto hoy.',
+      quickAnswer: 'Calcula cuánto cripto necesitas — o cuánto tiempo debes mantener — para alcanzar $1.000.000. A precios actuales, necesitas ~20 BTC (~$50.000 cada uno) o ~670 ETH (~$1.500 cada uno) para ser millonario cripto hoy.',
       how: [
         `La Calculadora del Millonario trabaja desde un objetivo (por defecto $1.000.000) para determinar cuánto tiempo debe crecer tu portafolio para alcanzarlo, cuánto tendrías que invertir cada mes para lograrlo en 5 o 10 años y qué retorno anual exigiría tu plan actual a 10 años. Introduce tu portafolio actual, una inversión mensual, un retorno anual esperado y tu asignación cripto, y la herramienta capitaliza el saldo mes a mes hasta alcanzar el objetivo.`,
         `La calculadora modela el impacto de aportes regulares — DCA mensual acelera dramáticamente la línea temporal. Una inversión de $500/mes en BTC con 30% de crecimiento anual proyecta ser millonario en unos 13 años. Compara escenarios: todo en BTC vs. portafolio diversificado vs. altcoins de alto riesgo.`
@@ -6266,7 +6266,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Calcule quanto cripto você precisa — ou por quanto tempo deve manter — para chegar a $1.000.000. A preços atuais, você precisa de ~15,4 BTC (~$65.000 cada) ou ~550 ETH (~$1.820 cada) para ser um milionário cripto hoje.',
+      quickAnswer: 'Calcule quanto cripto você precisa — ou por quanto tempo deve manter — para chegar a $1.000.000. A preços atuais, você precisa de ~20 BTC (~$50.000 cada) ou ~670 ETH (~$1.500 cada) para ser um milionário cripto hoje.',
       how: [
         `A Calculadora do Milionário parte de uma meta (por padrão $1.000.000) para determinar quanto tempo seu portfólio precisa crescer para atingi-la, quanto você precisaria investir por mês para chegar lá em 5 ou 10 anos e qual retorno anual seu plano atual exigiria em 10 anos. Insira seu portfólio atual, um investimento mensal, um retorno anual esperado e sua alocação cripto, e a ferramenta capitaliza o saldo mês a mês até atingir a meta.`,
         `A calculadora modela o impacto de contribuições regulares — DCA mensal acelera drasticamente o prazo. Um investimento de $500/mês em BTC com 30% de crescimento anual projeta status de milionário em ~13 anos. Compare cenários: tudo em BTC vs. portfólio diversificado vs. altcoins de alto risco.`
@@ -6277,7 +6277,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: '$1.000.000\'a ulaşmak için ne kadar kripto gerektiğini — veya ne kadar süre tutmanız gerektiğini — hesaplayın. Mevcut fiyatlarla kripto milyoner olmak için ~15,4 BTC (~$65.000) veya ~550 ETH (~$1.820) gerekir.',
+      quickAnswer: '$1.000.000\'a ulaşmak için ne kadar kripto gerektiğini — veya ne kadar süre tutmanız gerektiğini — hesaplayın. Mevcut fiyatlarla kripto milyoner olmak için ~20 BTC (~$50.000) veya ~670 ETH (~$1.500) gerekir.',
       how: [
         `Milyoner Hesaplayıcısı bir hedeften (varsayılan $1.000.000) yola çıkarak portföyünüzün bu hedefe ulaşması için ne kadar süre büyümesi gerektiğini, 5 veya 10 yılda oraya varmak için her ay ne kadar yatırım yapmanız gerektiğini ve mevcut planınızın 10 yılda hangi yıllık getiriyi gerektirdiğini belirler. Mevcut portföyünüzü, aylık yatırımı, beklenen yıllık getiriyi ve kripto tahsisinizi girin; araç bakiyeyi hedefe ulaşana kadar ay ay bileşik olarak büyütür.`,
         `Hesaplayıcı düzenli katkıların etkisini modeller — aylık DCA süreyi dramatik şekilde kısaltır. %30 yıllık büyümeyle aylık $500 BTC yatırımı yaklaşık 13 yılda milyoner statüsü öngörür. Farklı senaryoları karşılaştırın: tamamen BTC vs. çeşitlendirilmiş portföy vs. yüksek riskli altcoinler.`
@@ -6288,7 +6288,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: '$1,000,000 तक पहुंचने के लिए कितना क्रिप्टो चाहिए — या कितने समय तक होल्ड करना है — कैलकुलेट करें। करंट प्राइस पर आज क्रिप्टो मिलियनेयर बनने के लिए ~15.4 BTC (~$65,000 प्रत्येक) या ~550 ETH (~$1,820 प्रत्येक) चाहिए।',
+      quickAnswer: '$1,000,000 तक पहुंचने के लिए कितना क्रिप्टो चाहिए — या कितने समय तक होल्ड करना है — कैलकुलेट करें। करंट प्राइस पर आज क्रिप्टो मिलियनेयर बनने के लिए ~20 BTC (~$50,000 प्रत्येक) या ~670 ETH (~$1,500 प्रत्येक) चाहिए।',
       how: [
         `मिलियनेयर कैलकुलेटर एक टार्गेट (डिफॉल्ट $1,000,000) से शुरू करके बताता है कि उस तक पहुँचने के लिए पोर्टफोलियो को कितने समय ग्रो करना होगा, 5 या 10 साल में वहाँ पहुँचने के लिए हर महीने कितना इन्वेस्ट करना होगा और आपकी मौजूदा योजना को 10 साल में कितना एनुअल रिटर्न चाहिए। करंट पोर्टफोलियो, मासिक निवेश, एक्स्पेक्टेड एनुअल रिटर्न और क्रिप्टो आवंटन दर्ज करें — टूल टार्गेट तक पहुँचने तक बैलेंस को महीने-दर-महीने कंपाउंड करता है।`,
         `कैलकुलेटर रेगुलर कंट्रीब्यूशन का इम्पैक्ट भी मॉडल करता है — मंथली DCA टाइमलाइन नाटकीय रूप से तेज करता है। 30% एनुअल ग्रोथ पर $500/महीना BTC इन्वेस्टमेंट लगभग 13 साल में मिलियनेयर स्टेटस प्रोजेक्ट करता है।`
@@ -6299,7 +6299,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Рассчитайте, сколько криптовалюты нужно — или как долго держать — чтобы достичь $1 000 000. По текущим ценам для статуса криптомиллионера нужно ~15,4 BTC ($65 000) или ~550 ETH ($1 820).',
+      quickAnswer: 'Рассчитайте, сколько криптовалюты нужно — или как долго держать — чтобы достичь $1 000 000. По текущим ценам для статуса криптомиллионера нужно ~20 BTC ($50 000) или ~670 ETH ($1 500).',
       how: [
         `Калькулятор миллионера отталкивается от цели (по умолчанию $1 000 000) и определяет, сколько времени должен расти ваш портфель, сколько нужно вкладывать ежемесячно, чтобы дойти до цели за 5 или 10 лет, и какая годовая доходность потребуется при текущем плане за 10 лет. Введите текущий портфель, ежемесячные инвестиции, ожидаемую годовую доходность и долю криптоактивов — инструмент наращивает баланс помесячно со сложным процентом, пока цель не будет достигнута.`,
         `Калькулятор моделирует эффект регулярных взносов — ежемесячный DCA кардинально ускоряет достижение цели. $500/месяц в BTC при 30% годового роста прогнозирует статус миллионера примерно через 13 лет. Сравнивайте сценарии: всё в BTC vs. диверсифицированный портфель vs. рискованные альткоины.`
@@ -6312,7 +6312,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'pizza-day-calculator': {
     en: {
-      quickAnswer: 'On May 22, 2010, Laszlo Hanyecz paid 10,000 BTC for two pizzas (~$41 at the time). Those same bitcoins at today\'s price of ~$65,000 would be worth $650,000,000, making each pizza slice worth roughly $41 million.',
+      quickAnswer: 'On May 22, 2010, Laszlo Hanyecz paid 10,000 BTC for two pizzas (~$41 at the time). Those same bitcoins at today\'s price of ~$50,000 would be worth $500,000,000, making each pizza slice worth roughly $31 million.',
       how: [
         `The Pizza Day Calculator computes the present-day value of the famous 10,000 BTC pizza purchase from May 22, 2010, the first known real-world Bitcoin transaction. Today's BTC price is auto-filled from CoinGecko (you can overwrite it), and the calculator shows what those 10,000 BTC are worth today, the cost per pizza then in BTC and in satoshis, and how many pizzas the coins would buy at today's pizza price. It contextualizes the astronomical opportunity cost in relatable comparisons.`,
         `Beyond the novelty, this calculator serves as an interactive lesson in Bitcoin's exponential growth. You can enter any historical BTC price to see how the pizza purchase value has changed over time. The Opportunity Cost row sets today's value against the roughly $41 the coins were worth in 2010 ($0.0041/BTC, the pizza price), demonstrating why early adoption and long-term holding are central to the Bitcoin thesis.`
@@ -6323,7 +6323,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'El 22 de mayo de 2010, Laszlo Hanyecz pagó 10.000 BTC por dos pizzas (~$41 en ese momento). Esos mismos bitcoins a $65.000 de hoy valdrían $650.000.000 — haciendo que cada porción valga aproximadamente $41 millones.',
+      quickAnswer: 'El 22 de mayo de 2010, Laszlo Hanyecz pagó 10.000 BTC por dos pizzas (~$41 en ese momento). Esos mismos bitcoins a ~$50.000 de hoy valdrían $500.000.000 — haciendo que cada porción valga aproximadamente $31 millones.',
       how: [
         `La Calculadora del Día de la Pizza calcula el valor actual de la famosa compra de 10.000 BTC por dos pizzas del 22 de mayo de 2010 — la primera transacción conocida de Bitcoin en el mundo real. El precio actual de BTC se completa desde CoinGecko (puedes cambiarlo) y la calculadora muestra cuánto valen hoy esos 10.000 BTC, el costo por pizza de entonces en BTC y en satoshis, y cuántas pizzas comprarían hoy esas monedas al precio actual de la pizza. Contextualiza el astronómico costo de oportunidad con comparaciones comprensibles.`,
         `Más allá de la curiosidad, esta calculadora sirve como lección interactiva sobre el crecimiento exponencial de Bitcoin. Ingresa cualquier precio histórico para ver cómo ha cambiado el valor de la compra. La fila Costo de oportunidad compara el valor de hoy con los ~$41 que valían esas monedas en 2010 ($0,0041/BTC).`
@@ -6334,7 +6334,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Em 22 de maio de 2010, Laszlo Hanyecz pagou 10.000 BTC por duas pizzas (~$41 na época). Esses mesmos bitcoins ao preço de hoje de ~$65.000 valeriam $650.000.000 — tornando cada fatia equivalente a ~$41 milhões.',
+      quickAnswer: 'Em 22 de maio de 2010, Laszlo Hanyecz pagou 10.000 BTC por duas pizzas (~$41 na época). Esses mesmos bitcoins ao preço de hoje de ~$50.000 valeriam $500.000.000 — tornando cada fatia equivalente a ~$31 milhões.',
       how: [
         `A Calculadora do Dia da Pizza calcula o valor atual da famosa compra de 10.000 BTC por duas pizzas em 22 de maio de 2010 — a primeira transação conhecida do Bitcoin no mundo real. O preço atual do BTC vem preenchido pelo CoinGecko (você pode alterá-lo) e a calculadora mostra quanto valem hoje esses 10.000 BTC, o custo por pizza na época em BTC e em satoshis, e quantas pizzas essas moedas comprariam hoje pelo preço atual da pizza. Contextualiza o custo de oportunidade astronômico com comparações compreensíveis.`,
         `Além da curiosidade, funciona como uma lição interativa sobre o crescimento exponencial do Bitcoin. Insira qualquer preço histórico para ver como o valor mudou. A linha Custo de oportunidade compara o valor de hoje com os ~$41 que essas moedas valiam em 2010 ($0,0041/BTC).`
@@ -6345,7 +6345,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: '22 Mayıs 2010\'da Laszlo Hanyecz iki pizza için 10.000 BTC ödedi (o zamanki ~$41). Aynı bitcoinler bugünkü ~$65.000 fiyatıyla $650.000.000 eder — her pizza dilimini yaklaşık $41 milyon yapar.',
+      quickAnswer: '22 Mayıs 2010\'da Laszlo Hanyecz iki pizza için 10.000 BTC ödedi (o zamanki ~$41). Aynı bitcoinler bugünkü ~$50.000 fiyatıyla $500.000.000 eder — her pizza dilimini yaklaşık $31 milyon yapar.',
       how: [
         `Pizza Günü Hesaplayıcısı, 22 Mayıs 2010'daki ünlü 10.000 BTC pizza satın alımının — Bitcoin'in bilinen ilk gerçek dünya işleminin — bugünkü değerini hesaplar. Güncel BTC fiyatı CoinGecko'dan otomatik gelir (değiştirebilirsiniz); hesaplayıcı 10.000 BTC'nin bugünkü değerini, o zamanki pizza başına maliyeti BTC ve satoshi cinsinden ve bu coinlerle bugünkü pizza fiyatından kaç pizza alınabileceğini gösterir. Astronomik fırsat maliyetini anlaşılır karşılaştırmalarla bağlamlandırır.`,
         `Yenilikçi olmanın ötesinde, Bitcoin'in üstel büyümesi hakkında interaktif bir ders niteliğindedir. Herhangi bir tarihsel BTC fiyatını girerek pizza alımının değerinin nasıl değiştiğini görün. Fırsat maliyeti satırı bugünkü değeri, bu coinlerin 2010'daki ~$41'lık değeriyle ($0,0041/BTC) karşılaştırır.`
@@ -6356,7 +6356,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: '22 मई 2010 को Laszlo Hanyecz ने दो पिज्जा के लिए 10,000 BTC दिए (~उस समय $41)। वही बिटकॉइन आज ~$65,000 की कीमत पर $650,000,000 होते — हर पिज्जा स्लाइस लगभग $41 मिलियन।',
+      quickAnswer: '22 मई 2010 को Laszlo Hanyecz ने दो पिज्जा के लिए 10,000 BTC दिए (~उस समय $41)। वही बिटकॉइन आज ~$50,000 की कीमत पर $500,000,000 होते — हर पिज्जा स्लाइस लगभग $31 मिलियन।',
       how: [
         `पिज्जा डे कैलकुलेटर 22 मई 2010 की मशहूर 10,000 BTC पिज्जा खरीद — Bitcoin का पहला ज्ञात रियल-वर्ल्ड ट्रांजैक्शन — का प्रेजेंट-डे वैल्यू कैलकुलेट करता है। आज का BTC प्राइस CoinGecko से अपने-आप भरता है (आप इसे बदल सकते हैं), और कैलकुलेटर 10,000 BTC की आज की टोटल वैल्यू, उस समय प्रति पिज्जा लागत BTC और सातोशी में, और आज के पिज्जा प्राइस पर इन कॉइन से कितने पिज्जा खरीदे जा सकते हैं, यह दिखाता है।`,
         `नॉवेल्टी से परे, यह कैलकुलेटर Bitcoin की एक्सपोनेंशियल ग्रोथ का इंटरैक्टिव लेसन है। कोई भी हिस्टोरिकल BTC प्राइस दर्ज करके देखें पिज्जा परचेज वैल्यू कैसे बदली है। अवसर लागत वाली पंक्ति आज की वैल्यू की तुलना 2010 में इन कॉइन की ~$41 वैल्यू ($0.0041/BTC) से करती है।`
@@ -6367,7 +6367,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: '22 мая 2010 года Ласло Ханеч заплатил 10 000 BTC за две пиццы (~$41 на тот момент). Те же биткоины по сегодняшней цене ~$65 000 стоили бы $650 000 000 — каждый кусок пиццы обошёлся примерно в $41 млн.',
+      quickAnswer: '22 мая 2010 года Ласло Ханеч заплатил 10 000 BTC за две пиццы (~$41 на тот момент). Те же биткоины по сегодняшней цене ~$50 000 стоили бы $500 000 000 — каждый кусок пиццы обошёлся примерно в $31 млн.',
       how: [
         `Калькулятор Дня пиццы вычисляет текущую стоимость знаменитой покупки двух пицц за 10 000 BTC 22 мая 2010 года — первой известной реальной транзакции биткоина. Текущая цена BTC подставляется из CoinGecko (её можно изменить) — калькулятор покажет стоимость тех 10 000 BTC сегодня, цену пиццы тогда в BTC и сатоши и сколько пицц можно купить на эти монеты по сегодняшней цене пиццы.`,
         `Помимо занимательности, калькулятор — интерактивный урок экспоненциального роста биткоина. Введите любую историческую цену BTC, чтобы увидеть, как менялась стоимость покупки. Строка «Альтернативные издержки» сравнивает сегодняшнюю стоимость с теми ~$41, которых эти монеты стоили в 2010 году ($0,0041/BTC).`
@@ -6448,68 +6448,68 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'rainbow-chart-calculator': {
     en: {
-      quickAnswer: 'The Bitcoin Rainbow Chart uses logarithmic regression (ln(price) = a × ln(days) + b) to divide price action into 9 bands from \'Fire Sale\' to \'Maximum Bubble.\' At ~$65,000 (November 2026), BTC sits in the \'BUY!\' band, about 0.35× the model price of roughly $185,000, historically a favorable buying range.',
+      quickAnswer: 'The Bitcoin Rainbow Chart uses logarithmic regression (ln(price) = a × ln(days) + b) to divide price action into 9 bands from \'Fire Sale\' to \'Maximum Bubble.\' At ~$50,000 (December 2026), BTC sits in the \'BUY!\' band, about 0.26× the model price of roughly $189,000 and just above the \'Fire Sale\' cutoff (0.25×), historically a favorable buying range.',
       how: [
         `The Bitcoin Rainbow Chart Calculator applies the rainbow chart's logarithmic regression bands to a BTC price to place it in a long-term valuation zone. The model fits a curve to BTC's entire price history since 2010, then divides the area above and below the regression line into 9 color-coded bands, from deep blue ("Fire Sale") through green ("Accumulate") and yellow ("HODL") to red ("Maximum Bubble"). Enter today's BTC price to see which band the current price falls into.`,
         `The rainbow is a sentiment and valuation heuristic, not a prediction model. Historically, buying in the blue-green bands and selling in the orange-red bands has been profitable over multi-year horizons. The Investment Amount field shows how much BTC that sum buys at the price you entered and at the model price; it does not project returns. The band table and every figure update instantly as you adjust the price.`
       ],
       inputs: [
-        `Current BTC Price starts at a stored reference value ($65,000) rather than a live quote, so type in today's price or a scenario (what if BTC drops to $60K or rallies to $120K?); the presets also load $50K and $150K. The calculator instantly maps any price to its corresponding rainbow band and shows the percentage distance from the regression midline.`,
+        `Current BTC Price starts at a stored reference value ($50,000) rather than a live quote, so type in today's price or a scenario (what if BTC drops to $40K or rallies to $120K?); the presets also load $30K and $150K. The calculator instantly maps any price to its corresponding rainbow band and shows the percentage distance from the regression midline.`,
         `Investment Amount lets you model a hypothetical purchase. The tool shows how many BTC it buys at your price and at the model price. Output includes: the current band label, the Model Price, the Deviation from Model and Price / Model Ratio, the days since the genesis block, and a table of all nine Rainbow Bands with their price ranges.`
       ],
     },
     es: {
-      quickAnswer: 'El Gráfico Arcoíris de Bitcoin usa regresión logarítmica (ln(precio) = a × ln(días) + b) para dividir la acción del precio en 9 bandas desde \'Liquidación\' hasta \'Burbuja Máxima.\' A ~$65.000 (noviembre de 2026), BTC se ubica en la banda \'¡COMPRA!\', a unas 0,35× del precio del modelo (~$185.000) — históricamente un rango favorable de compra.',
+      quickAnswer: 'El Gráfico Arcoíris de Bitcoin usa regresión logarítmica (ln(precio) = a × ln(días) + b) para dividir la acción del precio en 9 bandas desde \'Liquidación\' hasta \'Burbuja Máxima.\' A ~$50.000 (diciembre de 2026), BTC se ubica en la banda \'¡COMPRA!\', a unas 0,26× del precio del modelo (~$189.000), justo por encima del umbral de \'Liquidación\' (0,25×) — históricamente un rango favorable de compra.',
       how: [
         `La Calculadora del Gráfico Arcoíris de Bitcoin aplica las bandas de regresión logarítmica del gráfico arcoíris a un precio de BTC para situarlo en una zona de valoración a largo plazo. El modelo ajusta una curva al historial completo de precios desde 2010 y divide el área en 9 bandas de colores — desde azul profundo ("Liquidación") pasando por verde ("Acumular") y amarillo ("HODL") hasta rojo ("Burbuja Máxima"). Introduce el precio actual de BTC para ver en qué banda se encuentra.`,
         `El arcoíris es una herramienta heurística de sentimiento y valoración, no un modelo predictivo. Históricamente, comprar en bandas azul-verde y vender en naranja-rojo ha sido rentable en horizontes de varios años. El campo Monto de inversión muestra cuántos BTC compra esa suma al precio introducido y al precio del modelo; no proyecta rendimientos.`
       ],
       inputs: [
-        `El Precio Actual de BTC parte de un valor de referencia guardado ($65.000), no de una cotización en vivo, así que escribe el precio de hoy o un escenario (¿y si BTC cae a $60K o sube a $120K?); los presets también cargan $50K y $150K. La calculadora mapea instantáneamente cualquier precio a su banda arcoíris correspondiente y muestra la distancia porcentual desde la línea media de regresión.`,
+        `El Precio Actual de BTC parte de un valor de referencia guardado ($50.000), no de una cotización en vivo, así que escribe el precio de hoy o un escenario (¿y si BTC cae a $40K o sube a $120K?); los presets también cargan $30K y $150K. La calculadora mapea instantáneamente cualquier precio a su banda arcoíris correspondiente y muestra la distancia porcentual desde la línea media de regresión.`,
         `El Monto de Inversión permite modelar una compra hipotética. La herramienta muestra cuántos BTC compra al precio introducido y al precio del modelo. El resultado incluye: etiqueta de banda actual, precio del modelo, desviación del modelo y ratio precio / modelo, días desde el génesis y una tabla con las nueve bandas del arcoíris y sus rangos de precio.`
       ],
     },
     pt: {
-      quickAnswer: 'O Gráfico Arco-Íris do Bitcoin usa regressão logarítmica (ln(preço) = a × ln(dias) + b) para dividir a ação do preço em 9 faixas de \'Queima Total\' a \'Bolha Máxima.\' A ~$65.000 (novembro de 2026), o BTC está na faixa \'COMPRE!\', cerca de 0,35× o preço do modelo (~$185.000) — historicamente uma faixa favorável de compra.',
+      quickAnswer: 'O Gráfico Arco-Íris do Bitcoin usa regressão logarítmica (ln(preço) = a × ln(dias) + b) para dividir a ação do preço em 9 faixas de \'Queima Total\' a \'Bolha Máxima.\' A ~$50.000 (dezembro de 2026), o BTC está na faixa \'COMPRE!\', cerca de 0,26× o preço do modelo (~$189.000), logo acima do limite de \'Queima Total\' (0,25×) — historicamente uma faixa favorável de compra.',
       how: [
         `A Calculadora do Gráfico Arco-Íris do Bitcoin aplica as faixas de regressão logarítmica do gráfico arco-íris a um preço de BTC para situá-lo em uma zona de valoração de longo prazo. O modelo ajusta uma curva ao histórico completo de preços desde 2010 e divide a área em 9 faixas coloridas — de azul profundo ("Queima Total") passando por verde ("Acumular") e amarelo ("HODL") até vermelho ("Bolha Máxima"). Insira o preço atual do BTC para ver em qual faixa o preço se encontra.`,
         `O arco-íris é uma heurística de sentimento e valoração, não um modelo preditivo. Historicamente, comprar nas faixas azul-verde e vender nas laranja-vermelho foi lucrativo em horizontes de vários anos. O campo Valor do investimento mostra quantos BTC essa quantia compra ao preço informado e ao preço do modelo; ele não projeta retornos.`
       ],
       inputs: [
-        `O Preço Atual do BTC parte de um valor de referência armazenado ($65.000), não de uma cotação ao vivo, então digite o preço de hoje ou um cenário (e se BTC cair para $60K ou subir para $120K?); os presets também carregam $50K e $150K. A calculadora mapeia instantaneamente qualquer preço para sua faixa arco-íris correspondente e mostra a distância percentual da linha média de regressão.`,
+        `O Preço Atual do BTC parte de um valor de referência armazenado ($50.000), não de uma cotação ao vivo, então digite o preço de hoje ou um cenário (e se BTC cair para $40K ou subir para $120K?); os presets também carregam $30K e $150K. A calculadora mapeia instantaneamente qualquer preço para sua faixa arco-íris correspondente e mostra a distância percentual da linha média de regressão.`,
         `O Valor do Investimento permite modelar uma compra hipotética. A ferramenta mostra quantos BTC essa quantia compra ao preço informado e ao preço do modelo. A saída inclui: rótulo da faixa atual, preço do modelo, desvio do modelo e razão preço / modelo, dias desde o gênesis e uma tabela com as nove faixas do arco-íris e seus intervalos de preço.`
       ],
     },
     tr: {
-      quickAnswer: 'Bitcoin Gökkuşağı Grafiği, fiyat hareketini 9 banda ayırmak için logaritmik regresyon (ln(fiyat) = a × ln(gün) + b) kullanır: \'İndirimli Satış\'tan \'Maksimum Balon\'a. ~$65.000\'da (Kasım 2026) BTC \'AL!\' bandında, model fiyatının (~$185.000) yaklaşık 0,35 katında — tarihsel olarak olumlu bir alım aralığı.',
+      quickAnswer: 'Bitcoin Gökkuşağı Grafiği, fiyat hareketini 9 banda ayırmak için logaritmik regresyon (ln(fiyat) = a × ln(gün) + b) kullanır: \'İndirimli Satış\'tan \'Maksimum Balon\'a. ~$50.000\'da (Aralık 2026) BTC \'AL!\' bandında, model fiyatının (~$189.000) yaklaşık 0,26 katında, \'İndirimli Satış\' eşiğinin (0,25×) hemen üstünde — tarihsel olarak olumlu bir alım aralığı.',
       how: [
         `Bitcoin Gökkuşağı Grafiği Hesaplayıcısı, gökkuşağı grafiğinin logaritmik regresyon bantlarını bir BTC fiyatına uygulayarak onu uzun vadeli bir değerleme bölgesine yerleştirir. Model, 2010'dan bu yana tüm fiyat geçmişine bir eğri uydurur ve alanı 9 renkli banda böler — koyu maviden ("İndirimli Satış") yeşile ("Biriktir") ve sarıdan ("HODL") kırmızıya ("Maksimum Balon"). BTC'nin güncel fiyatını girerek hangi bantta olduğunu görün.`,
         `Gökkuşağı bir duyarlılık ve değerleme sezgisel aracıdır, tahmin modeli değildir. Tarihsel olarak mavi-yeşil bantlarda alıp turuncu-kırmızı bantlarda satmak çok yıllık ufuklarda kârlı olmuştur. Yatırım tutarı alanı, bu tutarın girdiğiniz fiyatla ve model fiyatıyla kaç BTC aldığını gösterir; getiri projeksiyonu yapmaz.`
       ],
       inputs: [
-        `Güncel BTC Fiyatı canlı bir kotasyondan değil, kayıtlı bir referans değerden ($65.000) başlar; bu yüzden bugünkü fiyatı veya bir senaryoyu kendiniz yazın (BTC $60K'ya düşerse veya $120K'ya çıkarsa?), hazır ayarlar ise ayrıca $50K ve $150K yükler. Hesaplayıcı herhangi bir fiyatı anında ilgili gökkuşağı bandına eşler ve regresyon orta çizgisinden yüzde mesafeyi gösterir.`,
+        `Güncel BTC Fiyatı canlı bir kotasyondan değil, kayıtlı bir referans değerden ($50.000) başlar; bu yüzden bugünkü fiyatı veya bir senaryoyu kendiniz yazın (BTC $40K'ya düşerse veya $120K'ya çıkarsa?), hazır ayarlar ise ayrıca $30K ve $150K yükler. Hesaplayıcı herhangi bir fiyatı anında ilgili gökkuşağı bandına eşler ve regresyon orta çizgisinden yüzde mesafeyi gösterir.`,
         `Yatırım Tutarı varsayımsal bir alımı modellemenize olanak tanır. Araç, bu tutarın girdiğiniz fiyatla ve model fiyatıyla kaç BTC aldığını gösterir. Çıktı: mevcut bant etiketi, model fiyatı, modelden sapma ve fiyat / model oranı, Genesis'ten bu yana gün sayısı ve dokuz gökkuşağı bandının fiyat aralıklarını içeren bir tablo.`
       ],
     },
     hi: {
-      quickAnswer: 'Bitcoin Rainbow Chart लॉगरिदमिक रिग्रेशन (ln(price) = a × ln(days) + b) का उपयोग करके प्राइस एक्शन को 9 बैंड में बांटता है — \'Fire Sale\' से \'Maximum Bubble\' तक। ~$65,000 (नवंबर 2026) पर BTC \'खरीदें!\' बैंड में है, मॉडल प्राइस (~$185,000) का लगभग 0.35× — ऐतिहासिक रूप से एक अनुकूल खरीद सीमा।',
+      quickAnswer: 'Bitcoin Rainbow Chart लॉगरिदमिक रिग्रेशन (ln(price) = a × ln(days) + b) का उपयोग करके प्राइस एक्शन को 9 बैंड में बांटता है — \'Fire Sale\' से \'Maximum Bubble\' तक। ~$50,000 (दिसंबर 2026) पर BTC \'खरीदें!\' बैंड में है, मॉडल प्राइस (~$189,000) का लगभग 0.26×, \'Fire Sale\' सीमा (0.25×) के ठीक ऊपर — ऐतिहासिक रूप से एक अनुकूल खरीद सीमा।',
       how: [
         `Bitcoin Rainbow Chart कैलकुलेटर रेनबो चार्ट के लॉगरिदमिक रिग्रेशन बैंड किसी BTC प्राइस पर लागू करके बताता है कि वह लंबी अवधि के किस वैल्यूएशन ज़ोन में है। मॉडल 2010 से पूरे प्राइस हिस्ट्री पर कर्व फिट करता है और एरिया को 9 कलर-कोडेड बैंड में बांटता है — गहरे नीले ("Fire Sale") से हरे ("Accumulate") और पीले ("HODL") से लाल ("Maximum Bubble") तक। आज का BTC प्राइस दर्ज करें और देखें कि करंट प्राइस किस बैंड में आता है।`,
         `रेनबो एक सेंटिमेंट और वैल्यूएशन ह्यूरिस्टिक है, प्रेडिक्शन मॉडल नहीं। ऐतिहासिक रूप से, ब्लू-ग्रीन बैंड में खरीदना और ऑरेंज-रेड बैंड में बेचना मल्टी-ईयर होराइज़न पर प्रॉफिटेबल रहा है। इन्वेस्टमेंट अमाउंट फील्ड दिखाता है कि यह राशि आपके दर्ज प्राइस पर और मॉडल प्राइस पर कितने BTC खरीदती है; यह रिटर्न का अनुमान नहीं लगाता।`
       ],
       inputs: [
-        `करंट BTC प्राइस लाइव कोट नहीं, बल्कि एक सेव की गई संदर्भ वैल्यू ($65,000) से शुरू होता है, इसलिए आज का प्राइस या कोई सीनारियो खुद दर्ज करें (BTC $60K पर गिरे या $120K तक रैली हो तो?); प्रीसेट $50K और $150K भी लोड करते हैं। कैलकुलेटर तुरंत किसी भी प्राइस को उसके रेनबो बैंड से मैप करता है और रिग्रेशन मिडलाइन से परसेंटेज डिस्टेंस दिखाता है।`,
+        `करंट BTC प्राइस लाइव कोट नहीं, बल्कि एक सेव की गई संदर्भ वैल्यू ($50,000) से शुरू होता है, इसलिए आज का प्राइस या कोई सीनारियो खुद दर्ज करें (BTC $40K पर गिरे या $120K तक रैली हो तो?); प्रीसेट $30K और $150K भी लोड करते हैं। कैलकुलेटर तुरंत किसी भी प्राइस को उसके रेनबो बैंड से मैप करता है और रिग्रेशन मिडलाइन से परसेंटेज डिस्टेंस दिखाता है।`,
         `इन्वेस्टमेंट अमाउंट से हाइपोथेटिकल परचेज मॉडल कर सकते हैं। टूल दिखाता है कि यह राशि आपके प्राइस पर और मॉडल प्राइस पर कितने BTC खरीदती है। आउटपुट में शामिल: करंट बैंड लेबल, मॉडल मूल्य, मॉडल से विचलन और मूल्य / मॉडल अनुपात, जेनेसिस से दिन, और सभी नौ रेनबो बैंड की मूल्य सीमा वाली टेबल।`
       ],
     },
     ru: {
-      quickAnswer: 'Радужная диаграмма биткоина использует логарифмическую регрессию (ln(цена) = a × ln(дней) + b) для разделения ценового движения на 9 полос — от «Распродажа» до «Максимальный пузырь». При ~$65 000 (ноябрь 2026) BTC находится в полосе «ПОКУПАЙ!», примерно на 0,35× модельной цены (~$185 000) — исторически благоприятный диапазон для покупки.',
+      quickAnswer: 'Радужная диаграмма биткоина использует логарифмическую регрессию (ln(цена) = a × ln(дней) + b) для разделения ценового движения на 9 полос — от «Распродажа» до «Максимальный пузырь». При ~$50 000 (декабрь 2026) BTC находится в полосе «ПОКУПАЙ!», примерно на 0,26× модельной цены (~$189 000), чуть выше границы «Распродажи» (0,25×) — исторически благоприятный диапазон для покупки.',
       how: [
         `Калькулятор радужной диаграммы биткоина применяет полосы логарифмической регрессии радужной диаграммы к цене BTC и определяет её долгосрочную зону оценки. Модель строит кривую по всей ценовой истории с 2010 года и делит область на 9 цветовых полос — от тёмно-синего («Распродажа») через зелёный («Накопление») и жёлтый («HODL») до красного («Максимальный пузырь»). Введите текущую цену BTC, чтобы увидеть, в какой полосе сейчас находится цена.`,
         `Радуга — это эвристика оценки настроений и стоимости, а не прогнозная модель. Исторически покупка в сине-зелёных полосах и продажа в оранжево-красных приносила прибыль на многолетних горизонтах. Поле суммы инвестиций показывает, сколько BTC можно купить на эту сумму по введённой цене и по цене модели; доходность оно не прогнозирует.`
       ],
       inputs: [
-        `Текущая цена BTC стартует со справочного значения ($65 000), а не с живой котировки, поэтому введите сегодняшнюю цену или сценарий (что если BTC упадёт до $60K или вырастет до $120K?); пресеты также подставляют $50K и $150K. Калькулятор мгновенно определяет радужную полосу для любой цены и показывает процентное расстояние от средней линии регрессии.`,
+        `Текущая цена BTC стартует со справочного значения ($50 000), а не с живой котировки, поэтому введите сегодняшнюю цену или сценарий (что если BTC упадёт до $40K или вырастет до $120K?); пресеты также подставляют $30K и $150K. Калькулятор мгновенно определяет радужную полосу для любой цены и показывает процентное расстояние от средней линии регрессии.`,
         `Сумма инвестиций позволяет моделировать гипотетическую покупку. Инструмент показывает, сколько BTC можно купить на эту сумму по введённой цене и по цене модели. Результат: текущая полоса, модельная цена, отклонение от модели и отношение цены к модели, число дней с генезиса и таблица всех девяти полос радуги с ценовыми диапазонами.`
       ],
     },
@@ -6652,7 +6652,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'futures-basis-calculator': {
     en: {
-      quickAnswer: 'Futures basis = (Futures Price − Spot Price) / Spot Price. A BTC spot at $65,000 and a 90-day future at $65,900 gives a 1.4% basis, or ~5.6% annualized (close to Deribit quarterly futures in November 2026). Positive basis (contango) signals bullish sentiment; negative (backwardation) signals bearish.',
+      quickAnswer: 'Futures basis = (Futures Price − Spot Price) / Spot Price. A BTC spot at $50,000 and a 90-day future at $50,690 gives a 1.4% basis, or ~5.6% annualized (the basis Deribit quarterly futures showed in November 2026). Positive basis (contango) signals bullish sentiment; negative (backwardation) signals bearish.',
       how: [
         `The Futures Basis Calculator computes the spread between a cryptocurrency's spot price and its futures contract price, then annualizes the result to give you a standardized comparison across different expiry dates. Enter the spot price, futures price, and days to expiry, the tool instantly shows the raw basis percentage, the annualized basis (APR), and whether the market is in contango (futures above spot) or backwardation (futures below spot).`,
         `Traders use the basis to identify cash-and-carry arbitrage opportunities: if the annualized basis exceeds your cost of capital plus trading fees, you can buy spot, sell the future, and lock in a risk-free return at expiry. The calculator also helps compare basis across exchanges and contract maturities to find the most attractive spread. A shrinking basis typically signals declining bullish conviction.`
@@ -6663,7 +6663,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Base de futuros = (Precio Futuro − Precio Spot) / Precio Spot. BTC spot a $65.000 y futuro a 90 días a $65.900 da una base del 1,4% o ~5,6% anualizado (cerca de los futuros trimestrales de Deribit en noviembre de 2026). Base positiva (contango) señala sentimiento alcista; negativa (backwardation) señala bajista.',
+      quickAnswer: 'Base de futuros = (Precio Futuro − Precio Spot) / Precio Spot. BTC spot a $50.000 y futuro a 90 días a $50.690 da una base del 1,4% o ~5,6% anualizado (la base que mostraban los futuros trimestrales de Deribit en noviembre de 2026). Base positiva (contango) señala sentimiento alcista; negativa (backwardation) señala bajista.',
       how: [
         `La Calculadora de Base de Futuros calcula el spread entre el precio spot de una criptomoneda y el precio de su contrato de futuros, luego anualiza el resultado para una comparación estandarizada entre distintas fechas de vencimiento. Introduce el precio spot, el precio del futuro y los días hasta el vencimiento — la herramienta muestra la base bruta en porcentaje, la base anualizada (APR) y si el mercado está en contango (futuros por encima del spot) o backwardation (futuros por debajo).`,
         `Los traders usan la base para identificar oportunidades de arbitraje cash-and-carry: si la base anualizada supera tu costo de capital más comisiones, puedes comprar spot, vender el futuro y asegurar un retorno libre de riesgo al vencimiento. La calculadora también te ayuda a comparar la base entre exchanges y vencimientos (introduciendo cada par por separado, ya que la base anualizada los pone en la misma escala) para encontrar el spread más atractivo. Una base en contracción suele indicar convicción alcista decreciente.`
@@ -6674,7 +6674,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Base de futuros = (Preço Futuro − Preço Spot) / Preço Spot. BTC spot a $65.000 e futuro de 90 dias a $65.900 dá uma base de 1,4% ou ~5,6% anualizado (próximo dos futuros trimestrais da Deribit em novembro de 2026). Base positiva (contango) sinaliza sentimento otimista; negativa (backwardation) sinaliza pessimista.',
+      quickAnswer: 'Base de futuros = (Preço Futuro − Preço Spot) / Preço Spot. BTC spot a $50.000 e futuro de 90 dias a $50.690 dá uma base de 1,4% ou ~5,6% anualizado (a base que os futuros trimestrais da Deribit mostravam em novembro de 2026). Base positiva (contango) sinaliza sentimento otimista; negativa (backwardation) sinaliza pessimista.',
       how: [
         `A Calculadora de Base de Futuros calcula o spread entre o preço spot de uma criptomoeda e o preço do seu contrato futuro, depois anualiza o resultado para comparação padronizada entre diferentes datas de vencimento. Insira o preço spot, preço do futuro e dias até o vencimento — a ferramenta mostra instantaneamente a base bruta percentual, a base anualizada (APR) e se o mercado está em contango (futuros acima do spot) ou backwardation (futuros abaixo).`,
         `Traders usam a base para identificar oportunidades de arbitragem cash-and-carry: se a base anualizada supera seu custo de capital mais taxas, você pode comprar spot, vender o futuro e garantir um retorno livre de risco no vencimento. A calculadora também ajuda a comparar a base entre exchanges e vencimentos (inserindo cada par separadamente, já que a base anualizada os coloca na mesma escala) para encontrar o spread mais atrativo. Uma base em contração geralmente sinaliza convicção otimista em declínio.`
@@ -6685,7 +6685,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Vadeli işlem bazı = (Vadeli Fiyat − Spot Fiyat) / Spot Fiyat. BTC spot $65.000 ve 90 günlük vadeli $65.900 ise %1,4 baz veya yıllıklandırılmış ~%5,6 verir (Kasım 2026\'da Deribit çeyreklik vadelilerine yakın). Pozitif baz (contango) yükseliş sinyali; negatif (backwardation) düşüş sinyali verir.',
+      quickAnswer: 'Vadeli işlem bazı = (Vadeli Fiyat − Spot Fiyat) / Spot Fiyat. BTC spot $50.000 ve 90 günlük vadeli $50.690 ise %1,4 baz veya yıllıklandırılmış ~%5,6 verir (Kasım 2026\'da Deribit çeyreklik vadelilerinin gösterdiği baz). Pozitif baz (contango) yükseliş sinyali; negatif (backwardation) düşüş sinyali verir.',
       how: [
         `Vadeli İşlem Baz Hesaplayıcısı, bir kripto paranın spot fiyatı ile vadeli kontrat fiyatı arasındaki spreadi hesaplar ve farklı vade tarihleri arasında standart karşılaştırma için sonucu yıllıklandırır. Spot fiyatı, vadeli fiyatı ve vadeye kalan günleri girin — araç ham baz yüzdesini, yıllıklandırılmış bazı (APR) ve piyasanın contango (vadeli > spot) mu yoksa backwardation (vadeli < spot) durumunda mı olduğunu gösterir.`,
         `Traderlar bazı cash-and-carry arbitraj fırsatlarını belirlemek için kullanır: yıllıklandırılmış baz sermaye maliyetiniz artı ücretleri aşarsa, spot alıp vadeli satarak vade sonunda risksiz getiri kilitleyebilirsiniz. Hesaplayıcı, en çekici spreadi bulmak için borsalar ve kontrat vadeleri arasında baz karşılaştırmanıza da yardımcı olur (her çifti ayrı ayrı girersiniz; yıllıklandırılmış baz hepsini aynı ölçeğe getirir). Daralan baz tipik olarak azalan yükseliş inancını işaret eder.`
@@ -6696,7 +6696,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'फ्यूचर्स बेसिस = (फ्यूचर्स प्राइस − स्पॉट प्राइस) / स्पॉट प्राइस। BTC स्पॉट $65,000 और 90-दिन फ्यूचर $65,900 पर 1.4% बेसिस या ~5.6% एन्युअलाइज्ड देता है (नवंबर 2026 में Deribit क्वार्टरली फ्यूचर्स के करीब)। पॉजिटिव बेसिस (contango) बुलिश सेंटिमेंट; निगेटिव (backwardation) बेयरिश सिग्नल।',
+      quickAnswer: 'फ्यूचर्स बेसिस = (फ्यूचर्स प्राइस − स्पॉट प्राइस) / स्पॉट प्राइस। BTC स्पॉट $50,000 और 90-दिन फ्यूचर $50,690 पर 1.4% बेसिस या ~5.6% एन्युअलाइज्ड देता है (नवंबर 2026 में Deribit क्वार्टरली फ्यूचर्स पर यही बेसिस था)। पॉजिटिव बेसिस (contango) बुलिश सेंटिमेंट; निगेटिव (backwardation) बेयरिश सिग्नल।',
       how: [
         `फ्यूचर्स बेसिस कैलकुलेटर किसी क्रिप्टोकरेंसी के स्पॉट प्राइस और उसके फ्यूचर्स कॉन्ट्रैक्ट प्राइस के बीच स्प्रेड कैलकुलेट करता है, फिर विभिन्न एक्सपायरी डेट्स में स्टैंडर्डाइज्ड तुलना के लिए रिजल्ट को एन्युअलाइज करता है। स्पॉट प्राइस, फ्यूचर्स प्राइस और एक्सपायरी तक के दिन दर्ज करें — टूल तुरंत रॉ बेसिस परसेंटेज, एन्युअलाइज्ड बेसिस (APR) और मार्केट contango (फ्यूचर्स > स्पॉट) या backwardation (फ्यूचर्स < स्पॉट) में है, यह दिखाता है।`,
         `ट्रेडर्स बेसिस का उपयोग cash-and-carry आर्बिट्रेज अवसर पहचानने में करते हैं: अगर एन्युअलाइज्ड बेसिस आपके कैपिटल कॉस्ट और ट्रेडिंग फीस से अधिक है, तो स्पॉट खरीदकर फ्यूचर बेचकर एक्सपायरी पर रिस्क-फ्री रिटर्न लॉक कर सकते हैं। कैलकुलेटर एक्सचेंजेज और कॉन्ट्रैक्ट मैच्योरिटीज़ में बेसिस कम्पेयर करने में भी मदद करता है। सिकुड़ता बेसिस आमतौर पर घटती बुलिश कन्विक्शन का संकेत है।`
@@ -6707,7 +6707,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Базис фьючерса = (Цена фьючерса − Спот-цена) / Спот-цена. BTC спот $65 000 и 90-дневный фьючерс $65 900 дают базис 1,4% или ~5,6% в годовом выражении (близко к квартальным фьючерсам Deribit в ноябре 2026). Положительный базис (контанго) — бычий сигнал; отрицательный (бэквордация) — медвежий.',
+      quickAnswer: 'Базис фьючерса = (Цена фьючерса − Спот-цена) / Спот-цена. BTC спот $50 000 и 90-дневный фьючерс $50 690 дают базис 1,4% или ~5,6% в годовом выражении (такой базис был у квартальных фьючерсов Deribit в ноябре 2026). Положительный базис (контанго) — бычий сигнал; отрицательный (бэквордация) — медвежий.',
       how: [
         `Калькулятор базиса фьючерсов вычисляет спред между спотовой ценой криптовалюты и ценой фьючерсного контракта, а затем аннуализирует результат для стандартного сравнения разных сроков экспирации. Введите спотовую цену, цену фьючерса и количество дней до экспирации — инструмент мгновенно покажет сырой базис в процентах, аннуализированный базис (APR) и состояние рынка: контанго (фьючерс выше спота) или бэквордация (фьючерс ниже спота).`,
         `Трейдеры используют базис для поиска арбитражных возможностей cash-and-carry: если аннуализированный базис превышает стоимость капитала плюс комиссии, можно купить спот, продать фьючерс и зафиксировать безрисковую доходность к экспирации. Калькулятор также помогает сравнивать базис между биржами и сроками контрактов для поиска лучшего спреда. Сужающийся базис обычно говорит об ослаблении бычьих настроений.`
@@ -7468,7 +7468,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'iron-condor-calculator': {
       en: {
-        quickAnswer: `Enter the spot price, both put strikes, both call strikes, all four premiums and contract count to price a 4-leg iron condor. Example: BTC at $77,000 selling the 70k/65k put spread and 85k/90k call spread collects $1,600 net credit (max profit), max loss is $3,400, breakevens are $68,400 and $86,600, a 2.13:1 risk/reward and 47% return on capital.`,
+        quickAnswer: `Enter the spot price, both put strikes, both call strikes, all four premiums and contract count to price a 4-leg iron condor. Example: BTC at $50,000 selling the 45k/42k put spread and 55k/58k call spread collects $960 net credit (max profit), max loss is $2,040, breakevens are $44,040 and $55,960, a 2.13:1 risk/reward and 47% return on capital.`,
         how: [
           `This Iron Condor Calculator prices a 4-leg, market-neutral credit strategy: sell one put and buy a further out-of-the-money put (the lower wing), then sell one call and buy a further OTM call (the upper wing). It computes the net premium received as (short put premium minus long put premium) plus (short call premium minus long call premium), multiplied by your contract count. That credit is your max profit, earned when the underlying expires anywhere between the two short strikes.`,
           `Max loss equals the wider wing width minus the net credit per contract, the figure that also defines your margin requirement, so return on capital is max profit divided by max loss. The low breakeven is the short put strike minus the credit; the high breakeven is the short call strike plus the credit. The tool also tables the payoff at nine spot moves from minus 30 to plus 30 percent and reports your downside and upside room, the profit-zone width, and the risk/reward ratio. Compare the directional cousin with our <a href="/covered-call-calculator/">covered call calculator</a>.`
@@ -7479,7 +7479,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       es: {
-        quickAnswer: `Introduce el precio spot, ambos strikes de put, ambos de call, las cuatro primas y el número de contratos para valorar un iron condor de 4 patas. Ejemplo: BTC a $77.000 vendiendo el spread put 70k/65k y el spread call 85k/90k cobra $1.600 de crédito neto (máximo beneficio), la pérdida máxima es $3.400, los breakevens son $68.400 y $86.600, un riesgo/recompensa de 2,13:1 y 47% de retorno sobre el capital.`,
+        quickAnswer: `Introduce el precio spot, ambos strikes de put, ambos de call, las cuatro primas y el número de contratos para valorar un iron condor de 4 patas. Ejemplo: BTC a $50.000 vendiendo el spread put 45k/42k y el spread call 55k/58k cobra $960 de crédito neto (máximo beneficio), la pérdida máxima es $2.040, los breakevens son $44.040 y $55.960, un riesgo/recompensa de 2,13:1 y 47% de retorno sobre el capital.`,
         how: [
           `Esta calculadora valora una estrategia de crédito neutral de 4 patas: vendes una put y compras otra put más fuera del dinero (el ala inferior), luego vendes una call y compras otra call más OTM (el ala superior). Calcula la prima neta recibida como (prima put corta menos prima put larga) más (prima call corta menos prima call larga), multiplicada por tu número de contratos. Ese crédito es tu máximo beneficio, ganado cuando el subyacente expira entre los dos strikes cortos.`,
           `La pérdida máxima es el ala más ancha menos el crédito neto por contrato, cifra que también define tu requisito de margen, así que el retorno sobre el capital es máximo beneficio dividido por pérdida máxima. El breakeven bajo es el strike put corto menos el crédito; el alto es el strike call corto más el crédito. La herramienta tabula el payoff en nueve movimientos del spot de menos 30 a más 30 por ciento y muestra tu margen bajista y alcista, el ancho de la zona de beneficio y el ratio riesgo/recompensa. Compara con nuestra <a href="/covered-call-calculator/">calculadora de covered call</a>.`
@@ -7490,7 +7490,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       pt: {
-        quickAnswer: `Insira o preço spot, ambos os strikes de put, ambos de call, os quatro prêmios e o número de contratos para precificar um iron condor de 4 pernas. Exemplo: BTC a $77.000 vendendo o spread put 70k/65k e o spread call 85k/90k recebe $1.600 de crédito líquido (lucro máximo), a perda máxima é $3.400, os breakevens são $68.400 e $86.600, um risco/retorno de 2,13:1 e 47% de retorno sobre o capital.`,
+        quickAnswer: `Insira o preço spot, ambos os strikes de put, ambos de call, os quatro prêmios e o número de contratos para precificar um iron condor de 4 pernas. Exemplo: BTC a $50.000 vendendo o spread put 45k/42k e o spread call 55k/58k recebe $960 de crédito líquido (lucro máximo), a perda máxima é $2.040, os breakevens são $44.040 e $55.960, um risco/retorno de 2,13:1 e 47% de retorno sobre o capital.`,
         how: [
           `Esta calculadora precifica uma estratégia de crédito neutra de 4 pernas: você vende uma put e compra outra put mais fora do dinheiro (a asa inferior), depois vende uma call e compra outra call mais OTM (a asa superior). Ela calcula o prêmio líquido recebido como (prêmio put curta menos prêmio put longa) mais (prêmio call curta menos prêmio call longa), multiplicado pelo número de contratos. Esse crédito é o seu lucro máximo, obtido quando o ativo expira entre os dois strikes curtos.`,
           `A perda máxima é a asa mais larga menos o crédito líquido por contrato, valor que também define seu requisito de margem, então o retorno sobre o capital é lucro máximo dividido pela perda máxima. O breakeven baixo é o strike put curto menos o crédito; o alto é o strike call curto mais o crédito. A ferramenta tabela o payoff em nove movimentos do spot de menos 30 a mais 30 por cento e mostra sua folga de baixa e de alta, a largura da zona de lucro e a relação risco/retorno. Compare com nossa <a href="/covered-call-calculator/">calculadora de covered call</a>.`
@@ -7501,7 +7501,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       tr: {
-        quickAnswer: `Spot fiyatı, her iki put kullanım fiyatını, her iki call kullanım fiyatını, dört primi ve kontrat sayısını girerek 4 bacaklı bir iron condor fiyatlayın. Örnek: 77.000 dolardaki BTC'de 70k/65k put spreadi ve 85k/90k call spreadi satmak 1.600 dolar net kredi (maksimum kar) toplar, maksimum zarar 3.400 dolar, başabaşlar 68.400 ve 86.600 dolar, 2,13:1 risk/ödül ve yüzde 47 sermaye getirisi.`,
+        quickAnswer: `Spot fiyatı, her iki put kullanım fiyatını, her iki call kullanım fiyatını, dört primi ve kontrat sayısını girerek 4 bacaklı bir iron condor fiyatlayın. Örnek: 50.000 dolardaki BTC'de 45k/42k put spreadi ve 55k/58k call spreadi satmak 960 dolar net kredi (maksimum kar) toplar, maksimum zarar 2.040 dolar, başabaşlar 44.040 ve 55.960 dolar, 2,13:1 risk/ödül ve yüzde 47 sermaye getirisi.`,
         how: [
           `Bu hesaplayıcı 4 bacaklı, piyasaya nötr bir kredi stratejisini fiyatlar: bir put satar ve daha çok zararda bir put alırsınız (alt kanat), ardından bir call satar ve daha çok zararda bir call alırsınız (üst kanat). Alınan net primi (kısa put primi eksi uzun put primi) artı (kısa call primi eksi uzun call primi) olarak hesaplar ve kontrat sayınızla çarpar. Bu kredi sizin maksimum karınızdır ve dayanak varlık iki kısa kullanım fiyatı arasında biterse kazanılır.`,
           `Maksimum zarar, daha geniş kanat genişliği eksi kontrat başına net kredidir; bu rakam aynı zamanda teminat gereksiniminizi tanımlar, dolayısıyla sermaye getirisi maksimum karın maksimum zarara bölümüdür. Alt başabaş, kısa put kullanım fiyatı eksi kredidir; üst başabaş, kısa call kullanım fiyatı artı kredidir. Araç ayrıca eksi 30'dan artı 30'a kadar dokuz spot hareketinde getiriyi tablolar ve düşüş ile yükseliş payınızı, kar bölgesi genişliğini ve risk/ödül oranını gösterir. Yönlü kuzeniyle <a href="/covered-call-calculator/">covered call hesaplayıcımızda</a> karşılaştırın.`
@@ -7512,7 +7512,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       hi: {
-        quickAnswer: `4-लेग आयरन कॉन्डोर की कीमत लगाने के लिए स्पॉट प्राइस, दोनों पुट स्ट्राइक, दोनों कॉल स्ट्राइक, चारों प्रीमियम और कॉन्ट्रैक्ट संख्या दर्ज करें। उदाहरण: BTC $77,000 पर 70k/65k पुट स्प्रेड और 85k/90k कॉल स्प्रेड बेचने पर $1,600 नेट क्रेडिट (अधिकतम लाभ) मिलता है, अधिकतम हानि $3,400, ब्रेकईवन $68,400 और $86,600, 2.13:1 रिस्क/रिवॉर्ड और 47% रिटर्न ऑन कैपिटल।`,
+        quickAnswer: `4-लेग आयरन कॉन्डोर की कीमत लगाने के लिए स्पॉट प्राइस, दोनों पुट स्ट्राइक, दोनों कॉल स्ट्राइक, चारों प्रीमियम और कॉन्ट्रैक्ट संख्या दर्ज करें। उदाहरण: BTC $50,000 पर 45k/42k पुट स्प्रेड और 55k/58k कॉल स्प्रेड बेचने पर $960 नेट क्रेडिट (अधिकतम लाभ) मिलता है, अधिकतम हानि $2,040, ब्रेकईवन $44,040 और $55,960, 2.13:1 रिस्क/रिवॉर्ड और 47% रिटर्न ऑन कैपिटल।`,
         how: [
           `यह कैलकुलेटर एक 4-लेग, मार्केट-न्यूट्रल क्रेडिट रणनीति की कीमत लगाता है: आप एक पुट बेचते हैं और उससे ज्यादा आउट-ऑफ-द-मनी पुट खरीदते हैं (निचला विंग), फिर एक कॉल बेचते हैं और उससे ज्यादा OTM कॉल खरीदते हैं (ऊपरी विंग)। यह प्राप्त नेट प्रीमियम को (शॉर्ट पुट प्रीमियम माइनस लॉन्ग पुट प्रीमियम) प्लस (शॉर्ट कॉल प्रीमियम माइनस लॉन्ग कॉल प्रीमियम) के रूप में गणना करता है, और आपकी कॉन्ट्रैक्ट संख्या से गुणा करता है। यही क्रेडिट आपका अधिकतम लाभ है, जो तब मिलता है जब अंडरलाइंग दोनों शॉर्ट स्ट्राइक के बीच समाप्त होता है।`,
           `अधिकतम हानि चौड़े विंग की चौड़ाई माइनस प्रति कॉन्ट्रैक्ट नेट क्रेडिट होती है, यही आंकड़ा आपकी मार्जिन आवश्यकता भी तय करता है, इसलिए रिटर्न ऑन कैपिटल अधिकतम लाभ भाग अधिकतम हानि है। निचला ब्रेकईवन शॉर्ट पुट स्ट्राइक माइनस क्रेडिट है; ऊपरी ब्रेकईवन शॉर्ट कॉल स्ट्राइक प्लस क्रेडिट है। टूल माइनस 30 से प्लस 30 प्रतिशत तक नौ स्पॉट मूवमेंट पर पेऑफ को टेबल करता है और आपका डाउनसाइड व अपसाइड रूम, प्रॉफिट-ज़ोन चौड़ाई और रिस्क/रिवॉर्ड अनुपात दिखाता है। दिशात्मक चचेरे भाई की तुलना हमारे <a href="/covered-call-calculator/">कवर्ड कॉल कैलकुलेटर</a> से करें।`
@@ -7523,7 +7523,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       ru: {
-        quickAnswer: `Введите спот-цену, оба страйка пут, оба страйка колл, четыре премии и число контрактов, чтобы оценить 4-ногий железный кондор. Пример: BTC по $77 000, продажа пут-спреда 70k/65k и колл-спреда 85k/90k даёт $1 600 чистого кредита (макс. прибыль), макс. убыток $3 400, точки безубыточности $68 400 и $86 600, риск/доход 2,13:1 и 47% доходности на капитал.`,
+        quickAnswer: `Введите спот-цену, оба страйка пут, оба страйка колл, четыре премии и число контрактов, чтобы оценить 4-ногий железный кондор. Пример: BTC по $50 000, продажа пут-спреда 45k/42k и колл-спреда 55k/58k даёт $960 чистого кредита (макс. прибыль), макс. убыток $2 040, точки безубыточности $44 040 и $55 960, риск/доход 2,13:1 и 47% доходности на капитал.`,
         how: [
           `Этот калькулятор оценивает 4-ногую рыночно-нейтральную кредитную стратегию: вы продаёте пут и покупаете более дальний вне денег пут (нижнее крыло), затем продаёте колл и покупаете более дальний OTM колл (верхнее крыло). Он вычисляет полученную чистую премию как (премия короткого пута минус премия длинного пута) плюс (премия короткого колла минус премия длинного колла), умноженную на число контрактов. Этот кредит — ваша максимальная прибыль, получаемая когда базовый актив истекает между двумя короткими страйками.`,
           `Максимальный убыток равен ширине более широкого крыла минус чистый кредит на контракт — эта же цифра задаёт требование к марже, поэтому доходность на капитал — это макс. прибыль делить на макс. убыток. Нижняя безубыточность — короткий страйк пут минус кредит; верхняя — короткий страйк колл плюс кредит. Инструмент также сводит в таблицу выплату при девяти движениях спота от минус 30 до плюс 30 процентов и показывает запас вниз и вверх, ширину зоны прибыли и отношение риск/доход. Сравните с направленным родственником в нашем <a href="/covered-call-calculator/">калькуляторе покрытого колла</a>.`
@@ -7536,7 +7536,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'lightning-network-fee-calculator': {
       en: {
-        quickAnswer: `Enter the payment size in sats, a channel's base fee, ppm rate, and the number of hops to size a Lightning routing fee. Example: a 100,000-sat payment over 3 hops at 1 sat base + 100 ppm costs 11 sat per hop = 33 sat total (~$0.02 at $65,000/BTC), just 0.033% of the payment and ~97.6% cheaper than a typical 1,400-sat on-chain fee (10 sat/vB).`,
+        quickAnswer: `Enter the payment size in sats, a channel's base fee, ppm rate, and the number of hops to size a Lightning routing fee. Example: a 100,000-sat payment over 3 hops at 1 sat base + 100 ppm costs 11 sat per hop = 33 sat total (~$0.02 at $50,000/BTC), just 0.033% of the payment and ~97.6% cheaper than a typical 1,400-sat on-chain fee (10 sat/vB).`,
         how: [
           `This Lightning Network Fee Calculator estimates what a Bitcoin payment costs to route across the Lightning Network instead of settling on-chain. Each forwarding node charges a fixed base fee plus a proportional rate, so the per-hop cost is base_fee + (amount times ppm divided by 1,000,000). It converts the base fee you enter in millisatoshis to sats (msat / 1000), adds the proportional part, then multiplies the per-hop fee by your number of hops to get the total routing fee in sats and in USD.`,
           `Alongside the total it shows the fee per hop, the fee as a percentage of the payment, and a rating from Negligible to High fee %. It then benchmarks against a typical on-chain transaction (assumed 1,400 sats: 10 sats/vB on a 140-vB spend, a busy-hour rate; quiet periods run at 1–2 sats/vB) and reports your percentage savings versus settling on layer 1. For converting any sat figure to dollars or another currency, pair it with our <a href="/converter/">crypto converter</a>.`
@@ -7547,7 +7547,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       es: {
-        quickAnswer: `Introduce el importe del pago en sats, la tarifa base de un canal, la tasa ppm y el número de saltos para estimar la comisión de enrutamiento Lightning. Ejemplo: un pago de 100.000 sats por 3 saltos con 1 sat base + 100 ppm cuesta 11 sats por salto = 33 sats en total (~$0,02 a $65.000/BTC), solo el 0,033% del pago y ~97,6% más barato que una comisión on-chain típica de 1.400 sats (10 sat/vB).`,
+        quickAnswer: `Introduce el importe del pago en sats, la tarifa base de un canal, la tasa ppm y el número de saltos para estimar la comisión de enrutamiento Lightning. Ejemplo: un pago de 100.000 sats por 3 saltos con 1 sat base + 100 ppm cuesta 11 sats por salto = 33 sats en total (~$0,02 a $50.000/BTC), solo el 0,033% del pago y ~97,6% más barato que una comisión on-chain típica de 1.400 sats (10 sat/vB).`,
         how: [
           `Esta calculadora estima cuánto cuesta enrutar un pago de Bitcoin por la Lightning Network en lugar de liquidarlo on-chain. Cada nodo de reenvío cobra una tarifa base fija más una tasa proporcional, así que el coste por salto es tarifa_base + (importe por ppm dividido entre 1.000.000). Convierte la tarifa base que introduces en milisatoshis a sats (msat / 1000), suma la parte proporcional y multiplica la comisión por salto por tu número de saltos para obtener la comisión total de enrutamiento en sats y en USD.`,
           `Junto al total muestra la comisión por salto, la comisión como porcentaje del pago y una valoración de Insignificante a Comisión % alta. Luego compara con una transacción on-chain típica (se asumen 1.400 sats: 10 sats/vB en un gasto de 140 vB, tarifa de hora punta; en periodos tranquilos baja a 1–2 sats/vB) e informa tu ahorro porcentual frente a liquidar en la capa 1. Para convertir cualquier cifra en sats a dólares u otra moneda, combínala con nuestro <a href="/converter/">conversor de cripto</a>.`
@@ -7558,7 +7558,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       pt: {
-        quickAnswer: `Insira o valor do pagamento em sats, a taxa base de um canal, a taxa ppm e o número de saltos para estimar a taxa de roteamento Lightning. Exemplo: um pagamento de 100.000 sats por 3 saltos com 1 sat base + 100 ppm custa 11 sats por salto = 33 sats no total (~$0,02 a $65.000/BTC), apenas 0,033% do pagamento e ~97,6% mais barato que uma taxa on-chain típica de 1.400 sats (10 sat/vB).`,
+        quickAnswer: `Insira o valor do pagamento em sats, a taxa base de um canal, a taxa ppm e o número de saltos para estimar a taxa de roteamento Lightning. Exemplo: um pagamento de 100.000 sats por 3 saltos com 1 sat base + 100 ppm custa 11 sats por salto = 33 sats no total (~$0,02 a $50.000/BTC), apenas 0,033% do pagamento e ~97,6% mais barato que uma taxa on-chain típica de 1.400 sats (10 sat/vB).`,
         how: [
           `Esta calculadora estima quanto custa rotear um pagamento de Bitcoin pela Lightning Network em vez de liquidar on-chain. Cada nó de encaminhamento cobra uma taxa base fixa mais uma taxa proporcional, então o custo por salto é taxa_base + (valor vezes ppm dividido por 1.000.000). Ela converte a taxa base que você insere em milissatoshis para sats (msat / 1000), soma a parte proporcional e multiplica a taxa por salto pelo seu número de saltos para obter a taxa total de roteamento em sats e em USD.`,
           `Junto ao total ela mostra a taxa por salto, a taxa como porcentagem do pagamento e uma classificação de Insignificante a Taxa % alta. Depois compara com uma transação on-chain típica (assumida em 1.400 sats: 10 sats/vB num gasto de 140 vB, tarifa de horário de pico; em períodos calmos fica em 1–2 sats/vB) e relata sua economia percentual frente a liquidar na camada 1. Para converter qualquer valor em sats para dólares ou outra moeda, combine com nosso <a href="/converter/">conversor de cripto</a>.`
@@ -7569,7 +7569,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       tr: {
-        quickAnswer: `Bir Lightning yönlendirme ücretini boyutlandırmak için ödeme tutarını sats cinsinden, bir kanalın taban ücretini, ppm oranını ve atlama sayısını girin. Örnek: 1 sat taban + 100 ppm ile 3 atlamada 100.000 satlık bir ödeme atlama başına 11 sat = toplam 33 sat tutar (65.000 dolar/BTC'de ~0,02 dolar), ödemenin yalnızca yüzde 0,033'ü ve tipik 1.400 satlık (10 sat/vB) zincir-üstü ücretten ~yüzde 97,6 daha ucuzdur.`,
+        quickAnswer: `Bir Lightning yönlendirme ücretini boyutlandırmak için ödeme tutarını sats cinsinden, bir kanalın taban ücretini, ppm oranını ve atlama sayısını girin. Örnek: 1 sat taban + 100 ppm ile 3 atlamada 100.000 satlık bir ödeme atlama başına 11 sat = toplam 33 sat tutar (50.000 dolar/BTC'de ~0,02 dolar), ödemenin yalnızca yüzde 0,033'ü ve tipik 1.400 satlık (10 sat/vB) zincir-üstü ücretten ~yüzde 97,6 daha ucuzdur.`,
         how: [
           `Bu hesaplayıcı, bir Bitcoin ödemesini zincir üstünde sonuçlandırmak yerine Lightning Network üzerinden yönlendirmenin maliyetini tahmin eder. Her iletim düğümü sabit bir taban ücreti artı orantısal bir oran alır, bu yüzden atlama başına maliyet taban_ücreti + (tutar çarpı ppm bölü 1.000.000) olur. Milisatoshi cinsinden girdiğiniz taban ücretini sats'e çevirir (msat / 1000), orantısal kısmı ekler ve atlama başına ücreti atlama sayınızla çarparak toplam yönlendirme ücretini sats ve USD cinsinden verir.`,
           `Toplamın yanında atlama başına ücreti, ödemenin yüzdesi olarak ücreti ve Önemsiz'den Yüksek ücret yüzdesine kadar bir derecelendirme gösterir. Ardından tipik bir zincir-üstü işlemle karşılaştırır (140 vB'lik bir harcamada 10 sats/vB ile 1.400 sat varsayılır — yoğun saat oranı; sakin dönemlerde 1–2 sats/vB) ve katman 1'de sonuçlandırmaya kıyasla yüzde tasarrufunuzu bildirir. Herhangi bir sat tutarını dolara veya başka bir para birimine çevirmek için <a href="/converter/">kripto dönüştürücümüz</a> ile birlikte kullanın.`
@@ -7580,7 +7580,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       hi: {
-        quickAnswer: `Lightning रूटिंग शुल्क का अनुमान लगाने के लिए भुगतान राशि sats में, चैनल का बेस शुल्क, ppm दर और हॉप्स की संख्या दर्ज करें। उदाहरण: 1 sat बेस + 100 ppm पर 3 हॉप्स में 100,000-sat का भुगतान प्रति हॉप 11 sat = कुल 33 sat ($65,000/BTC पर ~$0.02) खर्च करता है, जो भुगतान का केवल 0.033% है और सामान्य 1,400-sat (10 sat/vB) ऑन-चेन शुल्क से ~97.6% सस्ता है।`,
+        quickAnswer: `Lightning रूटिंग शुल्क का अनुमान लगाने के लिए भुगतान राशि sats में, चैनल का बेस शुल्क, ppm दर और हॉप्स की संख्या दर्ज करें। उदाहरण: 1 sat बेस + 100 ppm पर 3 हॉप्स में 100,000-sat का भुगतान प्रति हॉप 11 sat = कुल 33 sat ($50,000/BTC पर ~$0.02) खर्च करता है, जो भुगतान का केवल 0.033% है और सामान्य 1,400-sat (10 sat/vB) ऑन-चेन शुल्क से ~97.6% सस्ता है।`,
         how: [
           `यह कैलकुलेटर अनुमान लगाता है कि किसी Bitcoin भुगतान को ऑन-चेन निपटाने के बजाय Lightning Network पर रूट करने में कितना खर्च आता है। हर फॉरवर्डिंग नोड एक स्थिर बेस शुल्क और एक आनुपातिक दर लेता है, इसलिए प्रति-हॉप लागत बेस_शुल्क + (राशि गुणा ppm भाग 1,000,000) होती है। यह आपके द्वारा मिलीसातोशी में दर्ज बेस शुल्क को sats में बदलता है (msat / 1000), आनुपातिक भाग जोड़ता है, और प्रति-हॉप शुल्क को आपकी हॉप्स संख्या से गुणा करके कुल रूटिंग शुल्क sats और USD में देता है।`,
           `कुल के साथ यह प्रति-हॉप शुल्क, भुगतान के प्रतिशत के रूप में शुल्क, और नगण्य से उच्च शुल्क % तक की रेटिंग दिखाता है। फिर यह एक सामान्य ऑन-चेन लेनदेन से तुलना करता है (1,400 sats माना गया: 140-vB खर्च पर 10 sats/vB, व्यस्त समय की दर; शांत समय में 1–2 sats/vB) और लेयर 1 पर निपटान की तुलना में आपकी प्रतिशत बचत बताता है। किसी भी sat राशि को डॉलर या अन्य मुद्रा में बदलने के लिए हमारे <a href="/converter/">क्रिप्टो कनवर्टर</a> के साथ इस्तेमाल करें।`
@@ -7591,7 +7591,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       ru: {
-        quickAnswer: `Введите сумму платежа в сатоши, базовую комиссию канала, ставку ppm и число хопов, чтобы оценить комиссию маршрутизации в Lightning. Пример: платёж 100 000 сат через 3 хопа при базе 1 сат + 100 ppm стоит 11 сат за хоп = 33 сат всего (~$0,02 при $65 000/BTC), всего 0,033% от платежа и на ~97,6% дешевле типичной ончейн-комиссии в 1 400 сат (10 сат/vB).`,
+        quickAnswer: `Введите сумму платежа в сатоши, базовую комиссию канала, ставку ppm и число хопов, чтобы оценить комиссию маршрутизации в Lightning. Пример: платёж 100 000 сат через 3 хопа при базе 1 сат + 100 ppm стоит 11 сат за хоп = 33 сат всего (~$0,02 при $50 000/BTC), всего 0,033% от платежа и на ~97,6% дешевле типичной ончейн-комиссии в 1 400 сат (10 сат/vB).`,
         how: [
           `Этот калькулятор оценивает, во сколько обойдётся маршрутизация платежа Bitcoin через Lightning Network вместо расчёта в ончейне. Каждый пересылающий узел берёт фиксированную базовую комиссию плюс пропорциональную ставку, поэтому стоимость за хоп равна базовая_комиссия + (сумма умножить на ppm разделить на 1 000 000). Он переводит введённую вами базовую комиссию из миллисатоши в сат (msat / 1000), прибавляет пропорциональную часть и умножает комиссию за хоп на число хопов, давая полную комиссию маршрутизации в сат и в USD.`,
           `Рядом с итогом он показывает комиссию за хоп, комиссию как процент от платежа и оценку от Незначительной до Высокий процент комиссии. Затем он сравнивает с типичной ончейн-транзакцией (принято 1 400 сат: 10 сат/vB при расходе 140 vB — ставка часа пик; в спокойные периоды 1–2 сат/vB) и сообщает вашу процентную экономию по сравнению с расчётом на уровне 1. Чтобы перевести любую сумму в сат в доллары или другую валюту, используйте вместе с нашим <a href="/converter/">крипто-конвертером</a>.`
@@ -7740,68 +7740,68 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'mstr-mnav-calculator': {
       en: {
-        quickAnswer: `Divide a Bitcoin treasury company's market cap by the dollar value of its BTC stack to get mNAV. Example: Strategy (MSTR) at a $43.5B market cap holding 850,849 BTC at $65,000 has a BTC NAV of about $55.3B, so mNAV ≈ 0.79× — an ~21% discount to the coins themselves (snapshot of 16 Nov 2026). In late 2024 the same stock traded near 2.8×.`,
+        quickAnswer: `Divide a Bitcoin treasury company's market cap by the dollar value of its BTC stack to get mNAV. Example: Strategy (MSTR) at a $30.1B market cap holding 853,000 BTC at $50,000 has a BTC NAV of about $42.65B, so mNAV ≈ 0.71× — an ~29% discount to the coins themselves (snapshot of 9 Dec 2026). In late 2024 the same stock traded near 2.8×.`,
         how: [
           `This mNAV calculator measures how much premium or discount the market puts on a Bitcoin treasury stock like MicroStrategy, MetaPlanet or Semler Scientific versus the raw Bitcoin it owns. It computes BTC NAV as holdings times BTC price, then mNAV = market cap divided by BTC NAV. An mNAV of 1.0× means the stock trades exactly at the value of its coins; the tool labels the result Discount to NAV below 0.9×, Near NAV (Fair) from 0.9× to 1.2×, Premium from 1.2× to 2.0× and Extreme Premium at 2.0× and above. Premium percent is (mNAV − 1) × 100, and premium amount is the dollar gap.`,
           `If you add total debt, it also reports Enterprise NAV (BTC NAV minus debt), a stricter view because leverage shrinks the net asset base; the headline mNAV itself stays market cap divided by BTC NAV. With shares outstanding it derives BTC per share, the share price (market cap ÷ shares), and the implied BTC price baked into each share. The tool deliberately ignores the operating business, future coin purchases and convertible-debt mechanics, pair it with our <a href="/market-cap-calculator/">market cap calculator</a> to sanity-check the inputs.`
         ],
         inputs: [
-          `Company Market Cap (USD) and BTC Holdings are required, along with BTC Price, these three drive the headline mNAV multiple. Total Debt (optional) feeds the Enterprise NAV view; Shares Outstanding (optional) unlocks the per-share rows. Four quick scenario chips (Pure NAV 1.0×, Healthy Premium, High Premium, Discount to NAV) and company presets for MSTR, MetaPlanet and Strive (which absorbed Semler) load an approximate 16 November 2026 snapshot you should verify against live data before trading.`,
+          `Company Market Cap (USD) and BTC Holdings are required, along with BTC Price, these three drive the headline mNAV multiple. Total Debt (optional) feeds the Enterprise NAV view; Shares Outstanding (optional) unlocks the per-share rows. Four quick scenario chips (Pure NAV 1.0×, Healthy Premium, High Premium, Discount to NAV) and company presets for MSTR, MetaPlanet and Strive (which absorbed Semler) load approximate snapshots (MSTR and Strive 9 December 2026, MetaPlanet 16 November 2026) you should verify against live data before trading.`,
           `Treasury stocks routinely trade above NAV because investors price in expected accretion, more BTC per share from future raises, so a 2–3× mNAV is common, not automatically irrational. The model treats holdings and price as a snapshot, so re-run it whenever BTC moves or the company reports new buys. To frame the position against a plain spot purchase, compare with our <a href="/what-if/">what-if calculator</a>; the deposit math here is an estimate from reported state, not audited filings.`
         ],
       },
       es: {
-        quickAnswer: `Divide la capitalización de una empresa tesorería de Bitcoin entre el valor en dólares de sus BTC para obtener el mNAV. Ejemplo: Strategy (MSTR) con $43.500M de capitalización y 850.849 BTC a $65.000 tiene un BTC NAV de unos $55.300M, así que el mNAV ≈ 0,79×: un descuento de ~21% frente a las propias monedas (foto del 16 nov 2026). A finales de 2024 la misma acción cotizaba cerca de 2,8×.`,
+        quickAnswer: `Divide la capitalización de una empresa tesorería de Bitcoin entre el valor en dólares de sus BTC para obtener el mNAV. Ejemplo: Strategy (MSTR) con $30.100M de capitalización y 853.000 BTC a $50.000 tiene un BTC NAV de unos $42.650M, así que el mNAV ≈ 0,71×: un descuento de ~29% frente a las propias monedas (foto del 9 dic 2026). A finales de 2024 la misma acción cotizaba cerca de 2,8×.`,
         how: [
           `Esta calculadora de mNAV mide cuánta prima o descuento aplica el mercado a una acción tesorería de Bitcoin como MicroStrategy, MetaPlanet o Semler Scientific frente al Bitcoin que posee. Calcula el BTC NAV como tenencias por precio de BTC, y luego mNAV = capitalización dividida entre BTC NAV. Un mNAV de 1,0× significa que la acción cotiza justo al valor de sus monedas; la herramienta etiqueta el resultado como Descuento al NAV por debajo de 0,9×, Cerca del NAV (justo) entre 0,9× y 1,2×, Prima entre 1,2× y 2,0× y Prima extrema desde 2,0×. El porcentaje de prima es (mNAV − 1) × 100 y el importe de prima es la diferencia en dólares.`,
           `Si añades la deuda total, también muestra el NAV de empresa (BTC NAV menos deuda), una vista más estricta porque el apalancamiento reduce la base de activos; el mNAV principal sigue siendo la capitalización dividida entre el BTC NAV. Con las acciones en circulación deriva el BTC por acción, el precio por acción (capitalización ÷ acciones) y el precio de BTC implícito en cada acción. La herramienta ignora a propósito el negocio operativo, las compras futuras y la deuda convertible — combínala con nuestra <a href="/market-cap-calculator/">calculadora de capitalización</a> para verificar los datos.`
         ],
         inputs: [
-          `La Capitalización (USD) y las Tenencias de BTC son obligatorias, junto con el Precio de BTC — estos tres impulsan el múltiplo mNAV principal. La Deuda Total (opcional) alimenta la vista de Enterprise NAV; las Acciones en Circulación (opcional) habilitan las filas por acción. Cuatro escenarios rápidos (NAV puro 1,0×, prima saludable, prima alta, descuento sobre NAV) y presets de MSTR, MetaPlanet y Strive (que absorbió a Semler) cargan una foto aproximada del 16 de noviembre de 2026 que debes verificar con datos en vivo.`,
+          `La Capitalización (USD) y las Tenencias de BTC son obligatorias, junto con el Precio de BTC — estos tres impulsan el múltiplo mNAV principal. La Deuda Total (opcional) alimenta la vista de Enterprise NAV; las Acciones en Circulación (opcional) habilitan las filas por acción. Cuatro escenarios rápidos (NAV puro 1,0×, prima saludable, prima alta, descuento sobre NAV) y presets de MSTR, MetaPlanet y Strive (que absorbió a Semler) cargan fotos aproximadas (MSTR y Strive del 9 de diciembre de 2026, MetaPlanet del 16 de noviembre de 2026) que debes verificar con datos en vivo.`,
           `Las acciones tesorería suelen cotizar por encima del NAV porque los inversores descuentan acreción esperada — más BTC por acción de futuras emisiones — así que un mNAV de 2–3× es común, no irracional por sí mismo. El modelo trata tenencias y precio como una instantánea, así que vuelve a ejecutarlo cuando el BTC se mueva o la empresa anuncie compras. Para comparar la posición con una compra spot simple, usa nuestra <a href="/what-if/">calculadora what-if</a>; el cálculo aquí es una estimación del estado reportado, no de informes auditados.`
         ],
       },
       pt: {
-        quickAnswer: `Divida o valor de mercado de uma empresa tesouraria de Bitcoin pelo valor em dólares dos seus BTC para obter o mNAV. Exemplo: a Strategy (MSTR) com $43,5B de valor de mercado e 850.849 BTC a $65.000 tem um BTC NAV de cerca de $55,3B, logo mNAV ≈ 0,79× — um desconto de ~21% sobre as próprias moedas (retrato de 16 nov 2026). No fim de 2024 a mesma ação negociava perto de 2,8×.`,
+        quickAnswer: `Divida o valor de mercado de uma empresa tesouraria de Bitcoin pelo valor em dólares dos seus BTC para obter o mNAV. Exemplo: a Strategy (MSTR) com $30,1B de valor de mercado e 853.000 BTC a $50.000 tem um BTC NAV de cerca de $42,65B, logo mNAV ≈ 0,71× — um desconto de ~29% sobre as próprias moedas (retrato de 9 dez 2026). No fim de 2024 a mesma ação negociava perto de 2,8×.`,
         how: [
           `Esta calculadora de mNAV mede quanto prêmio ou desconto o mercado aplica a uma ação tesouraria de Bitcoin como MicroStrategy, MetaPlanet ou Semler Scientific frente ao Bitcoin que ela detém. Calcula o BTC NAV como participações vezes preço do BTC e então mNAV = valor de mercado dividido pelo BTC NAV. Um mNAV de 1,0× significa que a ação negocia exatamente ao valor das moedas; a ferramenta rotula o resultado como Desconto ao NAV abaixo de 0,9×, Próximo do NAV (justo) entre 0,9× e 1,2×, Prêmio entre 1,2× e 2,0× e Prêmio extremo a partir de 2,0×. O percentual de prêmio é (mNAV − 1) × 100 e o valor do prêmio é a diferença em dólares.`,
           `Se você adicionar a dívida total, ela também mostra o NAV Empresarial (BTC NAV menos dívida), uma visão mais rigorosa porque a alavancagem reduz a base de ativos; o mNAV principal continua sendo o valor de mercado dividido pelo BTC NAV. Com ações em circulação deriva o BTC por ação, o preço por ação (valor de mercado ÷ ações) e o preço de BTC implícito em cada ação. A ferramenta ignora de propósito o negócio operacional, compras futuras e dívida conversível — combine com nossa <a href="/market-cap-calculator/">calculadora de valor de mercado</a> para conferir os dados.`
         ],
         inputs: [
-          `O Valor de Mercado (USD) e as Participações em BTC são obrigatórios, junto com o Preço do BTC — esses três impulsionam o múltiplo mNAV principal. A Dívida Total (opcional) alimenta a visão de Enterprise NAV; as Ações em Circulação (opcional) liberam as linhas por ação. Quatro cenários rápidos (NAV puro 1,0×, prêmio saudável, prêmio alto, desconto sobre NAV) e presets de MSTR, MetaPlanet e Strive (que absorveu a Semler) carregam um retrato aproximado de 16 de novembro de 2026 que você deve verificar com dados ao vivo.`,
+          `O Valor de Mercado (USD) e as Participações em BTC são obrigatórios, junto com o Preço do BTC — esses três impulsionam o múltiplo mNAV principal. A Dívida Total (opcional) alimenta a visão de Enterprise NAV; as Ações em Circulação (opcional) liberam as linhas por ação. Quatro cenários rápidos (NAV puro 1,0×, prêmio saudável, prêmio alto, desconto sobre NAV) e presets de MSTR, MetaPlanet e Strive (que absorveu a Semler) carregam retratos aproximados (MSTR e Strive de 9 de dezembro de 2026, MetaPlanet de 16 de novembro de 2026) que você deve verificar com dados ao vivo.`,
           `Ações tesouraria frequentemente negociam acima do NAV porque os investidores precificam acreção esperada — mais BTC por ação de futuras emissões — então um mNAV de 2–3× é comum, não automaticamente irracional. O modelo trata participações e preço como um instantâneo, então execute-o de novo quando o BTC se mover ou a empresa relatar compras. Para enquadrar a posição contra uma compra spot simples, use nossa <a href="/what-if/">calculadora what-if</a>; o cálculo aqui é uma estimativa do estado reportado, não de relatórios auditados.`
         ],
       },
       tr: {
-        quickAnswer: `Bir Bitcoin hazine şirketinin piyasa değerini elindeki BTC'nin dolar değerine bölerek mNAV'ı bulun. Örnek: 43,5 milyar dolar piyasa değerine ve 65.000 dolardan 850.849 BTC'ye sahip Strategy'nin (MSTR) BTC NAV'ı yaklaşık 55,3 milyar dolardır, yani mNAV ≈ 0,79× — coinlerin kendisine göre yaklaşık yüzde 21 iskonto (16 Kasım 2026 görüntüsü). 2024 sonunda aynı hisse 2,8× civarında işlem görüyordu.`,
+        quickAnswer: `Bir Bitcoin hazine şirketinin piyasa değerini elindeki BTC'nin dolar değerine bölerek mNAV'ı bulun. Örnek: 30,1 milyar dolar piyasa değerine ve 50.000 dolardan 853.000 BTC'ye sahip Strategy'nin (MSTR) BTC NAV'ı yaklaşık 42,65 milyar dolardır, yani mNAV ≈ 0,71× — coinlerin kendisine göre yaklaşık yüzde 29 iskonto (9 Aralık 2026 görüntüsü). 2024 sonunda aynı hisse 2,8× civarında işlem görüyordu.`,
         how: [
           `Bu mNAV hesaplayıcısı, MicroStrategy, MetaPlanet veya Semler Scientific gibi bir Bitcoin hazine hissesine piyasanın sahip olduğu Bitcoin'e kıyasla ne kadar prim veya iskonto verdiğini ölçer. BTC NAV'ı varlıklar çarpı BTC fiyatı olarak hesaplar, ardından mNAV = piyasa değeri bölü BTC NAV. 1,0× mNAV, hissenin tam olarak coinlerinin değerinden işlem gördüğü anlamına gelir; araç sonucu 0,9× altında "NAV altında", 0,9× ile 1,2× arasında "NAV’a yakın (adil)", 1,2× ile 2,0× arasında "Prim", 2,0× ve üzerinde "Aşırı prim" olarak etiketler. Prim yüzdesi (mNAV − 1) × 100, prim tutarı ise dolar farkıdır.`,
           `Toplam borcu eklerseniz, kaldıraç net varlık tabanını küçülttüğü için daha katı bir görünüm olan Kurumsal NAV'ı (BTC NAV eksi borç) da gösterir; ana mNAV ise yine piyasa değeri bölü BTC NAV olarak kalır. Dolaşımdaki hisselerle hisse başına BTC'yi, hisse fiyatını (piyasa değeri ÷ hisse) ve her hisseye gömülü ima edilen BTC fiyatını türetir. Araç işletme değerini, gelecekteki coin alımlarını ve dönüştürülebilir borç mekaniğini bilerek göz ardı eder — girdileri doğrulamak için <a href="/market-cap-calculator/">piyasa değeri hesaplayıcımızla</a> birlikte kullanın.`
         ],
         inputs: [
-          `Şirket Piyasa Değeri (USD) ve BTC Varlıkları, BTC Fiyatı ile birlikte zorunludur — bu üçü ana mNAV katsayısını belirler. Toplam Borç (isteğe bağlı) Enterprise NAV görünümünü besler; Dolaşımdaki Hisseler (isteğe bağlı) hisse başına satırları açar. Dört hızlı senaryo (Saf NAV 1,0×, Sağlıklı Prim, Yüksek Prim, NAV'a İskonto) ve MSTR, MetaPlanet ve Strive (Semler'i bünyesine kattı) için hazır ayarlar, işlem yapmadan önce canlı verilerle doğrulamanız gereken yaklaşık 16 Kasım 2026 görüntüsünü yükler.`,
+          `Şirket Piyasa Değeri (USD) ve BTC Varlıkları, BTC Fiyatı ile birlikte zorunludur — bu üçü ana mNAV katsayısını belirler. Toplam Borç (isteğe bağlı) Enterprise NAV görünümünü besler; Dolaşımdaki Hisseler (isteğe bağlı) hisse başına satırları açar. Dört hızlı senaryo (Saf NAV 1,0×, Sağlıklı Prim, Yüksek Prim, NAV'a İskonto) ve MSTR, MetaPlanet ve Strive (Semler'i bünyesine kattı) için hazır ayarlar, işlem yapmadan önce canlı verilerle doğrulamanız gereken yaklaşık görüntüleri yükler (MSTR ve Strive 9 Aralık 2026, MetaPlanet 16 Kasım 2026).`,
           `Hazine hisseleri genellikle NAV'ın üzerinde işlem görür çünkü yatırımcılar beklenen artışı — gelecekteki ihraçlardan hisse başına daha fazla BTC — fiyatlar, yani 2–3× mNAV yaygındır, otomatik olarak mantıksız değildir. Model varlıkları ve fiyatı bir anlık görüntü olarak ele alır, bu yüzden BTC hareket ettiğinde veya şirket yeni alımları açıkladığında yeniden çalıştırın. Pozisyonu düz bir spot alımla karşılaştırmak için <a href="/what-if/">what-if hesaplayıcımızı</a> kullanın; buradaki hesap, denetlenmiş raporlardan değil, raporlanan durumdan bir tahmindir.`
         ],
       },
       hi: {
-        quickAnswer: `किसी बिटकॉइन ट्रेजरी कंपनी के मार्केट कैप को उसके BTC के डॉलर मूल्य से भाग देकर mNAV निकालें। उदाहरण: $43.5B मार्केट कैप वाली और $65,000 पर 850,849 BTC रखने वाली Strategy (MSTR) का BTC NAV लगभग $55.3B है, तो mNAV ≈ 0.79× — यानी कॉइन के अपने मूल्य पर ~21% डिस्काउंट (16 नवंबर 2026 का स्नैपशॉट)। 2024 के अंत में यही स्टॉक लगभग 2.8× पर ट्रेड करता था।`,
+        quickAnswer: `किसी बिटकॉइन ट्रेजरी कंपनी के मार्केट कैप को उसके BTC के डॉलर मूल्य से भाग देकर mNAV निकालें। उदाहरण: $30.1B मार्केट कैप वाली और $50,000 पर 853,000 BTC रखने वाली Strategy (MSTR) का BTC NAV लगभग $42.65B है, तो mNAV ≈ 0.71× — यानी कॉइन के अपने मूल्य पर ~29% डिस्काउंट (9 दिसंबर 2026 का स्नैपशॉट)। 2024 के अंत में यही स्टॉक लगभग 2.8× पर ट्रेड करता था।`,
         how: [
           `यह mNAV कैलकुलेटर मापता है कि बाजार MicroStrategy, MetaPlanet या Semler Scientific जैसे बिटकॉइन ट्रेजरी स्टॉक पर उसके पास मौजूद बिटकॉइन की तुलना में कितना प्रीमियम या डिस्काउंट लगाता है। यह BTC NAV को होल्डिंग्स गुणा BTC कीमत के रूप में निकालता है, फिर mNAV = मार्केट कैप भाग BTC NAV। 1.0× का mNAV मतलब स्टॉक ठीक अपने कॉइन के मूल्य पर ट्रेड हो रहा है; टूल परिणाम को 0.9× से नीचे NAV पर डिस्काउंट, 0.9× से 1.2× तक NAV के पास (उचित), 1.2× से 2.0× तक प्रीमियम और 2.0× व उससे ऊपर अत्यधिक प्रीमियम के रूप में लेबल करता है। प्रीमियम प्रतिशत (mNAV − 1) × 100 है और प्रीमियम राशि डॉलर का अंतर है।`,
           `अगर आप कुल कर्ज जोड़ते हैं, तो यह एंटरप्राइज़ NAV (BTC NAV माइनस कर्ज) भी दिखाता है, जो एक सख्त नज़रिया है क्योंकि लीवरेज शुद्ध संपत्ति आधार को घटाता है; मुख्य mNAV फिर भी मार्केट कैप भाग BTC NAV ही रहता है। शेयर आउटस्टैंडिंग के साथ यह प्रति शेयर BTC, शेयर कीमत (मार्केट कैप ÷ शेयर) और हर शेयर में निहित BTC कीमत निकालता है। टूल जानबूझकर ऑपरेटिंग बिजनेस, भविष्य की खरीद और कन्वर्टिबल कर्ज को नजरअंदाज करता है — इनपुट जांचने के लिए हमारे <a href="/market-cap-calculator/">मार्केट कैप कैलकुलेटर</a> के साथ इस्तेमाल करें।`
         ],
         inputs: [
-          `कंपनी मार्केट कैप (USD) और BTC होल्डिंग्स अनिवार्य हैं, BTC कीमत के साथ — ये तीनों मुख्य mNAV मल्टिपल चलाते हैं। कुल कर्ज (वैकल्पिक) Enterprise NAV दृश्य को फीड करता है; शेयर आउटस्टैंडिंग (वैकल्पिक) प्रति-शेयर पंक्तियों को खोलता है। चार त्वरित परिदृश्य (शुद्ध NAV 1.0×, स्वस्थ प्रीमियम, उच्च प्रीमियम, NAV पर डिस्काउंट) और MSTR, MetaPlanet और Strive (जिसने Semler को समाहित किया) के प्रीसेट 16 नवंबर 2026 का अनुमानित स्नैपशॉट लोड करते हैं जिन्हें ट्रेडिंग से पहले लाइव डेटा से जांचें।`,
+          `कंपनी मार्केट कैप (USD) और BTC होल्डिंग्स अनिवार्य हैं, BTC कीमत के साथ — ये तीनों मुख्य mNAV मल्टिपल चलाते हैं। कुल कर्ज (वैकल्पिक) Enterprise NAV दृश्य को फीड करता है; शेयर आउटस्टैंडिंग (वैकल्पिक) प्रति-शेयर पंक्तियों को खोलता है। चार त्वरित परिदृश्य (शुद्ध NAV 1.0×, स्वस्थ प्रीमियम, उच्च प्रीमियम, NAV पर डिस्काउंट) और MSTR, MetaPlanet और Strive (जिसने Semler को समाहित किया) के प्रीसेट अनुमानित स्नैपशॉट लोड करते हैं (MSTR और Strive 9 दिसंबर 2026, MetaPlanet 16 नवंबर 2026) जिन्हें ट्रेडिंग से पहले लाइव डेटा से जांचें।`,
           `ट्रेजरी स्टॉक अक्सर NAV से ऊपर ट्रेड होते हैं क्योंकि निवेशक अपेक्षित एक्रीशन को कीमत में लेते हैं — भविष्य की इश्यू से प्रति शेयर अधिक BTC — इसलिए 2–3× mNAV आम है, अपने आप में अतार्किक नहीं। मॉडल होल्डिंग्स और कीमत को एक स्नैपशॉट मानता है, इसलिए जब BTC बदले या कंपनी नई खरीद बताए तो इसे फिर से चलाएं। पोजीशन को सीधी स्पॉट खरीद के मुकाबले देखने के लिए हमारे <a href="/what-if/">what-if कैलकुलेटर</a> का उपयोग करें; यहां का गणित रिपोर्ट की गई स्थिति से अनुमान है, ऑडिट की गई फाइलिंग से नहीं।`
         ],
       },
       ru: {
-        quickAnswer: `Разделите рыночную капитализацию биткоин-казначейской компании на долларовую стоимость её BTC, чтобы получить mNAV. Пример: Strategy (MSTR) с капитализацией $43,5 млрд и 850 849 BTC по $65 000 имеет BTC NAV около $55,3 млрд, значит mNAV ≈ 0,79× — дисконт ~21% к самим монетам (снимок на 16 ноября 2026). В конце 2024 года та же акция торговалась около 2,8×.`,
+        quickAnswer: `Разделите рыночную капитализацию биткоин-казначейской компании на долларовую стоимость её BTC, чтобы получить mNAV. Пример: Strategy (MSTR) с капитализацией $30,1 млрд и 853 000 BTC по $50 000 имеет BTC NAV около $42,65 млрд, значит mNAV ≈ 0,71× — дисконт ~29% к самим монетам (снимок на 9 декабря 2026). В конце 2024 года та же акция торговалась около 2,8×.`,
         how: [
           `Этот калькулятор mNAV показывает, какую премию или дисконт рынок присваивает биткоин-казначейской акции вроде MicroStrategy, MetaPlanet или Semler Scientific по сравнению с принадлежащим ей биткоином. Он считает BTC NAV как количество монет умножить на цену BTC, затем mNAV = капитализация делить на BTC NAV. mNAV 1,0× означает, что акция торгуется ровно по стоимости монет; инструмент помечает результат как «Дисконт к NAV» ниже 0,9×, «Близко к NAV (справедливо)» от 0,9× до 1,2×, «Премия» от 1,2× до 2,0× и «Экстремальная премия» от 2,0×. Процент премии равен (mNAV − 1) × 100, а сумма премии — это долларовая разница.`,
           `Если добавить общий долг, он также показывает Enterprise NAV (BTC NAV минус долг) — более строгий взгляд, потому что кредитное плечо сокращает чистую базу активов; основной mNAV при этом по-прежнему равен капитализации, делённой на BTC NAV. С числом акций в обращении он выводит BTC на акцию, цену акции (капитализация ÷ акции) и подразумеваемую цену BTC, заложенную в каждую акцию. Инструмент намеренно игнорирует операционный бизнес, будущие покупки монет и конвертируемый долг — используйте вместе с нашим <a href="/market-cap-calculator/">калькулятором рыночной капитализации</a>, чтобы проверить вводимые данные.`
         ],
         inputs: [
-          `Рыночная капитализация компании (USD) и Запасы BTC обязательны, вместе с Ценой BTC — эти три значения формируют основной множитель mNAV. Общий долг (необязательно) питает представление Enterprise NAV; Акции в обращении (необязательно) открывают строки на акцию. Четыре быстрых сценария (Чистый NAV 1,0×, Здоровая премия, Высокая премия, Дисконт к NAV) и пресеты MSTR, MetaPlanet и Strive (поглотившей Semler) загружают приблизительный снимок на 16 ноября 2026 года, которые перед торговлей следует сверить с актуальными данными.`,
+          `Рыночная капитализация компании (USD) и Запасы BTC обязательны, вместе с Ценой BTC — эти три значения формируют основной множитель mNAV. Общий долг (необязательно) питает представление Enterprise NAV; Акции в обращении (необязательно) открывают строки на акцию. Четыре быстрых сценария (Чистый NAV 1,0×, Здоровая премия, Высокая премия, Дисконт к NAV) и пресеты MSTR, MetaPlanet и Strive (поглотившей Semler) загружают приблизительные снимки (MSTR и Strive — на 9 декабря 2026 года, MetaPlanet — на 16 ноября 2026 года), которые перед торговлей следует сверить с актуальными данными.`,
           `Казначейские акции часто торгуются выше NAV, потому что инвесторы закладывают ожидаемую аккрецию — больше BTC на акцию от будущих эмиссий — поэтому mNAV 2–3× обычен и сам по себе не иррационален. Модель рассматривает запасы и цену как моментальный снимок, поэтому пересчитывайте при движении BTC или объявлении новых покупок. Чтобы сопоставить позицию с обычной спотовой покупкой, используйте наш <a href="/what-if/">what-if калькулятор</a>; расчёт здесь — это оценка из заявленного состояния, а не из аудированной отчётности.`
         ],
       },

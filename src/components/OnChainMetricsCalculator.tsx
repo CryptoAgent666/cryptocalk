@@ -23,11 +23,12 @@ const SCENARIOS = [
     txCount: '250000',
   },
   {
-    // 2026-11-17: BTC ~$65,000, market cap ~$1.30T, realized cap ~$1.08T (bitcoin-data.com, 15 Nov 2026) -> MVRV ~1.2.
+    // 2026-12-10: BTC ~$50,000 x 20.12M supply (Coin Metrics SplyCur) = market cap ~$1.01T; realized cap ~$1.04T
+    // (bitcoin-data.com $1.0357T, 8 Dec 2026 == Coin Metrics CapMrktCurUSD / CapMVRVCur $1.0359T) -> MVRV ~0.97.
     label: 'Current Estimate',
-    btcPrice: '65000',
-    marketCap: '1300000000000',
-    realizedCap: '1080000000000',
+    btcPrice: '50000',
+    marketCap: '1010000000000',
+    realizedCap: '1040000000000',
     onChainVolume: '25000000000',
     activeAddresses: '950000',
     txCount: '400000',
@@ -49,9 +50,9 @@ function OnChainMetricsCalculator({ lang = 'en' }: { lang?: string }) {
       maximumFractionDigits: 2,
     }).format(value);
 
-  const [btcPrice, setBtcPrice] = useState('65000');
-  const [marketCap, setMarketCap] = useState('1300000000000');
-  const [realizedCap, setRealizedCap] = useState('1080000000000');
+  const [btcPrice, setBtcPrice] = useState('50000');
+  const [marketCap, setMarketCap] = useState('1010000000000');
+  const [realizedCap, setRealizedCap] = useState('1040000000000');
   const [onChainVolume, setOnChainVolume] = useState('25000000000');
   const [activeAddresses, setActiveAddresses] = useState('950000');
   const [txCount, setTxCount] = useState('400000');
@@ -121,7 +122,7 @@ function OnChainMetricsCalculator({ lang = 'en' }: { lang?: string }) {
   }, [marketCap, realizedCap, onChainVolume, txCount]);
 
   const reset = () => {
-    setBtcPrice('65000'); setMarketCap('1300000000000'); setRealizedCap('1080000000000');
+    setBtcPrice('50000'); setMarketCap('1010000000000'); setRealizedCap('1040000000000');
     setOnChainVolume('25000000000'); setActiveAddresses('950000'); setTxCount('400000');
   };
 

@@ -43,7 +43,7 @@ const PIP_STEPS = [1, 10, 50, 100, 500, 1000];
 const PIP_SCENARIOS = [
     {
         label: 'BTC Swing Long',
-        currentPrice: '83000',
+        currentPrice: '50000',
         positionSize: '10000',
         sizeMode: 'usd' as const,
         tickSize: '10',
@@ -51,7 +51,7 @@ const PIP_SCENARIOS = [
     },
     {
         label: 'ETH Day Trade',
-        currentPrice: '2419',
+        currentPrice: '1500',
         positionSize: '5000',
         sizeMode: 'usd' as const,
         tickSize: '1',
@@ -59,7 +59,7 @@ const PIP_SCENARIOS = [
     },
     {
         label: 'XRP Short',
-        currentPrice: '2.20',
+        currentPrice: '0.81',
         positionSize: '20000',
         sizeMode: 'usd' as const,
         tickSize: '0.01',

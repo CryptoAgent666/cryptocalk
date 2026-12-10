@@ -35,7 +35,7 @@ const RR_PRESETS = [
     { label: '1:3', value: 3 },
     { label: '1:5', value: 5 },
 ];
-const ENTRY_PRICE_PILLS = ['1000', '30000', '65000', '100000'];
+const ENTRY_PRICE_PILLS = ['1000', '30000', '50000', '100000'];
 const POSITION_SIZE_PILLS = ['1000', '5000', '10000', '25000'];
 const STOP_LOSS_PERCENT_PRESETS = [1, 2, 3, 5];
 
@@ -47,39 +47,39 @@ const TP_LEVEL_CONFIGS = [
 const TPSL_SCENARIOS = [
     {
         label: 'Long 1:2',
-        entryPrice: '65000',
+        entryPrice: '50000',
         positionSize: '10000',
         isShort: false,
         rrRatio: '2',
-        stopLoss: '63000',
+        stopLoss: '48000',
         tpLevelCount: 1,
         autoCalcTP: true,
-        tpLevels: [{ price: '69000', percent: 100 }],
+        tpLevels: [{ price: '54000', percent: 100 }],
     },
     {
         label: 'Short 1:2',
-        entryPrice: '65000',
+        entryPrice: '50000',
         positionSize: '10000',
         isShort: true,
         rrRatio: '2',
-        stopLoss: '67000',
+        stopLoss: '52000',
         tpLevelCount: 1,
         autoCalcTP: true,
-        tpLevels: [{ price: '61000', percent: 100 }],
+        tpLevels: [{ price: '46000', percent: 100 }],
     },
     {
         label: 'Long 3TP Scale',
-        entryPrice: '65000',
+        entryPrice: '50000',
         positionSize: '10000',
         isShort: false,
         rrRatio: '2',
-        stopLoss: '64000',
+        stopLoss: '49000',
         tpLevelCount: 3,
         autoCalcTP: false,
         tpLevels: [
-            { price: '67000', percent: 50 },
-            { price: '68500', percent: 30 },
-            { price: '70000', percent: 20 },
+            { price: '52000', percent: 50 },
+            { price: '53500', percent: 30 },
+            { price: '55000', percent: 20 },
         ],
     },
 ] as const;

@@ -5,9 +5,9 @@ import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
 
 const SCENARIOS = [
-  { label: 'BTC Long 10x 24h', direction: 'long' as const, entry: '65000', exit: '66500', size: '10000', leverage: '10', funding: '0.01', hours: '24', makerFee: '0.02', takerFee: '0.05' },
-  { label: 'ETH Short 5x 72h', direction: 'short' as const, entry: '2300', exit: '2150', size: '5000', leverage: '5', funding: '0.01', hours: '72', makerFee: '0.02', takerFee: '0.05' },
-  { label: 'SOL Long 20x 8h', direction: 'long' as const, entry: '140', exit: '145', size: '2000', leverage: '20', funding: '0.015', hours: '8', makerFee: '0.02', takerFee: '0.05' },
+  { label: 'BTC Long 10x 24h', direction: 'long' as const, entry: '50000', exit: '51150', size: '10000', leverage: '10', funding: '0.01', hours: '24', makerFee: '0.02', takerFee: '0.05' },
+  { label: 'ETH Short 5x 72h', direction: 'short' as const, entry: '1500', exit: '1400', size: '5000', leverage: '5', funding: '0.01', hours: '72', makerFee: '0.02', takerFee: '0.05' },
+  { label: 'SOL Long 20x 8h', direction: 'long' as const, entry: '61', exit: '63', size: '2000', leverage: '20', funding: '0.015', hours: '8', makerFee: '0.02', takerFee: '0.05' },
 ] as const;
 
 function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
@@ -15,8 +15,8 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
   const fmtPct = (v: number) => `${v >= 0 ? '+' : ''}${v.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 
   const [direction, setDirection] = useState<'long' | 'short'>('long');
-  const [entry, setEntry] = useState('65000');
-  const [exit, setExit] = useState('66500');
+  const [entry, setEntry] = useState('50000');
+  const [exit, setExit] = useState('51150');
   const [size, setSize] = useState('10000');
   const [leverage, setLeverage] = useState('10');
   const [funding, setFunding] = useState('0.01');
@@ -79,7 +79,7 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
   }, [direction, entry, exit, size, leverage, funding, hours, makerFee, takerFee]);
 
   const reset = () => {
-    setDirection('long'); setEntry('65000'); setExit('66500'); setSize('10000');
+    setDirection('long'); setEntry('50000'); setExit('51150'); setSize('10000');
     setLeverage('10'); setFunding('0.01'); setHours('24'); setMakerFee('0.02'); setTakerFee('0.05');
   };
 

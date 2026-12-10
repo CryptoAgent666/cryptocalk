@@ -5,13 +5,14 @@ import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPctValue } from '../i18n/format';
 
 const GRID_COUNT_PRESETS = [10, 20, 50, 100];
-// Ranges sit around spot on 17 Nov 2026 (Binance/CoinGecko): BTC ~$65,000, ETH ~$1,815, SOL ~$72.
-// Until then they were 80–90k / 2,000–4,000 / 100–250, i.e. every preset sat entirely above the market.
+// Ranges sit around spot on 10 Dec 2026 (CoinGecko/CoinPaprika): BTC ~$49,750, ETH ~$1,497, SOL ~$61.
+// BTC moved 60–70k -> 45–55k on 10 Dec (spot had fallen below the 17 Nov range); ETH 1,200–2,400 and SOL 40–100 still cover spot.
+// Before 17 Nov they were 80–90k / 2,000–4,000 / 100–250, i.e. every preset sat entirely above the market.
 const SCENARIOS = [
   {
     label: 'BTC Tight Range',
-    upperPrice: '70000',
-    lowerPrice: '60000',
+    upperPrice: '55000',
+    lowerPrice: '45000',
     gridCount: '20',
     investment: '10000',
     gridType: 'arithmetic' as const,
@@ -51,8 +52,8 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
       minimumFractionDigits: digits, maximumFractionDigits: digits,
     }).format(value);
 
-  const [upperPrice, setUpperPrice] = useState('70000');
-  const [lowerPrice, setLowerPrice] = useState('60000');
+  const [upperPrice, setUpperPrice] = useState('55000');
+  const [lowerPrice, setLowerPrice] = useState('45000');
   const [gridCount, setGridCount] = useState('20');
   const [investment, setInvestment] = useState('10000');
   const [gridType, setGridType] = useState<'arithmetic' | 'geometric'>('arithmetic');
@@ -114,7 +115,7 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
   }, [upperPrice, lowerPrice, gridCount, investment, gridType, tradingFee, volatility]);
 
   const reset = () => {
-    setUpperPrice('70000'); setLowerPrice('60000'); setGridCount('20');
+    setUpperPrice('55000'); setLowerPrice('45000'); setGridCount('20');
     setInvestment('10000'); setGridType('arithmetic'); setTradingFee('0.1');
     setVolatility('60');
   };

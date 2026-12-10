@@ -93,12 +93,13 @@ const MILESTONE_MULTIPLIERS = [
     { multiplier: 100, label: '100x' },
 ];
 
+// Reference caps for the "required market cap" comparison, CoinGecko 2026-12-10. Keep sorted descending.
 const TOP_COINS_REFERENCE = [
-    { name: 'Bitcoin', cap: 1_700_000_000_000 },
-    { name: 'Ethereum', cap: 400_000_000_000 },
-    { name: 'XRP', cap: 130_000_000_000 },
-    { name: 'BNB', cap: 90_000_000_000 },
-    { name: 'Solana', cap: 65_000_000_000 },
+    { name: 'Bitcoin', cap: 1_000_000_000_000 },
+    { name: 'Ethereum', cap: 183_000_000_000 },
+    { name: 'BNB', cap: 59_000_000_000 },
+    { name: 'XRP', cap: 52_000_000_000 },
+    { name: 'Solana', cap: 36_000_000_000 },
 ];
 
 function getProbability(multiplier: number): { label: string; color: string } {

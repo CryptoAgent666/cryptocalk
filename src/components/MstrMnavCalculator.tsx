@@ -12,29 +12,32 @@ interface CompanyPreset {
   debt: string;
 }
 
-// Preset snapshot 2026-11-16 (Strategy 8-K 16 Nov 2026, Strive/Metaplanet treasury trackers, stockanalysis.com market caps) — approximate, for illustration only.
+// Preset snapshot: Strategy and Strive 2026-12-09 (Strategy 8-K 7 Dec 2026: 853,000 BTC; Strive 8-K 7 Dec 2026: 44,210 BTC;
+// market caps at the 9 Dec close, stockanalysis.com == companiesmarketcap.com: MSTR $30.1B, ASST $1.34B). Metaplanet is still the
+// 2026-11-16 snapshot: after its 4 Dec policy change trackers disagreed on its holdings (35,102 vs 44,000 BTC), so it was not
+// refreshed. Approximate, for illustration only.
 // Until then these were labelled "May 2026" but held December-2024 figures (440,000 BTC, $95B), which
 // put MSTR at a 2.79x "Extreme Premium" while it actually traded near NAV. Semler Scientific merged into
 // Strive (ASST), so its row now shows the combined company. Debt is MSTR's convertible notes only.
 const COMPANY_PRESETS: CompanyPreset[] = [
-  { name: 'Strategy (MSTR)', ticker: 'MSTR', marketCap: '43500000000', btcHoldings: '850849', debt: '8000000000' },
+  { name: 'Strategy (MSTR)', ticker: 'MSTR', marketCap: '30100000000', btcHoldings: '853000', debt: '8000000000' },
   { name: 'MetaPlanet (3350.T)', ticker: '3350', marketCap: '1620000000', btcHoldings: '44000', debt: '0' },
-  { name: 'Strive (ASST, incl. Semler)', ticker: 'ASST', marketCap: '2720000000', btcHoldings: '43404', debt: '0' },
+  { name: 'Strive (ASST, incl. Semler)', ticker: 'ASST', marketCap: '1340000000', btcHoldings: '44210', debt: '0' },
   { name: 'Custom', ticker: 'CUSTOM', marketCap: '', btcHoldings: '', debt: '0' },
 ];
 
-// Illustrative multiples on the default 850,849 BTC x $65,000 (~$55.3B NAV): 1.0x / 1.5x / 2.5x / 0.8x.
+// Illustrative multiples on the default 853,000 BTC x $50,000 (~$42.65B NAV): 1.0x / 1.5x / 2.5x / 0.8x.
 const MNAV_SCENARIOS = [
-  { label: 'Pure NAV (1.0×)', marketCap: '55300000000', btcHoldings: '850849', debt: '0' },
-  { label: 'Healthy Premium', marketCap: '83000000000', btcHoldings: '850849', debt: '0' },
-  { label: 'High Premium', marketCap: '138000000000', btcHoldings: '850849', debt: '8000000000' },
-  { label: 'Discount to NAV', marketCap: '44200000000', btcHoldings: '850849', debt: '0' },
+  { label: 'Pure NAV (1.0×)', marketCap: '42650000000', btcHoldings: '853000', debt: '0' },
+  { label: 'Healthy Premium', marketCap: '64000000000', btcHoldings: '853000', debt: '0' },
+  { label: 'High Premium', marketCap: '106600000000', btcHoldings: '853000', debt: '8000000000' },
+  { label: 'Discount to NAV', marketCap: '34100000000', btcHoldings: '853000', debt: '0' },
 ] as const;
 
 function MstrMnavCalculator({ lang = 'en' }: { lang?: string }) {
-  const [marketCap, setMarketCap] = useState('43500000000');
-  const [btcHoldings, setBtcHoldings] = useState('850849');
-  const [btcPrice, setBtcPrice] = useState('65000');
+  const [marketCap, setMarketCap] = useState('30100000000');
+  const [btcHoldings, setBtcHoldings] = useState('853000');
+  const [btcPrice, setBtcPrice] = useState('50000');
   const [debt, setDebt] = useState('8000000000');
   // No verified share count for the 2026-11-16 snapshot, so the optional per-share rows start empty
   // rather than showing a share price derived from a stale count.
@@ -81,7 +84,7 @@ function MstrMnavCalculator({ lang = 'en' }: { lang?: string }) {
   }, [marketCap, btcHoldings, btcPrice, debt, sharesOut]);
 
   const reset = () => {
-    setMarketCap('43500000000'); setBtcHoldings('850849'); setBtcPrice('65000');
+    setMarketCap('30100000000'); setBtcHoldings('853000'); setBtcPrice('50000');
     setDebt('8000000000'); setSharesOut('');
   };
 

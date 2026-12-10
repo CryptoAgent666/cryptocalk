@@ -74,7 +74,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
     <!-- SEO Content -->
     <section class="seo-content">
       <div class="section-container">
-        <div class="quick-answer"><strong>Quick answer:</strong> Position size = (Account Balance &times; Risk %) / (Entry &minus; Stop Loss). Risking 2% of a $10,000 account with a $500 stop distance means a $400 position &mdash; this keeps you in the game long-term.</div>
+        <div class="quick-answer"><strong>Quick answer:</strong> Position size = (Account Balance &times; Risk %) / (Entry &minus; Stop Loss). Risking 2% of a $10,000 account with a $500 stop distance means 0.4 BTC ($200 ÷ $500), a $20,000 position at a $50,000 entry &mdash; this keeps you in the game long-term.</div>
         <h2>How to Use the Position Size Calculator</h2>
         <p>Our free position size calculator helps you determine the optimal trade size for any cryptocurrency trade. Proper position sizing is the cornerstone of risk management, it ensures that no single trade can blow up your account. Whether you're trading Bitcoin, Ethereum, or any altcoin on spot or futures markets, this tool calculates the exact position size that aligns with your risk tolerance and trading strategy.</p>
 
@@ -110,7 +110,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
           <code>Stop-Loss Distance = |Entry Price − Stop-Loss Price| ÷ Entry Price × 100</code>
         </div>
 
-        <p><strong>Worked Example:</strong> Let's say you have a $10,000 account and want to risk 2% ($200) on a Bitcoin trade. Your entry price is $60,000 and your stop-loss is at $57,000. First, calculate the stop-loss distance: ($60,000 - $57,000) ÷ $60,000 × 100 = 5%. Then calculate position size: $200 ÷ 0.05 = $4,000. Your optimal position size is $4,000 worth of Bitcoin, which at $60,000 per BTC equals 0.0667 BTC. If the trade hits your stop-loss, you'll lose exactly $200 (2% of your account).</p>
+        <p><strong>Worked Example:</strong> Let's say you have a $10,000 account and want to risk 2% ($200) on a Bitcoin trade. Your entry price is $50,000 and your stop-loss is at $47,500. First, calculate the stop-loss distance: ($50,000 - $47,500) ÷ $50,000 × 100 = 5%. Then calculate position size: $200 ÷ 0.05 = $4,000. Your optimal position size is $4,000 worth of Bitcoin, which at $50,000 per BTC equals 0.08 BTC. If the trade hits your stop-loss, you'll lose exactly $200 (2% of your account).</p>
 
         <h2>The 1-2% Rule Explained</h2>
         <p>Professional traders understand that protecting capital is more important than chasing profits. The 1-2% rule, risking only 1-2% of your account per trade, is the golden standard of risk management. This approach ensures your trading career survives inevitable losing streaks and gives you enough runway to let your edge play out over hundreds of trades.</p>
@@ -159,11 +159,11 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
         <p>Here's how leverage actually works: Without leverage (1x), if you want to open a $10,000 position, you need $10,000 in margin. With 10x leverage, you only need $1,000 in margin to control that same $10,000 position. The key insight: your dollar risk remains identical if you set the same stop-loss distance. What changes is your liquidation price, the point where the exchange forcibly closes your position.</p>
 
         <p><strong>Example: Same Risk, Different Leverage</strong></p>
-        <p>Scenario: You have a $10,000 account and want to risk $200 (2%) on a Bitcoin long from $60,000 with a stop-loss at $57,000 (5% away).</p>
+        <p>Scenario: You have a $10,000 account and want to risk $200 (2%) on a Bitcoin long from $50,000 with a stop-loss at $47,500 (5% away).</p>
         <ul>
           <li><strong>1x Leverage (Spot):</strong> Position size = $4,000. Margin required = $4,000. Liquidation price = N/A (spot can't liquidate). If stop-loss hits, you lose $200.</li>
-          <li><strong>10x Leverage:</strong> Position size = $4,000. Margin required = $400. Liquidation price ≈ $56,000. If stop-loss hits, you lose $200.</li>
-          <li><strong>50x Leverage:</strong> Position size = $4,000. Margin required = $80. Liquidation price ≈ $58,800. If stop-loss hits, you lose $200.</li>
+          <li><strong>10x Leverage:</strong> Position size = $4,000. Margin required = $400. Liquidation price ≈ $45,000. If stop-loss hits, you lose $200.</li>
+          <li><strong>50x Leverage:</strong> Position size = $4,000. Margin required = $80. Liquidation price ≈ $49,000. If stop-loss hits, you lose $200.</li>
         </ul>
 
         <p>Notice that your actual risk ($200) stays the same across all leverage levels, but with higher leverage, your liquidation price creeps dangerously close to your entry. At 50x, a mere 2% move against you triggers liquidation, potentially closing your position before your stop-loss even triggers. This is why experienced traders keep leverage moderate (5-20x) and always place stop-losses well before liquidation levels.</p>

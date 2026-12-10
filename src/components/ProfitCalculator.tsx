@@ -35,16 +35,16 @@ interface Results {
     effectiveSellPrice: number;
 }
 
-const BUY_PRICE_PILLS = ['1000', '30000', '65000', '100000'];
-const SELL_PRICE_PILLS = ['1000', '30000', '65000', '100000'];
+const BUY_PRICE_PILLS = ['1000', '30000', '50000', '100000'];
+const SELL_PRICE_PILLS = ['1000', '30000', '50000', '100000'];
 const INVESTMENT_PILLS = ['100', '500', '1000', '5000'];
 const QUANTITY_PILLS = ['0.01', '0.1', '1', '5'];
 const FEE_PILLS = ['0.05', '0.1', '0.2', '0.5'];
 const PROFIT_SCENARIOS = [
     {
         label: 'BTC Long +20%',
-        buyPrice: '65000',
-        sellPrice: '78000',
+        buyPrice: '50000',
+        sellPrice: '60000',
         inputMode: 'investment' as const,
         investmentAmount: '1000',
         quantity: '',
@@ -54,8 +54,8 @@ const PROFIT_SCENARIOS = [
     },
     {
         label: 'ETH Short',
-        buyPrice: '2300',
-        sellPrice: '2000',
+        buyPrice: '1500',
+        sellPrice: '1300',
         inputMode: 'investment' as const,
         investmentAmount: '5000',
         quantity: '',
@@ -65,8 +65,8 @@ const PROFIT_SCENARIOS = [
     },
     {
         label: 'SOL Qty Trade',
-        buyPrice: '100',
-        sellPrice: '130',
+        buyPrice: '60',
+        sellPrice: '78',
         inputMode: 'quantity' as const,
         investmentAmount: '',
         quantity: '10',

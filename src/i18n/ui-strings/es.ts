@@ -1662,7 +1662,7 @@ const dict: Record<string, string> = {
   // Exchange Fee Calculator
   '30-Day Volume Tier': 'Nivel de volumen 30 días',
   // Mining fallback
-  'Failed to fetch live BTC price. Using fallback data ($65,000).': 'Error al obtener el precio de BTC en vivo. Usando datos de respaldo ($65.000).',
+  'Failed to fetch live BTC price. Using fallback data ($50,000).': 'Error al obtener el precio de BTC en vivo. Usando datos de respaldo ($50.000).',
   'Failed to fetch live BTC price. Using fallback.': 'Error al obtener precio BTC. Usando respaldo.',
   // Node Calculator (costs)
   'Electricity, internet, maintenance': 'Electricidad, internet, mantenimiento',
@@ -2177,8 +2177,8 @@ const dict: Record<string, string> = {
   'Bitcoin Launch 2009': 'Lanzamiento de Bitcoin 2009',
   'BTC $1 (2011)': 'BTC $1 (2011)',
   'ETH ICO (2014)': 'ETH ICO (2014)',
-  '1 Year Ago (Nov 2025)': 'Hace 1 año (nov 2025)',
-  '6 Months Ago (May 2026)': 'Hace 6 meses (may 2026)',
+  '1 Year Ago (Dec 2025)': 'Hace 1 año (dic 2025)',
+  '6 Months Ago (Jun 2026)': 'Hace 6 meses (jun 2026)',
   'BNB Launch (2017)': 'Lanzamiento de BNB (2017)',
   'COVID Crash (Mar 2020)': 'Crash COVID (mar 2020)',
   'BTC ATH (Nov 2021)': 'BTC ATH (nov 2021)',
@@ -2261,7 +2261,7 @@ const dict: Record<string, string> = {
   'Accumulate': 'Acumular',
   'Fire Sale': 'Liquidación',
   'Current BTC': 'BTC actual',
-  'BTC at $50K': 'BTC a $50K',
+  'BTC at $30K': 'BTC a $30K',
   'BTC at $150K': 'BTC a $150K',
 
   // --- EtfFeeCalculator ---
