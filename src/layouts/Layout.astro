@@ -33,10 +33,6 @@ const {
 
 const OG_LOCALE_MAP: Record<string, string> = {
   en: 'en_US',
-  es: 'es_ES',
-  pt: 'pt_BR',
-  tr: 'tr_TR',
-  hi: 'hi_IN',
   ru: 'ru_RU',
 };
 const ogLocale = OG_LOCALE_MAP[lang] ?? 'en_US';
@@ -149,7 +145,7 @@ const howToSchema = pageType === 'calculator' ? {
 const OG_IMAGE_SLUGS = new Set(['profit-calculator','dca-calculator','mining-calculator','tax-calculator','staking-calculator','converter','liquidation-calculator','position-size-calculator','impermanent-loss-calculator','gas-calculator']);
 const ogImagePath = OG_IMAGE_SLUGS.has(calcSlug) ? `/og/${calcSlug}.png` : '/og-image.png';
 
-const hreflangRegionMap: Record<string, string> = { en: 'en', es: 'es', pt: 'pt', tr: 'tr', hi: 'hi', ru: 'ru' };
+const hreflangRegionMap: Record<string, string> = { en: 'en', ru: 'ru' };
 
 // Slug aliases — map alias slug → canonical slug.
 // Localized pages routed via alias slug should hreflang-point to the canonical EN URL,
@@ -347,7 +343,7 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
     </script>
   </head>
   <body>
-    <a href="#main-content" class="skip-to-content">{({es:'Ir al contenido principal',pt:'Ir para o conteúdo principal',tr:'Ana içeriğe geç',hi:'मुख्य सामग्री पर जाएं',ru:'Перейти к основному содержанию'})[lang as string] || 'Skip to main content'}</a>
+    <a href="#main-content" class="skip-to-content">{lang === 'ru' ? 'Перейти к основному содержанию' : 'Skip to main content'}</a>
     <slot />
     <AgentNudge lang={lang} />
     <CookieBanner lang={lang} />
@@ -359,10 +355,6 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
         const MOBILE_QUERY = '(max-width: 768px)';
         const _guideLabels = {
           en: ['Read full guide', 'Hide full guide'],
-          es: ['Leer guía completa', 'Ocultar guía'],
-          pt: ['Ler guia completo', 'Ocultar guia'],
-          tr: ['Tam kılavuzu oku', 'Kılavuzu gizle'],
-          hi: ['पूरी गाइड पढ़ें', 'गाइड छुपाएं'],
           ru: ['Читать полное руководство', 'Скрыть руководство'],
         };
         const _lang = document.documentElement.lang || 'en';

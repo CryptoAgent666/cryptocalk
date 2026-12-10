@@ -16,10 +16,6 @@ const { lang = 'en' } = Astro.props as Props;
 
 const PRIVACY_LABEL: Record<string, string> = {
   en: 'Ad privacy settings',
-  es: 'Configuración de privacidad de anuncios',
-  pt: 'Configurações de privacidade de anúncios',
-  tr: 'Reklam gizliliği ayarları',
-  hi: 'विज्ञापन गोपनीयता सेटिंग्स',
   ru: 'Настройки приватности рекламы',
 };
 const privacyLabel = PRIVACY_LABEL[lang as string] ?? PRIVACY_LABEL.en;

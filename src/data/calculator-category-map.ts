@@ -76,12 +76,12 @@ export const CALCULATOR_CATEGORY: Record<string, CategorySlug> = {
 
 /** Human-readable category names per language. */
 export const CATEGORY_NAMES: Record<CategorySlug, Record<Lang, string>> = {
-  'profit-loss':   { en: 'Profit & Loss', es: 'Ganancias y Pérdidas', pt: 'Lucro & Perda', tr: 'Kâr & Zarar', hi: 'लाभ और हानि', ru: 'Прибыль и убыток' },
-  'converters':    { en: 'Converters',    es: 'Conversores',           pt: 'Conversores',   tr: 'Dönüştürücüler', hi: 'कनवर्टर्स',    ru: 'Конвертеры' },
-  'mining':        { en: 'Mining',        es: 'Minería',               pt: 'Mineração',     tr: 'Madencilik',     hi: 'माइनिंग',      ru: 'Майнинг' },
-  'defi-yield':    { en: 'DeFi & Yield',  es: 'DeFi y Rendimiento',    pt: 'DeFi & Yield',  tr: 'DeFi & Getiri',  hi: 'DeFi & यील्ड', ru: 'DeFi и доходность' },
-  'tax-reporting': { en: 'Tax & Reporting', es: 'Impuestos', pt: 'Impostos', tr: 'Vergi & Raporlama', hi: 'टैक्स',        ru: 'Налоги и отчётность' },
-  'investment':    { en: 'Investment',    es: 'Inversión',             pt: 'Investimento',  tr: 'Yatırım',        hi: 'निवेश',        ru: 'Инвестиции' },
-  'trading-tools': { en: 'Trading Tools', es: 'Herramientas Trading',  pt: 'Ferramentas',   tr: 'Trading Araçları', hi: 'ट्रेडिंग टूल्स', ru: 'Торговые инструменты' },
-  'gas-fees':      { en: 'Gas & Fees',    es: 'Gas y Comisiones',      pt: 'Gas & Taxas',   tr: 'Gas & Ücretler', hi: 'गैस और फीस',   ru: 'Газ и комиссии' },
+  'profit-loss':   { en: 'Profit & Loss', ru: 'Прибыль и убыток' },
+  'converters':    { en: 'Converters',    ru: 'Конвертеры' },
+  'mining':        { en: 'Mining',      ru: 'Майнинг' },
+  'defi-yield':    { en: 'DeFi & Yield', ru: 'DeFi и доходность' },
+  'tax-reporting': { en: 'Tax & Reporting',        ru: 'Налоги и отчётность' },
+  'investment':    { en: 'Investment',        ru: 'Инвестиции' },
+  'trading-tools': { en: 'Trading Tools', ru: 'Торговые инструменты' },
+  'gas-fees':      { en: 'Gas & Fees',   ru: 'Газ и комиссии' },
 };

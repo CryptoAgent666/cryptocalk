@@ -48,10 +48,10 @@ function lazyFor(id: string): Calc | null {
 }
 
 const ARIA: Record<string, string> = {
-  en: 'Calculator mode', es: 'Modo de cálculo', pt: 'Modo de cálculo', tr: 'Hesaplama modu', hi: 'कैलकुलेटर मोड', ru: 'Режим расчёта',
+  en: 'Calculator mode', ru: 'Режим расчёта',
 };
 const LOADING: Record<string, string> = {
-  en: 'Loading…', es: 'Cargando…', pt: 'Carregando…', tr: 'Yükleniyor…', hi: 'लोड हो रहा है…', ru: 'Загрузка…',
+  en: 'Loading…', ru: 'Загрузка…',
 };
 
 interface Props {

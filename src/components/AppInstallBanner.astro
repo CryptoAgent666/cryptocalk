@@ -25,10 +25,6 @@ const { lang = 'en' } = Astro.props as Props;
 
 const COPY: Record<string, { title: string; subtitle: string; cta: string; dismiss: string }> = {
   en: { title: 'CryptoCalk for Android', subtitle: 'Works offline', cta: 'Install', dismiss: 'Dismiss' },
-  es: { title: 'CryptoCalk para Android', subtitle: 'Funciona sin conexión', cta: 'Instalar', dismiss: 'Cerrar' },
-  pt: { title: 'CryptoCalk para Android', subtitle: 'Funciona offline', cta: 'Instalar', dismiss: 'Fechar' },
-  tr: { title: 'Android için CryptoCalk', subtitle: 'Çevrimdışı çalışır', cta: 'Yükle', dismiss: 'Kapat' },
-  hi: { title: 'Android के लिए CryptoCalk', subtitle: 'ऑफ़लाइन काम करता है', cta: 'इंस्टॉल', dismiss: 'बंद करें' },
   ru: { title: 'CryptoCalk для Android', subtitle: 'Работает офлайн', cta: 'Установить', dismiss: 'Закрыть' },
 };
 const c = COPY[lang as string] ?? COPY.en;

@@ -19,10 +19,6 @@ const LAST_UPDATED = '2026-02-21';
 
 const CALCULATORS_LABEL: Record<string, string> = {
   en: 'Calculators',
-  es: 'Calculadoras',
-  pt: 'Calculadoras',
-  tr: 'Hesaplayıcılar',
-  hi: 'कैलकुलेटर',
   ru: 'Калькуляторы',
 };
 
@@ -112,7 +108,7 @@ const schemas = [
       {
         '@type': 'ListItem',
         position: 1,
-        name: ({es:'Inicio',pt:'Início',tr:'Ana Sayfa',hi:'होम',ru:'Главная'})[lang as string] || 'Home',
+        name: ({ru:'Главная'})[lang as string] || 'Home',
         item: `${SITE_URL}${homeHref}`,
       },
       {

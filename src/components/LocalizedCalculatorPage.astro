@@ -152,10 +152,6 @@ const popularLinks = POPULAR_SLUGS
 
 const POPULAR_LABEL: Record<string, string> = {
   en: 'Popular calculators',
-  es: 'Calculadoras populares',
-  pt: 'Calculadoras populares',
-  tr: 'Popüler hesaplayıcılar',
-  hi: 'लोकप्रिय कैलकुलेटर',
   ru: 'Популярные калькуляторы',
 };
 const popularLabel = POPULAR_LABEL[lang] ?? POPULAR_LABEL.en;
@@ -184,62 +180,6 @@ function buildHeadings(lt: string, lang: Lang) {
       validation: "Final validation before capital deployment",
       faq: "Frequently asked questions",
       related: "Related calculators",
-    },
-    es: {
-      how: `Cómo usar ${lt}`,
-      inputs: "¿Qué significa cada dato que introduces?",
-      interpret: "Cómo interpretar correctamente los resultados",
-      scenarios: "¿Qué escenarios puedes modelar?",
-      checklist: "¿Qué comprobar antes de actuar?",
-      mistakes: "¿Qué errores estropean este cálculo?",
-      benchmarks: "¿Qué rango es realista esperar?",
-      execution: "Plantillas de ejecución reutilizables",
-      hygiene: "Higiene de datos y mantenimiento del modelo",
-      validation: "Validación final antes de desplegar capital",
-      faq: "Preguntas frecuentes",
-      related: "Calculadoras relacionadas",
-    },
-    pt: {
-      how: `Como usar ${lt}`,
-      inputs: "O que significa cada campo?",
-      interpret: "Como interpretar os resultados corretamente",
-      scenarios: "Que cenários você pode simular?",
-      checklist: "O que verificar antes de agir?",
-      mistakes: "Que erros estragam esse cálculo?",
-      benchmarks: "Que faixa é realista esperar?",
-      execution: "Modelos de execução reutilizáveis",
-      hygiene: "Higiene de dados e manutenção do modelo",
-      validation: "Validação final antes de alocar capital",
-      faq: "Perguntas frequentes",
-      related: "Calculadoras relacionadas",
-    },
-    tr: {
-      how: `${lt} nasıl kullanılır`,
-      inputs: "Girdiler ne anlama geliyor?",
-      interpret: "Sonuçları doğru yorumlama",
-      scenarios: "Hangi senaryoları modelleyebilirsiniz?",
-      checklist: "Harekete geçmeden önce neyi kontrol etmelisiniz?",
-      mistakes: "Hangi hatalar bu hesabı bozar?",
-      benchmarks: "Gerçekçi olarak hangi aralık beklenir?",
-      execution: "Tekrar kullanılabilir uygulama şablonları",
-      hygiene: "Veri hijyeni ve model bakımı",
-      validation: "Sermaye dağıtımı öncesi son doğrulama",
-      faq: "Sık sorulan sorular",
-      related: "İlgili hesaplayıcılar",
-    },
-    hi: {
-      how: `${lt} का उपयोग कैसे करें`,
-      inputs: "इनपुट का क्या मतलब है?",
-      interpret: "परिणामों को सही तरीके से समझना",
-      scenarios: "आप कौन-से परिदृश्य मॉडल कर सकते हैं?",
-      checklist: "कार्रवाई से पहले क्या जाँचें?",
-      mistakes: "कौन-सी गलतियाँ इस गणना को गलत बनाती हैं?",
-      benchmarks: "वास्तविक रूप से कौन-सी रेंज अपेक्षित है?",
-      execution: "पुन: उपयोग योग्य निष्पादन टेम्पलेट",
-      hygiene: "डेटा हाइजीन और मॉडल मेंटेनेंस",
-      validation: "पूंजी लगाने से पहले अंतिम सत्यापन",
-      faq: "अक्सर पूछे जाने वाले प्रश्न",
-      related: "संबंधित कैलकुलेटर",
     },
     ru: {
       how: `Как использовать ${lt}`,
@@ -307,7 +247,7 @@ const calcOverride = calculatorSeoContent[slug as string]?.[lang] ?? null;
 const calcExtOverride = calculatorSeoExt[slug as string]?.[lang] ?? null;
 const rawTxt = { ...genericTxt, ...(calcOverride ?? {}), ...(calcExtOverride ?? {}) };
 
-// Localize internal links for non-EN pages: /profit-calculator/ → /es/calculadora-beneficio-cripto/
+// Localize internal links for RU pages: /profit-calculator/ → /ru/<localized-slug>/
 function localizeLinks(paragraphs: string[], pageLang: Lang): string[] {
   if (pageLang === 'en') return paragraphs;
   return paragraphs.map(p =>
@@ -358,10 +298,6 @@ const categorySources = categorySlug ? (CATEGORY_SOURCES[categorySlug] ?? []) : 
 // Localized "Authoritative sources" heading
 const SOURCES_HEADING: Record<Lang, string> = {
   en: 'Authoritative sources',
-  es: 'Fuentes autorizadas',
-  pt: 'Fontes oficiais',
-  tr: 'Resmi kaynaklar',
-  hi: 'आधिकारिक स्रोत',
   ru: 'Авторитетные источники',
 };
 const sourcesHeading = SOURCES_HEADING[lang] ?? SOURCES_HEADING.en;
@@ -532,11 +468,11 @@ const howToSchema = howToSteps.length >= 3 ? {
           <p>{localizedDescription}</p>
           <div class="calc-byline">
             <a href={`${prefix}/about/`} class="byline-link">
-              <span class="byline-by">{lang === 'es' ? 'Por' : lang === 'pt' ? 'Por' : lang === 'tr' ? 'Yazan' : lang === 'hi' ? 'लेखक' : lang === 'ru' ? 'Автор' : 'By'}</span>
+              <span class="byline-by">{lang === 'ru' ? 'Автор' : 'By'}</span>
               <span class="byline-name">Konstantin Iakovlev</span>
             </a>
             <span class="byline-sep">·</span>
-            <span class="byline-date">{lang === 'es' ? 'Actualizado' : lang === 'pt' ? 'Atualizado' : lang === 'tr' ? 'Güncellendi' : lang === 'hi' ? 'अपडेट' : lang === 'ru' ? 'Обновлено' : 'Updated'} {buildDate}</span>
+            <span class="byline-date">{lang === 'ru' ? 'Обновлено' : 'Updated'} {buildDate}</span>
           </div>
         </div>
         <div class="calc-scope" data-slug={slug}>
@@ -550,7 +486,7 @@ const howToSchema = howToSteps.length >= 3 ? {
       <div class="section-container prose">
         {quickAnswer && (
           <div class="quick-answer">
-            <strong>{lang === 'es' ? 'Respuesta rápida:' : lang === 'pt' ? 'Resposta rápida:' : lang === 'tr' ? 'Hızlı cevap:' : lang === 'hi' ? 'त्वरित उत्तर:' : lang === 'ru' ? 'Быстрый ответ:' : 'Quick answer:'}</strong>{' '}
+            <strong>{lang === 'ru' ? 'Быстрый ответ:' : 'Quick answer:'}</strong>{' '}
             <Fragment set:html={quickAnswer} />
           </div>
         )}

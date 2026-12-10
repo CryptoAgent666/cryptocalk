@@ -216,7 +216,7 @@ export function getLocalizedCalculatorMeta(
 
 /**
  * Extract language code from a URL pathname.
- * E.g. /es/profit-calculator → 'es', /profit-calculator → 'en'
+ * E.g. /ru/<slug> → 'ru', /profit-calculator → 'en'
  */
 export function getLangFromUrl(url: URL): Lang {
     const [, maybeLang] = url.pathname.split('/');
@@ -254,7 +254,7 @@ export function getLocalizedPath(path: string, lang: Lang): string {
 
 /**
  * Get the current page path without lang prefix.
- * E.g. /es/profit-calculator → /profit-calculator
+ * E.g. /ru/<localized-slug> → /profit-calculator
  */
 export function getPathWithoutLang(pathname: string): string {
     const normalized = normalizePath(pathname);

@@ -295,66 +295,6 @@ const CATEGORY_UI_COPY: Record<Lang, CategoryHubUiCopy> = {
     viewCategory: 'View category',
     lastUpdated: 'Last updated',
   },
-  es: {
-    heroBadge: 'Colección curada de calculadoras',
-    backToHome: 'Volver al inicio',
-    backToCategories: 'Todas las categorías',
-    toolsTitle: 'Herramientas de esta categoría',
-    toolsSubtitle: 'Elige cualquier calculadora para empezar con supuestos claros.',
-    openCalculator: 'Abrir calculadora',
-    faqTitle: 'Preguntas frecuentes',
-    faqSubtitle: 'Respuestas rápidas antes de ejecutar tu primer escenario.',
-    relatedTitle: 'Explorar categorías relacionadas',
-    relatedSubtitle: 'Salta a flujos cercanos sin salir del hub.',
-    calculatorCountSuffix: 'calculadoras',
-    viewCategory: 'Ver categoría',
-    lastUpdated: 'Última actualización',
-  },
-  pt: {
-    heroBadge: 'Coleção selecionada de calculadoras',
-    backToHome: 'Voltar ao início',
-    backToCategories: 'Todas as categorias',
-    toolsTitle: 'Ferramentas desta categoria',
-    toolsSubtitle: 'Escolha qualquer calculadora para começar com suposições claras.',
-    openCalculator: 'Abrir calculadora',
-    faqTitle: 'Perguntas frequentes',
-    faqSubtitle: 'Respostas rápidas antes do primeiro cenário.',
-    relatedTitle: 'Explorar categorias relacionadas',
-    relatedSubtitle: 'Navegue para fluxos próximos sem sair do hub.',
-    calculatorCountSuffix: 'calculadoras',
-    viewCategory: 'Ver categoria',
-    lastUpdated: 'Última atualização',
-  },
-  tr: {
-    heroBadge: 'Seçilmiş hesaplayıcı koleksiyonu',
-    backToHome: 'Ana sayfaya dön',
-    backToCategories: 'Tüm kategoriler',
-    toolsTitle: 'Bu kategorideki araçlar',
-    toolsSubtitle: 'Net varsayımlarla başlamak için bir hesaplayıcı seçin.',
-    openCalculator: 'Hesaplayıcıyı aç',
-    faqTitle: 'Kategori SSS',
-    faqSubtitle: 'İlk senaryodan önce hızlı yanıtlar.',
-    relatedTitle: 'İlgili kategorileri keşfet',
-    relatedSubtitle: 'Hubdan ayrılmadan yakın iş akışlarına geçin.',
-    calculatorCountSuffix: 'hesaplayıcı',
-    viewCategory: 'Kategoriyi görüntüle',
-    lastUpdated: 'Son güncelleme',
-  },
-  hi: {
-    heroBadge: 'चुना हुआ कैलकुलेटर संग्रह',
-    backToHome: 'होम पर वापस जाएं',
-    backToCategories: 'सभी श्रेणियाँ',
-    toolsTitle: 'इस श्रेणी के उपकरण',
-    toolsSubtitle: 'स्पष्ट मान्यताओं के साथ शुरू करने के लिए कोई भी कैलकुलेटर चुनें।',
-    openCalculator: 'कैलकुलेटर खोलें',
-    faqTitle: 'श्रेणी FAQ',
-    faqSubtitle: 'पहला परिदृश्य चलाने से पहले त्वरित उत्तर।',
-    relatedTitle: 'संबंधित श्रेणियाँ देखें',
-    relatedSubtitle: 'इस हब को छोड़े बिना निकटवर्ती कार्यप्रवाह खोलें।',
-    calculatorCountSuffix: 'कैलकुलेटर',
-    viewCategory: 'श्रेणी खोलें',
-    lastUpdated: 'आखिरी अपडेट',
-  },
   ru: {
     heroBadge: 'Подборка калькуляторов по категории',
     backToHome: 'На главную',
@@ -379,130 +319,6 @@ function resolveToolName(tool: CategoryToolConfig, t: Translations): string {
 }
 
 const TOOL_NAME_OVERRIDES: Partial<Record<Lang, Record<string, string>>> = {
-  es: {
-    'nft-profit-calculator': 'Calculadora de Ganancias NFT',
-    'satoshi-converter': 'Conversor de Satoshis',
-    'gwei-converter': 'Conversor de Gwei',
-    'hashrate-converter': 'Conversor de Hashrate',
-    'gpu-mining-calculator': 'Calculadora de Minería GPU',
-    'asic-mining-calculator': 'Calculadora de Minería ASIC',
-    'difficulty-calculator': 'Estimador de Dificultad de Minería',
-    'halving-calculator': 'Calculadora de Halving de Bitcoin',
-    'apy-apr-calculator': 'Calculadora APY vs APR',
-    'yield-farming-calculator': 'Calculadora de Yield Farming',
-    'uniswap-calculator': 'Calculadora de Comisiones Uniswap',
-    'crypto-loan-calculator': 'Calculadora de Préstamo Cripto',
-    'airdrop-calculator': 'Calculadora de Valor de Airdrop',
-    'rebalancing-calculator': 'Calculadora de Rebalanceo de Cartera',
-    'market-cap-calculator': 'Calculadora de Capitalización de Mercado',
-    'var-calculator': 'Calculadora de Valor en Riesgo (VaR)',
-    'sharpe-calculator': 'Calculadora de Ratio de Sharpe',
-    'trade-expectancy-calculator': 'Calculadora de Expectativa de Trading',
-    'exchange-fees': 'Comparador de Comisiones de Exchanges',
-    'bridge-comparator': 'Comparador de Costos de Bridge',
-    'slippage-calculator': 'Calculadora de Slippage DEX',
-    'validator-calculator': 'Economía del Validador',
-    'tax-loss-harvesting-calculator': 'Cosecha Pérdidas Fiscales',
-    'inheritance-tax-calculator': 'Impuesto de Herencia',
-    'stock-to-flow-calculator': 'Stock-to-Flow Bitcoin',
-    'arbitrage-calculator': 'Calculadora Arbitraje',
-    'options-calculator': 'Calculadora Opciones',
-    'perpetual-futures-calculator': 'Futuros Perpetuos',
-    'grid-trading-calculator': 'Grid Trading',
-  },
-  pt: {
-    'nft-profit-calculator': 'Calculadora de Lucro NFT',
-    'satoshi-converter': 'Conversor de Satoshi',
-    'gwei-converter': 'Conversor de Gwei',
-    'hashrate-converter': 'Conversor de Hashrate',
-    'gpu-mining-calculator': 'Calculadora de Mineração GPU',
-    'asic-mining-calculator': 'Calculadora de Mineração ASIC',
-    'difficulty-calculator': 'Avaliador de Dificuldade de Mineração',
-    'halving-calculator': 'Calculadora de Halving do Bitcoin',
-    'apy-apr-calculator': 'Calculadora APY vs APR',
-    'yield-farming-calculator': 'Calculadora de Yield Farming',
-    'uniswap-calculator': 'Calculadora de Taxas Uniswap',
-    'crypto-loan-calculator': 'Calculadora de Empréstimo Cripto',
-    'airdrop-calculator': 'Calculadora de Valor de Airdrop',
-    'rebalancing-calculator': 'Calculadora de Rebalanceamento de Carteira',
-    'market-cap-calculator': 'Calculadora de Capitalização de Mercado',
-    'var-calculator': 'Calculadora de Valor em Risco (VaR)',
-    'sharpe-calculator': 'Calculadora de Ratio de Sharpe',
-    'trade-expectancy-calculator': 'Calculadora de Expectativa de Trade',
-    'exchange-fees': 'Comparador de Taxas de Exchanges',
-    'bridge-comparator': 'Comparador de Custos de Bridge',
-    'slippage-calculator': 'Calculadora de Slippage DEX',
-    'validator-calculator': 'Economia do Validador',
-    'tax-loss-harvesting-calculator': 'Colheita de Prejuízos',
-    'inheritance-tax-calculator': 'Imposto de Herança',
-    'stock-to-flow-calculator': 'Stock-to-Flow Bitcoin',
-    'arbitrage-calculator': 'Calculadora Arbitragem',
-    'options-calculator': 'Calculadora Opções',
-    'perpetual-futures-calculator': 'Futuros Perpétuos',
-    'grid-trading-calculator': 'Grid Trading',
-  },
-  tr: {
-    'nft-profit-calculator': 'NFT Kar Hesaplayıcı',
-    'satoshi-converter': 'Satoshi Dönüştürücü',
-    'gwei-converter': 'Gwei Dönüştürücü',
-    'hashrate-converter': 'Hashrate Dönüştürücü',
-    'gpu-mining-calculator': 'GPU Madencilik Hesaplayıcı',
-    'asic-mining-calculator': 'ASIC Madencilik Hesaplayıcı',
-    'difficulty-calculator': 'Madencilik Zorluk Tahmincisi',
-    'halving-calculator': 'Bitcoin Halving Hesaplayıcı',
-    'apy-apr-calculator': 'APY ve APR Hesaplayıcı',
-    'yield-farming-calculator': 'Getiri Çiftçiliği Hesaplayıcı',
-    'uniswap-calculator': 'Uniswap Ücret Hesaplayıcı',
-    'crypto-loan-calculator': 'Kripto Kredi Hesaplayıcı',
-    'airdrop-calculator': 'Airdrop Değer Hesaplayıcı',
-    'rebalancing-calculator': 'Portföy Yeniden Dengeleme Hesaplayıcı',
-    'market-cap-calculator': 'Piyasa Değeri Hesaplayıcı',
-    'var-calculator': 'Riske Maruz Değer (VaR) Hesaplayıcı',
-    'sharpe-calculator': 'Sharpe Oranı Hesaplayıcı',
-    'trade-expectancy-calculator': 'İşlem Beklentisi Hesaplayıcı',
-    'exchange-fees': 'Borsa Ücret Karşılaştırıcı',
-    'bridge-comparator': 'Köprü Maliyet Karşılaştırıcı',
-    'slippage-calculator': 'DEX Slippage Hesaplayıcı',
-    'validator-calculator': 'Validatör Ekonomisi',
-    'tax-loss-harvesting-calculator': 'Vergi Zarar Hasatlama',
-    'inheritance-tax-calculator': 'Miras Vergisi',
-    'stock-to-flow-calculator': 'Stock-to-Flow',
-    'arbitrage-calculator': 'Arbitraj Hesaplayıcı',
-    'options-calculator': 'Opsiyon Hesaplayıcı',
-    'perpetual-futures-calculator': 'Sürekli Vadeli İşlem',
-    'grid-trading-calculator': 'Grid Trading',
-  },
-  hi: {
-    'nft-profit-calculator': 'NFT प्रॉफिट कैलकुलेटर',
-    'satoshi-converter': 'सातोशी कनवर्टर',
-    'gwei-converter': 'ग्वेई कनवर्टर',
-    'hashrate-converter': 'हैशरेट कनवर्टर',
-    'gpu-mining-calculator': 'GPU माइनिंग कैलकुलेटर',
-    'asic-mining-calculator': 'ASIC माइनिंग कैलकुलेटर',
-    'difficulty-calculator': 'माइनिंग कठिनाई अनुमानक',
-    'halving-calculator': 'बिटकॉइन हाल्विंग कैलकुलेटर',
-    'apy-apr-calculator': 'APY vs APR कैलकुलेटर',
-    'yield-farming-calculator': 'यील्ड फार्मिंग कैलकुलेटर',
-    'uniswap-calculator': 'यूनिस्वैप फीस कैलकुलेटर',
-    'crypto-loan-calculator': 'क्रिप्टो लोन कैलकुलेटर',
-    'airdrop-calculator': 'एयरड्रॉप वैल्यू कैलकुलेटर',
-    'rebalancing-calculator': 'पोर्टफोलियो रीबैलेंसिंग कैलकुलेटर',
-    'market-cap-calculator': 'मार्केट कैप कैलकुलेटर',
-    'var-calculator': 'वैल्यू एट रिस्क (VaR) कैलकुलेटर',
-    'sharpe-calculator': 'शार्प रेशियो कैलकुलेटर',
-    'trade-expectancy-calculator': 'ट्रेड एक्सपेक्टेंसी कैलकुलेटर',
-    'exchange-fees': 'एक्सचेंज फीस तुलनित्र',
-    'bridge-comparator': 'ब्रिज कॉस्ट तुलनित्र',
-    'slippage-calculator': 'DEX स्लिपेज कैलकुलेटर',
-    'validator-calculator': 'वैलिडेटर इकोनॉमिक्स',
-    'tax-loss-harvesting-calculator': 'टैक्स लॉस हार्वेस्टिंग',
-    'inheritance-tax-calculator': 'विरासत कर कैलकुलेटर',
-    'stock-to-flow-calculator': 'स्टॉक-टू-फ्लो',
-    'arbitrage-calculator': 'आर्बिट्राज कैलकुलेटर',
-    'options-calculator': 'ऑप्शन कैलकुलेटर',
-    'perpetual-futures-calculator': 'परपेचुअल फ्यूचर्स',
-    'grid-trading-calculator': 'ग्रिड ट्रेडिंग',
-  },
   ru: {
     'nft-profit-calculator': 'Калькулятор Прибыли NFT',
     'satoshi-converter': 'Конвертер Сатоши',
@@ -548,14 +364,6 @@ function localizeToolNameBySlug(name: string, href: string, lang: Lang): string 
 function buildIntro(description: string, toolNames: string[], lang: Lang): string {
   const highlights = toolNames.slice(0, 3).join(', ');
   switch (lang) {
-    case 'es':
-      return `${description}. Empieza con ${highlights} y compara resultados en varios escenarios.`;
-    case 'pt':
-      return `${description}. Comece com ${highlights} e compare resultados em varios cenarios.`;
-    case 'tr':
-      return `${description}. ${highlights} ile baslayin ve farkli senaryolari hizlica karsilastirin.`;
-    case 'hi':
-      return `${description}. ${highlights} se shuru karein aur alag scenarios ko compare karein.`;
     case 'ru':
       return `${description}. Начните с ${highlights} и сравните результаты в нескольких сценариях.`;
     case 'en':
@@ -566,14 +374,6 @@ function buildIntro(description: string, toolNames: string[], lang: Lang): strin
 
 function buildMetaDescription(description: string, count: number, lang: Lang): string {
   switch (lang) {
-    case 'es':
-      return `${description}. Explora ${count} herramientas con formulas transparentes y uso gratuito.`;
-    case 'pt':
-      return `${description}. Explore ${count} ferramentas com formulas transparentes e uso gratuito.`;
-    case 'tr':
-      return `${description}. Şeffaf formüllere sahip ${count} aracı ücretsiz kullanın.`;
-    case 'hi':
-      return `${description}. पारदर्शी सूत्रों के साथ ${count} उपकरण निःशुल्क उपयोग करें।`;
     case 'ru':
       return `${description}. Изучите ${count} инструментов с прозрачными формулами и бесплатным доступом.`;
     case 'en':
@@ -584,66 +384,6 @@ function buildMetaDescription(description: string, count: number, lang: Lang): s
 
 function buildFaq(title: string, firstTool: string, lang: Lang): CategoryFaq[] {
   switch (lang) {
-    case 'es':
-      return [
-        {
-          question: `¿Qué puedo calcular en la categoría ${title}?`,
-          answer: `Esta categoría agrupa calculadoras prácticas de ${title.toLowerCase()}. Te permite comparar varias herramientas sin saltar entre muchas páginas.`,
-        },
-        {
-          question: '¿Con qué calculadora debería empezar?',
-          answer: `Empieza con ${firstTool}. Luego prueba una herramienta cercana para validar tus supuestos.`,
-        },
-        {
-          question: '¿Estas herramientas son gratis y privadas?',
-          answer: 'Sí. Las calculadoras de CryptoCalk son gratuitas, funcionan en tu navegador y no requieren registro.',
-        },
-      ];
-    case 'pt':
-      return [
-        {
-          question: `O que posso calcular na categoria ${title}?`,
-          answer: `Esta categoria agrupa calculadoras práticas de ${title.toLowerCase()}. Assim você compara várias ferramentas sem pular entre páginas.`,
-        },
-        {
-          question: 'Com qual calculadora devo começar?',
-          answer: `Comece com ${firstTool} e depois valide os mesmos dados em uma ferramenta próxima.`,
-        },
-        {
-          question: 'As ferramentas são gratuitas e privadas?',
-          answer: 'Sim. As calculadoras da CryptoCalk são gratuitas, rodam no navegador e não exigem cadastro.',
-        },
-      ];
-    case 'tr':
-      return [
-        {
-          question: `${title} kategorisinde neleri hesaplayabilirim?`,
-          answer: `Bu kategori ${title.toLowerCase()} odaklı pratik hesaplayıcıları bir araya getirir. Farklı araçları hızlıca yan yana karşılaştırabilirsiniz.`,
-        },
-        {
-          question: 'Hangi hesaplayıcı ile başlamalıyım?',
-          answer: `${firstTool} ile başlayın. Sonra varsayımları test etmek için aynı kategoriden bir aracı daha çalıştırın.`,
-        },
-        {
-          question: 'Bu araçlar ücretsiz ve özel mi?',
-          answer: 'Evet. CryptoCalk araçları ücretsizdir, tarayıcıda çalışır ve hesap açmanızı istemez.',
-        },
-      ];
-    case 'hi':
-      return [
-        {
-          question: `${title} श्रेणी में क्या गणना कर सकता हूँ?`,
-          answer: `यह श्रेणी ${title.toLowerCase()} से जुड़े व्यावहारिक कैलकुलेटर को एक जगह रखती है, ताकि आप उपकरणों की तुलना आसानी से कर सकें।`,
-        },
-        {
-          question: 'मुझे सबसे पहले कौन सा कैलकुलेटर उपयोग करना चाहिए?',
-          answer: `${firstTool} से शुरुआत करें। फिर इसी श्रेणी के किसी अन्य उपकरण से मान्यताएँ सत्यापित करें।`,
-        },
-        {
-          question: 'क्या ये उपकरण निःशुल्क और निजी हैं?',
-          answer: 'हाँ। CryptoCalk कैलकुलेटर निःशुल्क हैं, ब्राउज़र में चलते हैं, और साइन अप की आवश्यकता नहीं है।',
-        },
-      ];
     case 'ru':
       return [
         {
@@ -694,19 +434,13 @@ function createHub(config: CategoryConfig, lang: Lang, t: Translations): Categor
   // Localized "Calculators" word + em-dash separator (consistent with calc pages)
   const CALC_WORD: Record<Lang, string> = {
     en: 'Calculators',
-    es: 'Calculadoras',
-    pt: 'Calculadoras',
-    tr: 'Hesaplayıcıları',
-    hi: 'कैलकुलेटर',
     ru: 'Калькуляторы',
   };
   // Grammar-natural ordering per language
   const metaTitle =
-    lang === 'es' || lang === 'pt'
-      ? `${CALC_WORD[lang]} de ${title} — CryptoCalk`
-      : lang === 'ru'
-        ? `${CALC_WORD[lang]}: ${title} — CryptoCalk`
-        : `${title} ${CALC_WORD[lang] ?? CALC_WORD.en} — CryptoCalk`;
+    lang === 'ru'
+      ? `${CALC_WORD[lang]}: ${title} — CryptoCalk`
+      : `${title} ${CALC_WORD[lang] ?? CALC_WORD.en} — CryptoCalk`;
   const metaDescription = buildMetaDescription(description, count, lang);
   let faq = buildFaq(title, tools[0]?.name ?? 'a core calculator', lang);
 
