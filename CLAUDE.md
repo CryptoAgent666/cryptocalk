@@ -1,7 +1,7 @@
 # CRYPTOCALK (cryptocalk.com) — project context
 
 Crypto calculator site. **Astro 5 + React 19**, multilingual (`src/pages/[lang]`, `src/i18n/ui-strings/*`).
-~131 calculators. Hosting: static (Astro build). 9th fleet site on the constants pipeline.
+55 calculator pages since 2026-12-11 (was 128; 30 more tools live as tabs — see «Консолидация» below). Hosting: static (Astro build). 9th fleet site on the constants pipeline.
 
 ## Changelog / updates page (ALWAYS keep current)
 - **After every user-facing data fix or new feature on the site, add a short changelog entry** (if
@@ -31,6 +31,34 @@ Crypto calculator site. **Astro 5 + React 19**, multilingual (`src/pages/[lang]`
   2. **BTC/ETH/altcoin PROTOCOL facts**: `MiningCalculator`, `HalvingCalculator`, `Asic/GpuMiningCalculator`,
      `MiningRoiCalculator`, `ValidatorCalculator`, `StockToFlowCalculator`, `DustAttackCalculator`,
      `StakingRewardsCalculator` (block reward, halving schedule, 21M supply, 32-ETH validator, dust 546).
+
+### Консолидация, фаза 1 — 11.12.2026: 128 страниц калькуляторов → 55, ЗАДЕПЛОЕНО + OTA 1.7.20, запушено
+- `deploy.sh --no-build` из `e603dde3e` (~20 мин; CF purge, прогрето 194, IndexNow 156, чанки 200). Живой сайт:
+  sitemap **194/194 = 200**, все **801** редирект = 301 на ожидаемый адрес (скрипт по `dist/.htaccess`),
+  новые подписи вкладок и записи журнала на месте. **OTA 1.7.20** (sha256 `ae5d5fae…3af2f403`, 674 html, ключ в
+  25 чанках; `updates.php`: 1.0/1.7.19 → 1.7.20, 1.7.20 → `{}`). **Следующая OTA — 1.7.21+.**
+- План и таблицы keep/merge/drop — `CONSOLIDATION-PLAN.md` (фазы 0–5; дальше: фаза 2 — снять es/pt/tr/hi, фаза 3 —
+  ужать прозу, фаза 4 — CMP + повторная заявка AdSense). Коммит `e603dde3e`.
+- **Вкладки:** 30 инструментов живут вкладками на 19 страницах — `src/data/calculator-suites.ts` (`CALCULATOR_SUITES`
+  + РУЧНЫЕ подписи `TAB_LABELS` на 6 языках; автоподписи из тайтлов давали родительный падеж в RU и дубли) и
+  `src/components/SuiteTabs.tsx` (ленивые `import()`, вкладка из `#hash`, прячет СЛЕДУЮЩИЙ за собой остров —
+  поэтому `<SuiteTabs>` обязан стоять прямо перед основным калькулятором). Тест в `registry-invariants.test.ts`:
+  страница-хозяин жива, поглощённый слаг без страницы, у каждой вкладки есть подпись и загрузчик.
+- **Удалено 73 слага** (45 слито, 28 снято): маршруты, мета, проза/FAQ, хабы, related, главная, compare, sitemap,
+  prune-noindex, 38 файлов компонентов. ⚠️ Мёртвые ui-strings этих компонентов в `src/i18n/ui-strings/*` остались
+  (фаза 3). Сборка: 674 HTML (было 1 294), sitemap **194** (было 294), ключ CoinGecko в 25 чанках (столько
+  компонентов его используют — НЕ 28).
+- **301:** 801 правило в `public/.htaccess` (EN-слаг, локализованный слаг, легаси `/{lang}/{en-slug}/`); вкладки —
+  `[L,R=301,NE,QSD]` (иначе Apache допишет `?query` ПОСЛЕ `#`); перед блоком `RewriteRule \. - [L]` для ассетов.
+  Блок сгенерирован скриптом — руками не править. Проверка без сервера: локальный `/usr/sbin/httpd` macOS с
+  `AllowOverride All` в скретчпаде — прогнаны все 801 (0 ошибок) до деплоя.
+- Внутренние ссылки: `localizeLinks()` теперь сохраняет `#tab`; в прозе были ЗАХАРДКОЖЕННЫЕ локализованные пути
+  (`/ru/kalkulyator-risk-dohodnost/`) — переписаны отдельным проходом; мёртвых ссылок в dist 0.
+- Источники: `LEDGER_COMPONENT_BY_SLUG` теперь `slug → string[]` (страница показывает константы своих вкладок);
+  записи реестра BitcoinEnergy/DustAttack/Retirement → `status: removed`. Монитор DATA_HUB перенёс их в
+  `sync_retired` САМ (`constants_monitor_sync.py`) — руками не трогать.
+- Задача `cryptocalk-kaspa-emission-2027-01` переписана: свитчер = вкладка `/gpu-mining-calculator/#mining-coin-switcher-calculator`,
+  его FAQ/проза удалены (бэкап SKILL.md `.bak-20261211-consolidation`).
 
 ### Zcash NU7 — 25-секундные блоки, ПРОВЕРЕНО по первоисточнику и цепи 10–11.12.2026, ЗАДЕПЛОЕНО + OTA 1.7.19, запушено
 - **ZIP 259 (Final) «Deployment of the NU7 Network Upgrade»**: target spacing **75 → 25 с**, субсидия за блок ÷3 (выпуск в сутки

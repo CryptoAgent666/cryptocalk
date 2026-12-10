@@ -23,6 +23,11 @@ footprint in a YMYL niche. The plan shrinks it to a site that is small, deep and
    Site Scan / Recommendations. Bing is now the only working channel.
 
 ## Phase 1 — calculators: 128 → 55 (one session)
+> **Done 2026-12-11** (commit `e603dde3e`): 30 tools became tabs on 19 pages (two more than planned:
+> risk-reward and concentrated-liquidity got tabs instead of a plain redirect), 15 duplicates and 28 tools
+> retired, 801 RewriteRules verified on a local Apache before deploy, build 674 HTML / sitemap 194,
+> Kaspa task rewritten, ledger rows of retired calculators set to `removed` (the monitor retired them itself).
+> Left for Phase 3: dead ui-strings of the deleted components in `src/i18n/ui-strings/*`.
 - **Keep 55** (table A). **Merge 45** into a kept sibling (table B): `redirect` = target already does the job,
   `absorb` = the target gains the source's distinct output as a mode/tab first (29 of them). **Remove 28** (table C).
 - Every removed or merged URL (all languages) gets a **301 in `public/.htaccess`** — verified 2026-12-11 that this
