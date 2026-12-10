@@ -24,7 +24,7 @@ import {
 import SiteFooter from "../../components/SiteFooter.astro";
 
 export function getStaticPaths() {
-  return ["es", "pt", "tr", "hi", "ru"].map((lang) => ({
+  return ["ru"].map((lang) => ({
     params: { lang },
   }));
 }
@@ -289,7 +289,7 @@ const organizationSchema = {
     "@type": "ContactPoint",
     email: "support@cryptocalk.com",
     contactType: "customer support",
-    availableLanguage: ["en", "es", "pt", "tr", "hi", "ru"],
+    availableLanguage: ["en", "ru"],
   },
   founder: {
     "@type": "Person",

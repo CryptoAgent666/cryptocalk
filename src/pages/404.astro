@@ -137,9 +137,9 @@ const description = 'The page you are looking for does not exist.';
     },
   };
 
-  const langPrefixes = ['es', 'pt', 'tr', 'hi', 'ru'];
+  const langPrefixes = ['ru'];
   const path = window.location.pathname;
-  const match = path.match(/^\/(es|pt|tr|hi|ru)\//);
+  const match = path.match(/^\/(ru)\//);
   const lang = match ? match[1] : null;
 
   if (lang && i18n[lang]) {

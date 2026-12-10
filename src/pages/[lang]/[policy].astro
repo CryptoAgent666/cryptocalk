@@ -801,7 +801,7 @@ const contentByPolicy: Record<PolicyKey, Record<LocalizedLang, PolicyContent>> =
 };
 
 export function getStaticPaths() {
-  const langs: LocalizedLang[] = ['es', 'pt', 'tr', 'hi', 'ru'];
+  const langs: LocalizedLang[] = ['ru'];
   const policies: PolicyKey[] = ['privacy', 'editorial-policy', 'methodology'];
   return langs.flatMap((lang) => policies.map((policy) => ({ params: { lang, policy } })));
 }

@@ -38,7 +38,7 @@ const BASE_SLUG_BY_LOCALIZED = (() => {
   const out = {};
   let lang = null;
   for (const line of block.split('\n')) {
-    const langMatch = line.match(/^\s{4}(es|pt|tr|hi|ru):\s*\{/);
+    const langMatch = line.match(/^\s{4}(ru):\s*\{/);
     if (langMatch) { lang = langMatch[1]; out[lang] = {}; continue; }
     if (/^\s{4}\},?\s*$/.test(line)) { lang = null; continue; }
     const pair = lang ? line.match(/'([^']+)':\s*'([^']+)'/) : null;
@@ -92,7 +92,7 @@ function lastmodFor(path) {
   return UPDATED_BY_SLUG[base] ?? null;
 }
 
-const NON_DEFAULT_LANGS = new Set(['es', 'pt', 'tr', 'hi', 'ru']);
+const NON_DEFAULT_LANGS = new Set(['ru']);
 // Mirror of SPEC_CALCULATOR_SLUGS in src/i18n/utils.ts.
 // Kept in sync by src/test/registry-invariants.test.ts (CI fails on drift).
 // Used to filter out localized EN-slug aliases (e.g. /es/profit-calculator)
@@ -209,10 +209,6 @@ export default defineConfig({
             // Split UI translation dictionaries into per-language chunks.
             // Each localized page loads only its language (~80KB instead of ~424KB).
             // EN pages load zero translation data (getUiString returns the key directly).
-            if (id.includes('ui-strings/es')) return 'ui-strings-es';
-            if (id.includes('ui-strings/pt')) return 'ui-strings-pt';
-            if (id.includes('ui-strings/tr')) return 'ui-strings-tr';
-            if (id.includes('ui-strings/hi')) return 'ui-strings-hi';
             if (id.includes('ui-strings/ru')) return 'ui-strings-ru';
             if (id.includes('ui-string-registry')) return 'ui-string-registry';
           },
@@ -223,7 +219,7 @@ export default defineConfig({
   site: 'https://cryptocalk.com',
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'es', 'pt', 'tr', 'hi', 'ru'],
+    locales: ['en', 'ru'],
     routing: {
       prefixDefaultLocale: false,
     },

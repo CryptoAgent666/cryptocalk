@@ -4,7 +4,7 @@ import VarCalculator from '../../components/VarCalculator.tsx';
 import type { Lang } from '../../i18n/utils';
 
 export function getStaticPaths() {
-  return ['es', 'pt', 'tr', 'hi', 'ru'].map((lang) => ({ params: { lang } }));
+  return ['ru'].map((lang) => ({ params: { lang } }));
 }
 
 const { lang } = Astro.params as { lang: Lang };

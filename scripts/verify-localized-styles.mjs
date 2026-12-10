@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, 'dist');
 const EN_PAGES_DIR = path.join(ROOT, 'src', 'pages');
 const LOCALIZED_PAGES_DIR = path.join(ROOT, 'src', 'pages', '[lang]');
-const LANGS = ['es', 'pt', 'tr', 'hi', 'ru'];
+const LANGS = ['ru'];
 const STYLE_BLOCK_RE = /<style(?:\s[^>]*)?>([\s\S]*?)<\/style>/g;
 // Pages with their own localized .astro source (and own styles) — they don't reuse
 // the EN page's .calc-scope styles, so EN/localized style parity doesn't apply.

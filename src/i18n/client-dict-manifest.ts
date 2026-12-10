@@ -3,13 +3,9 @@
 // version per language for cache-busting. Imported only by Astro frontmatter and the
 // /i18n/[lang].js endpoint — never reaches a client bundle.
 import { createHash } from 'node:crypto';
-import es from './ui-strings/es';
-import pt from './ui-strings/pt';
-import tr from './ui-strings/tr';
-import hi from './ui-strings/hi';
 import ru from './ui-strings/ru';
 
-export const CLIENT_DICTS: Record<string, Record<string, string>> = { es, pt, tr, hi, ru };
+export const CLIENT_DICTS: Record<string, Record<string, string>> = { ru };
 
 // 8-char content hash → query-string version so browsers/CDN refetch only when a
 // language's strings actually change (otherwise the file is cached indefinitely).

@@ -6,7 +6,7 @@ import { Mail, Clock } from 'lucide-react';
 import type { Lang } from '../../i18n/utils';
 
 export function getStaticPaths() {
-  return ['es', 'pt', 'tr', 'hi', 'ru'].map((lang) => ({
+  return ['ru'].map((lang) => ({
     params: { lang },
   }));
 }

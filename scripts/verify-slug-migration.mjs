@@ -6,7 +6,7 @@ const DIST_DIR = path.join(ROOT, 'dist');
 const UTILS_FILE = path.join(ROOT, 'src', 'i18n', 'utils.ts');
 const REDIRECTS_FILE = path.join(DIST_DIR, '_redirects');
 const SITE_ORIGIN = 'https://cryptocalk.com';
-const TARGET_LANGS = new Set(['es', 'pt', 'tr', 'hi', 'ru']);
+const TARGET_LANGS = new Set(['ru']);
 
 function normalizePathname(pathname) {
   const cleaned = pathname.trim();
@@ -43,7 +43,7 @@ function parseLocalizedMappings() {
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
-    const langMatch = line.match(/^(es|pt|tr|hi|ru):\s*\{$/);
+    const langMatch = line.match(/^(ru):\s*\{$/);
     if (langMatch) {
       currentLang = langMatch[1];
       continue;
