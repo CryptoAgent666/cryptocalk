@@ -31,10 +31,6 @@ import SharpeCalculator from '../components/SharpeCalculator.tsx';
       q: "How often should I recalculate my portfolio Sharpe ratio?",
       a: "Recalculate monthly or quarterly using at least 30 data points. In fast-moving crypto markets, a rolling 90-day Sharpe gives a more current picture than annual calculations, which may include outdated market regimes."
     },
-    {
-      q: "Does the Sharpe ratio work for Bitcoin specifically?",
-      a: "Yes, but interpret results carefully. Bitcoin's high volatility can depress the Sharpe ratio even when absolute returns are strong. Compare Bitcoin's Sharpe against other crypto assets rather than traditional equities for a more meaningful benchmark."
-    }
   ]}
 >
   <SuiteTabs slot="calculator" lang={'en'} tabs={suiteTabs('sharpe-calculator', 'en')!} client:load />

@@ -160,7 +160,10 @@ const faqTemplate = faq.length
   ? faq
   : CALCULATOR_FAQ[slug]?.[lang] ?? defaultFaqByLang[lang] ?? defaultFaqByLang.en;
 
-const faqItems = faqTemplate.map((item) => ({
+// At most 5 questions (consolidation phase 3, 2026-12-11): the visible list and the FAQPage schema
+// both come from faqItems, so they stay identical. Order in the data = priority.
+const FAQ_LIMIT = 5;
+const faqItems = faqTemplate.slice(0, FAQ_LIMIT).map((item) => ({
   q: item.q.replace("{title}", localizedTitle),
   a: item.a.replace("{title}", localizedTitle),
 }));
@@ -171,13 +174,8 @@ function buildHeadings(lt: string, lang: Lang) {
       how: `How to use ${lt}`,
       inputs: "What do the inputs mean?",
       interpret: "How to interpret results correctly",
-      scenarios: "What scenarios can you model?",
-      checklist: "What should you check before you act?",
       mistakes: "What mistakes make this calculation wrong?",
       benchmarks: "What is a realistic range to expect?",
-      execution: "Execution templates you can reuse",
-      hygiene: "Data hygiene and model maintenance",
-      validation: "Final validation before capital deployment",
       faq: "Frequently asked questions",
       related: "Related calculators",
     },
@@ -185,13 +183,8 @@ function buildHeadings(lt: string, lang: Lang) {
       how: `Как использовать ${lt}`,
       inputs: "Что означает каждый параметр?",
       interpret: "Как правильно интерпретировать результаты",
-      scenarios: "Какие сценарии можно смоделировать?",
-      checklist: "Что проверить перед сделкой?",
       mistakes: "Какие ошибки портят этот расчёт?",
       benchmarks: "Какой диапазон реалистичен?",
-      execution: "Повторяемые шаблоны исполнения",
-      hygiene: "Гигиена данных и поддержка модели",
-      validation: "Финальная проверка перед входом в позицию",
       faq: "Частые вопросы",
       related: "Связанные калькуляторы",
     },
@@ -205,23 +198,23 @@ const baseH = buildHeadings(localizedTitle, lang);
 // Only override a few keys per calculator — the rest keep their defaults.
 const HEADING_OVERRIDES: Record<string, Partial<Record<string, Record<string, string>>>> = {
   en: {
-    'profit-calculator':    { interpret: 'Understanding your profit breakdown', hygiene: 'Keeping your trade records accurate', validation: 'Pre-trade checklist' },
-    'mining-calculator':    { interpret: 'Reading your mining estimates', benchmarks: 'Hardware efficiency benchmarks', hygiene: 'Maintaining accurate mining inputs', validation: 'Before investing in mining hardware' },
-    'tax-calculator':       { interpret: 'Understanding your tax estimate', scenarios: 'Tax planning scenarios', hygiene: 'Record-keeping for tax compliance', validation: 'Review before filing' },
-    'dca-calculator':       { interpret: 'Evaluating your DCA performance', benchmarks: 'DCA performance benchmarks', hygiene: 'Tracking your recurring purchases', validation: 'Before committing to a DCA plan' },
-    'staking-calculator':   { interpret: 'Understanding staking returns', hygiene: 'Monitoring your staking position', validation: 'Before locking your tokens' },
-    'liquidation-calculator': { interpret: 'Reading your liquidation risk', benchmarks: 'Safe leverage benchmarks', validation: 'Before opening a leveraged position' },
-    'converter':            { interpret: 'Using conversion results effectively', hygiene: 'Working with accurate price data', validation: 'Verifying conversion accuracy' },
-    'gas-calculator':       { interpret: 'Understanding gas cost estimates', benchmarks: 'Gas price benchmarks by network', validation: 'Before submitting a transaction' },
-    'position-size-calculator': { interpret: 'Applying your position size', benchmarks: 'Position sizing benchmarks', validation: 'Final check before entering a trade' },
-    'break-even-calculator': { interpret: 'Finding your true break-even price', hygiene: 'Including all hidden costs', validation: 'Before setting your stop-loss' },
-    'lightning-network-fee-calculator': { interpret: 'Understanding Lightning fee costs', scenarios: 'Payment cost scenarios', benchmarks: 'Lightning vs on-chain cost comparison', validation: 'Pre-payment fee verification' },
-    'looping-yield-calculator': { interpret: 'Reading your loop position', scenarios: 'Loop strategy scenarios', benchmarks: 'Loop profitability benchmarks', mistakes: 'Looping mistakes that liquidate' },
-    'sharpe-calculator': { interpret: 'Reading your Sharpe ratio', benchmarks: 'Sharpe benchmarks by asset class', validation: 'Verifying your Sharpe calculation' },
-    'var-calculator': { interpret: 'Reading your Value-at-Risk', scenarios: 'VaR scenarios for crypto portfolios', validation: 'Cross-checking VaR assumptions' },
-    'halving-calculator': { interpret: 'Reading halving impact estimates', scenarios: 'Past halving comparison', benchmarks: 'Historical halving outcomes' },
-    'options-calculator': { interpret: 'Reading option Greeks', scenarios: 'Common option strategies', mistakes: 'Options pricing pitfalls' },
-    'impermanent-loss-calculator': { interpret: 'Reading IL impact on your LP', scenarios: 'Price-move IL scenarios', benchmarks: 'IL benchmarks across pools' },
+    'profit-calculator':    { interpret: 'Understanding your profit breakdown' },
+    'mining-calculator':    { interpret: 'Reading your mining estimates', benchmarks: 'Hardware efficiency benchmarks' },
+    'tax-calculator':       { interpret: 'Understanding your tax estimate' },
+    'dca-calculator':       { interpret: 'Evaluating your DCA performance', benchmarks: 'DCA performance benchmarks' },
+    'staking-calculator':   { interpret: 'Understanding staking returns' },
+    'liquidation-calculator': { interpret: 'Reading your liquidation risk', benchmarks: 'Safe leverage benchmarks' },
+    'converter':            { interpret: 'Using conversion results effectively' },
+    'gas-calculator':       { interpret: 'Understanding gas cost estimates', benchmarks: 'Gas price benchmarks by network' },
+    'position-size-calculator': { interpret: 'Applying your position size', benchmarks: 'Position sizing benchmarks' },
+    'break-even-calculator': { interpret: 'Finding your true break-even price' },
+    'lightning-network-fee-calculator': { interpret: 'Understanding Lightning fee costs', benchmarks: 'Lightning vs on-chain cost comparison' },
+    'looping-yield-calculator': { interpret: 'Reading your loop position', benchmarks: 'Loop profitability benchmarks', mistakes: 'Looping mistakes that liquidate' },
+    'sharpe-calculator': { interpret: 'Reading your Sharpe ratio', benchmarks: 'Sharpe benchmarks by asset class' },
+    'var-calculator': { interpret: 'Reading your Value-at-Risk' },
+    'halving-calculator': { interpret: 'Reading halving impact estimates', benchmarks: 'Historical halving outcomes' },
+    'options-calculator': { interpret: 'Reading option Greeks', mistakes: 'Options pricing pitfalls' },
+    'impermanent-loss-calculator': { interpret: 'Reading IL impact on your LP', benchmarks: 'IL benchmarks across pools' },
   },
 };
 
@@ -240,7 +233,7 @@ const activeSections = getActiveSections(slug);
 const has = (s: string) => activeSections.includes(s as Parameters<typeof activeSections.includes>[0]);
 
 // Per-calculator unique content overrides generic template.
-// Merge order: genericTxt → calcOverride (how/inputs) → calcExtOverride (interpret…validation)
+// Merge order: genericTxt → calcOverride (how/inputs) → calcExtOverride (interpret, mistakes, benchmarks)
 // Non-EN pages never receive English-only content — they use translated generic template.
 const genericTxt = seoBodyText[lang] || seoBodyText.en;
 const calcOverride = calculatorSeoContent[slug as string]?.[lang] ?? null;
@@ -374,7 +367,7 @@ const faqSchema = {
 };
 
 // HowTo schema — boosts rich-result eligibility on "how to use X" queries
-// Uses the existing How / Inputs / Interpret / Validation section copy
+// Uses the How / Inputs / Interpret section copy (all three are visible on the page)
 const howToStepFromText = (name: string, text: string | undefined) => {
   if (!text) return null;
   return {
@@ -395,10 +388,6 @@ const howToSteps = [
   howToStepFromText(
     h.interpret,
     txt.interpret?.[0]?.replace(/\{title\}/g, localizedTitle),
-  ),
-  howToStepFromText(
-    h.validation,
-    txt.validation?.[0]?.replace(/\{title\}/g, localizedTitle),
   ),
 ].filter(Boolean);
 
@@ -505,20 +494,6 @@ const howToSchema = howToSteps.length >= 3 ? {
           {txt.interpret.map((p) => <p set:html={renderProse(p.replace(/{title}/g, localizedTitle))} />)}
         </>}
 
-        {has('scenarios') && <>
-          <h2 id={hId.scenarios}>{h.scenarios}</h2>
-          {txt.scenarios.map((p) => <p set:html={renderProse(p.replace(/{title}/g, localizedTitle))} />)}
-        </>}
-
-        {has('checklist') && <>
-          <h2 id={hId.checklist}>{h.checklist}</h2>
-          <ol class="checklist-list">
-            {txt.checklist.map((p) => (
-              <li set:html={renderProse(p.replace(/{title}/g, localizedTitle))} />
-            ))}
-          </ol>
-        </>}
-
         {has('mistakes') && <>
           <h2 id={hId.mistakes}>{h.mistakes}</h2>
           <ul class="mistakes-list">
@@ -531,21 +506,6 @@ const howToSchema = howToSteps.length >= 3 ? {
         {has('benchmarks') && <>
           <h2 id={hId.benchmarks}>{h.benchmarks}</h2>
           {txt.benchmarks.map((p) => <p set:html={renderProse(p.replace(/{title}/g, localizedTitle))} />)}
-        </>}
-
-        {has('execution') && <>
-          <h2 id={hId.execution}>{h.execution}</h2>
-          {txt.execution.map((p) => <p set:html={renderProse(p.replace(/{title}/g, localizedTitle))} />)}
-        </>}
-
-        {has('hygiene') && <>
-          <h2 id={hId.hygiene}>{h.hygiene}</h2>
-          {txt.hygiene.map((p) => <p set:html={renderProse(p.replace(/{title}/g, localizedTitle))} />)}
-        </>}
-
-        {has('validation') && <>
-          <h2 id={hId.validation}>{h.validation}</h2>
-          {txt.validation.map((p) => <p set:html={renderProse(p.replace(/{title}/g, localizedTitle))} />)}
         </>}
 
         {LEDGER_COMPONENT_BY_SLUG[slug] && (

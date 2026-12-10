@@ -31,10 +31,6 @@ import StakingRewardsCalculator from '../components/StakingRewardsCalculator.tsx
       q: "What is validator commission and how does it affect my rewards?",
       a: "Validator commission is the fee charged by the node operator who processes your staked transactions. Typical commissions range from 5-15% of your rewards. A 10% commission on an 8% APY network means you effectively earn 7.2% APY. Choosing a validator with low commission and high uptime directly increases your net staking income."
     },
-    {
-      q: "Can I lose money staking crypto?",
-      a: "You cannot lose your staked principal through the staking mechanism itself, but you face other risks. Slashing penalties on some networks (like Ethereum) can reduce your stake if your validator misbehaves. Token price depreciation can make your position worth less in fiat despite earning rewards. Lockup periods may prevent you from selling during crashes. Always research slashing conditions and unstaking timelines before committing."
-    }
   ]}
 >
   <SuiteTabs slot="calculator" lang={'en'} tabs={suiteTabs('staking-calculator', 'en')!} client:load />

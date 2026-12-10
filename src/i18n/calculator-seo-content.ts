@@ -6,17 +6,6 @@ type CalcContent = Partial<Record<Lang, CalcOverride>>;
 
 export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   'converter': {
-    en: {
-      quickAnswer: 'Enter any cryptocurrency amount to instantly convert between coins and fiat currencies using real-time CoinGecko prices. For example, 1 BTC ≈ $50,000 USD (December 2026).',
-      how: [
-      `The Crypto Converter translates any cryptocurrency amount into one of 10 fiat currencies using real-time market prices. Select your source asset, type an amount, choose your target currency, and the result updates instantly. Use it before placing an order to confirm exactly how much of one asset equals your intended position in another, eliminating manual arithmetic and rounding errors.`,
-      `To size an order, open the converter alongside your exchange order form, enter the coin amount you plan to buy or sell, and copy its fiat value directly into your trade ticket. The converter supports 500+ cryptocurrencies and 10 fiat currencies (USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR and RUB), making it equally useful for spot conversions, invoice calculations, and portfolio bookkeeping.`
-      ],
-      inputs: [
-      `The two required inputs are the source currency and the target currency. The source is always a cryptocurrency (pick it from the list or search by name or ticker, e.g. BTC, ETH, SOL, USDT), and the target is one of 10 fiat currencies (USD, EUR, GBP, JPY, CAD and others). The amount field supports any decimal value, from fractional satoshi amounts to large institutional positions. Prices are fetched live from CoinGecko whenever you change the coin or currency; press Refresh for the latest rate.`,
-      `The converter displays mid-market rates, not bid/ask spread-adjusted exchange rates. Your actual execution will include a spread and possibly maker/taker fees. For a precise after-fee equivalent, apply your exchange fee to the converted output, or use the Profit Calculator which has a dedicated fee field. During high volatility, refresh before confirming any position size.`
-      ],
-    },
     ru: {
       quickAnswer: 'Введите любое количество криптовалюты для мгновенной конвертации между монетами и фиатными валютами по ценам CoinGecko в реальном времени. Например, 1 BTC ≈ $50 000 USD (декабрь 2026).',
       how: [
@@ -30,17 +19,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'profit-calculator': {
-    en: {
-      quickAnswer: 'Crypto profit = (Sell Price − Buy Price) × Quantity − Fees. For example, buying 0.5 BTC at $60,000 and selling at $72,000 with 0.1% fees yields $5,934 net profit (19.76% ROI).',
-      how: [
-      `The Crypto Profit Calculator computes your exact profit or loss from any trade by factoring in entry price, exit price, position size, and trading fees. Start by selecting Long or Short mode, then search for your coin to auto-fill the current market price or type a custom price manually. Toggle between Investment ($) mode and Quantity mode depending on how you think about your position size.`,
-      `Enter your entry and exit prices, specify your investment or quantity, add your exchange fee percentages, and the calculator instantly returns net profit or loss after fees, ROI, total invested and total return, the entry, exit and total fees, and the effective buy and sell prices. Run two scenarios back-to-back, first with your target exit price and then with your stop-loss level, to compare the upside potential against the downside risk before committing to the trade.`
-      ],
-      inputs: [
-      `Entry price and exit price are the core inputs; the exit price is auto-filled with the live CoinGecko price only when you pick a coin in the optional Cryptocurrency search, and a blank exit price shows no result. The investment field accepts a dollar amount, while quantity mode accepts the number of tokens. The fee fields take percentage values matching your exchange's maker or taker rate, always include both entry and exit fees for an accurate net result.`,
-      `For short positions, enter the price you opened the short as 'entry' and your closing target as 'exit' — the direction is handled automatically. The effective price fields reveal your true cost basis and net exit price after all fees. If you're analyzing a closed trade, enter the exact executed prices rather than the order prices to get precise historical profit or loss figures.`
-      ],
-    },
     ru: {
       quickAnswer: 'Прибыль = (Цена продажи − Цена покупки) × Количество − Комиссии. Покупка 0,5 BTC по $60 000 и продажа по $72 000 при комиссии 0,1% приносит $5 934 чистой прибыли (ROI 19,76%).',
       how: [
@@ -54,17 +32,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'mining-calculator': {
-    en: {
-      quickAnswer: 'Enter your hash rate, power consumption, and electricity cost to estimate daily Bitcoin mining revenue. At 140 TH/s (an Antminer S19 XP, 3,010 W) and $0.06/kWh, revenue is about $3.03/day, well short of the roughly $4.33/day power bill (a loss of about $1.30/day), at December 2026 difficulty and price (BTC ~$50,000).',
-      how: [
-      `The Mining Calculator shows whether your hardware setup is profitable by comparing estimated daily revenue against your electricity and operational costs. Enter your hashrate, power consumption in watts, electricity rate per kWh, and pool fee percentage, the calculator returns daily, weekly, and monthly profit or loss projections alongside a break-even timeline.`,
-      `Use it to evaluate hardware purchases before buying: enter the specs and price of the ASIC you're considering and your local electricity rate to see the payback period. The Bitcoin price is pulled live and cannot be edited, so to stress-test a 30% lower price, take 70% of the USD revenue figure and subtract the electricity cost. Revisit the calculator whenever difficulty adjusts or your power rate changes.`
-      ],
-      inputs: [
-      `Hashrate is entered in TH/s, the unit Bitcoin ASIC miners report; choosing a model from the ASIC Miner list fills in its hashrate, power draw and hardware cost. Power consumption in watts comes from hardware specs; add 10–15% overhead for PSU inefficiency and cooling. Electricity rate is your billing rate in $/kWh, use your actual utility bill figure rather than a national average for accurate results.`,
-      `Pool fee typically ranges from 0% to 2% depending on your mining pool. Network difficulty is pulled live and the block reward is fixed at 3.125 BTC; neither can be edited, so the projections assume today's network conditions. For several machines, sum the combined wattage and total hashrate across all units before entering the values.`
-      ],
-    },
     ru: {
       quickAnswer: 'Введите хешрейт, энергопотребление и стоимость электричества для оценки суточного дохода от майнинга Bitcoin. При 140 TH/s (Antminer S19 XP, 3010 Вт) и $0,06/кВт·ч выручка — около $3,03 в день, заметно меньше примерно $4,33 в день за электричество (убыток около $1,30 в день; сложность и цена декабря 2026, BTC ~$50 000).',
       how: [
@@ -78,17 +45,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'dca-calculator': {
-    en: {
-      quickAnswer: 'Dollar-cost averaging spreads your crypto investment over regular intervals. A Vanguard study showed DCA reduces downside risk by up to 30% versus lump-sum investing during volatile markets.',
-      how: [
-      `The DCA Calculator backtests a dollar-cost averaging strategy against real historical price data, showing exactly how a recurring purchase plan would have performed over your chosen period. Select a cryptocurrency, set a start date, choose a purchase frequency (daily, weekly, bi-weekly, or monthly), and enter your recurring buy amount to see total invested, final portfolio value, average cost basis, and overall ROI.`,
-      `Use preset buttons for popular coins and time horizons to quickly explore different scenarios. Compare a monthly DCA into Bitcoin over 3 years against a weekly DCA to understand how frequency affects average cost. The chart plots portfolio value against total invested over time, and the summary lists your average buy price, total coins and number of purchases, plus a DCA vs lump-sum comparison, so you can see how volatility affected your average entry price.`
-      ],
-      inputs: [
-      `The key inputs are the cryptocurrency (searched by name or ticker), start date (how far back to begin the simulation), purchase frequency, and recurring buy amount in USD. The calculator pulls historical OHLC price data to simulate actual purchase prices on each scheduled date rather than theoretical averages.`,
-      `Start date coverage depends on when the asset was listed, most major coins support up to 5 years of history. If you set a start date before a coin's listing, the simulation begins from the actual listing date. For stablecoins or very new assets, historical data may be limited; there is no warning for a short history, and only a period with no price data at all returns an error instead of a result.`
-      ],
-    },
     ru: {
       quickAnswer: 'Усреднение долларовой стоимости распределяет криптоинвестиции равными частями через регулярные промежутки. Исследование Vanguard показало, что DCA снижает риск просадки до 30% по сравнению с разовым вложением на волатильных рынках.',
       how: [
@@ -102,17 +58,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'tax-calculator': {
-    en: {
-      quickAnswer: 'US crypto tax: short-term gains (held &lt;1 year) taxed at 10–37%, long-term gains at 0–20%. Use this calculator to estimate your tax liability, including cost basis and holding period.',
-      how: [
-      `The Crypto Tax Calculator estimates the tax on a single crypto sale using preset rules for 17 countries. Choose your country, income bracket and holding period, then enter the buy price per coin, the sell price per coin and the quantity to get the capital gain or loss, the estimated tax, the applicable and effective rates, and your after-tax proceeds.`,
-      `Use it to prepare for tax season by entering your larger sales one at a time and seeing which of them carries the largest tax bill. For wash-sale planning, run hypothetical sell scenarios to see the estimated tax impact before executing. Where the selected bracket has different short- and long-term rates, a Short-Term vs Long-Term panel shows how much holding longer could save.`
-      ],
-      inputs: [
-      `A calculation needs only the buy price per coin, the sell price per coin and the quantity, in the selected country's currency. There are no tax-rate fields: the rate comes from the country and income bracket you pick, and the holding-period toggle switches between that bracket's short- and long-term rate; in the US, short-term gains are taxed as ordinary income and long-term gains use reduced rates for assets held over 12 months. Because there are no trade dates, you set the holding period yourself.`,
-      `There is no fee field, so for accurate results add purchase fees to the buy price and subtract sale fees from the sell price, as they reduce your taxable gain. FIFO is the default accounting method, but the FIFO, LIFO and HIFO buttons only label the result: each calculation uses a single buy price, so the method does not change the tax. If your jurisdiction allows LIFO or specific lot identification, adjust your entries accordingly. Always consult a qualified tax professional for jurisdiction-specific advice.`
-      ],
-    },
     ru: {
       quickAnswer: 'Налог на крипто в США: краткосрочная прибыль (до 1 года) облагается по ставке 10–37%, долгосрочная — 0–20%. Рассчитайте налоговое обязательство с учётом себестоимости и срока владения.',
       how: [
@@ -126,17 +71,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'what-if': {
-    en: {
-      quickAnswer: 'Model hypothetical crypto scenarios: "What if I had bought $1,000 of BTC in 2020?" Enter any asset, amount, and historical date to see what your portfolio would be worth today.',
-      how: [
-      `The What If Calculator answers the classic question: 'What would my investment be worth today if I had bought X on date Y?' Enter your investment amount in USD, pick a cryptocurrency and a past purchase date, then press Calculate to see the current value, profit or loss, and ROI of that scenario.`,
-      `Use it to explore missed opportunities or evaluate past decision-making. Six quick scenarios, such as BTC in 2013 or ETH in 2015, run with one click. The results show the coins bought, the price then and now, and a chart of how the position's value moved against the amount you invested.`
-      ],
-      inputs: [
-      `Required inputs are the cryptocurrency, the purchase date (pick it in the date field or use the 1 to 10 years-ago buttons), and the investment amount in USD. The historical and current prices are looked up when you press Calculate, with the current price coming live from CoinGecko. Results do not update as you type: press Calculate after changing an input (the quick scenarios calculate straight away).`,
-      `The tool only looks backward: there is no field for a custom current or future price. For historical analysis, use the date picker to select a specific past date and the calculator fills the actual closing price for that day. Results include the profit or loss, ROI, the coins bought and the price then and now.`
-      ],
-    },
     ru: {
       quickAnswer: 'Моделируйте гипотетические крипто-сценарии: «Что если бы я купил BTC на $1 000 в 2020 году?» Введите любой актив, сумму и историческую дату, чтобы узнать, сколько стоил бы ваш портфель сегодня.',
       how: [
@@ -150,17 +84,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'position-size-calculator': {
-    en: {
-      quickAnswer: 'Position size = (Account Balance × Risk %) / (Entry − Stop Loss). Risking 2% of a $10,000 account with a $500 stop distance means 0.4 BTC ($200 ÷ $500), a $20,000 position at a $50,000 entry, this keeps you in the game long-term.',
-      how: [
-      `The Position Size Calculator tells you exactly how many coins or dollars to deploy per trade based on how much of your account you're willing to risk. Enter your account balance, your risk percentage per trade (typically 1–2%), your entry price, and your stop-loss price, the calculator returns the exact position size in both USD and coin quantity.`,
-      `Use it before every trade to maintain consistent risk discipline regardless of market conditions or conviction level. For trades with tight stops close to the entry, the position size will be larger; for trades with wide stops, it will be smaller, ensuring each trade risks the same dollar amount. This prevents one bad trade from significantly damaging your account.`
-      ],
-      inputs: [
-      `Account balance is your total trading capital in USD. Risk percentage is the maximum portion of your account you will lose if the trade hits the stop-loss — 1% per trade is a common conservative standard. Entry price is your planned buy price and stop-loss is the price at which you will exit if the trade goes wrong.`,
-      `The distance between entry and stop-loss is the key risk variable: a stop that is 5% below entry requires twice the position size compared to a stop 10% below to achieve the same dollar risk. If you're trading a coin worth less than $1, ensure the quantity field is showing a realistic coin count, very cheap assets can produce very large nominal quantities.`
-      ],
-    },
     ru: {
       quickAnswer: 'Размер позиции = (Баланс × % риска) / (Вход − Стоп-лосс). Рискуя 2% от счёта $10 000 при стопе в $500, размер позиции составит 0,4 BTC ($200 ÷ $500), то есть $20 000 при входе по $50 000 — это сохраняет вас в игре надолго.',
       how: [
@@ -174,17 +97,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'liquidation-calculator': {
-    en: {
-      quickAnswer: 'Liquidation price = Entry Price × (1 − 1/Leverage) for longs, or Entry Price × (1 + 1/Leverage) for shorts. At 10x leverage on a $50,000 BTC long, liquidation hits at ~$45,000.',
-      how: [
-      `The Liquidation Calculator tells you the exact price at which your leveraged position will be forcibly closed by the exchange. Enter your entry price, leverage multiplier, and whether you're long or short, the calculator instantly returns the liquidation price along with the percentage move required to trigger liquidation from your entry.`,
-      `Use it before opening any leveraged position to set appropriate stop-losses above the liquidation level. If the liquidation price is uncomfortably close to current market price, reduce your leverage or increase your margin. Run the calculator with different leverage levels (5×, 10×, 20×) to see how dramatically liquidation risk changes with each step up.`
-      ],
-      inputs: [
-      `Entry price is the price at which you open the position. Leverage multiplier (e.g., 10× means 10:1 leverage) determines how amplified your exposure is. For cross-margin mode, the liquidation price is based on your total account balance; for isolated margin, only the margin allocated to this trade is at risk.`,
-      `Maintenance margin rate varies by exchange and asset, most perpetual futures markets use 0.5% to 1% maintenance margin. If you're unsure of your exchange's rate, check the contract specifications page. The calculator has no field for a custom rate: it applies the rate of the exchange you pick (0.4% for Binance, 0.5% for Bybit and OKX) and shows it as MMR in the results.`
-      ],
-    },
     ru: {
       quickAnswer: 'Цена ликвидации = Цена входа × (1 − 1/Плечо) для лонга или Цена входа × (1 + 1/Плечо) для шорта. При 10x плече на лонг BTC по $50 000 ликвидация наступает при ~$45 000.',
       how: [
@@ -198,17 +110,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'funding-rate-calculator': {
-    en: {
-      quickAnswer: 'Funding payment = Position Size × Funding Rate. With a $10,000 long and 0.01% rate (every 8 hours), you pay $1 per interval, that\'s $3/day or ~$1,095/year.',
-      how: [
-      `The Funding Rate Calculator computes the cost or income from holding a perpetual futures position over time. Funding payments are exchanged between longs and shorts every 8 hours on most exchanges, when the rate is positive, longs pay shorts; when negative, shorts pay longs. Enter your position size and the current funding rate to see your funding impact per interval, per day, week, month and year, and over the holding period you pick.`,
-      `Use it to evaluate whether carrying a long or short perpetual position is cost-effective for your time horizon. For trades held over weeks or months, accumulated funding can significantly erode profits even from a well-timed directional trade. Compare the expected funding cost against your profit target to ensure the trade has a positive net expected value.`
-      ],
-      inputs: [
-      `Position size in USD and the funding rate percentage are the two main inputs. Funding rates are quoted as 8-hour rates on most exchanges (Binance, Bybit, OKX), the calculator shows both the 8-hour rate and the annualized equivalent. A funding rate of 0.01% per 8 hours equals approximately 10.95% per year.`,
-      `Rates change every 8 hours based on market conditions, so the projected cost assumes a constant rate equal to the current rate. In trending markets, funding can spike significantly, check historical funding rate charts if you're planning a multi-week hold. Isolated margin positions have the same funding mechanics as cross-margin positions.`
-      ],
-    },
     ru: {
       quickAnswer: 'Платёж финансирования = Размер позиции × Ставка финансирования. При лонге $10 000 и ставке 0,01% (каждые 8 часов) вы платите $1 за интервал — $3/день или ~$1 095/год.',
       how: [
@@ -246,17 +147,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'break-even-calculator': {
-    en: {
-      quickAnswer: 'Break-even price = Buy Price × (1 + Total Fee %). After buying BTC at $50,000 with 0.2% total fees, you need the price to reach $50,100 just to break even.',
-      how: [
-      `The Break-Even Calculator finds the exact price at which a trade becomes profitable after its entry and exit fees. In Trade Break-Even mode, choose Long or Short, then enter your entry price, position size in USD and the separate entry and exit fee percentages, and the calculator returns the minimum exit price required to break even before making any profit.`,
-      `Use it to set realistic minimum profit targets. Many traders overlook that exchange fees of 0.1% each way mean you need a 0.2% price move just to cover costs. For leveraged positions, break-even is further affected by funding rates and interest. Run the calculator with your actual fee tier to understand your true profitability threshold.`
-      ],
-      inputs: [
-      `Entry price is your purchase price or short open price. Entry Fee and Exit Fee are separate fields, 0.1% each by default, and the calculator adds them into the round-trip cost. For limit orders using maker fees and market orders using taker fees, ensure you're using the right tier.`,
-      `For short positions, the break-even price is below the entry price, the calculator adjusts direction automatically. If you're using leverage, add your expected funding rate cost to the Exit Fee field for a more accurate break-even point on positions held overnight or longer.`
-      ],
-    },
     ru: {
       quickAnswer: 'Цена безубыточности = Цена покупки × (1 + % общей комиссии). Купив BTC по $50 000 при комиссии 0,2%, для выхода в ноль цена должна достичь $50 100.',
       how: [
@@ -270,17 +160,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'impermanent-loss-calculator': {
-    en: {
-      quickAnswer: 'Impermanent loss occurs when providing liquidity to AMMs. If one token doubles while the other stays flat, you lose ~5.7% compared to just holding. The loss grows with price divergence.',
-      how: [
-      `The Impermanent Loss Calculator quantifies the value difference between holding tokens in a liquidity pool versus simply holding them in a wallet. Enter the total liquidity you provide in USD and the percentage price change of Token A and of Token B (the pool is assumed to be a 50/50 split), and the calculator shows the exact dollar and percentage impermanent loss at any price point.`,
-      `Use it before providing liquidity to understand your worst-case scenario. If ETH triples in price, you might expect to profit substantially, but impermanent loss reduces your gains versus simply holding ETH. The calculator helps you determine if the trading fee income from the pool is likely to outweigh the impermanent loss risk over your planned holding period.`
-      ],
-      inputs: [
-      `The price changes are the key inputs, entered as percentages: if ETH starts at $2,000 and you want to model it at $4,000, that's a 2× price change, so enter 100% for that token. For a 50/50 pool, a 2× price increase in one asset causes approximately 5.7% impermanent loss. The calculator shows impermanent loss across a range of price scenarios, from 0.1× (90% price drop) to 6× (500% price increase).`,
-      `Total Liquidity Provided, in USD, is used to calculate the absolute dollar impact alongside the percentage; there are no token-quantity fields. The fee APR field is optional: enter the annualized trading fee income from the pool (available on DEX analytics sites like Uniswap Info or DefiLlama) to see whether fee income compensates for the impermanent loss over your expected holding duration.`
-      ],
-    },
     ru: {
       quickAnswer: 'Непостоянные потери возникают при предоставлении ликвидности в AMM. Если один токен удваивается, а другой остаётся на месте, вы теряете ~5,7% по сравнению с простым удержанием. Потери растут с расхождением цен.',
       how: [
@@ -294,17 +173,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'apy-apr-calculator': {
-    en: {
-      quickAnswer: 'APY = (1 + APR/n)^n − 1, where n = compounding periods. A 12% APR compounded daily equals 12.75% APY, the more frequent the compounding, the higher your effective yield.',
-      how: [
-      `The APY/APR Calculator converts between Annual Percentage Yield (compounded) and Annual Percentage Rate (simple) across any compounding frequency. Platforms often quote either APR or APY without clearly distinguishing them, this calculator makes both figures transparent and comparable so you can make accurate comparisons between DeFi protocols, staking pools, and savings products.`,
-      `Enter an APY to find the equivalent APR, or enter an APR with your compounding frequency to find the APY. Use it when comparing a protocol that quotes 12% APY against one that quotes 12% APR, they're not equal. At monthly compounding, 12% APR equals approximately 12.68% APY; daily compounding pushes it to 12.75%.`
-      ],
-      inputs: [
-      `Input either APR or APY, the calculator solves for the missing one. Compounding frequency can be set to daily (365×), weekly (52×), monthly (12×), quarterly (4×), or annually (1×). The formula is: APY = (1 + APR/n)^n - 1, where n is the number of compounding periods per year.`,
-      `For continuous compounding (used by some DeFi protocols), APY = e^APR - 1. A rate quoted as daily compound is the most aggressive compounding available, this matters most for high-APR protocols where the difference between daily and monthly compounding can be several percentage points. Always verify which convention your platform uses.`
-      ],
-    },
     ru: {
       quickAnswer: 'APY = (1 + APR/n)^n − 1, где n = количество периодов начисления. APR 12% при ежедневной капитализации равен 12,75% APY — чем чаще начисление, тем выше эффективная доходность.',
       how: [
@@ -366,17 +234,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'satoshi-converter': {
-    en: {
-      quickAnswer: 'Convert between Bitcoin and satoshis instantly. 1 BTC = 100,000,000 satoshis. At $50,000/BTC (December 2026), one satoshi equals $0.0005, useful for pricing micro-transactions and Lightning Network payments.',
-      how: [
-      `The Satoshi Converter translates Bitcoin amounts between satoshis and BTC, and converts either into its current USD or EUR equivalent. Pick an input mode (Satoshi, BTC or USD), type an amount, and the satoshi, BTC and fiat values update together, making it fast to see that 1 satoshi equals 0.00000001 BTC, or that 100,000 satoshis equal 0.001 BTC.`,
-      `Use it when reading Bitcoin transaction amounts quoted in satoshis (common in Lightning Network and on-chain inscriptions), or when setting fee rates quoted in sat/vByte. The calculator also converts to and from USD or EUR using the live BTC price so you always know the real-world cost.`
-      ],
-      inputs: [
-      `Choose Satoshi or BTC as the input mode, enter a value, and the other unit plus its fiat value fill automatically; the Quick Amounts buttons offer common values. You can also type a fiat amount and see the BTC/satoshi equivalent at the current market price.`,
-      `Satoshi values are always whole numbers since 1 satoshi is the smallest indivisible Bitcoin unit. Lightning Network amounts are sometimes quoted in millisatoshis (1 satoshi = 1,000 millisatoshis); this converter has no mSat unit, so divide an mSat figure by 1,000 before entering it. The BTC price is loaded from CoinGecko when the page opens and can be reloaded with the Refresh button.`
-      ],
-    },
     ru: {
       quickAnswer: 'Мгновенная конвертация между Bitcoin и сатоши. 1 BTC = 100 000 000 сатоши. При цене $50 000/BTC (декабрь 2026) один сатоши равен $0,0005 — удобно для микроплатежей и Lightning Network.',
       how: [
@@ -438,17 +295,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'halving-calculator': {
-    en: {
-      quickAnswer: 'Bitcoin halving cuts the block reward every 210,000 blocks (~4 years). After the April 2024 halving, the reward dropped from 6.25 to 3.125 BTC. The next halving is expected around March–April 2028.',
-      how: [
-      `The Bitcoin Halving Calculator counts down the estimated time and blocks remaining until the next Bitcoin halving event, when the block reward paid to miners is cut in half. It displays an estimate of the current block height, the next halving block (1,050,000), days remaining, estimated halving date, and the post-halving block reward.`,
-      `Use it to track the halvings cycle for timing investment decisions or understanding supply dynamics. Bitcoin's inflation rate drops by 50% at each halving, historically, the 12–18 months following a halving have seen significant price appreciation as reduced supply issuance meets continued or growing demand. The calculator also shows historical halving dates and price data for context.`
-      ],
-      inputs: [
-      `The countdown needs no input: it estimates the current block height from the April 2024 halving (block 840,000) at 144 blocks a day rather than reading it from the network, and counts the blocks left until the next halving (halving occurs every 210,000 blocks). The Mining Impact Analysis uses four inputs, Your Hashrate (TH/s), Electricity Cost per kWh, Power Consumption in watts and the Current BTC Price (auto-filled from CoinGecko), to compare your daily revenue and net profit before and after the halving. The estimated date assumes a 10-minute average block time, which may drift slightly based on current hash rate and difficulty.`,
-      `Bitcoin blocks are not mined at a perfectly uniform rate, periods of high hash rate produce blocks faster than 10 minutes, shortening the countdown. The 2024 halving (block 840,000) reduced the reward from 6.25 to 3.125 BTC per block. After the 2028 halving, the reward will be 1.5625 BTC, and the total supply approaches but never exceeds 21 million BTC.`
-      ],
-    },
     ru: {
       quickAnswer: 'Халвинг Bitcoin уменьшает награду за блок вдвое каждые 210 000 блоков (~4 года). После халвинга апреля 2024 награда снизилась с 6,25 до 3,125 BTC. Следующий халвинг ожидается около марта–апреля 2028.',
       how: [
@@ -462,17 +308,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'nft-profit-calculator': {
-    en: {
-      quickAnswer: 'NFT profit = Sale Price − (Buy Price + Gas + Marketplace Fee). Selling an NFT for 2 ETH that cost 1.2 ETH with 2.5% marketplace fee nets 0.75 ETH profit after fees.',
-      how: [
-      `The NFT Profit Calculator computes the net gain or loss from buying and selling an NFT after accounting for marketplace fees, gas costs, and royalties. Enter the buy and sell prices in ETH, pick a marketplace (OpenSea, Blur, Magic Eden or a custom fee), set the creator royalty percentage and the gas you paid in dollars to buy and to sell, and see your net profit in ETH and USD plus the break-even sale price.`,
-      `Use it before listing an NFT to determine the minimum sale price needed to break even or hit a profit target. With typical OpenSea fees of ~1% and creator royalties of 5–10%, you need to sell at 6–11% above your purchase price just to break even. The calculator makes this threshold explicit and helps you avoid underpricing your listing.`
-      ],
-      inputs: [
-      `Buy Price is what you paid for the NFT in ETH, without gas: gas for the purchase and for the sale goes into the two separate Gas Cost fields, in dollars, and the auto-fetched ETH price converts between the two. Sale price is your planned or actual sale price. Marketplace fee percentage varies by platform (OpenSea: ~1%, Blur: 0.5%, Magic Eden: ~2%). Creator royalty is set by the NFT project and typically ranges from 0% to 10%.`,
-      `Gas fees for the sale transaction depend on the network and the moment: on Ethereum mainnet an NFT trade costs about $0.03–0.05 on an ordinary December 2026 day, but $10–30 or more during sell-off spikes, while Polygon or Arbitrum gas stays at fractions of a cent. For collections trading on multiple marketplaces, compare the fee structures side by side using different fee percentages to find where selling is most profitable.`
-      ],
-    },
     ru: {
       quickAnswer: 'Прибыль NFT = Цена продажи − (Цена покупки + Газ + Комиссия маркетплейса). Продажа NFT за 2 ETH, купленного за 1,2 ETH, при комиссии 2,5% приносит 0,75 ETH чистой прибыли.',
       how: [
@@ -510,17 +345,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'exchange-fees': {
-    en: {
-      quickAnswer: 'Compare trading fees across major exchanges for your trade size. A 0.1% fee difference on a $100,000 trade saves $100. Binance charges 0.1% base; Coinbase Advanced 0.5–0.9% at US entry pricing, and more on its simple buy screen.',
-      how: [
-      `The Exchange Fees Calculator compares the trading fee cost across multiple cryptocurrency exchanges for a given trade size. Enter your trade amount, choose Spot or Futures, Maker or Taker, and one 30-day volume tier that applies to all ten exchanges, to instantly see each exchange's fee rate and fee in dollars, with and without its native-token discount, identifying which platform offers the best deal for your order type and volume.`,
-      `Use it when deciding where to execute a large trade: a 0.1% fee difference on a $100,000 trade is $100 in direct cost. Also use it to evaluate whether holding an exchange's native token (like BNB on Binance or KCS on KuCoin) for a fee discount is worth the opportunity cost versus deploying that capital elsewhere.`
-      ],
-      inputs: [
-      `Trade amount is the total value of your order in USD. Select maker fees for limit orders that add liquidity to the order book and taker fees for market orders that remove liquidity. Base-tier spot fees differ a lot between big exchanges: Binance charges 0.10% on both sides, while Kraken Pro starts at 0.40% maker / 0.80% taker and Coinbase Advanced at 0.50% / 0.90% in the US; both fall steeply with monthly volume.`,
-      `Some exchanges offer flat fee structures (Coinbase Advanced), tiered volume discounts (Binance, OKX), or token-based discounts (BNB discount on Binance reduces fees by 25%). For high-frequency traders, the distinction between maker and taker is critical since maker fees are often zero or even negative (rebates) on the highest tiers.`
-      ],
-    },
     ru: {
       quickAnswer: 'Сравните торговые комиссии на ведущих биржах для вашего объёма сделки. Разница в 0,1% при сделке на $100 000 экономит $100. Binance берёт 0,1% базовых; Coinbase Advanced — 0,5–0,9% по начальному тарифу в США, а в простом интерфейсе покупки ещё дороже.',
       how: [
@@ -534,17 +358,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'vesting-calculator': {
-    en: {
-      quickAnswer: 'Calculate token vesting schedules and unlock values. A 4-year vest with 1-year cliff and monthly unlocks releases 0% for 12 months, then ~2.78% monthly for the remaining 36 months.',
-      how: [
-      `The Vesting Calculator shows the token unlock schedule for a crypto project, breaking down exactly how many tokens become available at each vesting milestone. Enter the total token allocation, cliff period, vesting duration, and vesting frequency to see an unlock chart and a month-by-month release table, with the dollar value of the unlocked tokens at the token price you enter.`,
-      `Use it before participating in an ICO, IDO, or token round to understand when your tokens will be liquid. For project tokens with large team or VC allocations vesting over 2–4 years, compare the scheduled unlock rate against daily trading volume, if monthly unlocks exceed 5% of daily volume, there may be consistent sell pressure at each vesting date.`
-      ],
-      inputs: [
-      `Total allocation is the number of tokens you or a specific stakeholder group will receive. Cliff period is the initial lockup duration during which no tokens are released, typically 6–12 months for team allocations. Vesting duration is the total time over which tokens are released after the cliff. Frequency options include monthly, quarterly, or linear continuous vesting.`,
-      `TGE (Token Generation Event) unlock percentage is the portion released immediately at launch, seed round investors often receive 5–10% at TGE with the remainder vesting over 12–24 months. Token Price is always entered by hand (default $0.50) and only converts unlocks into dollar values: use the current market price for a listed token, or the round price or target listing price for an unlisted one.`
-      ],
-    },
     ru: {
       quickAnswer: 'Рассчитайте графики вестинга токенов и стоимость разблокировок. 4-летний вестинг с 1-летним клиффом и ежемесячными разблокировками: 0% за первые 12 месяцев, затем ~2,78% ежемесячно в оставшиеся 36 месяцев.',
       how: [
@@ -558,17 +371,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'margin-calculator': {
-    en: {
-      quickAnswer: 'Required margin = Position Size / Leverage. Opening a $50,000 BTC position at 10x leverage requires $5,000 margin. Your margin ratio (equity/position) determines how close you are to liquidation.',
-      how: [
-      `The Margin Calculator computes the required initial margin, free margin, margin level and margin call price for any leveraged crypto position. Enter your account balance, desired position size, and leverage ratio to see the exact margin required to open the trade and how much buffer you have before a margin call.`,
-      `Use it to plan positions that use a defined portion of your account margin, never over-allocating. For cross-margin accounts, factor in all open positions when calculating remaining available margin. For isolated-margin positions, the margin required is fixed at open regardless of your total account balance.`
-      ],
-      inputs: [
-      `Account balance is your total margin account equity. Position size is the notional value of the trade (e.g., $50,000 worth of BTC). Leverage is the multiplier (e.g., 10× means you control $50,000 with $5,000 margin). Initial margin = position size / leverage. Maintenance Margin Rate is the share of position value you must keep as equity (0.5% by default, with 0.4% and 1% presets) and sets the Margin Call Price; if you leave the account balance (Wallet Balance) field empty, the calculator assumes isolated margin equal to the required margin.`,
-      `The margin ratio (maintenance margin / equity) triggers a margin call when it exceeds 100%, at that point, the exchange auto-liquidates. Monitor margin ratio in real time as price moves. A 1% adverse move with 10× leverage consumes 10% of your position margin.`
-      ],
-    },
     ru: {
       quickAnswer: 'Требуемая маржа = Размер позиции / Плечо. Открытие позиции BTC на $50 000 с плечом 10x требует $5 000 маржи. Маржинальное соотношение (капитал/позиция) показывает, насколько вы близки к ликвидации.',
       how: [
@@ -606,17 +408,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'tp-sl-calculator': {
-    en: {
-      quickAnswer: 'Set take-profit and stop-loss levels based on your risk tolerance. For a BTC long at $50,000 with 2:1 R:R, a $48,000 stop-loss means your take-profit should be at $54,000.',
-      how: [
-      `The Take Profit / Stop Loss Calculator helps you set precise exit levels for your trades, turning your entry price, stop-loss price and risk:reward ratio into an exact take-profit target. Enter your entry price, a stop-loss price (or tap one of the 1–5% presets), your position size and an R:R ratio, and the calculator returns the take-profit price, the distance of each level from entry in dollars and percent, and the potential profit and loss in US dollars.`,
-      `Use it to pre-calculate exit levels before entering a position, then place the orders immediately after opening the trade. Setting both exit orders simultaneously eliminates the emotional decision-making that causes traders to hold losing positions too long or exit winners too early. For multiple take-profit levels, switch Take-Profit Levels to 2 or 3 TPs: the position is split 50/50 or 50/30/20 and each tier gets its own price and potential profit.`
-      ],
-      inputs: [
-      `Entry price is your position open price. Stop-Loss Price is where you exit if the trade goes against you; the 1%, 2%, 3% and 5% buttons place it that far below entry for a long (above it for a short). Risk:Reward Ratio sets the take-profit automatically, e.g., at 1:2 the TP sits twice as far from entry as the stop; typing your own TP price switches to manual mode, and Position Size (in USD) turns the distances into potential profit and loss.`,
-      `For short positions, take profit is below the entry price and stop-loss is above it, toggle the Long/Short mode and the percentage directions reverse automatically. The risk/reward ratio is calculated automatically: a 15% TP and 5% SL gives a 3:1 ratio. This calculator pairs perfectly with the Position Size Calculator for complete trade planning.`
-      ],
-    },
     ru: {
       quickAnswer: 'Установите уровни тейк-профита и стоп-лосса на основе допустимого риска. Для лонга BTC по $50 000 с R:R 2:1 стоп-лосс $48 000 означает, что тейк-профит должен быть на $54 000.',
       how: [
@@ -630,17 +421,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'airdrop-calculator': {
-    en: {
-      quickAnswer: 'Estimate the dollar value of token airdrops based on allocation amount and expected token price. If you qualify for 1,000 tokens worth $2.50 each, your airdrop is valued at $2,500 pre-tax.',
-      how: [
-      `The Airdrop Calculator values your airdrop token allocation in USD based on the current market price, and estimates the tax you owe on it. Enter the tokens received, the price at receipt and the current token price (or switch Sold? to Yes and enter your sell price), pick a tax jurisdiction, and the calculator shows the value at receipt, the current or sold value, your profit or loss, the income and capital gains tax, and the net value after tax.`,
-      `Use it to decide whether an airdrop is worth claiming and holding once tax is counted; gas is not an input, so weigh your claim cost separately. On an ordinary December 2026 day an Ethereum claim costs only a few cents (~0.15 gwei), but during a sell-off gas spike a complex 200,000-gas claim costs about $30 at 100 gwei, so claim small airdrops when gas is calm. A reference table of notable airdrops (UNI, ENS, ARB, OP, JUP, STRK) shows typical allocation sizes and their value at the all-time high.`
-      ],
-      inputs: [
-      `Token quantity is the number of tokens in your airdrop allocation (check the project's claim portal for your exact amount). Current token price is fetched automatically for listed tokens or entered manually for pre-TGE airdrops. Price at Receipt is the token price when the airdrop landed in your wallet; it sets the value taxed as income, while the current token price (or your sell price, if you sold) drives the profit or loss.`,
-      `Tax Jurisdiction offers five presets (USA, UK, Germany, Australia, Canada): each applies an approximate income tax rate to the value at receipt and, only if you sold at a profit, a capital gains rate to the gain. The calculator does not include gas fees or the cost of qualifying activities such as liquidity provision or governance votes, so subtract those yourself to judge the real return of an airdrop strategy.`
-      ],
-    },
     ru: {
       quickAnswer: 'Оцените долларовую стоимость аирдропа на основе количества токенов и ожидаемой цены. Если вы получили 1 000 токенов по $2,50, ваш аирдроп стоит $2 500 до вычета налогов.',
       how: [
@@ -678,31 +458,9 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'leverage-calculator': {
-    en: {
-      quickAnswer: 'Leveraged P&amp;L = Price Change % × Leverage × Position Size. A 5% price rise with 10x leverage yields 50% return on collateral, but a 10% drop triggers liquidation.',
-      how: [
-        `The Leverage Calculator shows the amplified profit, loss and liquidation distance for a leveraged crypto trade. Enter your total position size in USD, the leverage (presets from 1x to 125x), the entry price, the direction and a price change in percent to see the magnified outcome next to the same move without leverage. The calculator instantly shows the position value, the initial margin (collateral) it requires, and how far the price can move against you, in percent, before that margin is wiped out.`,
-        `Use it before opening any leveraged position on exchanges like Binance, Bybit, or dYdX to understand the true risk. A 10x long that moves 5% against you loses 50% of your collateral, and a 10% adverse move triggers liquidation. The calculator makes these dynamics concrete by showing dollar amounts rather than abstract multipliers, helping you size leverage appropriately for your risk tolerance.`
-      ],
-      inputs: [
-        `Position Size is the full dollar value of the trade, not your deposit; the calculator divides it by the leverage to get the Initial Margin (collateral), which is your maximum possible loss. Leverage multiplier determines how much larger your effective position is versus your collateral: 10x on $1,000 collateral controls a $10,000 position. Entry price is the price at which you open the trade. Direction (long or short) determines which price movement is profitable.`,
-        `Liquidation Distance shows how far the price can move against you, in percent, before your margin is gone, roughly where the exchange would forcibly close your position; it equals 100% divided by the leverage, and no liquidation price is shown. Maintenance margin rate varies by exchange and position size, typically 0.4–1% on major platforms. The calculator ignores maintenance margin and trading fees, which consume margin that would otherwise cushion against liquidation, so a real exchange closes you out slightly earlier; the table of price moves from −50% to +50% shows PnL, ROI and balance at each step.`
-      ],
-    },
     ru: { quickAnswer: 'P&amp;L с плечом = Изменение цены % × Плечо × Размер позиции. Рост цены на 5% при плече 10x даёт 50% доход на залог — но падение на 10% запускает ликвидацию.', how: [`Калькулятор кредитного плеча показывает увеличенную прибыль, убыток и расстояние до ликвидации для маржинальной криптосделки. Введите полный размер позиции в USD, плечо (в пресетах от 1x до 125x), цену входа, направление и изменение цены в процентах, чтобы увидеть усиленный результат рядом с тем же движением без плеча.`, `Используйте перед открытием любой позиции с плечом на Binance, Bybit или dYdX. Лонг 10x при движении на 5% против вас теряет 50% залога, а 10% запускает ликвидацию.`], inputs: [`Размер позиции — полная долларовая стоимость сделки, а не ваш депозит; калькулятор делит его на плечо и получает начальную маржу (залог), которая и есть ваш максимально возможный убыток. Мультипликатор определяет, насколько больше ваша эффективная позиция по сравнению с залогом.`, `Расстояние до ликвидации показывает, на сколько процентов цена может пойти против вас, прежде чем маржа закончится (100%, делённые на плечо); цену ликвидации инструмент не показывает. Ставка поддерживающей маржи варьируется — обычно 0,4–1% на крупных площадках. Поддерживающую маржу и комиссии калькулятор не учитывает, поэтому реальная биржа ликвидирует позицию чуть раньше.`] },
   },
   'yield-farming-calculator': {
-    en: {
-      quickAnswer: 'Yield farming return = Principal × ((1 + APY)^(days/365) − 1) − Gas Costs, before impermanent loss. Farming $10,000 at 50% APY for 30 days yields ~$339 (APY already includes compounding, so it is not 50% × 30/365 = $411). On an ordinary December 2026 day Ethereum gas for entry, exit and a few harvests is well under $1, leaving ~$338 net, but the same transactions during a 100-gwei sell-off spike could cost ~$150.',
-      how: [
-      `The Yield Farming Calculator projects the returns from depositing liquidity into DeFi protocols that offer additional token rewards on top of base trading fees. Enter your deposit amount, the pool's rate as APY or APR, gas costs for entry, exit and each harvest, a harvest frequency, the expected impermanent loss and the farming period to see gross yield, total gas, net yield and net ROI, plus the optimal harvest frequency and how many days it takes to cover your gas.`,
-      `Use it to compare different farming opportunities across protocols: Uniswap v3 concentrated liquidity positions often offer higher base fee yields than Uniswap v2 but require active management. Factor in gas costs for claiming and compounding rewards, frequent compounding is only optimal above a certain minimum position size where gas doesn't erode gains.`
-      ],
-      inputs: [
-      `Deposit amount is your total capital in the farming position. Pool APY/APR is a single rate covering trading fees and reward incentives together; the APY/APR toggle tells the calculator whether the figure is already compounded (APY) or should be compounded daily (APR). That combined figure is typically shown in the protocol's UI or on DeFiLlama's yield page.`,
-      `There is no reward-token price input, so if rewards are paid in a native governance token that may depreciate, enter a lower rate to see the downside; Expected Impermanent Loss is deducted as a percentage of your deposit. Gas cost per compound shows how frequently you should harvest and reinvest rewards based on your position size, with the optimal compounding interval increasing as gas prices rise.`
-      ],
-    },
     ru: {
       quickAnswer: 'Доход от yield farming = Основная сумма × ((1 + APY)^(дни/365) − 1) − Расходы на газ, без учёта непостоянных потерь. Фарминг $10 000 под 50% APY за 30 дней приносит ~$339 (APY уже включает реинвестирование, поэтому это не 50% × 30/365 = $411). В обычный день декабря 2026 газ Ethereum на вход, выход и несколько сборов стоит заметно меньше $1, так что чистыми остаётся ~$338, но те же транзакции во всплеске до 100 gwei на распродаже могли бы стоить ~$150.',
       how: [
@@ -740,17 +498,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'pip-calculator': {
-    en: {
-      quickAnswer: 'Pip value = (One Pip / Exchange Rate) × Position Size. For a 100,000 EUR/USD position, one pip (0.0001) = $10. Use pip values to set accurate stop-losses and take-profits.',
-      how: [
-      `The Pip Calculator determines the monetary value of a price movement (pip) for cryptocurrency trading pairs, translating raw price changes into dollar profit or loss for your position size. Enter the trading pair, lot size or position quantity, and pip size, the calculator returns the exact USD value per pip so you can accurately size your stop-loss distance.`,
-      `Use it alongside the Position Size Calculator to convert your stop-loss distance in pips into a dollar risk amount, ensuring your position size aligns with your maximum acceptable loss. Every pair is priced in US dollars (the quick pairs are quoted against USDT), so the pip value is always shown in USD; there is no cross-rate or account-currency conversion.`
-      ],
-      inputs: [
-      `Trading pair picks the coin you trade against the dollar: one of five Quick Pairs (BTC, ETH, SOL, XRP or DOGE against USDT) or any coin from the search, whose current price is then filled in automatically. Position Size can be entered in USD or in coins, using the USD/Coins toggle. Pip size is the minimum price increment for that pair, typically $1 for BTC/USD, $0.01 for ETH/USD, or 0.00001 for pairs with 5 decimal places.`,
-      `For perpetual futures, pip value also depends on the contract size and whether it's a linear (USDT-margined) or inverse (coin-margined) contract. Linear contracts calculate P&L in USDT while inverse contracts calculate P&L in the base asset. The calculator has no contract-type setting and values pips as a linear, dollar-denominated position, so convert the result yourself for an inverse contract.`
-      ],
-    },
     ru: {
       quickAnswer: 'Стоимость пипса = (Один пипс / Обменный курс) × Размер позиции. Для позиции 100 000 EUR/USD один пипс (0,0001) = $10. Используйте значения пипсов для точных стоп-лоссов и тейк-профитов.',
 
@@ -765,17 +512,6 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'portfolio-calculator': {
-    en: {
-      quickAnswer: 'Allocate your crypto portfolio across multiple assets with target percentages. A balanced portfolio might be 40% BTC, 25% ETH, 15% SOL, 20% stablecoins, adjust based on your risk tolerance.',
-      how: [
-        `The Portfolio Calculator plans your crypto allocation in one place by adding up the value of your holdings and comparing each asset's actual share with the target you set. Add each asset with its name, its current value in dollars and a target percentage, or start from the Conservative, Balanced or Aggressive presets. The calculator displays your portfolio's total value, a visual allocation breakdown, each asset's actual and target share, the dollar amount to buy or sell to rebalance, and a diversification score.`,
-        `Use it to evaluate portfolio diversification and identify concentration risk. The diversification score rates the mix Poor, Moderate or Good from the number of assets and the size of the largest one: Good needs at least four assets with none at 50% or more. Run "what-if" scenarios by editing an asset's dollar value to see how a 50% drop in your largest position or a 2x gain in an altcoin would affect your total portfolio value and allocation weights.`
-      ],
-      inputs: [
-        `For each holding, enter the asset name or ticker, its current value in US dollars and your target allocation in percent. No prices are fetched: the calculator uses the dollar values you type, so update them when the market moves. You can add unlimited assets, from major coins like BTC and ETH to small-cap altcoins and stablecoins, building a complete picture of your holdings.`,
-        `Total Investment sets the dollar amount that the presets and quick scenarios split across assets according to their target percentages. Target percentages should add up to 100%, and the calculator warns you when they do not; there is no purchase price or cost-basis field, so profit and loss are not tracked. The allocation table shows each asset's value, actual %, target % and the dollar amount to add or remove, to help inform rebalancing decisions.`
-      ],
-    },
     ru: { quickAnswer: 'Распределите криптопортфель между несколькими активами с целевыми процентами. Сбалансированный портфель: 40% BTC, 25% ETH, 15% SOL, 20% стейблкоины — корректируйте по своей толерантности к риску.', how: [`Калькулятор портфеля помогает спланировать распределение криптоактивов: он суммирует стоимость ваших активов и сравнивает фактическую долю каждого с заданной вами целью. Добавьте каждый актив с названием, текущей стоимостью в долларах и целевым процентом или начните с пресетов «Консервативный», «Сбалансированный» или «Агрессивный».`, `Используйте для оценки диверсификации и выявления концентрационного риска. Оценка диверсификации («Слабый», «Умеренно», «Хорошо») зависит от числа активов и доли крупнейшего: для «Хорошо» нужно не меньше четырёх активов, и ни один не должен занимать 50% и более. Тестируйте сценарии, меняя долларовую стоимость отдельных активов.`], inputs: [`Для каждого актива введите название, текущую стоимость в долларах и целевой процент. Цены калькулятор не загружает: он использует введённые вами суммы. Количество активов не ограничено.`, `Общие инвестиции — сумма в долларах, которую пресеты и быстрые сценарии распределяют между активами по целевым процентам; сумма целевых процентов должна составлять 100%. Таблица распределения показывает стоимость, фактический и целевой процент каждого актива и сумму, которую нужно докупить или продать для ребалансировки; поля цены покупки нет, поэтому ROI и прибыль не рассчитываются.`] },
   },
   'difficulty-calculator': {

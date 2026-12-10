@@ -1,29 +1,24 @@
 /**
  * Controls which SEO sections are rendered for each calculator.
- * Defaults to all 10 sections when a slug is not listed.
+ * Defaults to ALL_SECTIONS when a slug is not listed.
  *
  * Section order matches the render order in LocalizedCalculatorPage.astro:
- * how → inputs → interpret → scenarios → checklist → mistakes →
- * benchmarks → execution → hygiene → validation
+ * how → inputs → interpret → mistakes → benchmarks → faq → related
+ *
+ * 2026-12-11 (consolidation phase 3, CONSOLIDATION-PLAN.md): scenarios, checklist, execution, hygiene and
+ * validation were retired from every page — generic, long, and the main home of unverified example figures.
  */
 export type SeoSection =
   | 'how'
   | 'inputs'
   | 'interpret'
-  | 'scenarios'
-  | 'checklist'
   | 'mistakes'
   | 'benchmarks'
-  | 'execution'
-  | 'hygiene'
-  | 'validation'
   | 'faq'
   | 'related';
 
 export const ALL_SECTIONS: SeoSection[] = [
-  'how', 'inputs', 'interpret', 'scenarios', 'checklist',
-  'mistakes', 'benchmarks', 'execution', 'hygiene', 'validation',
-  'faq', 'related',
+  'how', 'inputs', 'interpret', 'mistakes', 'benchmarks', 'faq', 'related',
 ];
 
 /**
@@ -38,14 +33,14 @@ export const CALCULATOR_SECTIONS: Partial<Record<string, SeoSection[]>> = {
   'hashrate-converter':  ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
 
   // --- Tax calculators: compliance context; no execution/hygiene templates ---
-  'tax-calculator':      ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'faq', 'related'],
-  'airdrop-calculator':  ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'faq', 'related'],
-  'vesting-calculator':  ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'faq', 'related'],
+  'tax-calculator':      ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
+  'airdrop-calculator':  ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
+  'vesting-calculator':  ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
 
   // --- Simple informational tools ---
-  'halving-calculator':  ['how', 'inputs', 'interpret', 'scenarios', 'mistakes', 'faq', 'related'],
-  'market-cap-calculator': ['how', 'inputs', 'interpret', 'scenarios', 'mistakes', 'faq', 'related'],
-  'difficulty-calculator': ['how', 'inputs', 'interpret', 'scenarios', 'mistakes', 'faq', 'related'],
+  'halving-calculator':  ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
+  'market-cap-calculator': ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
+  'difficulty-calculator': ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
 
   // --- Mining: physical/operational context; all sections relevant ---
   'mining-calculator':            ALL_SECTIONS,
@@ -54,18 +49,18 @@ export const CALCULATOR_SECTIONS: Partial<Record<string, SeoSection[]>> = {
 
   // --- Gas/fee tools: transactional, not investment ---
   'gas-calculator':      ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
-  'exchange-fees':       ['how', 'inputs', 'interpret', 'scenarios', 'mistakes', 'faq', 'related'],
-  'bridge-comparator':   ['how', 'inputs', 'interpret', 'scenarios', 'mistakes', 'faq', 'related'],
-  'slippage-calculator': ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'faq', 'related'],
+  'exchange-fees':       ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
+  'bridge-comparator':   ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
+  'slippage-calculator': ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
 
   // --- DeFi tools: full set except execution templates ---
-  'staking-calculator':          ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'benchmarks', 'hygiene', 'validation', 'faq', 'related'],
-  'impermanent-loss-calculator': ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'benchmarks', 'hygiene', 'faq', 'related'],
-  'apy-apr-calculator':          ['how', 'inputs', 'interpret', 'scenarios', 'mistakes', 'faq', 'related'],
-  'compound-calculator':         ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'benchmarks', 'faq', 'related'],
-  'yield-farming-calculator':    ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'benchmarks', 'hygiene', 'faq', 'related'],
-  'uniswap-calculator':          ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'faq', 'related'],
-  'crypto-loan-calculator':      ['how', 'inputs', 'interpret', 'scenarios', 'checklist', 'mistakes', 'benchmarks', 'hygiene', 'faq', 'related'],
+  'staking-calculator':          ['how', 'inputs', 'interpret', 'mistakes', 'benchmarks', 'faq', 'related'],
+  'impermanent-loss-calculator': ['how', 'inputs', 'interpret', 'mistakes', 'benchmarks', 'faq', 'related'],
+  'apy-apr-calculator':          ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
+  'compound-calculator':         ['how', 'inputs', 'interpret', 'mistakes', 'benchmarks', 'faq', 'related'],
+  'yield-farming-calculator':    ['how', 'inputs', 'interpret', 'mistakes', 'benchmarks', 'faq', 'related'],
+  'uniswap-calculator':          ['how', 'inputs', 'interpret', 'mistakes', 'faq', 'related'],
+  'crypto-loan-calculator':      ['how', 'inputs', 'interpret', 'mistakes', 'benchmarks', 'faq', 'related'],
 };
 
 export function getActiveSections(slug: string): SeoSection[] {

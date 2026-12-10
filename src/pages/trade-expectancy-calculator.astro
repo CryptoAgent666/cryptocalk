@@ -31,10 +31,6 @@ import TradeExpectancyCalculator from '../components/TradeExpectancyCalculator.t
       q: "How many trades do I need for expectancy to be reliable?",
       a: "A minimum of 30 trades provides a rough estimate, but 100+ trades gives much more statistical confidence. Crypto strategies should be measured over at least one full market cycle. If your sample size is small, your true expectancy could be significantly different from your measured expectancy."
     },
-    {
-      q: "Can a low win rate strategy still be profitable?",
-      a: "Absolutely. Trend-following and breakout strategies in crypto often have win rates of 30-40% but achieve large R-multiples on winners (3R to 10R or more). A 35% win rate with a 4R average win and 1R average loss yields an expectancy of (0.35 x 4) - (0.65 x 1) = 0.75R per trade, which is excellent."
-    }
   ]}
 >
   <SuiteTabs slot="calculator" lang={'en'} tabs={suiteTabs('trade-expectancy-calculator', 'en')!} client:load />

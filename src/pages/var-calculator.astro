@@ -29,10 +29,6 @@ import VarCalculator from '../components/VarCalculator.tsx';
       q: "What is the difference between VaR and CVaR (Expected Shortfall)?",
       a: "VaR tells you the maximum loss at a given confidence level, but nothing about losses beyond that point. CVaR (Conditional VaR or Expected Shortfall) calculates the average loss in the worst scenarios beyond the VaR threshold, giving you a better estimate of tail risk in extreme market crashes."
     },
-    {
-      q: "How often should I recalculate VaR for my crypto positions?",
-      a: "Recalculate VaR daily or at minimum weekly, since crypto volatility changes rapidly. After major market events, update your volatility inputs immediately. Using a rolling 30-60 day window for volatility estimation keeps the model responsive to current market conditions."
-    }
   ]}
 >
   <VarCalculator slot="calculator" lang={'en'} client:load />
