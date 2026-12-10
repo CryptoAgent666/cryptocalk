@@ -11,6 +11,8 @@
 // changed the KAS fallback block reward (2.3125 -> 2.18267645), which is rendered on the GPU mining
 // page both in the calculator and in its "Where these numbers come from" block; /updates/ gained a
 // new entry. Both are real rendered-content changes, not a build stamp.
+// 2026-12-11 (consolidation phase 2): ES/PT/TR/HI retired, EN + RU stay. The only copy that changed is the
+// language count on index, about, compare and updates (already dated 2026-12-11 by phase 1), so no date moves.
 // 2026-12-11 (consolidation, CONSOLIDATION-PLAN.md): 128 calculator pages -> 55. The 19 pages that now host
 // absorbed tools as tabs (src/data/calculator-suites.ts) changed visibly, so they move; so do index/about/compare
 // (calculator counts) and updates. The 73 retired slugs were deleted from this map (their URLs 301).

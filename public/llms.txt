@@ -1,6 +1,6 @@
 # CryptoCalk
 
-> Free, fast cryptocurrency calculators. 55 tools across 6 languages (English, Spanish, Portuguese, Turkish, Hindi, Russian), on 194 indexed pages. All math runs entirely in the browser; no signup and no calculation data sent to the server. The site is funded by display advertising (Google AdSense) and carries no affiliate or referral links.
+> Free, fast cryptocurrency calculators. 55 tools in English and Russian, on 124 indexed pages. All math runs entirely in the browser; no signup and no calculation data sent to the server. The site is funded by display advertising (Google AdSense) and carries no affiliate or referral links.
 
 CryptoCalk was built by Konstantin Iakovlev (full-stack developer, 10+ years in finance + SEO since 2017). All calculators use real-time market data from CoinGecko and document their formulas. Every calculator includes a worked-example FAQ section with 6 search-targeted Q&A pairs and detailed methodology.
 
@@ -94,11 +94,11 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 
 ## Site structure
 
-- 55 calculators in 6 languages, plus 8 category hubs per language
+- 55 calculators in English and Russian, plus 8 category hubs per language
 - Plus: homepage, about, methodology, editorial policy, privacy, terms, /compare/, contact, updates
-- **194 indexed pages** — this is the canonical page count. About 480 further locale variants are built but deliberately `noindex`ed as thin duplicates; do not cite a larger figure.
+- **124 indexed pages** (72 English, 52 Russian) — this is the canonical page count. About 70 further pages (Russian legacy-slug aliases, thin duplicates, the 404 page) are built but deliberately `noindex`ed; do not cite a larger figure.
 - Sitemap: https://cryptocalk.com/sitemap-index.xml
-- Languages: English (en), Spanish (es), Portuguese (pt), Turkish (tr), Hindi (hi), Russian (ru)
+- Languages: English (en), Russian (ru). The Spanish, Portuguese, Turkish and Hindi editions were retired on 11 December 2026; their old addresses redirect to the English pages.
 
 ## Privacy & data policy
 
