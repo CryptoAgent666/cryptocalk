@@ -237,28 +237,29 @@
       "id": "AsicMiningCalculator__NETWORK_DATA.ZEC.blockReward",
       "calculator": "AsicMiningCalculator",
       "key": "NETWORK_DATA.ZEC.blockReward",
-      "value": 1.25,
+      "value": 0.41666668,
       "unit": "ZEC",
       "jurisdiction": "",
-      "law": "Zcash consensus / halving schedule",
+      "law": "Zcash consensus: NU7 (ZIP 259) + ZIP-1015 funding streams",
       "theme": "block_reward",
       "is_regulatory": true,
       "surfaces": [
         "src/components/AsicMiningCalculator.tsx:90"
       ],
-      "last_updated_hint": "2026-08-02",
-      "source_hint": "Zcash protocol; halving Nov 2024 → 1.5625 ZEC. Current value likely 1.5625, not 2.5.",
+      "last_updated_hint": "2026-12-10",
+      "source_hint": "ZIP 259 (NU7, Final): target spacing 75 s -> 25 s from Mainnet block 3,543,405; block subsidy scaled to a third (1.5625 -> 0.52083333). Miner share 80%.",
       "conflict": false,
       "status": "current",
-      "notes": "FIXED 2026-08-02: was 1.5625 = the TOTAL block subsidy (correct as a protocol fact since the 2nd halving, block 2,726,400 / 23 Nov 2024), but this field is consumed as MINER yield and ZIP-1015 (NU6, continued by ZIP-1016/271) routes 20% to the dev fund → miner-facing 1.25. Overstated ZEC mining yield by 25%. Next halving: block 4,406,400, ~23 Nov 2028. 2026-08-29 reconcile: ledger aligned to the value applied in src/components (verified by reading the .tsx); no code change. Primary-source verification date left as recorded. Source detail: 1.25 — miner share (subsidy 1.5625, 20% to the ZIP-1015/NU6 dev fund)",
-      "official_value": 1.25,
-      "source_url": "https://zips.z.cash/zip-1015"
+      "notes": "Re-verified 2026-12-10 against the primary source and the chain. NU7 (ZIP 259, Status Final, Mainnet ACTIVATION_HEIGHT 3,543,405) activated 2026-11-06 02:34 UTC: blockchair shows block 3,543,404 generating 1.375 ZEC (miner 1.25 + ZCG 0.125) and block 3,543,405 generating 0.45833334. Coinbase of block 3,661,850 (tx bdd96a2b…1c3c): 0.41666668 ZEC to the miner + 0.04166666 to Zcash Community Grants; the 12% Deferred Dev Fund lockbox share creates no output. 0.41666668 = 80% of 1.5625/3. whattomine block_reward 0.41666668 agrees. Issuance per day is unchanged (3x the blocks). Third halving at block 6,132,390 per ZIP 259 (~Nov 2028). The fallback held 1.25 (pre-NU7) for 34 days; with the 25 s spacing that overstated fallback ZEC yield 3x.",
+      "official_value": 0.41666668,
+      "source_url": "https://zips.z.cash/zip-0259",
+      "verified_date": "2026-12-10"
     },
     {
       "id": "AsicMiningCalculator__NETWORK_DATA.ZEC.blockTime",
       "calculator": "AsicMiningCalculator",
       "key": "NETWORK_DATA.ZEC.blockTime",
-      "value": "75",
+      "value": "25",
       "unit": "seconds",
       "jurisdiction": "",
       "law": "Zcash consensus / target block time",
@@ -267,12 +268,14 @@
       "surfaces": [
         "src/components/AsicMiningCalculator.tsx:90"
       ],
-      "last_updated_hint": "2026-08-02",
-      "source_hint": "Zcash post-Blossom 75-second target block time.",
+      "last_updated_hint": "2026-12-10",
+      "source_hint": "ZIP 259 (NU7): 25-second target spacing from Mainnet block 3,543,405 (was 75 s since Blossom).",
       "conflict": false,
       "status": "current",
-      "notes": "Re-verified 2026-08-02: 75 s target since Blossom (NU) — CORRECT, unchanged.",
-      "source_url": "https://zips.z.cash/protocol/protocol.pdf"
+      "notes": "Re-verified 2026-12-10: NU7 (ZIP 259, Final) reduced the target spacing from 75 s to 25 s at Mainnet block 3,543,405 (2026-11-06). Independent chain check: blockchair stats 3,442 blocks in 24 h = 25.1 s; whattomine block_time 25.0 and its nethash = difficulty x 2^13 / 25 to 1e-9. Previously 75 s (Blossom), verified 2026-08-02.",
+      "source_url": "https://zips.z.cash/zip-0259",
+      "official_value": "25",
+      "verified_date": "2026-12-10"
     },
     {
       "id": "AsicMiningCalculator__NETWORK_DATA.DOGE.blockReward",

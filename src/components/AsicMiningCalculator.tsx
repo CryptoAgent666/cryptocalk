@@ -76,19 +76,24 @@ export const ASIC_PRESETS: AsicPreset[] = [
 // Network data snapshot, used only when the live feed (/api/whattomine) is unreachable —
 // the calculator then tells the visitor which date the figures are from. Difficulty and
 // price are whattomine's difficulty24 / exchange_rate on NETWORK_SNAPSHOT_DATE (prices
-// matched CoinGecko within 0.3% that day); block rewards are the protocol values below.
-const NETWORK_SNAPSHOT_DATE = '2026-10-13';
+// on 2026-12-10 matched CoinGecko and CoinPaprika within 0.2%); block rewards are the protocol values below.
+const NETWORK_SNAPSHOT_DATE = '2026-12-10';
 export const NETWORK_DATA: Record<string, NetworkData> = {
-    BTC: { difficulty: 132720000000000, blockReward: 3.125, price: 83960, blockTime: 600 },
-    LTC: { difficulty: 87860000, blockReward: 6.25, price: 62.45, blockTime: 150 },
+    BTC: { difficulty: 145088938867954, blockReward: 3.125, price: 47850, blockTime: 600 },
+    LTC: { difficulty: 81274248, blockReward: 6.25, price: 35.32, blockTime: 150 },
     // blockReward here is the MINER's share per block — calcDailyCoins multiplies it by the
     // miner's expected blocks/day, and the live whattomine override (block_reward) is
     // miner-facing too. For chains that split the subsidy, storing the full subsidy inflates
     // mining revenue: Dash pays the miner only 20% (masternodes 60%, treasury 20%) and Zcash
     // routes 20% to the ZIP-1015 dev fund.
-    DASH: { difficulty: 127200000, blockReward: 0.4109, price: 50.52, blockTime: 150 }, // 20% of the 2.05472550 era-12 subsidy (era 12 began at block 2,522,881, 16 Aug 2026); drops to ~0.3816 at block 2,733,121 (~Sep 2027)
-    ZEC: { difficulty: 279180000, blockReward: 1.25, price: 1227.7, blockTime: 75 }, // 80% of the 1.5625 subsidy after the ZIP-1015/NU6 dev fund; next halving ~Nov 2028
-    DOGE: { difficulty: 38510000, blockReward: 10000, price: 0.0845, blockTime: 60 }, // flat 10,000 DOGE per block since block 600,000 (Feb 2018): no halvings, no dev-fund split
+    DASH: { difficulty: 111862243, blockReward: 0.4109, price: 28.83, blockTime: 150 }, // 20% of the 2.05472550 era-12 subsidy (era 12 began at block 2,522,881, 16 Aug 2026); drops to ~0.3816 at block 2,733,121 (~Sep 2027)
+    // Zcash NU7 (ZIP 259, Final) activated at Mainnet block 3,543,405 on 6 Nov 2026 02:34 UTC: target spacing
+    // 75 s -> 25 s and the per-block subsidy cut to a third, so issuance per day is unchanged. The miner gets 80% of
+    // 1.5625/3 = 0.52083333 (8% Zcash Community Grants, 12% the ZIP-1015 lockbox, which creates no output). Verified
+    // on-chain: block 3,543,404 generated 1.375 ZEC, block 3,543,405 generated 0.45833334, and the coinbase of block
+    // 3,661,850 pays 0.41666668 to the miner + 0.04166666 to ZCG. Third halving at block 6,132,390 (~Nov 2028).
+    ZEC: { difficulty: 116167918, blockReward: 0.41666668, price: 779.6, blockTime: 25 },
+    DOGE: { difficulty: 33876339, blockReward: 10000, price: 0.0481, blockTime: 60 }, // flat 10,000 DOGE per block since block 600,000 (Feb 2018): no halvings, no dev-fund split
 };
 
 // Coins paid for the same hashes through merged mining (AuxPoW): a Scrypt share that meets

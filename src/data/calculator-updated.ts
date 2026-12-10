@@ -11,6 +11,8 @@
 // changed the KAS fallback block reward (2.3125 -> 2.18267645), which is rendered on the GPU mining
 // page both in the calculator and in its "Where these numbers come from" block; /updates/ gained a
 // new entry. Both are real rendered-content changes, not a build stamp.
+// 2026-12-10 (Zcash NU7): asic-mining-calculator fallback snapshot refreshed (ZEC 25 s / 0.41666668 per ZIP 259) and methodology,
+// whose protocol table renders the ZEC ledger rows, moved to 2026-12-10.
 // 2026-12-10 (gas sweep): same measured fee levels applied to the remaining DeFi/staking/NFT/mining pages, ETH $1,500 leftovers, arbitrage fee-tier example, gwei table levels 0.05–100. Slugs: airdrop-calculator, arbitrage-calculator, asic-mining-calculator, break-even-calculator, compound-calculator, compound-interest-calculator, concentrated-liquidity-calculator, cross-chain-bridge-calculator, crypto-index-fund-calculator, defi-yield-aggregator, flash-loan-calculator, governance-voting-calculator, gpu-mining-calculator, gwei-converter, ico-roi-calculator, loan-calculator, millionaire-calculator, nft-profit-calculator, node-calculator, portfolio-calculator, staking-calculator, staking-rewards-calculator, uniswap-calculator, validator-calculator, what-if, yield-farming-calculator.
 // 2026-12-10 (fee pass): stale gas/fee LEVELS rewritten from measurements — Ethereum base fee median 0.148 gwei
 // over 14 days (spikes 101.9 / 367.5 gwei on 3 / 5 Dec), EVM chain presets re-read from public RPCs, Bitcoin
@@ -168,7 +170,7 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "market-cap-calculator": "2026-12-10",
   "market-cap-comparator": "2026-12-10",
   "mayer-multiple-calculator": "2026-11-17",
-  "methodology": "2026-11-17",
+  "methodology": "2026-12-10",
   "mev-calculator": "2026-10-13",
   "millionaire-calculator": "2026-12-10",
   "mining-calculator": "2026-12-10",
