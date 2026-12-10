@@ -32,6 +32,19 @@ Crypto calculator site. **Astro 5 + React 19**, multilingual (`src/pages/[lang]`
      `MiningRoiCalculator`, `ValidatorCalculator`, `StockToFlowCalculator`, `DustAttackCalculator`,
      `StakingRewardsCalculator` (block reward, halving schedule, 21M supply, 32-ETH validator, dust 546).
 
+### Zcash NU7 — 25-секундные блоки, ПРОВЕРЕНО по первоисточнику и цепи 10–11.12.2026, ЗАДЕПЛОЕНО + OTA 1.7.19, запушено
+- **ZIP 259 (Final) «Deployment of the NU7 Network Upgrade»**: target spacing **75 → 25 с**, субсидия за блок ÷3 (выпуск в сутки
+  тот же), Mainnet ACTIVATION_HEIGHT **3 543 405** = 2026-11-06 02:34 UTC. Цепь (blockchair): блок 3 543 404 — 1,375 ZEC
+  (майнер 1,25 + ZCG 0,125), 3 543 405 — 0,45833334; coinbase блока 3 661 850: майнер **0,41666668** + ZCG 0,04166666 (12% lockbox
+  выхода не создаёт); 3 442 блока за 24 ч = 25,1 с. Третий халвинг по ZIP 259 — блок **6 132 390** (~ноябрь 2028).
+- Коммит `b55416693`: фолбэк `AsicMiningCalculator` ZEC 1,25/75 с → 0,41666668/25 с, весь снимок обновлён на 2026-12-10
+  (BTC 145,09T / $47 850, LTC 81,27M / $35,32, DASH 111,86M / $28,83, ZEC 116,17M / $779,6, DOGE 33,88M / $0,0481). Живой путь
+  (whattomine) уже отдавал верную награду — ошибался только датированный фолбэк. `asic-mining.test.ts`: пины пересчитаны вручную +
+  строка-тождество nethash для ZEC после NU7. Реестр (2 записи ZEC, источник → zips.z.cash/zip-0259) и монитор DATA_HUB
+  (бэкап `.bak-20261210-zec-nu7`, `--verify` 2026-12-10, due 0) отмечены. ⚠️ 3 ошибки dry-run — это сайт NTA (Япония), лежит целиком.
+- `deploy.sh --no-build` (IndexNow 173, чанки 200, sitemap 294/294 = 200, остров и /methodology/ сверены). **OTA 1.7.19** (sha256
+  `c94f039a…4586c0adf`, ключ в 28 чанках; `updates.php`: 1.7.18 → 1.7.19, 1.7.19 → `{}`). **Следующая OTA — 1.7.20+.**
+
 ### Газ-свип 10.12.2026 (ещё 25 страниц) + арбитраж/gwei, ЗАДЕПЛОЕНО + OTA 1.7.18, запушено
 - Коммит `50f6470b5`: 829 правок 3 агентов + ручные. Те же замеры газа (0,15 gwei обычный день, пики 101,9/367,5) на DeFi
   (concentrated-liquidity, uniswap, yield-farming, defi-yield-aggregator, flash-loan, compound×2, index-fund), staking/validator/node,
@@ -1036,7 +1049,7 @@ freed L1 validators but left the Primary Network minimum).
   DASH −7.14% every 210,240 blocks (~383 days). **Era 12 APPLIED + DEPLOYED 2026-08-18**: block 2,522,881
   was mined 2026-08-16T16:05:22Z, miner **0.4426 → 0.4109**. Next block 2,733,121 (~4 Sep 2027) → miner
   ~0.3816, handled by scheduled task `cryptocalk-dash-emission-2027-09` (verify-first, self-reschedules to
-  ~Sep 2028); ETC era 7 at block 30,000,001 (~2028) → 1.31072; ZEC 3rd halving ~23 Nov 2028.
+  ~Sep 2028); ETC era 7 at block 30,000,001 (~2028) → 1.31072; ZEC 3rd halving at block 6,132,390 (~Nov 2028; NU7 moved it from 4,406,400 when blocks went 75 → 25 s on 6 Nov 2026).
   **How to derive the Dash value (proven 2026-08-18, reuse it):** blockchair is unreachable from this
   machine — use `chainz.cryptoid.info/dash/api.dws?q=getblockhash&height=N` + `insight.dash.org/insight-api/`.
   `in_block_subsidy = coinbase valueOut − Σ fees of the block's non-coinbase txs` (identical across blocks =
