@@ -32,6 +32,21 @@ Crypto calculator site. **Astro 5 + React 19**, multilingual (`src/pages/[lang]`
      `MiningRoiCalculator`, `ValidatorCalculator`, `StockToFlowCalculator`, `DustAttackCalculator`,
      `StakingRewardsCalculator` (block reward, halving schedule, 21M supply, 32-ETH validator, dust 546).
 
+### Рыночный проход 10.12.2026 — BTC $65 000 → $50 000, ЗАДЕПЛОЕНО + OTA 1.7.16, запушено
+- Цены 10.12 (CoinGecko/CoinPaprika): BTC ~$49 750 → примеры **$50 000**, ETH ~$1 497 → **$1 500**, SOL ~$61. Коммит `be0b0dbb2`:
+  857 правок в 50 файлах, 41 слаг × 6 языков + 28 компонентов (дефолты, пресеты, пилюли 65000 → 50000), все производные
+  пересчитаны формулой компонента. Делали 5 агентов параллельно → JSON `{file,old,new}` → применение одним скриптом с
+  проверкой уникальности/пересечений (метод переиспользовать: агенты НЕ правят репо, общие i18n-файлы не конфликтуют).
+- Перечитано по двум источникам: Strategy 853 000 BTC / mcap $30,13B → **mNAV 0,71**; Strive 44 210 BTC; реализованная
+  капитализация $1,036T → **MVRV 0,97**; сложность 145,09T; what-if `SNAPSHOT_YEAR` 2026.94, TSLA 349. Metaplanet оставлен
+  датированным (трекеры расходятся 35 102 vs 44 000 BTC). S21 безубыточен при ~$0,05/кВт·ч.
+- Попутно исправлено (не цены): быстрый ответ position-size («$400 position» → 0,4 BTC), формула ликвидации perp в FAQ,
+  20x на EN-странице ликвидации, таблица pip для ETH/SOL/XRP/DOGE (10–100× мимо), доходность в inflation-hedge (~35%/год).
+- ⚠️ НЕ тронуто: уровни газа в gwei («1–3 Gwei current», «8–25 Gwei typical», L2 «$0,10–0,50») — отдельная проблема;
+  FAQ майнинга es/pt/tr/hi/ru датирован октябрём (133T); FAQ on-chain «1,5–2,5 current neutral zone» при MVRV 0,97.
+- `deploy.sh --no-build` (IndexNow 130, чанки 200, sitemap 294/294 = 200, живые острова сверены). **OTA 1.7.16** (sha256
+  `53c6c59f…6b70ed4ee`, ключ в 28 чанках; `updates.php`: 1.7.15 → 1.7.16, 1.7.16 → `{}`). **Следующая OTA — 1.7.17+.**
+
 ### Kaspa месяц 55 — 06.12.2026 (задача `cryptocalk-kaspa-emission-2026-12` отработала В СРОК), ЗАДЕПЛОЕНО + OTA 1.7.15
 - API 1.8354048 = `SUBSIDY_BY_MONTH_TABLE[55]` 1835404799 / 10 (div_ceil) = **1.83540480**; DAA 611 248 882 > 610 101 000.
   Коммит `73f4e66c6`, `deploy.sh --no-build` (IndexNow 13, чанки 200, sitemap 294/294 = 200, живые острова сверены с `?cb=`).
