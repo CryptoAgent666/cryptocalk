@@ -20,7 +20,9 @@ const UNITS = [
     { id: 'ether', label: 'Ether', exp: 18, alias: '' },
 ];
 
-const QUICK_GWEI = [1, 5, 10, 20, 50, 100];
+// 0.05–0.15 gwei = an ordinary day on Ethereum in December 2026 (14-day base-fee median 0.148);
+// 10–100 = the kind of level seen in sell-off spikes (101.9 gwei on 3 Dec, 367.5 on 5 Dec 2026).
+const QUICK_GWEI = [0.05, 0.15, 1, 10, 50, 100];
 
 const GAS_OPERATIONS = [
     { label: 'ETH Transfer', gas: 21000 },
@@ -140,7 +142,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
     const usdValue = etherValue * nativePrice;
 
     // Gas cost reference table: cost at different Gwei levels
-    const gweiLevels = [1, 5, 10, 20, 50, 100];
+    const gweiLevels = QUICK_GWEI;
 
     const formatUSD = (n: number) => {
         if (n === 0) return '$0.00';

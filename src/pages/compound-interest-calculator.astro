@@ -166,7 +166,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
 
         <p><strong>Auto-Compounding Vaults:</strong> Protocols like Beefy Finance, Yearn Finance, and Convex automate the compounding process. They automatically harvest your rewards, swap them if necessary, and reinvest them back into your position. This happens multiple times per day, maximizing compound frequency. The trade-off is that these vaults typically charge a small performance fee (0.5-5%).</p>
 
-        <p><strong>Manual Compounding Considerations:</strong> If you're manually compounding on networks like Ethereum, gas fees can eat into your returns. It might cost $10-50 in gas to claim and restake rewards. For small positions, this can negate the benefits of frequent compounding. On low-fee chains like Polygon, Avalanche, or Binance Smart Chain, manual compounding becomes much more viable even for smaller amounts.</p>
+        <p><strong>Manual Compounding Considerations:</strong> If you're manually compounding on networks like Ethereum, gas fees can eat into your returns. In December 2026 a claim-and-restake on Ethereum mainnet costs only about $0.01&ndash;0.06 on an ordinary day (base fee 0.05&ndash;0.2 gwei, ETH $1,500), but $15&ndash;30 during a sell-off spike above 100 gwei. On ordinary days that makes weekly or monthly manual compounding cheap for almost any position; daily compounding still pays only on larger positions, because its extra yield is small. Avoid restaking during spikes. On low-fee chains like Polygon, Avalanche, or Binance Smart Chain, manual compounding becomes much more viable even for smaller amounts.</p>
 
         <h2>The Power of Starting Early</h2>
         <p>Time is the most powerful variable in the compound interest equation. Thanks to exponential growth, starting early has a far greater impact than contributing more later. Let's look at a real example that demonstrates this principle:</p>
@@ -206,7 +206,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
 
         <details>
           <summary>How often should I compound my rewards?</summary>
-          <p>Compound as often as economically viable. In theory, more frequent compounding is always better. In practice, transaction costs matter. If you're using an auto-compounding vault, this is handled automatically multiple times per day at optimized times. For manual compounding on Ethereum, gas fees might be $15-50, so you'd want a large enough position that the extra compound interest outweighs the cost. On cheaper chains like Polygon or BSC where transactions cost pennies, you can compound much more frequently. A good rule of thumb: if gas fees are less than 1% of your rewards, compound. Otherwise, wait until you've accumulated more rewards.</p>
+          <p>Compound as often as economically viable. In theory, more frequent compounding is always better. In practice, transaction costs matter. If you're using an auto-compounding vault, this is handled automatically multiple times per day at optimized times. For manual compounding on Ethereum mainnet, gas is about $0.01&ndash;0.06 per claim-and-restake on an ordinary December 2026 day ($15&ndash;30 during sell-off spikes above 100 gwei), so weekly or monthly compounding is cheap for almost any position, while daily compounding pays only once the extra interest outweighs roughly $4&ndash;22 a year of gas. On cheaper chains like Polygon or BSC where transactions cost pennies, you can compound much more frequently. A good rule of thumb: if gas fees are less than 1% of your rewards, compound. Otherwise, wait until you've accumulated more rewards.</p>
         </details>
 
         <details>
@@ -221,7 +221,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
 
         <details>
           <summary>How do gas fees affect compounding returns?</summary>
-          <p>Gas fees can significantly reduce or even eliminate the benefits of compounding, especially on Ethereum mainnet and for smaller positions. If you have a $1,000 position earning 10% APY (about $8.33/month), but it costs $20 in gas to claim and restake rewards, you're losing money by compounding monthly. You'd be better off compounding quarterly or using an auto-compounding vault that spreads gas costs across many users. On low-fee networks like Polygon, Arbitrum, or Optimism, gas fees are negligible (often under $0.10), making frequent manual compounding practical even for small positions. Always calculate whether the extra compound interest earned exceeds the transaction costs.</p>
+          <p>Gas fees can significantly reduce or even eliminate the benefits of compounding, especially on Ethereum mainnet and for smaller positions. If you have a $1,000 position earning 10% APY (about $8.33/month) on Ethereum mainnet, a claim-and-restake costs about $0.01&ndash;0.06 on an ordinary December 2026 day, under 1% of a month&rsquo;s rewards, so monthly compounding pays. The same transaction costs $15&ndash;30 during a sell-off spike above 100 gwei, more than three months of rewards, so skip compounding on spike days or use an auto-compounding vault that spreads gas costs across many users. On low-fee networks like Polygon, Arbitrum, or Optimism, gas fees are negligible (a fraction of a cent), making frequent manual compounding practical even for small positions. Always calculate whether the extra compound interest earned exceeds the transaction costs.</p>
         </details>
 
         <h2>Related Calculators</h2>
@@ -273,7 +273,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
       "priceCurrency": "USD"
     },
     "datePublished": "2025-11-01",
-    "dateModified": "2026-04-19",
+    "dateModified": "2026-12-10",
     "author": {
       "@type": "Person",
       "name": "Konstantin Iakovlev",
@@ -305,7 +305,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
         "name": "How often should I compound my rewards?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Compound as often as economically viable. If you're using an auto-compounding vault, this is handled automatically multiple times per day. For manual compounding on Ethereum, gas fees might be $15-50, so you'd want a large enough position that the extra compound interest outweighs the cost. On cheaper chains like Polygon or BSC where transactions cost pennies, you can compound much more frequently."
+          "text": "Compound as often as economically viable. If you're using an auto-compounding vault, this is handled automatically multiple times per day. For manual compounding on Ethereum mainnet, gas is about $0.01-0.06 per claim-and-restake on an ordinary December 2026 day ($15-30 during sell-off spikes above 100 gwei), so weekly or monthly compounding is cheap for almost any position, while daily compounding pays only once the extra interest outweighs roughly $4-22 a year of gas. On cheaper chains like Polygon or BSC where transactions cost pennies, you can compound much more frequently."
         }
       },
       {
@@ -329,7 +329,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
         "name": "How do gas fees affect compounding returns?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Gas fees can significantly reduce or even eliminate the benefits of compounding, especially on Ethereum mainnet and for smaller positions. If you have a $1,000 position earning 10% APY (about $8.33/month), but it costs $20 in gas to claim and restake rewards, you're losing money by compounding monthly. On low-fee networks like Polygon, Arbitrum, or Optimism, gas fees are negligible, making frequent manual compounding practical even for small positions."
+          "text": "Gas fees can significantly reduce or even eliminate the benefits of compounding, especially on Ethereum mainnet and for smaller positions. If you have a $1,000 position earning 10% APY (about $8.33/month) on Ethereum mainnet, a claim-and-restake costs about $0.01-0.06 on an ordinary December 2026 day, under 1% of a month's rewards, so monthly compounding pays; during a sell-off spike above 100 gwei it costs $15-30, more than three months of rewards, so skip those days. On low-fee networks like Polygon, Arbitrum, or Optimism, gas fees are negligible, making frequent manual compounding practical even for small positions."
         }
       }
     ]

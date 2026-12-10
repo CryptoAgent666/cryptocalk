@@ -50,12 +50,12 @@ const SCENARIOS = [
     {
         label: 'ETH\u2192Arbitrum',
         transferAmount: '5000', sourceChain: 'Ethereum' as ChainName, destChain: 'Arbitrum' as ChainName,
-        bridgeFee: '0.1', gasFeeSource: '5', gasFeeDest: '0.10',
+        bridgeFee: '0.1', gasFeeSource: '0.05', gasFeeDest: '0.01',
     },
     {
         label: 'ETH\u2192Solana',
         transferAmount: '10000', sourceChain: 'Ethereum' as ChainName, destChain: 'Solana' as ChainName,
-        bridgeFee: '0.15', gasFeeSource: '5', gasFeeDest: '0.01',
+        bridgeFee: '0.15', gasFeeSource: '0.05', gasFeeDest: '0.01',
     },
     {
         label: 'BSC\u2192Polygon',
@@ -70,8 +70,8 @@ function CrossChainBridgeCalculator({ lang = 'en' }: { lang?: string }) {
     const [sourceChain, setSourceChain] = useState<ChainName>('Ethereum');
     const [destChain, setDestChain] = useState<ChainName>('Arbitrum');
     const [bridgeFee, setBridgeFee] = useState('0.1');
-    const [gasFeeSource, setGasFeeSource] = useState('5');
-    const [gasFeeDest, setGasFeeDest] = useState('0.50');
+    const [gasFeeSource, setGasFeeSource] = useState('0.05');
+    const [gasFeeDest, setGasFeeDest] = useState('0.01');
     const [results, setResults] = useState<Results | null>(null);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
@@ -109,7 +109,7 @@ function CrossChainBridgeCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setTransferAmount(''); setSourceChain('Ethereum'); setDestChain('Arbitrum');
-        setBridgeFee('0.1'); setGasFeeSource('5'); setGasFeeDest('0.50'); setResults(null);
+        setBridgeFee('0.1'); setGasFeeSource('0.05'); setGasFeeDest('0.01'); setResults(null);
     };
 
     const formatUSD = (n: number) => {

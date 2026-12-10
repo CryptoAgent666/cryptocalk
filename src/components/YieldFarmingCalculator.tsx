@@ -30,7 +30,7 @@ const PERIOD_PRESETS = [
 
 const DEPOSIT_PRESETS = [1000, 5000, 10000, 25000];
 const RATE_PRESETS = [10, 20, 50, 100];
-const GAS_PRESETS = [1, 3, 5, 10, 20];
+const GAS_PRESETS = [0.01, 0.1, 1, 10, 50];
 const IL_PRESETS = [0, 1, 2, 5, 10];
 
 const REFERENCE_DEPOSITS = [100, 500, 1000, 5000, 10000, 50000];
@@ -41,9 +41,9 @@ const YIELD_FARMING_SCENARIOS = [
         deposit: '1000',
         poolRate: '20',
         rateType: 'APY',
-        gasEntry: '1',
-        gasExit: '1',
-        gasHarvest: '1',
+        gasEntry: '0.01',
+        gasExit: '0.01',
+        gasHarvest: '0.01',
         harvestFreq: 'weekly',
         ilPercent: '1',
         farmingDays: '90',
@@ -53,9 +53,9 @@ const YIELD_FARMING_SCENARIOS = [
         deposit: '5000',
         poolRate: '50',
         rateType: 'APY',
-        gasEntry: '15',
-        gasExit: '15',
-        gasHarvest: '5',
+        gasEntry: '0.1',
+        gasExit: '0.1',
+        gasHarvest: '0.1',
         harvestFreq: 'weekly',
         ilPercent: '2',
         farmingDays: '365',
@@ -65,9 +65,9 @@ const YIELD_FARMING_SCENARIOS = [
         deposit: '10000',
         poolRate: '100',
         rateType: 'APR',
-        gasEntry: '20',
-        gasExit: '20',
-        gasHarvest: '10',
+        gasEntry: '0.1',
+        gasExit: '0.1',
+        gasHarvest: '0.1',
         harvestFreq: 'biweekly',
         ilPercent: '10',
         farmingDays: '180',
@@ -78,9 +78,9 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
     const [deposit, setDeposit] = useState('1000');
     const [poolRate, setPoolRate] = useState('50');
     const [rateType, setRateType] = useState<YieldRateType>('APY');
-    const [gasEntry, setGasEntry] = useState('15');
-    const [gasExit, setGasExit] = useState('15');
-    const [gasHarvest, setGasHarvest] = useState('5');
+    const [gasEntry, setGasEntry] = useState('0.1');
+    const [gasExit, setGasExit] = useState('0.1');
+    const [gasHarvest, setGasHarvest] = useState('0.1');
     const [harvestFreq, setHarvestFreq] = useState('weekly');
     const [ilPercent, setIlPercent] = useState('2');
     const [farmingDays, setFarmingDays] = useState('365');
@@ -187,7 +187,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setDeposit('1000'); setPoolRate('50'); setRateType('APY');
-        setGasEntry('15'); setGasExit('15'); setGasHarvest('5');
+        setGasEntry('0.1'); setGasExit('0.1'); setGasHarvest('0.1');
         setHarvestFreq('weekly'); setIlPercent('2'); setFarmingDays('365');
     };
 
@@ -281,7 +281,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                         </div>
                         <div className="input-with-prefix">
                             <input type="number" inputMode="decimal" value={gasEntry} onChange={(e) => setGasEntry(e.target.value)}
-                                placeholder="" id="yf-gas-entry" step="0.1" min="0" onFocus={(e) => e.target.select()} />
+                                placeholder="" id="yf-gas-entry" step="0.01" min="0" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>
 
@@ -300,7 +300,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                         </div>
                         <div className="input-with-prefix">
                             <input type="number" inputMode="decimal" value={gasExit} onChange={(e) => setGasExit(e.target.value)}
-                                placeholder="" id="yf-gas-exit" step="0.1" min="0" onFocus={(e) => e.target.select()} />
+                                placeholder="" id="yf-gas-exit" step="0.01" min="0" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>
 
@@ -319,7 +319,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                         </div>
                         <div className="input-with-prefix">
                             <input type="number" inputMode="decimal" value={gasHarvest} onChange={(e) => setGasHarvest(e.target.value)}
-                                placeholder="" id="yf-gas-harvest" step="0.1" min="0" onFocus={(e) => e.target.select()} />
+                                placeholder="" id="yf-gas-harvest" step="0.01" min="0" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>
 

@@ -33,8 +33,10 @@ const BUY_PRICE_PILLS = ['0.2', '0.5', '1', '2'];
 const SELL_PRICE_PILLS = ['0.5', '1', '2', '4'];
 const MARKETPLACE_FEE_PILLS = ['0.5', '1', '2', '2.5', '5'];
 const ROYALTY_PILLS = ['0', '2.5', '5', '7.5', '10'];
-const GAS_COST_PILLS = ['5', '10', '20', '40'];
-const ETH_PRICE_PILLS = ['1800', '2419', '2800', '3500'];
+// Gas in USD per side. December 2026: an NFT buy (~150-200k gas) costs ~$0.03-0.05 at an ordinary 0.15 gwei and ETH $1,500;
+// $2 and $10 are what the same trade costs during sell-off spikes (roughly 7 and 35-45 gwei).
+const GAS_COST_PILLS = ['0.05', '0.5', '2', '10'];
+const ETH_PRICE_PILLS = ['1200', '1500', '2000', '3000'];
 const NFT_SCENARIOS = [
     {
         label: 'Starter Flip',
@@ -43,9 +45,9 @@ const NFT_SCENARIOS = [
         marketplace: 'opensea',
         marketplaceFee: '1',
         royalty: '5',
-        gasBuy: '2',
-        gasSell: '2',
-        ethPrice: '2419',
+        gasBuy: '0.05',
+        gasSell: '0.05',
+        ethPrice: '1500',
     },
     {
         label: 'Low Fee',
@@ -54,9 +56,9 @@ const NFT_SCENARIOS = [
         marketplace: 'blur',
         marketplaceFee: '0.5',
         royalty: '2.5',
-        gasBuy: '1',
-        gasSell: '1',
-        ethPrice: '2419',
+        gasBuy: '0.05',
+        gasSell: '0.05',
+        ethPrice: '1500',
     },
     {
         label: 'High Gas',
@@ -67,7 +69,7 @@ const NFT_SCENARIOS = [
         royalty: '5',
         gasBuy: '10',
         gasSell: '10',
-        ethPrice: '2419',
+        ethPrice: '1500',
     },
 ] as const;
 
@@ -77,9 +79,9 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
     const [marketplace, setMarketplace] = useState('opensea');
     const [marketplaceFee, setMarketplaceFee] = useState('1');
     const [royalty, setRoyalty] = useState('5');
-    const [gasBuy, setGasBuy] = useState('2');
-    const [gasSell, setGasSell] = useState('2');
-    const [ethPrice, setEthPrice] = useState('2419');
+    const [gasBuy, setGasBuy] = useState('0.05');
+    const [gasSell, setGasSell] = useState('0.05');
+    const [ethPrice, setEthPrice] = useState('1500');
 
     // Auto-fetch ETH price on mount
     useEffect(() => {
@@ -148,8 +150,8 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setBuyPrice(''); setSellPrice(''); setMarketplace('opensea');
-        setMarketplaceFee('1'); setRoyalty('5'); setGasBuy('2');
-        setGasSell('2'); setEthPrice('2419');
+        setMarketplaceFee('1'); setRoyalty('5'); setGasBuy('0.05');
+        setGasSell('0.05'); setEthPrice('1500');
     };
 
     const formatETH = (n: number) => {
@@ -344,7 +346,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                 onFocus={(e) => e.target.select()}
                                 placeholder=""
                                 id="nft-gas-buy"
-                                step="1"
+                                step="any"
                                 min="0"
                             />
                         </div>
@@ -372,7 +374,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                 onFocus={(e) => e.target.select()}
                                 placeholder=""
                                 id="nft-gas-sell"
-                                step="1"
+                                step="any"
                                 min="0"
                             />
                         </div>

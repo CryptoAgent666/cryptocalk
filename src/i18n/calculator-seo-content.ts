@@ -75,7 +75,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'concentrated-liquidity-calculator': {
     en: {
-      quickAnswer: `Enter a deposit, current price, a price range, fee tier, pool volume and TVL to size a Uniswap V3 position. Example: a $10,000 ETH position in a ±20% range ($1,920–$2,880) at the 0.05% tier earns about 9.5× capital efficiency and ~$189/day in expected fees, with impermanent loss of roughly -5.9% at the lower bound and -3.9% at the upper, netting ~+$5,385 over 30 days.`,
+      quickAnswer: `Enter a deposit, current price, a price range, fee tier, pool volume and TVL to size a Uniswap V3 position. Example: a $10,000 ETH position in a ±20% range ($1,200–$1,800) at the 0.05% tier earns about 9.5× capital efficiency and ~$189/day in expected fees, with impermanent loss of roughly -5.9% at the lower bound and -3.9% at the upper, netting ~+$5,385 over 30 days.`,
       how: [
         `This Concentrated Liquidity Calculator models a Uniswap V3-style position where you supply liquidity only inside a chosen price band [lower, upper] instead of across the whole 0-to-infinity curve like V2. You enter a USD deposit, the current price of token0, the lower and upper bounds, a fee tier (0.01%, 0.05%, 0.30% or 1.00%), the pool's daily swap volume and TVL, and a holding period in days. From the V3 square-root-price math it derives your position's liquidity L, then the capital efficiency multiplier, how much more fee-earning liquidity your dollars buy versus a full-range V2 deposit.`,
         `The headline output is capital efficiency (for example ~9.5× on a ±20% range, ~39.5× on ±5%). It then estimates your share of in-range liquidity, multiplies pool volume by the fee tier to get daily fee income, discounts it by a rough in-range probability to get expected daily fees and total fees over the period, and computes impermanent loss at each bound, amplified versus V2 because at an edge you hold 100% of one asset. Pair it with our <a href="/impermanent-loss-calculator/">impermanent loss calculator</a> and <a href="/lp-value-calculator/">LP value calculator</a> to cross-check the divergence cost before committing.`
@@ -86,7 +86,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: `Introduce un depósito, el precio actual, un rango de precios, el nivel de comisión, el volumen y el TVL del pool para dimensionar una posición Uniswap V3. Ejemplo: una posición ETH de $10.000 en un rango de ±20% ($1.920–$2.880) al nivel 0,05% logra unas 9,5× de eficiencia de capital y ~$189/día de comisiones esperadas, con pérdida impermanente de cerca de -5,9% en el límite inferior y -3,9% en el superior, dejando ~+$5.385 en 30 días.`,
+      quickAnswer: `Introduce un depósito, el precio actual, un rango de precios, el nivel de comisión, el volumen y el TVL del pool para dimensionar una posición Uniswap V3. Ejemplo: una posición ETH de $10.000 en un rango de ±20% ($1.200–$1.800) al nivel 0,05% logra unas 9,5× de eficiencia de capital y ~$189/día de comisiones esperadas, con pérdida impermanente de cerca de -5,9% en el límite inferior y -3,9% en el superior, dejando ~+$5.385 en 30 días.`,
       how: [
         `Esta calculadora modela una posición tipo Uniswap V3 donde aportas liquidez solo dentro de una banda de precios [inferior, superior] en vez de toda la curva de 0 a infinito como en V2. Introduces un depósito en USD, el precio actual del token0, los límites inferior y superior, un nivel de comisión (0,01%, 0,05%, 0,30% o 1,00%), el volumen diario y el TVL del pool, y un periodo en días. Con las matemáticas de raíz cuadrada de precio de V3 deriva la liquidez L de tu posición y luego el multiplicador de eficiencia de capital frente a un depósito de rango completo V2.`,
         `La cifra principal es la eficiencia de capital (por ejemplo ~9,5× en un rango de ±20%, ~39,5× en ±5%). Luego estima tu parte de la liquidez en rango, multiplica el volumen del pool por la comisión para obtener el ingreso diario, lo descuenta por una probabilidad aproximada de estar en rango para las comisiones esperadas y totales del periodo, y calcula la pérdida impermanente en cada límite, amplificada frente a V2 porque en un borde mantienes el 100% de un activo. Combínala con nuestra <a href="/impermanent-loss-calculator/">calculadora de pérdida impermanente</a> y la <a href="/lp-value-calculator/">calculadora de valor LP</a> antes de comprometer capital.`
@@ -97,7 +97,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: `Insira um depósito, o preço atual, uma faixa de preços, o nível de taxa, o volume e o TVL do pool para dimensionar uma posição Uniswap V3. Exemplo: uma posição ETH de $10.000 em uma faixa de ±20% ($1.920–$2.880) no nível 0,05% rende cerca de 9,5× de eficiência de capital e ~$189/dia de taxas esperadas, com perda impermanente de cerca de -5,9% no limite inferior e -3,9% no superior, deixando ~+$5.385 em 30 dias.`,
+      quickAnswer: `Insira um depósito, o preço atual, uma faixa de preços, o nível de taxa, o volume e o TVL do pool para dimensionar uma posição Uniswap V3. Exemplo: uma posição ETH de $10.000 em uma faixa de ±20% ($1.200–$1.800) no nível 0,05% rende cerca de 9,5× de eficiência de capital e ~$189/dia de taxas esperadas, com perda impermanente de cerca de -5,9% no limite inferior e -3,9% no superior, deixando ~+$5.385 em 30 dias.`,
       how: [
         `Esta calculadora modela uma posição estilo Uniswap V3 onde você fornece liquidez apenas dentro de uma faixa de preços [inferior, superior] em vez de toda a curva de 0 ao infinito como na V2. Você insere um depósito em USD, o preço atual do token0, os limites inferior e superior, um nível de taxa (0,01%, 0,05%, 0,30% ou 1,00%), o volume diário e o TVL do pool, e um período em dias. Com a matemática de raiz quadrada de preço da V3 ela deriva a liquidez L da sua posição e depois o multiplicador de eficiência de capital frente a um depósito de faixa completa V2.`,
         `O número principal é a eficiência de capital (por exemplo ~9,5× numa faixa de ±20%, ~39,5× em ±5%). Em seguida estima sua parte da liquidez em faixa, multiplica o volume do pool pela taxa para obter a receita diária, desconta por uma probabilidade aproximada de estar na faixa para as taxas esperadas e totais do período, e calcula a perda impermanente em cada limite, ampliada frente à V2 porque numa borda você mantém 100% de um ativo. Combine com nossa <a href="/impermanent-loss-calculator/">calculadora de perda impermanente</a> e a <a href="/lp-value-calculator/">calculadora de valor LP</a> antes de comprometer capital.`
@@ -108,7 +108,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: `Bir Uniswap V3 pozisyonunu boyutlandırmak için yatırım, güncel fiyat, fiyat aralığı, ücret katmanı, havuz hacmi ve TVL girin. Örnek: 10.000 dolarlık bir ETH pozisyonu, yüzde 0,05 katmanında ±yüzde 20 aralıkta (1.920–2.880 dolar) yaklaşık 9,5 kat sermaye verimliliği ve günde ~189 dolar beklenen ücret kazandırır; alt sınırda yaklaşık eksi yüzde 5,9, üst sınırda eksi yüzde 3,9 geçici kayıpla 30 günde ~artı 5.385 dolar net bırakır.`,
+      quickAnswer: `Bir Uniswap V3 pozisyonunu boyutlandırmak için yatırım, güncel fiyat, fiyat aralığı, ücret katmanı, havuz hacmi ve TVL girin. Örnek: 10.000 dolarlık bir ETH pozisyonu, yüzde 0,05 katmanında ±yüzde 20 aralıkta (1.200–1.800 dolar) yaklaşık 9,5 kat sermaye verimliliği ve günde ~189 dolar beklenen ücret kazandırır; alt sınırda yaklaşık eksi yüzde 5,9, üst sınırda eksi yüzde 3,9 geçici kayıpla 30 günde ~artı 5.385 dolar net bırakır.`,
       how: [
         `Bu hesaplayıcı, V2'deki gibi 0'dan sonsuza tüm eğri yerine yalnızca seçtiğiniz bir fiyat bandı [alt, üst] içinde likidite sağladığınız Uniswap V3 tarzı bir pozisyonu modeller. USD cinsinden yatırım, token0'ın güncel fiyatı, alt ve üst sınırlar, bir ücret katmanı (yüzde 0,01, 0,05, 0,30 veya 1,00), havuzun günlük takas hacmi ve TVL'si ve gün cinsinden bir tutma süresi girersiniz. V3'ün karekök-fiyat matematiğiyle pozisyonunuzun likiditesi L'yi türetir, ardından tam aralıklı bir V2 yatırımına kıyasla sermaye verimliliği çarpanını hesaplar.`,
         `Ana çıktı sermaye verimliliğidir (örneğin ±yüzde 20 aralıkta ~9,5 kat, ±yüzde 5'te ~39,5 kat). Sonra aralık içi likiditedeki payınızı tahmin eder, günlük ücret gelirini bulmak için havuz hacmini ücret katmanıyla çarpar, dönemin beklenen ve toplam ücretleri için kaba bir aralık-içi olasılığıyla iskonto eder ve her sınırda geçici kaybı hesaplar — bir kenarda bir varlığın yüzde 100'ünü tuttuğunuz için V2'ye göre büyütülmüş olarak. Sermaye bağlamadan önce <a href="/impermanent-loss-calculator/">geçici kayıp hesaplayıcımız</a> ve <a href="/lp-value-calculator/">LP değer hesaplayıcımız</a> ile karşılaştırın.`
@@ -119,7 +119,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: `Uniswap V3 पोजीशन का आकार तय करने के लिए डिपॉजिट, मौजूदा कीमत, प्राइस रेंज, फीस टियर, पूल वॉल्यूम और TVL दर्ज करें। उदाहरण: 0.05% टियर पर ±20% रेंज ($1,920–$2,880) में $10,000 की ETH पोजीशन लगभग 9.5× कैपिटल एफिशिएंसी और ~$189/दिन अपेक्षित फीस कमाती है, निचली सीमा पर लगभग -5.9% और ऊपरी पर -3.9% इम्परमानेंट लॉस के साथ — 30 दिनों में ~+$5,385 नेट।`,
+      quickAnswer: `Uniswap V3 पोजीशन का आकार तय करने के लिए डिपॉजिट, मौजूदा कीमत, प्राइस रेंज, फीस टियर, पूल वॉल्यूम और TVL दर्ज करें। उदाहरण: 0.05% टियर पर ±20% रेंज ($1,200–$1,800) में $10,000 की ETH पोजीशन लगभग 9.5× कैपिटल एफिशिएंसी और ~$189/दिन अपेक्षित फीस कमाती है, निचली सीमा पर लगभग -5.9% और ऊपरी पर -3.9% इम्परमानेंट लॉस के साथ — 30 दिनों में ~+$5,385 नेट।`,
       how: [
         `यह कैलकुलेटर एक Uniswap V3 जैसी पोजीशन का मॉडल बनाता है जहां आप V2 की तरह 0 से अनंत तक पूरी कर्व के बजाय सिर्फ एक चुने हुए प्राइस बैंड [निचली, ऊपरी] के भीतर लिक्विडिटी देते हैं। आप USD में डिपॉजिट, token0 की मौजूदा कीमत, निचली और ऊपरी सीमाएं, एक फीस टियर (0.01%, 0.05%, 0.30% या 1.00%), पूल का दैनिक स्वैप वॉल्यूम और TVL, और दिनों में होल्डिंग अवधि दर्ज करते हैं। V3 की वर्गमूल-कीमत गणित से यह आपकी पोजीशन की लिक्विडिटी L निकालता है, फिर फुल-रेंज V2 डिपॉजिट की तुलना में कैपिटल एफिशिएंसी मल्टीप्लायर।`,
         `मुख्य आउटपुट कैपिटल एफिशिएंसी है (उदाहरण के लिए ±20% रेंज पर ~9.5×, ±5% पर ~39.5×)। फिर यह इन-रेंज लिक्विडिटी में आपके हिस्से का अनुमान लगाता है, दैनिक फीस आय पाने के लिए पूल वॉल्यूम को फीस टियर से गुणा करता है, अवधि की अपेक्षित और कुल फीस के लिए एक मोटे इन-रेंज प्रोबेबिलिटी से इसे घटाता है, और हर सीमा पर इम्परमानेंट लॉस गणना करता है — V2 की तुलना में बढ़ा हुआ क्योंकि किनारे पर आप एक एसेट का 100% रखते हैं। पूंजी लगाने से पहले हमारे <a href="/impermanent-loss-calculator/">इम्परमानेंट लॉस कैलकुलेटर</a> और <a href="/lp-value-calculator/">LP वैल्यू कैलकुलेटर</a> के साथ क्रॉस-चेक करें।`
@@ -130,7 +130,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: `Введите депозит, текущую цену, ценовой диапазон, уровень комиссии, объём и TVL пула, чтобы рассчитать позицию Uniswap V3. Пример: позиция ETH на $10 000 в диапазоне ±20% ($1 920–$2 880) на уровне 0,05% даёт около 9,5× эффективности капитала и ~$189/день ожидаемых комиссий, с непостоянными потерями около -5,9% на нижней границе и -3,9% на верхней — итого ~+$5 385 за 30 дней.`,
+      quickAnswer: `Введите депозит, текущую цену, ценовой диапазон, уровень комиссии, объём и TVL пула, чтобы рассчитать позицию Uniswap V3. Пример: позиция ETH на $10 000 в диапазоне ±20% ($1 200–$1 800) на уровне 0,05% даёт около 9,5× эффективности капитала и ~$189/день ожидаемых комиссий, с непостоянными потерями около -5,9% на нижней границе и -3,9% на верхней — итого ~+$5 385 за 30 дней.`,
       how: [
         `Этот калькулятор моделирует позицию типа Uniswap V3, где вы предоставляете ликвидность только внутри выбранного ценового диапазона [нижняя, верхняя] вместо всей кривой от 0 до бесконечности, как в V2. Вы вводите депозит в USD, текущую цену token0, нижнюю и верхнюю границы, уровень комиссии (0,01%, 0,05%, 0,30% или 1,00%), дневной объём свопов и TVL пула, а также срок удержания в днях. По математике квадратного корня цены V3 он выводит ликвидность L вашей позиции, затем множитель эффективности капитала по сравнению с полнодиапазонным депозитом V2.`,
         `Главный показатель — эффективность капитала (например ~9,5× при диапазоне ±20%, ~39,5× при ±5%). Затем он оценивает вашу долю в ликвидности внутри диапазона, умножает объём пула на уровень комиссии для дневного дохода, дисконтирует его на грубую вероятность нахождения в диапазоне для ожидаемых и суммарных комиссий за период и считает непостоянные потери на каждой границе — усиленные относительно V2, потому что на краю вы держите 100% одного актива. Используйте вместе с нашим <a href="/impermanent-loss-calculator/">калькулятором непостоянных потерь</a> и <a href="/lp-value-calculator/">калькулятором стоимости LP</a> перед вложением капитала.`
@@ -1341,7 +1341,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       `Use it when MetaMask or your wallet shows a gas price in gwei and you want to understand the actual dollar cost. For EIP-1559 transactions, add your priority fee (tip) to the base fee yourself and enter the total as one gwei amount. The calculator also shows the total transaction cost for standard ETH transfers (21,000 gas) and ERC-20 token transfers (≈65,000 gas).`
       ],
       inputs: [
-      `Enter a gas price in gwei to see the wei and ETH equivalents (plus Kwei, Mwei, Microether and Milliether) and the amount's USD value; the Gas Cost Reference table shows what a 21,000-gas ETH transfer and six other operations cost at 1, 5, 10, 20, 50 and 100 gwei. Alternatively, enter an ETH amount and get the gwei conversion. The current ETH price is loaded automatically and used for all USD calculations.`,
+      `Enter a gas price in gwei to see the wei and ETH equivalents (plus Kwei, Mwei, Microether and Milliether) and the amount's USD value; the Gas Cost Reference table shows what a 21,000-gas ETH transfer and six other operations cost at 0.05, 0.15, 1, 10, 50 and 100 gwei (0.05–0.15 is an ordinary day in December 2026; 10–100 is a sell-off spike). Alternatively, enter an ETH amount and get the gwei conversion. The current ETH price is loaded automatically and used for all USD calculations.`,
       `The converter has no gas limit field: total fee = gas price × gas limit (units of computation), so multiply the two yourself or use the Gas Cost Reference table, which applies a typical limit to each operation. A standard ETH transfer uses exactly 21,000 gas. A Uniswap swap typically uses 100,000–200,000 gas depending on complexity.`
       ],
     },
@@ -1352,7 +1352,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       `Úsalo cuando MetaMask u otra cartera muestre un precio de gas en gwei y quieras entender el costo real en dólares.`
       ],
       inputs: [
-      `Introduce un precio de gas en gwei para ver los equivalentes en wei y ETH y su valor en USD; la tabla Referencia de Costo de Gas muestra cuánto cuestan una transferencia de 21.000 de gas y otras seis operaciones a 1, 5, 10, 20, 50 y 100 gwei.`,
+      `Introduce un precio de gas en gwei para ver los equivalentes en wei y ETH y su valor en USD; la tabla Referencia de Costo de Gas muestra cuánto cuestan una transferencia de 21.000 de gas y otras seis operaciones a 0,05, 0,15, 1, 10, 50 y 100 gwei (0,05–0,15 es un día normal en diciembre de 2026; 10–100, un pico durante una caída del mercado).`,
       `El conversor no tiene un campo de límite de gas: la comisión total es precio del gas × límite de gas, así que multiplícalos tú mismo o consulta la tabla de referencia, que aplica un límite típico a cada operación. Una transferencia ETH estándar usa exactamente 21,000 de gas.`
       ],
     },
@@ -1363,7 +1363,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       `Use-o quando MetaMask ou sua carteira mostrar um preço de gas em gwei e você quiser entender o custo real em dólares.`
       ],
       inputs: [
-      `Insira um preço de gas em gwei para ver os equivalentes em wei e ETH e o valor em USD; a tabela Referência de Custo de Gas mostra quanto custam uma transferência de 21.000 de gas e outras seis operações a 1, 5, 10, 20, 50 e 100 gwei.`,
+      `Insira um preço de gas em gwei para ver os equivalentes em wei e ETH e o valor em USD; a tabela Referência de Custo de Gas mostra quanto custam uma transferência de 21.000 de gas e outras seis operações a 0,05, 0,15, 1, 10, 50 e 100 gwei (0,05–0,15 é um dia comum em dezembro de 2026; 10–100, um pico durante uma queda do mercado).`,
       `O conversor não tem um campo de limite de gas: a taxa total é preço do gas × limite de gas, então multiplique os dois por conta própria ou consulte a tabela de referência, que aplica um limite típico a cada operação.`
       ],
     },
@@ -1374,7 +1374,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       `MetaMask veya cüzdanınız gwei cinsinden bir gas fiyatı gösterdiğinde ve gerçek dolar maliyetini anlamak istediğinizde kullanın.`
       ],
       inputs: [
-      `Wei ve ETH eşdeğerlerini ve USD değerini görmek için gwei cinsinden bir gas fiyatı girin; Gas Maliyet Referansı tablosu, 21.000 gas'lık bir ETH transferinin ve altı işlemin daha 1, 5, 10, 20, 50 ve 100 gwei'de ne kadar tuttuğunu gösterir.`,
+      `Wei ve ETH eşdeğerlerini ve USD değerini görmek için gwei cinsinden bir gas fiyatı girin; Gas Maliyet Referansı tablosu, 21.000 gas'lık bir ETH transferinin ve altı işlemin daha 0,05, 0,15, 1, 10, 50 ve 100 gwei'de ne kadar tuttuğunu gösterir (0,05–0,15 Aralık 2026'da olağan bir gün; 10–100 ise satış dalgasındaki bir zirve).`,
       `Dönüştürücüde gas limiti alanı yoktur: toplam ücret gas fiyatı × gas limitidir, bu yüzden ikisini kendiniz çarpın veya her işleme tipik bir limit uygulayan referans tablosuna bakın. Standart bir ETH transferi tam olarak 21.000 gas kullanır.`
       ],
     },
@@ -1385,7 +1385,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       `इसका उपयोग तब करें जब MetaMask या आपका वॉलेट gwei में गैस प्राइस दिखाए और आप वास्तविक डॉलर लागत समझना चाहें।`
       ],
       inputs: [
-      `wei और ETH इक्विवेलेंट तथा USD मूल्य देखने के लिए gwei में गैस प्राइस दर्ज करें; गैस लागत संदर्भ तालिका दिखाती है कि 21,000 गैस वाला ETH ट्रांसफर और छह अन्य ऑपरेशन 1, 5, 10, 20, 50 और 100 gwei पर कितने के पड़ते हैं।`,
+      `wei और ETH इक्विवेलेंट तथा USD मूल्य देखने के लिए gwei में गैस प्राइस दर्ज करें; गैस लागत संदर्भ तालिका दिखाती है कि 21,000 गैस वाला ETH ट्रांसफर और छह अन्य ऑपरेशन 0.05, 0.15, 1, 10, 50 और 100 gwei पर कितने के पड़ते हैं (दिसंबर 2026 में 0.05–0.15 सामान्य दिन है; 10–100 बिकवाली के दौरान का उछाल)।`,
       `कन्वर्टर में गैस लिमिट का फ़ील्ड नहीं है: कुल फीस = गैस प्राइस × गैस लिमिट, इसलिए दोनों को खुद गुणा करें या संदर्भ तालिका देखें, जो हर ऑपरेशन पर एक सामान्य लिमिट लागू करती है। एक स्टैंडर्ड ETH ट्रांसफर ठीक 21,000 गैस का उपयोग करता है।`
       ],
     },
@@ -1396,7 +1396,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       `Используйте, когда MetaMask или ваш кошелёк показывает цену газа в gwei и вы хотите понять реальную стоимость в долларах.`
       ],
       inputs: [
-      `Введите цену газа в gwei, чтобы увидеть эквиваленты в wei и ETH и стоимость суммы в USD; таблица «Справка по стоимости газа» показывает, сколько стоят перевод ETH на 21 000 единиц газа и ещё шесть операций при 1, 5, 10, 20, 50 и 100 gwei.`,
+      `Введите цену газа в gwei, чтобы увидеть эквиваленты в wei и ETH и стоимость суммы в USD; таблица «Справка по стоимости газа» показывает, сколько стоят перевод ETH на 21 000 единиц газа и ещё шесть операций при 0,05, 0,15, 1, 10, 50 и 100 gwei (0,05–0,15 — обычный день в декабре 2026 года; 10–100 — всплеск во время распродажи).`,
       `Поля для лимита газа в конвертере нет: итоговая комиссия = цена газа × лимит газа, поэтому перемножьте их сами или воспользуйтесь справочной таблицей, где для каждой операции заложен типичный лимит. Стандартный перевод ETH использует ровно 21 000 единиц газа.`
       ],
     },
@@ -1546,7 +1546,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
       `Buy Price is what you paid for the NFT in ETH, without gas: gas for the purchase and for the sale goes into the two separate Gas Cost fields, in dollars, and the auto-fetched ETH price converts between the two. Sale price is your planned or actual sale price. Marketplace fee percentage varies by platform (OpenSea: ~1%, Blur: 0.5%, Magic Eden: ~2%). Creator royalty is set by the NFT project and typically ranges from 0% to 10%.`,
-      `Gas fees for the sale transaction are network-dependent, on Ethereum mainnet during peak periods, gas can add $20–100+ to your costs, while Polygon or Arbitrum gas is negligible. For collections trading on multiple marketplaces, compare the fee structures side by side using different fee percentages to find where selling is most profitable.`
+      `Gas fees for the sale transaction depend on the network and the moment: on Ethereum mainnet an NFT trade costs about $0.03–0.05 on an ordinary December 2026 day, but $10–30 or more during sell-off spikes, while Polygon or Arbitrum gas stays at fractions of a cent. For collections trading on multiple marketplaces, compare the fee structures side by side using different fee percentages to find where selling is most profitable.`
       ],
     },
     es: {
@@ -1607,7 +1607,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'gpu-mining-calculator': {
     en: {
-      quickAnswer: 'GPU mining profit = coin reward per day × price − electricity − pool fee. For Ravencoin, Ergo, Ethereum Classic, and Kaspa, an RTX 4090 nets roughly $1–3/day at $0.10/kWh, depending on the coin and network difficulty.',
+      quickAnswer: 'GPU mining profit = coin reward per day × price − electricity − pool fee. At December 2026 network conditions an RTX 4090 grosses about $0.20/day on Ravencoin or Ergo, about $0.04/day on Ethereum Classic and under a cent on Kaspa, while its power costs $0.84–1.08/day at $0.10/kWh, so every coin runs at a loss; break-even needs electricity below about $0.02/kWh.',
       how: [
       `The GPU Mining Calculator estimates profitability for Ravencoin, Ergo, Ethereum Classic, and Kaspa. Enter your GPU hashrate, power consumption, electricity rate, and pool fee to see daily, monthly and yearly revenue and profit projections alongside a hardware payback period.`,
       `Use it to compare mining different coins with the same GPU setup, a 3080 Ti might earn more mining Kaspa than ETC depending on current difficulty and price. Coin prices come from live data and cannot be edited, so treat a thin Net Profit as a warning: a 20% drop in the coin's price cuts Revenue by 20% while the Electricity cost stays the same. Factor in cooling overhead (typically 10–15% extra power consumption for enclosed rigs).`
@@ -1618,7 +1618,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Estima la rentabilidad de minería GPU para Ethereum Classic, Ravencoin y otras monedas PoW. Una RTX 4090 a 130 MH/s genera aproximadamente $1–3/día dependiendo de la moneda y la dificultad.',
+      quickAnswer: 'Estima la rentabilidad de minería GPU para Ethereum Classic, Ravencoin y otras monedas PoW. Con la red de diciembre de 2026, una RTX 4090 genera unos $0,20/día brutos en Ravencoin o Ergo y unos $0,04/día en Ethereum Classic, menos que su electricidad a $0,10/kWh ($0,84–1,08/día): solo sale a cuenta con luz por debajo de unos $0,02/kWh.',
       how: [
       `La Calculadora de Minería GPU estima la rentabilidad para cuatro monedas minables por GPU: Ethereum Classic, Kaspa, Ravencoin y Ergo.`,
       `Úsala para comparar la minería de diferentes monedas con la misma configuración de GPU. Los precios de las monedas vienen de datos en vivo y no se pueden editar, así que toma un Beneficio Neto ajustado como una advertencia: una caída del 20% en el precio recorta los Ingresos un 20%, mientras el costo de Electricidad no cambia.`
@@ -1629,7 +1629,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Estime a lucratividade de mineração GPU para Ethereum Classic, Ravencoin e outras moedas PoW. Uma RTX 4090 a 130 MH/s gera aproximadamente $1–3/dia dependendo da moeda e dificuldade.',
+      quickAnswer: 'Estime a lucratividade de mineração GPU para Ethereum Classic, Ravencoin e outras moedas PoW. Com a rede de dezembro de 2026, uma RTX 4090 gera cerca de $0,20/dia brutos em Ravencoin ou Ergo e cerca de $0,04/dia em Ethereum Classic, menos que a sua energia a $0,10/kWh ($0,84–1,08/dia): só compensa com eletricidade abaixo de uns $0,02/kWh.',
       how: [
       `A Calculadora de Mineração GPU estima a lucratividade para quatro moedas mineráveis por GPU: Ethereum Classic, Kaspa, Ravencoin e Ergo.`,
       `Use-a para comparar a mineração de diferentes moedas com a mesma configuração de GPU.`
@@ -1640,7 +1640,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Ethereum Classic, Ravencoin ve diğer PoW coinler için GPU madencilik kârlılığını tahmin edin. 130 MH/s\'de bir RTX 4090, coine ve zorluğa bağlı olarak günlük yaklaşık $1–3 kazandırır.',
+      quickAnswer: 'Ethereum Classic, Ravencoin ve diğer PoW coinler için GPU madencilik kârlılığını tahmin edin. Aralık 2026 ağ koşullarında bir RTX 4090, Ravencoin veya Ergo\'da günde brüt yaklaşık $0,20, Ethereum Classic\'te yaklaşık $0,04 üretir; bu, $0,10/kWh\'te elektrik maliyetinin ($0,84–1,08/gün) altındadır ve başabaş için elektriğin yaklaşık $0,02/kWh\'in altında olması gerekir.',
       how: [
       `GPU Madencilik Hesaplayıcısı, GPU ile madenciliği yapılabilen dört coin için kârlılığı tahmin eder: Ethereum Classic, Kaspa, Ravencoin ve Ergo.`,
       `Aynı GPU kurulumunda farklı coinlerin madenciliğini karşılaştırmak için kullanın.`
@@ -1651,7 +1651,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'Ethereum Classic, Ravencoin और अन्य PoW कॉइन के लिए GPU माइनिंग प्रॉफिटेबिलिटी का अनुमान लगाएं। 130 MH/s पर RTX 4090 कॉइन और डिफिकल्टी के आधार पर लगभग $1–3/दिन कमाता है।',
+      quickAnswer: 'Ethereum Classic, Ravencoin और अन्य PoW कॉइन के लिए GPU माइनिंग प्रॉफिटेबिलिटी का अनुमान लगाएं। दिसंबर 2026 की नेटवर्क स्थिति में RTX 4090 Ravencoin या Ergo पर रोज़ लगभग $0.20 और Ethereum Classic पर लगभग $0.04 ग्रॉस कमाता है, जो $0.10/kWh पर उसकी बिजली ($0.84–1.08/दिन) से कम है; ब्रेक-ईवन के लिए बिजली लगभग $0.02/kWh से सस्ती होनी चाहिए।',
       how: [
       `GPU माइनिंग कैलकुलेटर चार GPU-माइनेबल कॉइन के लिए लाभप्रदता का अनुमान लगाता है: Ethereum Classic, Kaspa, Ravencoin और Ergo।`,
       `एक ही GPU सेटअप के साथ विभिन्न कॉइन माइन करने की तुलना करने के लिए इसका उपयोग करें।`
@@ -1662,7 +1662,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Прибыль GPU-майнинга = доход в монетах за день × цена − электричество − комиссия пула. Для Ravencoin, Ergo, Ethereum Classic и Kaspa видеокарта уровня RTX 4090 приносит примерно $1–3/день при $0,10/кВт·ч — зависит от монеты и сложности сети.',
+      quickAnswer: 'Прибыль GPU-майнинга = доход в монетах за день × цена − электричество − комиссия пула. При состоянии сетей на декабрь 2026 года RTX 4090 приносит около $0,20/день брутто на Ravencoin или Ergo, около $0,04/день на Ethereum Classic и меньше цента на Kaspa, а электричество при $0,10/кВт·ч стоит $0,84–1,08/день, так что в минусе любая монета; безубыточность — только при тарифе ниже примерно $0,02/кВт·ч.',
       how: [
       `Калькулятор майнинга на GPU оценивает прибыльность для Ravencoin, Ergo, Ethereum Classic и Kaspa.`,
       `Используйте для сравнения майнинга разных монет на одинаковой конфигурации GPU. Цены монет берутся из актуальных данных и не редактируются, поэтому считайте небольшую чистую прибыль тревожным сигналом: падение цены монеты на 20% снижает доход на 20%, а расходы на электричество остаются прежними.`
@@ -2222,7 +2222,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       quickAnswer: 'Estimate the dollar value of token airdrops based on allocation amount and expected token price. If you qualify for 1,000 tokens worth $2.50 each, your airdrop is valued at $2,500 pre-tax.',
       how: [
       `The Airdrop Calculator values your airdrop token allocation in USD based on the current market price, and estimates the tax you owe on it. Enter the tokens received, the price at receipt and the current token price (or switch Sold? to Yes and enter your sell price), pick a tax jurisdiction, and the calculator shows the value at receipt, the current or sold value, your profit or loss, the income and capital gains tax, and the net value after tax.`,
-      `Use it to decide whether an airdrop is worth claiming and holding once tax is counted; gas is not an input, so weigh your claim cost separately. When Ethereum gas is high ($50–200+ for complex claim transactions), small airdrops may not be worth claiming. A reference table of notable airdrops (UNI, ENS, ARB, OP, JUP, STRK) shows typical allocation sizes and their value at the all-time high.`
+      `Use it to decide whether an airdrop is worth claiming and holding once tax is counted; gas is not an input, so weigh your claim cost separately. On an ordinary December 2026 day an Ethereum claim costs only a few cents (~0.15 gwei), but during a sell-off gas spike a complex 200,000-gas claim costs about $30 at 100 gwei, so claim small airdrops when gas is calm. A reference table of notable airdrops (UNI, ENS, ARB, OP, JUP, STRK) shows typical allocation sizes and their value at the all-time high.`
       ],
       inputs: [
       `Token quantity is the number of tokens in your airdrop allocation (check the project's claim portal for your exact amount). Current token price is fetched automatically for listed tokens or entered manually for pre-TGE airdrops. Price at Receipt is the token price when the airdrop landed in your wallet; it sets the value taxed as income, while the current token price (or your sell price, if you sold) drives the profit or loss.`,
@@ -2287,7 +2287,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'node-calculator': {
     en: {
-      quickAnswer: 'Estimate node operator costs and revenue. Running an Ethereum validator requires 32 ETH (~$80,000 at $2,500) plus ~$50/month server costs. At ~2.7% APY, annual rewards are about $2,160 before costs.',
+      quickAnswer: 'Estimate node operator costs and revenue. Running an Ethereum validator requires 32 ETH (~$48,000 at $1,500) plus ~$50/month server costs. At ~2.7% APY, annual rewards are about $1,300 before costs.',
       how: [
       `The Node / Validator Calculator estimates the net income and break-even stake for running a blockchain validator node or masternode. Enter your staked tokens, the token price, the network APR, the validator commission, your node uptime and the monthly infrastructure cost to see net monthly and annual income, the effective APR on your stake, and the stake value needed to break even.`,
       `Use it to evaluate whether node economics justify the setup investment and ongoing costs. For proof-of-stake validators (Ethereum, Solana, Cardano), compare validator rewards against liquid staking alternatives (Lido, Rocket Pool) to see if the added complexity of self-custody validation is worth the premium return.`
@@ -2298,7 +2298,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Estima costos e ingresos de operador de nodo. Ejecutar un validador Ethereum requiere 32 ETH (~$80.000 a $2.500) más ~$50/mes de servidor. Al ~2,7% APY, las recompensas anuales son unos $2.160 antes de costos.',
+      quickAnswer: 'Estima costos e ingresos de operador de nodo. Ejecutar un validador Ethereum requiere 32 ETH (~$48.000 a $1.500) más ~$50/mes de servidor. Al ~2,7% APY, las recompensas anuales son unos $1.300 antes de costos.',
       how: [
       `La Calculadora de Nodo/Validador estima el ingreso neto y el valor de stake de equilibrio para ejecutar un nodo validador de blockchain o masternode.`,
       `Úsala para evaluar si la economía del nodo justifica la inversión de configuración y los costos continuos.`
@@ -2309,7 +2309,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Estime custos e receita de operador de nó. Executar um validador Ethereum requer 32 ETH (~$80.000 a $2.500) mais ~$50/mês de servidor. A ~2,7% APY, as recompensas anuais são cerca de $2.160 antes dos custos.',
+      quickAnswer: 'Estime custos e receita de operador de nó. Executar um validador Ethereum requer 32 ETH (~$48.000 a $1.500) mais ~$50/mês de servidor. A ~2,7% APY, as recompensas anuais são cerca de $1.300 antes dos custos.',
       how: [
       `A Calculadora de Nó/Validador estima a receita líquida e o valor de stake de equilíbrio para executar um nó validador de blockchain ou masternode.`,
       `Use-a para avaliar se a economia do nó justifica o investimento de configuração e os custos contínuos.`
@@ -2320,7 +2320,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Düğüm operatörü maliyetlerini ve gelirini tahmin edin. Ethereum doğrulayıcı çalıştırmak 32 ETH ($2.500\'den ~$80.000) artı ~$50/ay sunucu maliyeti gerektirir. ~%2,7 APY\'de yıllık ödüller maliyetlerden önce yaklaşık $2.160\'tır.',
+      quickAnswer: 'Düğüm operatörü maliyetlerini ve gelirini tahmin edin. Ethereum doğrulayıcı çalıştırmak 32 ETH ($1.500\'den ~$48.000) artı ~$50/ay sunucu maliyeti gerektirir. ~%2,7 APY\'de yıllık ödüller maliyetlerden önce yaklaşık $1.300\'dür.',
       how: [
       `Düğüm/Doğrulayıcı Hesaplayıcısı, bir blockchain doğrulayıcı düğümü veya masternode çalıştırmanın net gelirini ve başa baş stake değerini tahmin eder.`,
       `Düğüm ekonomisinin kurulum yatırımını ve devam eden maliyetleri haklı kılıp kılmadığını değerlendirmek için kullanın.`
@@ -2331,7 +2331,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'नोड ऑपरेटर लागत और राजस्व का अनुमान लगाएं। Ethereum वैलिडेटर चलाने के लिए 32 ETH ($2,500 पर ~$80,000) प्लस ~$50/माह सर्वर लागत चाहिए। ~2.7% APY पर, लागत से पहले वार्षिक रिवॉर्ड लगभग $2,160 है।',
+      quickAnswer: 'नोड ऑपरेटर लागत और राजस्व का अनुमान लगाएं। Ethereum वैलिडेटर चलाने के लिए 32 ETH ($1,500 पर ~$48,000) प्लस ~$50/माह सर्वर लागत चाहिए। ~2.7% APY पर, लागत से पहले वार्षिक रिवॉर्ड लगभग $1,300 है।',
       how: [
       `नोड/वैलिडेटर कैलकुलेटर ब्लॉकचेन वैलिडेटर नोड या मास्टरनोड चलाने से होने वाली शुद्ध आय और ब्रेक-ईवन स्टेक मूल्य का अनुमान लगाता है।`,
       `यह मूल्यांकन करने के लिए इसका उपयोग करें कि क्या नोड इकोनॉमिक्स सेटअप निवेश और चल रही लागत को उचित ठहराती है।`
@@ -2342,7 +2342,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Оцените затраты и доход оператора ноды. Запуск валидатора Ethereum требует 32 ETH (~$80 000 при $2 500) плюс ~$50/месяц серверных расходов. При ~2,7% APY годовые награды до расходов — около $2 160.',
+      quickAnswer: 'Оцените затраты и доход оператора ноды. Запуск валидатора Ethereum требует 32 ETH (~$48 000 при $1 500) плюс ~$50/месяц серверных расходов. При ~2,7% APY годовые награды до расходов — около $1 300.',
       how: [
       `Калькулятор ноды/валидатора оценивает чистый доход и безубыточную стоимость стейка при запуске валидаторской ноды или мастерноды блокчейна.`,
       `Используйте для оценки, оправдывают ли экономика ноды начальные инвестиции в настройку и текущие расходы.`
@@ -2355,10 +2355,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'asic-mining-calculator': {
     en: {
-      quickAnswer: 'Compare ASIC profitability across models and algorithms. The Antminer S21 Pro (234 TH/s, 3,510W) grosses about $8–9/day and nets roughly $3–4/day at $0.06/kWh with BTC near $80K — ROI depends on BTC price and difficulty.',
+      quickAnswer: 'Compare ASIC profitability across models and algorithms. With BTC at $50,000 and difficulty at 145T (December 2026), the Antminer S21 Pro (234 TH/s, 3,510W) grosses about $5/day, which only just covers power at $0.06/kWh (about −$0.04/day after a 1% pool fee); at $0.04/kWh it nets about $1.65/day. ROI depends on BTC price and difficulty.',
       how: [
       `The ASIC Mining Calculator estimates profitability for Bitcoin and other ASIC-mineable coins based on your hardware's rated hashrate and power consumption. Enter the ASIC model's hashrate (TH/s for SHA-256), power draw in watts, electricity rate, pool fee, and the current hardware acquisition cost to get daily profit and break-even timeline.`,
-      `Use it before purchasing ASIC hardware to see how long a machine takes to pay for itself at today's coin price and network difficulty, which the calculator loads from a live network feed. At $0.06/kWh with BTC near $80K, a $4,500 S21 Pro needs more than three years to break even, and at half that BTC price it no longer covers its electricity. There is no coin-price field, but revenue scales in direct proportion to hashrate while electricity depends only on the power figure, so entering half your hashrate with the same power shows the result at half the coin price. Always check the manufacturer's hashrate versus independently benchmarked community results, which often run 5–10% lower.`
+      `Use it before purchasing ASIC hardware to see how long a machine takes to pay for itself at today's coin price and network difficulty, which the calculator loads from a live network feed. With BTC at $50,000 (December 2026), a $4,500 S21 Pro no longer covers its electricity at $0.06/kWh, and even at $0.04/kWh it needs about 2,700 days, roughly seven and a half years, to pay for itself. There is no coin-price field, but revenue scales in direct proportion to hashrate while electricity depends only on the power figure, so entering half your hashrate with the same power shows the result at half the coin price. Always check the manufacturer's hashrate versus independently benchmarked community results, which often run 5–10% lower.`
       ],
       inputs: [
       `Hashrate for SHA-256 ASIC miners is measured in TH/s (terahashes per second). Modern top-tier miners range from 100 to 300+ TH/s. Power consumption is the rated TDP from the manufacturer's spec sheet, add 10% for PSU inefficiency. Pool fee is typically 1–2% for major Bitcoin pools (Foundry, Antpool, F2Pool).`,
@@ -2366,10 +2366,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Compara la rentabilidad de ASIC entre modelos y algoritmos. El Antminer S21 Pro (234 TH/s, 3.510W) genera unos $8–9/día brutos y $3–4/día netos a $0,06/kWh con BTC cerca de $80K — el ROI depende del precio de BTC y la dificultad.',
+      quickAnswer: 'Compara la rentabilidad de ASIC entre modelos y algoritmos. Con BTC a $50.000 y dificultad de 145T (diciembre de 2026), el Antminer S21 Pro (234 TH/s, 3.510W) genera unos $5/día brutos, que apenas cubren la luz a $0,06/kWh (unos −$0,04/día tras un 1% de pool); a $0,04/kWh deja unos $1,65/día netos. El ROI depende del precio de BTC y la dificultad.',
       how: [
       `La Calculadora de Minería ASIC estima la rentabilidad para Bitcoin y otras monedas minables por ASIC basándose en el hashrate y consumo de energía de tu hardware.`,
-      `Úsala antes de comprar hardware ASIC para ver cuánto tarda una máquina en pagarse con el precio de la moneda y la dificultad de red actuales, que la calculadora carga de una fuente de datos de red en vivo. Con $0,06/kWh y BTC cerca de $80K, un S21 Pro de $4.500 tarda más de tres años en recuperarse, y con la mitad de ese precio de BTC ya no cubre su electricidad. No hay campo para el precio de la moneda, pero los ingresos son proporcionales al hashrate y la electricidad solo depende de la potencia: si introduces la mitad de tu hashrate con la misma potencia, verás el resultado con la mitad del precio.`
+      `Úsala antes de comprar hardware ASIC para ver cuánto tarda una máquina en pagarse con el precio de la moneda y la dificultad de red actuales, que la calculadora carga de una fuente de datos de red en vivo. Con BTC a $50.000 (diciembre de 2026), un S21 Pro de $4.500 ya no cubre su electricidad a $0,06/kWh, e incluso a $0,04/kWh necesita unos 2.700 días, cerca de siete años y medio, para recuperarse. No hay campo para el precio de la moneda, pero los ingresos son proporcionales al hashrate y la electricidad solo depende de la potencia: si introduces la mitad de tu hashrate con la misma potencia, verás el resultado con la mitad del precio.`
       ],
       inputs: [
       `El hashrate para los mineros ASIC SHA-256 se mide en TH/s. El consumo de energía es el TDP nominal de la hoja de especificaciones del fabricante — añade un 10% por ineficiencia de la fuente de alimentación.`,
@@ -2377,10 +2377,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Compare a lucratividade ASIC entre modelos e algoritmos. O Antminer S21 Pro (234 TH/s, 3.510W) gera cerca de $8–9/dia brutos e $3–4/dia líquidos a $0,06/kWh com BTC perto de $80K — o ROI depende do preço do BTC e da dificuldade.',
+      quickAnswer: 'Compare a lucratividade ASIC entre modelos e algoritmos. Com BTC a $50.000 e dificuldade de 145T (dezembro de 2026), o Antminer S21 Pro (234 TH/s, 3.510W) gera cerca de $5/dia brutos, que mal cobrem a energia a $0,06/kWh (cerca de −$0,04/dia após 1% de pool); a $0,04/kWh rende cerca de $1,65/dia líquidos. O ROI depende do preço do BTC e da dificuldade.',
       how: [
       `A Calculadora de Mineração ASIC estima a lucratividade para Bitcoin e outras moedas mineráveis por ASIC com base no hashrate e consumo de energia do seu hardware.`,
-      `Use-a antes de comprar hardware ASIC para ver quanto tempo uma máquina leva para se pagar com o preço da moeda e a dificuldade de rede atuais, que a calculadora carrega de uma fonte de dados de rede ao vivo. Com $0,06/kWh e BTC perto de $80K, um S21 Pro de $4.500 leva mais de três anos para se pagar e, com metade desse preço do BTC, deixa de cobrir a eletricidade. Não há campo para o preço da moeda, mas a receita é proporcional ao hashrate e a eletricidade depende só da potência: ao inserir metade do seu hashrate com a mesma potência, você vê o resultado com metade do preço.`
+      `Use-a antes de comprar hardware ASIC para ver quanto tempo uma máquina leva para se pagar com o preço da moeda e a dificuldade de rede atuais, que a calculadora carrega de uma fonte de dados de rede ao vivo. Com BTC a $50.000 (dezembro de 2026), um S21 Pro de $4.500 já não cobre a eletricidade a $0,06/kWh e, mesmo a $0,04/kWh, leva cerca de 2.700 dias, uns sete anos e meio, para se pagar. Não há campo para o preço da moeda, mas a receita é proporcional ao hashrate e a eletricidade depende só da potência: ao inserir metade do seu hashrate com a mesma potência, você vê o resultado com metade do preço.`
       ],
       inputs: [
       `O hashrate para mineradores ASIC SHA-256 é medido em TH/s. O consumo de energia é o TDP nominal da folha de especificações do fabricante — adicione 10% para ineficiência da fonte de alimentação.`,
@@ -2388,10 +2388,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Modeller ve algoritmalar arasında ASIC kârlılığını karşılaştırın. Antminer S21 Pro (234 TH/s, 3.510W) $0,06/kWh\'de ve ~$80K BTC fiyatında günde yaklaşık $8–9 brüt, $3–4 net kazandırır — ROI, BTC fiyatı ve zorluğa bağlıdır.',
+      quickAnswer: 'Modeller ve algoritmalar arasında ASIC kârlılığını karşılaştırın. BTC $50.000 ve zorluk 145T iken (Aralık 2026) Antminer S21 Pro (234 TH/s, 3.510W) günde yaklaşık $5 brüt kazanır; bu, $0,06/kWh\'de elektriği ancak karşılar (%1 havuz ücretinden sonra yaklaşık −$0,04/gün), $0,04/kWh\'de ise günde yaklaşık $1,65 net bırakır. ROI, BTC fiyatı ve zorluğa bağlıdır.',
       how: [
       `ASIC Madencilik Hesaplayıcısı, Bitcoin ve diğer ASIC ile madencilik yapılabilir coinler için donanımınızın hashrate ve güç tüketimine göre kârlılığı tahmin eder.`,
-      `Bir makinenin, hesaplayıcının canlı ağ veri akışından aldığı güncel coin fiyatı ve ağ zorluğuyla kendini ne kadar sürede amorti ettiğini görmek için ASIC donanımı satın almadan önce kullanın. $0,06/kWh elektrik ve ~$80K BTC fiyatında $4.500'lük bir S21 Pro'nun geri ödemesi üç yılı aşar; BTC bu fiyatın yarısına inerse elektrik maliyetini bile karşılamaz. Coin fiyatı için bir alan yoktur, ancak gelir hashrate ile doğru orantılıdır ve elektrik yalnızca güç değerine bağlıdır: aynı güçle hashrate'inizin yarısını girerseniz, coin fiyatı yarıya indiğindeki sonucu görürsünüz.`
+      `Bir makinenin, hesaplayıcının canlı ağ veri akışından aldığı güncel coin fiyatı ve ağ zorluğuyla kendini ne kadar sürede amorti ettiğini görmek için ASIC donanımı satın almadan önce kullanın. BTC $50.000 iken (Aralık 2026) $4.500'lük bir S21 Pro $0,06/kWh'de elektrik maliyetini artık karşılamaz; $0,04/kWh'de bile kendini ödemesi yaklaşık 2.700 gün, yani yedi buçuk yıl kadar sürer. Coin fiyatı için bir alan yoktur, ancak gelir hashrate ile doğru orantılıdır ve elektrik yalnızca güç değerine bağlıdır: aynı güçle hashrate'inizin yarısını girerseniz, coin fiyatı yarıya indiğindeki sonucu görürsünüz.`
       ],
       inputs: [
       `SHA-256 ASIC madencileri için hashrate TH/s olarak ölçülür. Güç tüketimi üreticinin özellik sayfasındaki nominal TDP'dir — güç kaynağı verimsizliği için %10 ekleyin.`,
@@ -2399,10 +2399,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'मॉडल और एल्गोरिदम के बीच ASIC प्रॉफिटेबिलिटी की तुलना करें। Antminer S21 Pro (234 TH/s, 3,510W) $0.06/kWh और लगभग $80K BTC पर रोज़ लगभग $8–9 ग्रॉस और $3–4 नेट कमाता है — ROI BTC प्राइस और डिफिकल्टी पर निर्भर करता है।',
+      quickAnswer: 'मॉडल और एल्गोरिदम के बीच ASIC प्रॉफिटेबिलिटी की तुलना करें। BTC $50,000 और 145T डिफिकल्टी पर (दिसंबर 2026) Antminer S21 Pro (234 TH/s, 3,510W) रोज़ लगभग $5 ग्रॉस कमाता है, जो $0.06/kWh पर बिजली का खर्च मुश्किल से निकालता है (1% पूल फीस के बाद लगभग −$0.04/दिन); $0.04/kWh पर यह लगभग $1.65/दिन नेट देता है। ROI BTC प्राइस और डिफिकल्टी पर निर्भर करता है।',
       how: [
       `ASIC माइनिंग कैलकुलेटर आपके हार्डवेयर के रेटेड हैशरेट और पावर कंजम्प्शन के आधार पर Bitcoin और अन्य ASIC-माइनेबल कॉइन के लिए लाभप्रदता का अनुमान लगाता है।`,
-      `ASIC हार्डवेयर खरीदने से पहले इसका उपयोग करें, ताकि पता चले कि आज की कॉइन कीमत और नेटवर्क डिफिकल्टी पर मशीन अपनी लागत कितने समय में निकालती है — ये दोनों कैलकुलेटर लाइव नेटवर्क डेटा फ़ीड से लेता है। $0.06/kWh और लगभग $80K BTC पर $4,500 का S21 Pro तीन साल से ज़्यादा में ब्रेक-ईवन करता है, और BTC उस कीमत के आधे पर आ जाए तो वह अपनी बिजली का खर्च भी नहीं निकाल पाता। कॉइन कीमत के लिए कोई फ़ील्ड नहीं है, लेकिन राजस्व हैशरेट के सीधे अनुपात में बदलता है और बिजली केवल पावर पर निर्भर करती है: उसी पावर के साथ अपना आधा हैशरेट दर्ज करें, तो आधी कॉइन कीमत वाला नतीजा दिखेगा।`
+      `ASIC हार्डवेयर खरीदने से पहले इसका उपयोग करें, ताकि पता चले कि आज की कॉइन कीमत और नेटवर्क डिफिकल्टी पर मशीन अपनी लागत कितने समय में निकालती है — ये दोनों कैलकुलेटर लाइव नेटवर्क डेटा फ़ीड से लेता है। BTC $50,000 पर (दिसंबर 2026) $4,500 का S21 Pro $0.06/kWh पर अपनी बिजली का खर्च भी नहीं निकाल पाता, और $0.04/kWh पर भी उसे अपनी कीमत लौटाने में लगभग 2,700 दिन, यानी करीब साढ़े सात साल लगते हैं। कॉइन कीमत के लिए कोई फ़ील्ड नहीं है, लेकिन राजस्व हैशरेट के सीधे अनुपात में बदलता है और बिजली केवल पावर पर निर्भर करती है: उसी पावर के साथ अपना आधा हैशरेट दर्ज करें, तो आधी कॉइन कीमत वाला नतीजा दिखेगा।`
       ],
       inputs: [
       `SHA-256 ASIC माइनर्स के लिए हैशरेट TH/s में मापा जाता है। पावर कंजम्प्शन निर्माता की स्पेक शीट से नॉमिनल TDP है — PSU अक्षमता के लिए 10% जोड़ें।`,
@@ -2410,10 +2410,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Сравните прибыльность ASIC по моделям и алгоритмам. Antminer S21 Pro (234 TH/s, 3 510 Вт) приносит примерно $8–9/день брутто и $3–4/день чистыми при $0,06/кВт·ч и BTC около $80K — ROI зависит от цены BTC и сложности.',
+      quickAnswer: 'Сравните прибыльность ASIC по моделям и алгоритмам. При BTC $50 000 и сложности 145T (декабрь 2026) Antminer S21 Pro (234 TH/s, 3 510 Вт) приносит около $5/день брутто, что при $0,06/кВт·ч едва покрывает электричество (около −$0,04/день после 1% пула); при $0,04/кВт·ч — около $1,65/день чистыми. ROI зависит от цены BTC и сложности.',
       how: [
       `Калькулятор майнинга ASIC оценивает прибыльность для Bitcoin и других монет на ASIC на основе хешрейта и энергопотребления вашего оборудования.`,
-      `Используйте перед покупкой ASIC, чтобы увидеть, за сколько времени машина окупится при текущей цене монеты и сложности сети — калькулятор берёт их из живого потока сетевых данных. При $0,06/кВт·ч и BTC около $80K S21 Pro за $4 500 окупается дольше трёх лет, а при вдвое более низкой цене BTC не покрывает даже электричество. Поля для цены монеты нет, но доход пропорционален хешрейту, а электричество зависит только от мощности: введите половину своего хешрейта при той же мощности — и увидите результат при вдвое меньшей цене.`
+      `Используйте перед покупкой ASIC, чтобы увидеть, за сколько времени машина окупится при текущей цене монеты и сложности сети — калькулятор берёт их из живого потока сетевых данных. При BTC $50 000 (декабрь 2026) S21 Pro за $4 500 уже не покрывает электричество при $0,06/кВт·ч, а даже при $0,04/кВт·ч окупается примерно за 2 700 дней, то есть около семи с половиной лет. Поля для цены монеты нет, но доход пропорционален хешрейту, а электричество зависит только от мощности: введите половину своего хешрейта при той же мощности — и увидите результат при вдвое меньшей цене.`
       ],
       inputs: [
       `Хешрейт ASIC для SHA-256 измеряется в TH/s. Мощность потребления — номинальный TDP из спецификации производителя плюс 10% на КПД блока питания.`,
@@ -2509,7 +2509,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'yield-farming-calculator': {
     en: {
-      quickAnswer: 'Yield farming return = (Principal × APY × Duration/365) − Gas Costs. Farming $10,000 at 50% APY for 30 days yields ~$411, subtract ~$50 in gas for a net return of $361.',
+      quickAnswer: 'Yield farming return = Principal × ((1 + APY)^(days/365) − 1) − Gas Costs, before impermanent loss. Farming $10,000 at 50% APY for 30 days yields ~$339 (APY already includes compounding, so it is not 50% × 30/365 = $411). On an ordinary December 2026 day Ethereum gas for entry, exit and a few harvests is well under $1, leaving ~$338 net, but the same transactions during a 100-gwei sell-off spike could cost ~$150.',
       how: [
       `The Yield Farming Calculator projects the returns from depositing liquidity into DeFi protocols that offer additional token rewards on top of base trading fees. Enter your deposit amount, the pool's rate as APY or APR, gas costs for entry, exit and each harvest, a harvest frequency, the expected impermanent loss and the farming period to see gross yield, total gas, net yield and net ROI, plus the optimal harvest frequency and how many days it takes to cover your gas.`,
       `Use it to compare different farming opportunities across protocols: Uniswap v3 concentrated liquidity positions often offer higher base fee yields than Uniswap v2 but require active management. Factor in gas costs for claiming and compounding rewards, frequent compounding is only optimal above a certain minimum position size where gas doesn't erode gains.`
@@ -2520,7 +2520,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Retorno de yield farming = (Principal × APY × Duración/365) − Costos de Gas. Farming de $10.000 al 50% APY por 30 días genera ~$411 — resta ~$50 en gas para un retorno neto de $361.',
+      quickAnswer: 'Retorno de yield farming = Principal × ((1 + APY)^(días/365) − 1) − Costos de Gas, antes de la pérdida impermanente. Farming de $10.000 al 50% APY por 30 días genera ~$339 (el APY ya incluye la capitalización, así que no es 50% × 30/365 = $411). En un día normal de diciembre de 2026 el gas de Ethereum para entrar, salir y unas pocas cosechas cuesta bastante menos de $1, así que quedan ~$338 netos, pero las mismas transacciones durante un pico de 100 gwei en una caída podrían costar ~$150.',
       how: [
       `La Calculadora de Yield Farming proyecta los retornos de depositar liquidez en protocolos DeFi que ofrecen recompensas de tokens adicionales además de las comisiones base de trading.`,
       `Úsala para comparar diferentes oportunidades de farming entre protocolos.`
@@ -2531,7 +2531,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Retorno de yield farming = (Principal × APY × Duração/365) − Custos de Gas. Farming de $10.000 a 50% APY por 30 dias gera ~$411 — subtraia ~$50 em gas para um retorno líquido de $361.',
+      quickAnswer: 'Retorno de yield farming = Principal × ((1 + APY)^(dias/365) − 1) − Custos de Gas, antes da perda impermanente. Farming de $10.000 a 50% APY por 30 dias gera ~$339 (o APY já inclui a capitalização, então não é 50% × 30/365 = $411). Num dia normal de dezembro de 2026 o gas do Ethereum para entrar, sair e algumas colheitas custa bem menos de $1, sobrando ~$338 líquidos, mas as mesmas transações durante um pico de 100 gwei numa queda poderiam custar ~$150.',
       how: [
       `A Calculadora de Yield Farming projeta os retornos de depositar liquidez em protocolos DeFi que oferecem recompensas adicionais de tokens além das taxas base de negociação.`,
       `Use-a para comparar diferentes oportunidades de farming entre protocolos.`
@@ -2542,7 +2542,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Yield farming getirisi = (Anapara × APY × Süre/365) − Gas Maliyetleri. $10.000\'ı %50 APY\'de 30 gün farming yapmak ~$411 kazandırır — net $361 getiri için ~$50 gas çıkarın.',
+      quickAnswer: 'Yield farming getirisi = Anapara × ((1 + APY)^(gün/365) − 1) − Gas Maliyetleri (geçici kayıp hariç). $10.000\'ı %50 APY\'de 30 gün farming yapmak ~$339 kazandırır (APY bileşik faizi zaten içerir; yani %50 × 30/365 = $411 değildir). Aralık 2026\'da sıradan bir günde giriş, çıkış ve birkaç hasat için Ethereum gas\'ı $1\'ın çok altındadır, net ~$338 kalır; ancak aynı işlemler satış dalgasındaki 100 gwei\'lik bir ani yükselişte ~$150 tutabilir.',
       how: [
       `Yield Farming Hesaplayıcısı, temel işlem ücretlerinin üzerine ek token ödülleri sunan DeFi protokollerine likidite yatırmanın getirilerini tahmin eder.`,
       `Protokoller arasındaki farklı farming fırsatlarını karşılaştırmak için kullanın.`
@@ -2553,7 +2553,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'यील्ड फार्मिंग रिटर्न = (प्रिंसिपल × APY × अवधि/365) − गैस कॉस्ट। $10,000 को 50% APY पर 30 दिन फार्मिंग करने पर ~$411 मिलता है — नेट $361 रिटर्न के लिए ~$50 गैस घटाएं।',
+      quickAnswer: 'यील्ड फार्मिंग रिटर्न = प्रिंसिपल × ((1 + APY)^(दिन/365) − 1) − गैस कॉस्ट (इम्परमानेंट लॉस से पहले)। $10,000 को 50% APY पर 30 दिन फार्मिंग करने पर ~$339 मिलता है (APY में कंपाउंडिंग पहले से शामिल है, इसलिए यह 50% × 30/365 = $411 नहीं है)। दिसंबर 2026 के सामान्य दिन एंट्री, एग्ज़िट और कुछ हार्वेस्ट के लिए Ethereum गैस $1 से काफ़ी कम है, यानी ~$338 नेट, लेकिन बिकवाली के 100 gwei स्पाइक में यही लेनदेन ~$150 के हो सकते हैं।',
       how: [
       `यील्ड फार्मिंग कैलकुलेटर DeFi प्रोटोकॉल में लिक्विडिटी डिपॉजिट करने से रिटर्न का अनुमान लगाता है जो बेस ट्रेडिंग फीस के ऊपर अतिरिक्त टोकन रिवॉर्ड प्रदान करते हैं।`,
       `प्रोटोकॉल के बीच विभिन्न फार्मिंग अवसरों की तुलना करने के लिए इसका उपयोग करें।`
@@ -2564,7 +2564,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Доход от yield farming = (Основная сумма × APY × Срок/365) − Расходы на газ. Фарминг $10 000 под 50% APY за 30 дней приносит ~$411 — за вычетом ~$50 на газ чистый доход составит $361.',
+      quickAnswer: 'Доход от yield farming = Основная сумма × ((1 + APY)^(дни/365) − 1) − Расходы на газ, без учёта непостоянных потерь. Фарминг $10 000 под 50% APY за 30 дней приносит ~$339 (APY уже включает реинвестирование, поэтому это не 50% × 30/365 = $411). В обычный день декабря 2026 газ Ethereum на вход, выход и несколько сборов стоит заметно меньше $1, так что чистыми остаётся ~$338, но те же транзакции во всплеске до 100 gwei на распродаже могли бы стоить ~$150.',
       how: [
       `Калькулятор yield farming прогнозирует доходность от предоставления ликвидности в DeFi-протоколы, которые предлагают дополнительные токенные вознаграждения сверх базовых торговых комиссий.`,
       `Используйте для сравнения разных возможностей фарминга на разных протоколах.`
@@ -4047,18 +4047,18 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
   'cross-chain-bridge-calculator': {
     en: {
-      quickAnswer: 'Estimate cross-chain bridge fees and slippage before moving assets. Bridging 1 ETH from Ethereum to Arbitrum costs only cents in gas at October 2026\'s ~0.1 Gwei (several dollars during congestion) plus a 0.04–0.3% bridge fee.',
+      quickAnswer: 'Estimate cross-chain bridge fees and slippage before moving assets. Bridging 1 ETH from Ethereum to Arbitrum costs only cents in gas at December 2026\'s typical ~0.15 Gwei (up to ~$15 during a 100-Gwei spike in a sell-off) plus a 0.04–0.3% bridge fee.',
       how: [
         `The Cross-Chain Bridge Calculator estimates the total cost and time of bridging tokens between blockchains such as Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana, and Avalanche. Select your source and destination chains, enter the transfer amount in dollars, the bridge fee percentage and the gas fee you expect on each chain, and the tool returns the bridge fee in dollars, total gas, total cost, cost as a percentage of the transfer, the amount that arrives and a typical transfer time for the route.`,
         `The calculator handles one route at a time, so to compare bridging paths, for example, bridging ETH from mainnet to Arbitrum via the native bridge (free but 7-day withdrawal) versus a third-party bridge like Stargate or Across (instant but 0.05-0.15% fee), run it once per option with that bridge's fee. The calculator helps you decide whether speed or cost savings matter more for your specific transfer size.`
       ],
       inputs: [
         `Source chain and destination chain are selected from dropdown menus covering 8 networks: Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana, Base and Avalanche. There is no token field, because the calculator works with the dollar value of whatever you move. Amount determines the dollar value being transferred, which directly affects whether percentage-based bridge fees or flat minimum fees dominate the cost.`,
-        `Gas Fee Source ($) and Gas Fee Destination ($) are dollar amounts that start at fixed defaults ($5 and $0.50), not live network averages, so overwrite them with the fees your wallet quotes, for example during off-peak hours. The Estimated Transfer Time is a fixed typical figure for each pair of chains (about 5 to 20 minutes, in line with liquidity-based bridges); it does not model the 7-day fraud-proof withdrawal of L2 native bridges. Always verify the bridge provider's current status before executing large transfers.`
+        `Gas Fee Source ($) and Gas Fee Destination ($) are dollar amounts that start at fixed defaults ($0.05 and $0.01, an ordinary December 2026 day on Ethereum and an L2), not live network averages, so overwrite them with the fees your wallet quotes, for example during off-peak hours. The Estimated Transfer Time is a fixed typical figure for each pair of chains (about 5 to 20 minutes, in line with liquidity-based bridges); it does not model the 7-day fraud-proof withdrawal of L2 native bridges. Always verify the bridge provider's current status before executing large transfers.`
       ],
     },
     es: {
-      quickAnswer: 'Estima comisiones y slippage de puentes cross-chain antes de mover activos. Transferir 1 ETH de Ethereum a Arbitrum cuesta apenas centavos de gas con los ~0,1 Gwei de octubre de 2026 (varios dólares en congestión) más 0,04–0,3% de comisión del puente.',
+      quickAnswer: 'Estima comisiones y slippage de puentes cross-chain antes de mover activos. Transferir 1 ETH de Ethereum a Arbitrum cuesta apenas centavos de gas con los ~0,15 Gwei habituales de diciembre de 2026 (hasta ~$15 en un pico de 100 Gwei durante una caída del mercado) más 0,04–0,3% de comisión del puente.',
 
       how: [
         `La Calculadora de Puente Cross-Chain estima el costo total y tiempo de transferir tokens entre blockchains como Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana y Avalanche. Selecciona las cadenas de origen y destino, introduce el monto en dólares, el porcentaje de comisión del puente y el gas que esperas pagar en cada cadena, y la herramienta devuelve la comisión del puente en dólares, el gas total, el costo total, el costo como porcentaje de la transferencia, el monto que llega y un tiempo típico para la ruta.`,
@@ -4066,11 +4066,11 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
         `Las cadenas de origen y destino se seleccionan de menús con 8 redes: Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana, Base y Avalanche. No hay campo de token: la calculadora trabaja con el valor en dólares de lo que transfieres. La cantidad determina el valor en dólares transferido, lo que afecta si dominan las comisiones porcentuales o las mínimas fijas.`,
-        `Gas origen ($) y Gas destino ($) son importes en dólares que parten de valores fijos ($5 y $0,50), no de promedios actuales de la red, así que sustitúyelos por lo que te indique tu wallet. El tiempo estimado es una cifra típica fija para cada par de cadenas (unos 5-20 minutos, como en los puentes de liquidez); no refleja los 7 días de retiro de los puentes nativos L2.`
+        `Gas origen ($) y Gas destino ($) son importes en dólares que parten de valores fijos ($0,05 y $0,01, un día normal de diciembre de 2026 en Ethereum y en una L2), no de promedios actuales de la red, así que sustitúyelos por lo que te indique tu wallet. El tiempo estimado es una cifra típica fija para cada par de cadenas (unos 5-20 minutos, como en los puentes de liquidez); no refleja los 7 días de retiro de los puentes nativos L2.`
       ],
     },
     pt: {
-      quickAnswer: 'Estime taxas e slippage de bridges cross-chain antes de mover ativos. Transferir 1 ETH do Ethereum para Arbitrum custa só centavos de gas com os ~0,1 Gwei de outubro de 2026 (alguns dólares em congestionamento) mais 0,04–0,3% de taxa de bridge.',
+      quickAnswer: 'Estime taxas e slippage de bridges cross-chain antes de mover ativos. Transferir 1 ETH do Ethereum para Arbitrum custa só centavos de gas com os ~0,15 Gwei habituais de dezembro de 2026 (até ~$15 num pico de 100 Gwei durante uma queda do mercado) mais 0,04–0,3% de taxa de bridge.',
 
       how: [
         `A Calculadora de Ponte Cross-Chain estima o custo total e tempo de transferência de tokens entre blockchains como Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana e Avalanche. Selecione as redes de origem e destino, insira o valor em dólares, a porcentagem da taxa da bridge e o gas que espera pagar em cada rede, e a ferramenta retorna a taxa da bridge em dólares, o gas total, o custo total, o custo como porcentagem da transferência, o valor que chega e um tempo típico para a rota.`,
@@ -4078,11 +4078,11 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
         `As redes de origem e destino são selecionadas em menus com 8 redes: Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana, Base e Avalanche. Não há campo de token: a calculadora trabalha com o valor em dólares do que você transfere. O valor determina se taxas percentuais ou mínimas fixas dominam o custo.`,
-        `Gas na origem ($) e Gas no destino ($) são valores em dólares que começam em padrões fixos ($5 e $0,50), não em médias atuais da rede; substitua-os pelo que a sua carteira indicar. O tempo estimado é um valor típico fixo para cada par de redes (cerca de 5-20 minutos, como nas pontes de liquidez); ele não reflete os 7 dias de saque das pontes nativas L2.`
+        `Gas na origem ($) e Gas no destino ($) são valores em dólares que começam em padrões fixos ($0,05 e $0,01, um dia comum de dezembro de 2026 no Ethereum e numa L2), não em médias atuais da rede; substitua-os pelo que a sua carteira indicar. O tempo estimado é um valor típico fixo para cada par de redes (cerca de 5-20 minutos, como nas pontes de liquidez); ele não reflete os 7 dias de saque das pontes nativas L2.`
       ],
     },
     tr: {
-      quickAnswer: 'Varlıkları taşımadan önce çapraz zincir köprü ücretlerini ve kaymayı tahmin edin. 1 ETH\'yi Ethereum\'dan Arbitrum\'a aktarmak Ekim 2026\'nın ~0,1 Gwei\'siyle yalnızca birkaç sentlik gas (yoğunlukta birkaç dolar) artı %0,04–0,3 köprü ücreti tutar.',
+      quickAnswer: 'Varlıkları taşımadan önce çapraz zincir köprü ücretlerini ve kaymayı tahmin edin. 1 ETH\'yi Ethereum\'dan Arbitrum\'a aktarmak Aralık 2026\'nın olağan ~0,15 Gwei\'siyle yalnızca birkaç sentlik gas (piyasa düşüşündeki 100 Gwei\'lik bir sıçramada ~$15\'a kadar) artı %0,04–0,3 köprü ücreti tutar.',
 
       how: [
         `Cross-Chain Köprü Hesaplayıcısı, Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana ve Avalanche gibi blok zincirleri arasında token transfer maliyetini ve süresini tahmin eder. Kaynak ve hedef zincirleri seçin, dolar cinsinden transfer tutarını, köprü ücreti yüzdesini ve her zincirde ödemeyi beklediğiniz gas ücretini girin; araç dolar cinsinden köprü ücretini, toplam gas'ı, toplam maliyeti, maliyetin transfere oranını, karşı tarafa ulaşan tutarı ve rota için tipik transfer süresini gösterir.`,
@@ -4090,11 +4090,11 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
         `Kaynak ve hedef zincirler 8 ağ içeren açılır menülerden seçilir: Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana, Base ve Avalanche. Token alanı yoktur; hesaplayıcı taşıdığınız varlığın dolar değeriyle çalışır. Miktar, yüzde bazlı mı yoksa sabit minimum ücretlerin mi baskın olduğunu belirler.`,
-        `Kaynak gas ücreti ($) ve Hedef gas ücreti ($) güncel ağ ortalamaları değil, sabit varsayılan dolar tutarlarıyla ($5 ve $0,50) başlar; bunları cüzdanınızın gösterdiği ücretlerle değiştirin. Tahmini transfer süresi her zincir çifti için sabit, tipik bir değerdir (likidite köprülerindeki gibi yaklaşık 5-20 dakika); L2 yerel köprülerin 7 günlük çekim süresini yansıtmaz.`
+        `Kaynak gas ücreti ($) ve Hedef gas ücreti ($) güncel ağ ortalamaları değil, sabit varsayılan dolar tutarlarıyla ($0,05 ve $0,01; Aralık 2026\'da Ethereum ve bir L2 için olağan bir gün) başlar; bunları cüzdanınızın gösterdiği ücretlerle değiştirin. Tahmini transfer süresi her zincir çifti için sabit, tipik bir değerdir (likidite köprülerindeki gibi yaklaşık 5-20 dakika); L2 yerel köprülerin 7 günlük çekim süresini yansıtmaz.`
       ],
     },
     hi: {
-      quickAnswer: 'एसेट्स ट्रांसफर करने से पहले क्रॉस-चेन ब्रिज फीस और स्लिपेज का अनुमान लगाएं। 1 ETH को Ethereum से Arbitrum में ब्रिज करने पर अक्टूबर 2026 के ~0.1 Gwei पर गैस में केवल कुछ सेंट (कंजेशन में कुछ डॉलर) प्लस 0.04–0.3% ब्रिज फीस लगती है।',
+      quickAnswer: 'एसेट्स ट्रांसफर करने से पहले क्रॉस-चेन ब्रिज फीस और स्लिपेज का अनुमान लगाएं। 1 ETH को Ethereum से Arbitrum में ब्रिज करने पर दिसंबर 2026 के सामान्य ~0.15 Gwei पर गैस में केवल कुछ सेंट (बाज़ार गिरावट के दौरान 100 Gwei के स्पाइक में ~$15 तक) प्लस 0.04–0.3% ब्रिज फीस लगती है।',
 
       how: [
         `क्रॉस-चेन ब्रिज कैलकुलेटर Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana और Avalanche जैसी ब्लॉकचेन के बीच टोकन ट्रांसफर की कुल लागत और समय का अनुमान लगाता है। सोर्स और डेस्टिनेशन चेन चुनें, डॉलर में ट्रांसफर राशि, ब्रिज फीस का प्रतिशत और हर चेन पर अपेक्षित गैस फीस दर्ज करें; टूल डॉलर में ब्रिज फीस, कुल गैस, कुल लागत, ट्रांसफर के % के रूप में लागत, पहुँचने वाली राशि और रूट का सामान्य ट्रांसफर समय दिखाता है।`,
@@ -4102,11 +4102,11 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
         `सोर्स और डेस्टिनेशन चेन 8 नेटवर्क वाले ड्रॉपडाउन से चुनी जाती हैं: Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana, Base और Avalanche। कोई टोकन फील्ड नहीं है — कैलकुलेटर ट्रांसफर की जाने वाली संपत्ति के डॉलर मूल्य पर काम करता है। राशि यह निर्धारित करती है कि परसेंटेज फीस या फ्लैट मिनिमम फीस कौन सी प्रमुख होगी।`,
-        `गैस शुल्क स्रोत ($) और गैस शुल्क गंतव्य ($) डॉलर राशियाँ हैं जो करंट नेटवर्क एवरेज नहीं, बल्कि तय डिफॉल्ट ($5 और $0.50) से शुरू होती हैं; इन्हें अपने वॉलेट में दिख रही फीस से बदलें। अनुमानित ट्रांसफर समय हर चेन जोड़ी के लिए एक तय सामान्य आँकड़ा है (लगभग 5-20 मिनट, लिक्विडिटी ब्रिज जैसा); यह L2 नेटिव ब्रिज के 7 दिन के विड्रॉल को नहीं दर्शाता।`
+        `गैस शुल्क स्रोत ($) और गैस शुल्क गंतव्य ($) डॉलर राशियाँ हैं जो करंट नेटवर्क एवरेज नहीं, बल्कि तय डिफॉल्ट ($0.05 और $0.01, दिसंबर 2026 में Ethereum और किसी L2 का सामान्य दिन) से शुरू होती हैं; इन्हें अपने वॉलेट में दिख रही फीस से बदलें। अनुमानित ट्रांसफर समय हर चेन जोड़ी के लिए एक तय सामान्य आँकड़ा है (लगभग 5-20 मिनट, लिक्विडिटी ब्रिज जैसा); यह L2 नेटिव ब्रिज के 7 दिन के विड्रॉल को नहीं दर्शाता।`
       ],
     },
     ru: {
-      quickAnswer: 'Оценивайте комиссии и проскальзывание кросс-чейн мостов перед переводом активов. Перевод 1 ETH из Ethereum в Arbitrum при ~0,1 Gwei (октябрь 2026) стоит считанные центы за газ (несколько долларов при загрузке сети) плюс 0,04–0,3% комиссии моста.',
+      quickAnswer: 'Оценивайте комиссии и проскальзывание кросс-чейн мостов перед переводом активов. Перевод 1 ETH из Ethereum в Arbitrum при обычных ~0,15 Gwei (декабрь 2026) стоит считанные центы за газ (до ~$15 при всплеске до 100 Gwei во время распродажи) плюс 0,04–0,3% комиссии моста.',
 
       how: [
         `Калькулятор кроссчейн-моста оценивает общую стоимость и время перевода токенов между блокчейнами: Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana, Avalanche. Выберите исходную и целевую сети, введите сумму перевода в долларах, процент комиссии моста и ожидаемую плату за газ в каждой сети — инструмент покажет комиссию моста в долларах, суммарный газ, общую стоимость, её долю от перевода, сумму, которая дойдёт, и типичное время перевода по маршруту.`,
@@ -4114,7 +4114,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
         `Исходная и целевая сети выбираются из списка из 8 блокчейнов: Ethereum, Arbitrum, Optimism, Polygon, BSC, Solana, Base и Avalanche. Поля токена нет — калькулятор работает с долларовой стоимостью переводимого актива. Сумма определяет, какие комиссии преобладают — процентные или фиксированные минимальные.`,
-        `Поля комиссии газа источника и назначения ($) — это суммы в долларах с фиксированными значениями по умолчанию ($5 и $0,50), а не текущие средние по сети, поэтому замените их комиссиями, которые показывает ваш кошелёк. Время нативных L2-мостов — до 7 дней, мосты ликвидности — 2-15 минут.`
+        `Поля комиссии газа источника и назначения ($) — это суммы в долларах с фиксированными значениями по умолчанию ($0,05 и $0,01 — обычный день декабря 2026 в Ethereum и в L2), а не текущие средние по сети, поэтому замените их комиссиями, которые показывает ваш кошелёк. Время нативных L2-мостов — до 7 дней, мосты ликвидности — 2-15 минут.`
       ],
     },
   },
@@ -4491,73 +4491,73 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
   'defi-yield-aggregator': {
     en: {
-      quickAnswer: 'Compare DeFi yield farming opportunities across Aave, Compound, Curve, and Yearn. A $5,000 USDC deposit at 8% APY with $15 gas needs at least 14 days to break even on entry costs.',
+      quickAnswer: 'Compare DeFi yield farming opportunities across Aave, Compound, Curve, and Yearn. A $5,000 USDC deposit at 8% APY earns about $1.10 a day, so ~$0.10 of entry gas on an ordinary December 2026 day is covered in about two hours; entering during a 100-gwei sell-off spike (~$37 of gas) would take about 34 days.',
       how: [
         `The DeFi Yield Aggregator Calculator compares yield farming opportunities across the DeFi protocols you list — such as Aave, Compound, Curve, Yearn or Convex — to find the highest risk-adjusted return for your capital. Enter your investment amount and the period in days, then give each protocol a name, an APY, a risk level (low, medium or high) and optionally its TVL, or load one of three preset lists; the tool shows each protocol's projected earnings and risk-adjusted return, the best risk-adjusted protocol, the best absolute APY and what an equal split across all of them would earn.`,
-        `The calculator does not add compounding itself: it treats the APY you enter as the effective yield (a 12% base APR compounded daily is about 12.75% APY) and prorates it, so projected earnings equal investment × APY × days / 365. Gas costs for deposit and withdrawal are not included, so work out the minimum holding period yourself by dividing your gas cost by the daily yield. For a $5,000 USDC deposit at 8% APY with $15 in gas costs, you need at least 14 days before the yield exceeds the entry fee.`
+        `The calculator does not add compounding itself: it treats the APY you enter as the effective yield (a 12% base APR compounded daily is about 12.75% APY) and prorates it, so projected earnings equal investment × APY × days / 365. Gas costs for deposit and withdrawal are not included, so work out the minimum holding period yourself by dividing your gas cost by the daily yield. For a $5,000 USDC deposit at 8% APY (about $1.10 a day), ~$0.10 of gas on an ordinary December 2026 day is earned back in about two hours, while ~$37 paid during a 100-gwei sell-off spike takes about 34 days.`
       ],
       inputs: [
-        `There is no token selector: Investment Amount ($) is the dollar value you plan to deploy and Investment Period (days) sets how long it earns. Deposit amount in dollars determines which pools are practical, small deposits under $500 may lose most yield to gas fees on Ethereum mainnet. There is no chain filter or live pool list either; each protocol row holds the name, APY, risk level and TVL you type in, TVL is shown for reference only, and you can add or remove rows.`,
+        `There is no token selector: Investment Amount ($) is the dollar value you plan to deploy and Investment Period (days) sets how long it earns. Deposit amount in dollars determines which pools are practical, small deposits under $500 lose much of their yield to Ethereum mainnet gas only if you enter or exit during a fee spike (on an ordinary December 2026 day a deposit costs about $0.10). There is no chain filter or live pool list either; each protocol row holds the name, APY, risk level and TVL you type in, TVL is shown for reference only, and you can add or remove rows.`,
         `Instead of a risk tolerance slider, each protocol's Risk Level scales its APY by 1.0 (low), 0.7 (medium) or 0.4 (high) to give the risk-adjusted return. The Conservative (Aave/Compound) preset loads established lending and savings protocols marked low risk. Aggressive mode includes newer protocols with higher yields but higher smart contract risk. The results rank protocols by risk-adjusted return, not by APY net of gas, and add the total you would earn by splitting the investment equally across all of them.`
       ],
     },
     es: {
-      quickAnswer: 'Compara oportunidades de yield farming en DeFi entre Aave, Compound, Curve y Yearn. Un depósito de $5.000 en USDC al 8% APY con $15 de gas necesita al menos 14 días para cubrir los costes de entrada.',
+      quickAnswer: 'Compara oportunidades de yield farming en DeFi entre Aave, Compound, Curve y Yearn. Un depósito de $5.000 en USDC al 8% APY gana unos $1,10 al día, así que ~$0,10 de gas de entrada en un día normal de diciembre de 2026 se cubre en unas dos horas; entrar durante un pico de 100 gwei en una caída (~$37 de gas) llevaría unos 34 días.',
 
       how: [
         `La Calculadora Agregadora de Rendimiento DeFi compara oportunidades de farming entre los protocolos que tú indiques — por ejemplo Aave, Compound, Curve, Yearn o Convex — para encontrar el mayor rendimiento ajustado al riesgo. Ingresa el monto de inversión y el período en días, y para cada protocolo su nombre, APY, nivel de riesgo (bajo, medio o alto) y, si quieres, su TVL, o carga una de las tres listas predefinidas; la herramienta muestra las ganancias proyectadas y el retorno ajustado al riesgo de cada uno, el mejor protocolo ajustado al riesgo, el mejor APY absoluto y lo que ganarías repartiendo el capital a partes iguales.`,
-        `No añade composición por su cuenta: toma el APY que introduces como rendimiento efectivo (un 12% APR base con composición diaria equivale a 12,75% APY) y lo prorratea por días. Los costos de gas de depósito y retiro no se incluyen, así que calcula tú el período mínimo dividiendo el gas entre el rendimiento diario. Para $5.000 USDC al 8% APY con $15 en gas, necesitas al menos 14 días para superar la comisión de entrada.`
+        `No añade composición por su cuenta: toma el APY que introduces como rendimiento efectivo (un 12% APR base con composición diaria equivale a 12,75% APY) y lo prorratea por días. Los costos de gas de depósito y retiro no se incluyen, así que calcula tú el período mínimo dividiendo el gas entre el rendimiento diario. Para $5.000 USDC al 8% APY (unos $1,10 al día), ~$0,10 de gas en un día normal de diciembre de 2026 se recupera en unas dos horas, mientras que ~$37 pagados durante un pico de 100 gwei tardan unos 34 días.`
       ],
       inputs: [
-        `No hay selector de token: el Monto de inversión ($) es el valor en dólares que vas a invertir y el Periodo de inversión (días) fija cuánto tiempo rinde. El monto determina qué pools son prácticos — depósitos menores a $500 pueden perder rendimiento en gas de Ethereum. Tampoco hay filtro de cadena ni lista de pools en vivo: cada fila de protocolo contiene el nombre, APY, nivel de riesgo y TVL que escribas (el TVL es solo informativo), y puedes añadir o quitar filas.`,
+        `No hay selector de token: el Monto de inversión ($) es el valor en dólares que vas a invertir y el Periodo de inversión (días) fija cuánto tiempo rinde. El monto determina qué pools son prácticos — depósitos menores a $500 solo pierden mucho rendimiento en gas de Ethereum si entras o sales durante un pico de comisiones (en un día normal de diciembre de 2026 un depósito cuesta unos $0,10). Tampoco hay filtro de cadena ni lista de pools en vivo: cada fila de protocolo contiene el nombre, APY, nivel de riesgo y TVL que escribas (el TVL es solo informativo), y puedes añadir o quitar filas.`,
         `En lugar de un control de tolerancia al riesgo, el nivel de riesgo de cada protocolo multiplica su APY por 1,0 (bajo), 0,7 (medio) o 0,4 (alto) para obtener el retorno ajustado al riesgo. El escenario conservador (Aave/Compound) carga protocolos consolidados de préstamo y ahorro marcados como de bajo riesgo. Modo agresivo incluye protocolos nuevos con mayor rendimiento pero mayor riesgo.`
       ],
     },
     pt: {
-      quickAnswer: 'Compare oportunidades de yield farming em DeFi entre Aave, Compound, Curve e Yearn. Um depósito de $5.000 em USDC a 8% APY com $15 de gas precisa de pelo menos 14 dias para cobrir os custos de entrada.',
+      quickAnswer: 'Compare oportunidades de yield farming em DeFi entre Aave, Compound, Curve e Yearn. Um depósito de $5.000 em USDC a 8% APY rende cerca de $1,10 por dia, então ~$0,10 de gas de entrada num dia normal de dezembro de 2026 se paga em cerca de duas horas; entrar durante um pico de 100 gwei numa queda (~$37 de gas) levaria cerca de 34 dias.',
 
       how: [
         `A Calculadora Agregadora de Rendimento DeFi compara oportunidades de farming entre os protocolos que você listar — por exemplo Aave, Compound, Curve, Yearn ou Convex — para encontrar o maior retorno ajustado ao risco. Insira o valor do investimento e o período em dias e, para cada protocolo, nome, APY, nível de risco (baixo, médio ou alto) e, se quiser, o TVL, ou carregue uma das três listas prontas; a ferramenta exibe os ganhos projetados e o retorno ajustado ao risco de cada um, o melhor protocolo ajustado ao risco, o melhor APY absoluto e quanto renderia dividir o capital em partes iguais.`,
-        `Não acrescenta composição por conta própria: trata o APY informado como rendimento efetivo (12% APR base com composição diária equivale a 12,75% APY) e o rateia pelos dias. Custos de gas de depósito e saque não estão incluídos, então calcule você o prazo mínimo dividindo o gas pelo rendimento diário. Para $5.000 USDC a 8% APY com $15 em gas, são necessários pelo menos 14 dias para o yield superar a taxa de entrada.`
+        `Não acrescenta composição por conta própria: trata o APY informado como rendimento efetivo (12% APR base com composição diária equivale a 12,75% APY) e o rateia pelos dias. Custos de gas de depósito e saque não estão incluídos, então calcule você o prazo mínimo dividindo o gas pelo rendimento diário. Para $5.000 USDC a 8% APY (cerca de $1,10 por dia), ~$0,10 de gas num dia normal de dezembro de 2026 volta em cerca de duas horas, enquanto ~$37 pagos durante um pico de 100 gwei levam cerca de 34 dias.`
       ],
       inputs: [
-        `Não há seletor de token: o Valor do investimento ($) é o montante em dólares que você vai aplicar e o Período de investimento (dias) define por quanto tempo ele rende. O valor do depósito determina quais pools são práticas — depósitos abaixo de $500 podem perder yield em gas no Ethereum. Também não há filtro de rede nem lista de pools ao vivo: cada linha de protocolo contém o nome, APY, nível de risco e TVL que você digitar (o TVL é só informativo), e você pode adicionar ou remover linhas.`,
+        `Não há seletor de token: o Valor do investimento ($) é o montante em dólares que você vai aplicar e o Período de investimento (dias) define por quanto tempo ele rende. O valor do depósito determina quais pools são práticas — depósitos abaixo de $500 só perdem muito yield em gas no Ethereum se você entrar ou sair durante um pico de taxas (num dia normal de dezembro de 2026 um depósito custa cerca de $0,10). Também não há filtro de rede nem lista de pools ao vivo: cada linha de protocolo contém o nome, APY, nível de risco e TVL que você digitar (o TVL é só informativo), e você pode adicionar ou remover linhas.`,
         `Em vez de um controle de tolerância a risco, o nível de risco de cada protocolo multiplica o APY por 1,0 (baixo), 0,7 (médio) ou 0,4 (alto) para chegar ao retorno ajustado ao risco. O cenário Conservador (Aave/Compound) carrega protocolos consolidados de empréstimo e poupança marcados como de baixo risco. Modo agressivo inclui protocolos novos com maior rendimento mas maior risco.`
       ],
     },
     tr: {
-      quickAnswer: 'Aave, Compound, Curve ve Yearn genelinde DeFi yield farming fırsatlarını karşılaştırın. $15 gas ile %8 APY\'de $5.000 USDC yatırımı, giriş maliyetlerini karşılamak için en az 14 gün gerektirir.',
+      quickAnswer: 'Aave, Compound, Curve ve Yearn genelinde DeFi yield farming fırsatlarını karşılaştırın. %8 APY\'de $5.000 USDC yatırımı günde yaklaşık $1,10 kazandırır; Aralık 2026\'da sıradan bir günde ~$0,10\'luk giriş gas\'ı yaklaşık iki saatte karşılanır, satış dalgasındaki 100 gwei\'lik bir ani yükselişte girmek (~$37 gas) ise yaklaşık 34 gün sürer.',
 
       how: [
         `DeFi Getiri Toplayıcı Hesaplayıcısı, sizin listelediğiniz DeFi protokolleri arasında — örneğin Aave, Compound, Curve, Yearn veya Convex — yield farming fırsatlarını karşılaştırarak en yüksek risk-ayarlı getiriyi bulur. Yatırım tutarını ve gün cinsinden süreyi girin, her protokol için adını, APY'sini, risk seviyesini (düşük, orta veya yüksek) ve isterseniz TVL'sini yazın ya da üç hazır listeden birini yükleyin; araç her protokolün tahmini kazancını ve risk ayarlı getirisini, en iyi risk ayarlı protokolü, en iyi mutlak APY'yi ve parayı eşit bölmenin ne kazandıracağını gösterir.`,
-        `Bileşik getiriyi kendisi eklemez: girdiğiniz APY'yi efektif getiri kabul eder (%12 temel APR günlük bileşikle yaklaşık %12,75 APY'dir) ve gün sayısına oranlar. Yatırma ve çekme gas maliyetleri dahil değildir; minimum tutma süresini gas maliyetini günlük getiriye bölerek kendiniz hesaplayın. $5.000 USDC'de %8 APY ve $15 gas ile getirinin giriş ücretini aşması en az 14 gün sürer.`
+        `Bileşik getiriyi kendisi eklemez: girdiğiniz APY'yi efektif getiri kabul eder (%12 temel APR günlük bileşikle yaklaşık %12,75 APY'dir) ve gün sayısına oranlar. Yatırma ve çekme gas maliyetleri dahil değildir; minimum tutma süresini gas maliyetini günlük getiriye bölerek kendiniz hesaplayın. $5.000 USDC'de %8 APY ile (günde yaklaşık $1,10), Aralık 2026'da sıradan bir günde ~$0,10 gas yaklaşık iki saatte geri kazanılır; 100 gwei'lik bir ani yükselişte ödenen ~$37 ise yaklaşık 34 gün sürer.`
       ],
       inputs: [
-        `Token seçici yoktur: Yatırım tutarı ($) yatıracağınız dolar değeridir, Yatırım süresi (gün) ise paranın ne kadar süre getiri sağlayacağını belirler. Yatırım tutarı hangi havuzların pratik olduğunu belirler — $500 altı yatırımlar Ethereum gas'ında getirinin çoğunu kaybedebilir. Zincir filtresi veya canlı havuz listesi de yoktur; her protokol satırı yazdığınız adı, APY'yi, risk seviyesini ve TVL'yi içerir (TVL yalnızca bilgi amaçlıdır) ve satır ekleyip silebilirsiniz.`,
+        `Token seçici yoktur: Yatırım tutarı ($) yatıracağınız dolar değeridir, Yatırım süresi (gün) ise paranın ne kadar süre getiri sağlayacağını belirler. Yatırım tutarı hangi havuzların pratik olduğunu belirler — $500 altı yatırımlar ancak bir ücret sıçramasında girip çıkarsanız getirilerinin çoğunu Ethereum gas'ına kaptırır (Aralık 2026'da sıradan bir günde bir yatırma işlemi yaklaşık $0,10 tutar). Zincir filtresi veya canlı havuz listesi de yoktur; her protokol satırı yazdığınız adı, APY'yi, risk seviyesini ve TVL'yi içerir (TVL yalnızca bilgi amaçlıdır) ve satır ekleyip silebilirsiniz.`,
         `Risk toleransı kaydırıcısı yerine her protokolün risk seviyesi, risk ayarlı getiriyi bulmak için APY'yi 1,0 (düşük), 0,7 (orta) veya 0,4 (yüksek) ile çarpar. Muhafazakâr (Aave/Compound) senaryosu düşük riskli olarak işaretlenmiş köklü borç verme ve tasarruf protokollerini yükler. Agresif mod daha yüksek getirili ama daha riskli yeni protokolleri içerir.`
       ],
     },
     hi: {
-      quickAnswer: 'Aave, Compound, Curve और Yearn में DeFi यील्ड फार्मिंग अवसरों की तुलना करें। $15 गैस के साथ 8% APY पर $5,000 USDC जमा को एंट्री कॉस्ट कवर करने के लिए कम से कम 14 दिन चाहिए।',
+      quickAnswer: 'Aave, Compound, Curve और Yearn में DeFi यील्ड फार्मिंग अवसरों की तुलना करें। 8% APY पर $5,000 USDC जमा रोज़ लगभग $1.10 कमाता है, इसलिए दिसंबर 2026 के सामान्य दिन ~$0.10 की एंट्री गैस लगभग दो घंटे में निकल आती है; बिकवाली के 100 gwei स्पाइक में एंट्री (~$37 गैस) निकालने में लगभग 34 दिन लगेंगे।',
 
       how: [
         `DeFi यील्ड एग्रीगेटर कैलकुलेटर आपके द्वारा दर्ज किए गए DeFi प्रोटोकॉल — जैसे Aave, Compound, Curve, Yearn या Convex — में यील्ड फार्मिंग अवसरों की तुलना करके सबसे अधिक रिस्क-एडजस्टेड रिटर्न खोजता है। निवेश राशि और दिनों में अवधि दर्ज करें, हर प्रोटोकॉल का नाम, APY, जोखिम स्तर (कम, मध्यम या उच्च) और चाहें तो TVL लिखें, या तीन तैयार सूचियों में से एक लोड करें; टूल हर प्रोटोकॉल की अनुमानित कमाई और रिस्क-एडजस्टेड रिटर्न, सबसे अच्छा रिस्क-एडजस्टेड प्रोटोकॉल, सबसे अच्छा पूर्ण APY और बराबर बाँटने पर कुल कमाई दिखाता है।`,
-        `यह खुद कंपाउंडिंग नहीं जोड़ता: आपके दर्ज किए APY को इफेक्टिव यील्ड मानता है (12% बेस APR डेली कंपाउंडिंग से लगभग 12.75% APY होता है) और उसे दिनों के अनुपात में बाँटता है। डिपॉजिट और विड्रॉल की गैस कॉस्ट शामिल नहीं है, इसलिए न्यूनतम होल्डिंग अवधि खुद निकालें: गैस कॉस्ट को रोज़ की यील्ड से भाग दें। $5,000 USDC पर 8% APY और $15 गैस के साथ, यील्ड को एंट्री फीस से ज्यादा होने में कम से कम 14 दिन लगते हैं।`
+        `यह खुद कंपाउंडिंग नहीं जोड़ता: आपके दर्ज किए APY को इफेक्टिव यील्ड मानता है (12% बेस APR डेली कंपाउंडिंग से लगभग 12.75% APY होता है) और उसे दिनों के अनुपात में बाँटता है। डिपॉजिट और विड्रॉल की गैस कॉस्ट शामिल नहीं है, इसलिए न्यूनतम होल्डिंग अवधि खुद निकालें: गैस कॉस्ट को रोज़ की यील्ड से भाग दें। $5,000 USDC पर 8% APY (रोज़ लगभग $1.10) के साथ, दिसंबर 2026 के सामान्य दिन ~$0.10 गैस लगभग दो घंटे में वसूल हो जाती है, जबकि 100 gwei स्पाइक में चुकाई गई ~$37 गैस में लगभग 34 दिन लगते हैं।`
       ],
       inputs: [
-        `कोई टोकन सेलेक्टर नहीं है: निवेश राशि ($) वह डॉलर मूल्य है जो आप लगाएँगे, और निवेश अवधि (दिन) तय करती है कि वह कितने समय तक कमाएगा; प्रोटोकॉल का नाम, APY और TVL आप खुद दर्ज करते हैं। डिपॉजिट अमाउंट निर्धारित करता है कौन से पूल प्रैक्टिकल हैं — $500 से कम डिपॉजिट Ethereum गैस में ज्यादातर यील्ड खो सकते हैं।`,
+        `कोई टोकन सेलेक्टर नहीं है: निवेश राशि ($) वह डॉलर मूल्य है जो आप लगाएँगे, और निवेश अवधि (दिन) तय करती है कि वह कितने समय तक कमाएगा; प्रोटोकॉल का नाम, APY और TVL आप खुद दर्ज करते हैं। डिपॉजिट अमाउंट निर्धारित करता है कौन से पूल प्रैक्टिकल हैं — $500 से कम डिपॉजिट Ethereum गैस में ज्यादातर यील्ड तभी खोते हैं जब आप फीस स्पाइक के दौरान एंट्री या एग्ज़िट करें (दिसंबर 2026 के सामान्य दिन एक डिपॉजिट लगभग $0.10 का है)।`,
         `रिस्क टॉलरेंस स्लाइडर की जगह हर प्रोटोकॉल का जोखिम स्तर उसके APY को 1.0 (कम), 0.7 (मध्यम) या 0.4 (उच्च) से गुणा करके रिस्क-एडजस्टेड रिटर्न देता है। रूढ़िवादी (Aave/Compound) परिदृश्य कम जोखिम वाले स्थापित लेंडिंग और सेविंग प्रोटोकॉल लोड करता है। एग्रेसिव मोड ज्यादा यील्ड वाले नए प्रोटोकॉल शामिल करता है।`
       ],
     },
     ru: {
-      quickAnswer: 'Сравнивайте возможности DeFi-фарминга на Aave, Compound, Curve и Yearn. Депозит $5 000 USDC под 8% APY при газе $15 требует минимум 14 дней для окупаемости входных расходов.',
+      quickAnswer: 'Сравнивайте возможности DeFi-фарминга на Aave, Compound, Curve и Yearn. Депозит $5 000 USDC под 8% APY приносит около $1,10 в день, так что ~$0,10 газа на вход в обычный день декабря 2026 окупается примерно за два часа, а вход во всплеске до 100 gwei на распродаже (~$37 газа) — примерно за 34 дня.',
 
       how: [
         `Калькулятор-агрегатор DeFi-доходности сравнивает возможности фарминга в протоколах, которые вы укажете сами, — например, Aave, Compound, Curve, Yearn или Convex — для поиска максимальной доходности с поправкой на риск. Введите сумму инвестиций и срок в днях, а для каждого протокола — название, APY, уровень риска (низкий, средний или высокий) и при желании TVL, либо загрузите один из трёх готовых списков; инструмент покажет прогнозируемый доход и доходность с поправкой на риск по каждому протоколу, лучший протокол по риск-доходности, лучшую абсолютную APY и доход при равном распределении.`,
-        `Сам калькулятор компаундинг не добавляет: введённая APY считается эффективной доходностью (12% базового APR при ежедневном реинвестировании дают около 12,75% APY) и пересчитывается пропорционально числу дней. Расходы на газ для депозита и вывода не учитываются, поэтому минимальный срок удержания посчитайте сами, разделив плату за газ на дневной доход. Для депозита $5 000 USDC при 8% APY и $15 газа потребуется минимум 14 дней, чтобы доходность превысила комиссию входа.`
+        `Сам калькулятор компаундинг не добавляет: введённая APY считается эффективной доходностью (12% базового APR при ежедневном реинвестировании дают около 12,75% APY) и пересчитывается пропорционально числу дней. Расходы на газ для депозита и вывода не учитываются, поэтому минимальный срок удержания посчитайте сами, разделив плату за газ на дневной доход. Для депозита $5 000 USDC при 8% APY (около $1,10 в день) ~$0,10 газа в обычный день декабря 2026 возвращается примерно за два часа, а ~$37, уплаченные во всплеске до 100 gwei, — примерно за 34 дня.`
       ],
       inputs: [
-        `Выбора токена нет: «Сумма инвестиций ($)» — это долларовая сумма вложения, а «Период инвестиций (дней)» задаёт, сколько она приносит доход. Сумма депозита определяет практичность пулов — депозиты менее $500 могут потерять большую часть дохода на газе Ethereum. Фильтра по сети и живого списка пулов тоже нет: в каждой строке протокола — введённые вами название, APY, уровень риска и TVL (TVL только для справки), строки можно добавлять и удалять.`,
+        `Выбора токена нет: «Сумма инвестиций ($)» — это долларовая сумма вложения, а «Период инвестиций (дней)» задаёт, сколько она приносит доход. Сумма депозита определяет практичность пулов — депозиты менее $500 теряют большую часть дохода на газе Ethereum, только если входить или выходить во время всплеска комиссий (в обычный день декабря 2026 депозит стоит около $0,10). Фильтра по сети и живого списка пулов тоже нет: в каждой строке протокола — введённые вами название, APY, уровень риска и TVL (TVL только для справки), строки можно добавлять и удалять.`,
         `Вместо ползунка допустимого риска уровень риска каждого протокола умножает его APY на 1,0 (низкий), 0,7 (средний) или 0,4 (высокий) — так получается доходность с поправкой на риск. Сценарий «Консервативный (Aave/Compound)» загружает проверенные временем протоколы кредитования и сбережений с низким уровнем риска. Агрессивный — включает новые протоколы с высокой доходностью, но повышенным риском.`
       ],
     },
@@ -4716,7 +4716,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       quickAnswer: 'Model flash loan arbitrage profitability. Flash loans let you borrow without collateral in a single transaction. A 0.09% Aave fee on a $1M flash loan costs $900, profit must exceed this plus gas.',
       how: [
         `The Flash Loan Calculator estimates the profitability of atomic flash loan arbitrage opportunities across DeFi protocols. Enter the loan amount, the price spread between two DEXes (e.g., Uniswap vs. SushiSwap), and the gas cost, the tool calculates whether the arbitrage profit exceeds the flash loan fee (typically 0.05-0.09% on Aave) plus gas costs.`,
-        `A flash loan borrows and repays within a single transaction, requiring zero collateral. For example, borrowing $100,000 USDC to exploit a 0.3% price difference on ETH between two DEXes yields $300 gross profit minus ~$9 flash loan fee minus ~$30 in gas = $261 net. The calculator helps you determine the minimum spread needed for profitability at different loan sizes.`
+        `A flash loan borrows and repays within a single transaction, requiring zero collateral. For example, borrowing $100,000 USDC to exploit a 0.3% price difference on ETH between two DEXes yields $300 gross profit minus a $90 flash loan fee (0.09%) minus ~$0.20 of gas on an ordinary December 2026 day = ~$210 net. The calculator helps you determine the minimum spread needed for profitability at different loan sizes.`
       ],
       inputs: [
         `Loan amount sets the borrowed capital, flash loans on Aave V3 support up to the full liquidity pool size, often $100M+. The price spread percentage is the difference between buy and sell prices across the two venues. Gas Cost per Hop is entered directly in dollars and multiplied by the Number of Hops in your route to give the Total Gas Cost, so convert your gas estimate to USD before typing it in.`,
@@ -4728,7 +4728,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
       how: [
         `La Calculadora de Préstamo Flash estima la rentabilidad de oportunidades de arbitraje atómico con flash loans entre protocolos DeFi. Ingresa el monto del préstamo, el spread de precio entre dos DEXes y el costo de gas; la herramienta calcula si el beneficio supera la comisión del flash loan (0,05-0,09% en Aave) más los costos de gas.`,
-        `Un flash loan toma prestado y devuelve en una sola transacción sin colateral. Por ejemplo, pedir $100.000 USDC para explotar un 0,3% de diferencia en ETH genera $300 bruto menos ~$9 de comisión menos ~$30 de gas = $261 neto.`
+        `Un flash loan toma prestado y devuelve en una sola transacción sin colateral. Por ejemplo, pedir $100.000 USDC para explotar un 0,3% de diferencia en ETH genera $300 bruto menos $90 de comisión (0,09%) menos ~$0,20 de gas en un día normal de diciembre de 2026 = ~$210 neto.`
       ],
       inputs: [
         `El monto del préstamo determina el capital — Aave V3 soporta hasta el tamaño completo del pool. El spread es la diferencia de precio entre las dos plataformas. El costo de gas por salto se introduce directamente en dólares y se multiplica por el número de saltos de tu ruta para obtener el costo total de gas, así que convierte tu estimación de gas a USD antes de escribirla.`,
@@ -4740,7 +4740,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
       how: [
         `A Calculadora de Empréstimo Flash estima a lucratividade de oportunidades de arbitragem atômica com flash loans entre protocolos DeFi. Insira o valor do empréstimo, o spread de preço entre dois DEXes e o custo de gas; a ferramenta calcula se o lucro supera a taxa do flash loan (0,05-0,09% no Aave) mais custos de gas.`,
-        `Um flash loan empresta e devolve em uma única transação sem colateral. Por exemplo, pegar $100.000 USDC para explorar 0,3% de diferença em ETH rende $300 bruto menos ~$9 de taxa menos ~$30 de gas = $261 líquido.`
+        `Um flash loan empresta e devolve em uma única transação sem colateral. Por exemplo, pegar $100.000 USDC para explorar 0,3% de diferença em ETH rende $300 bruto menos $90 de taxa (0,09%) menos ~$0,20 de gas num dia normal de dezembro de 2026 = ~$210 líquido.`
       ],
       inputs: [
         `O valor do empréstimo define o capital — Aave V3 suporta até o tamanho total do pool. O spread é a diferença de preço entre as duas plataformas. O custo de gas por salto é digitado diretamente em dólares e multiplicado pelo número de saltos da rota para dar o custo total de gas, então converta sua estimativa de gas para USD antes de inseri-la.`,
@@ -4752,7 +4752,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
       how: [
         `Flash Kredi Hesaplayıcısı, DeFi protokolleri arasında atomik flash kredi arbitraj fırsatlarının kârlılığını tahmin eder. Kredi tutarını, iki DEX arasındaki fiyat farkını ve gas maliyetini girin; araç arbitraj kârının flash kredi ücretini (%0,05-0,09 Aave) ve gas maliyetlerini aşıp aşmadığını hesaplar.`,
-        `Flash kredi tek bir işlemde ödünç alıp geri öder, sıfır teminat gerektirir. Örneğin, ETH'de %0,3 fiyat farkı için $100.000 USDC ödünç almak $300 brüt kâr eksi ~$9 ücret eksi ~$30 gas = $261 net üretir.`
+        `Flash kredi tek bir işlemde ödünç alıp geri öder, sıfır teminat gerektirir. Örneğin, ETH'de %0,3 fiyat farkı için $100.000 USDC ödünç almak $300 brüt kâr eksi $90 ücret (%0,09) eksi Aralık 2026'da sıradan bir günde ~$0,20 gas = ~$210 net üretir.`
       ],
       inputs: [
         `Kredi tutarı ödünç alınan sermayeyi belirler — Aave V3 havuz büyüklüğüne kadar destekler. Fiyat spread'i iki platform arasındaki farkı temsil eder. Atlama başına gas maliyeti doğrudan dolar olarak girilir ve rotadaki atlama sayısıyla çarpılarak toplam gas maliyeti bulunur; bu yüzden gas tahmininizi girmeden önce dolara çevirin.`,
@@ -4764,7 +4764,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
       how: [
         `फ्लैश लोन कैलकुलेटर DeFi प्रोटोकॉल में एटॉमिक फ्लैश लोन आर्बिट्राज अवसरों की प्रॉफिटेबिलिटी एस्टिमेट करता है। लोन अमाउंट, दो DEX के बीच प्राइस स्प्रेड और गैस कॉस्ट दर्ज करें; टूल कैलकुलेट करता है कि आर्बिट्राज प्रॉफिट फ्लैश लोन फीस (Aave पर 0.05-0.09%) प्लस गैस कॉस्ट से अधिक है या नहीं।`,
-        `फ्लैश लोन एक ही ट्रांजैक्शन में उधार लेता और चुकाता है, ज़ीरो कोलैटरल चाहिए। उदाहरण: ETH पर 0.3% प्राइस डिफरेंस के लिए $100,000 USDC उधार लेने से $300 ग्रॉस माइनस ~$9 फीस माइनस ~$30 गैस = $261 नेट मिलता है।`
+        `फ्लैश लोन एक ही ट्रांजैक्शन में उधार लेता और चुकाता है, ज़ीरो कोलैटरल चाहिए। उदाहरण: ETH पर 0.3% प्राइस डिफरेंस के लिए $100,000 USDC उधार लेने से $300 ग्रॉस माइनस $90 फीस (0.09%) माइनस दिसंबर 2026 के सामान्य दिन ~$0.20 गैस = ~$210 नेट मिलता है।`
       ],
       inputs: [
         `लोन अमाउंट उधार कैपिटल सेट करता है — Aave V3 पूल साइज तक सपोर्ट करता है। प्राइस स्प्रेड दो प्लेटफॉर्म के बीच का अंतर है। प्रति हॉप गैस लागत सीधे डॉलर में दर्ज की जाती है और रूट में हॉप्स की संख्या से गुणा होकर कुल गैस लागत बनती है, इसलिए गैस का अनुमान पहले USD में बदल लें।`,
@@ -4776,7 +4776,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
       how: [
         `Калькулятор флеш-займа оценивает прибыльность атомарного арбитража через флеш-займы между DeFi-протоколами. Введите сумму займа, ценовой спред между двумя DEX и стоимость газа — инструмент рассчитает, превышает ли прибыль комиссию флеш-займа (0,05-0,09% на Aave) плюс расходы на газ.`,
-        `Флеш-займ берётся и возвращается в одной транзакции без залога. Например, заём $100 000 USDC для использования 0,3% разницы в цене ETH даёт $300 валовой прибыли минус ~$9 комиссии минус ~$30 газа = $261 чистыми.`
+        `Флеш-займ берётся и возвращается в одной транзакции без залога. Например, заём $100 000 USDC для использования 0,3% разницы в цене ETH даёт $300 валовой прибыли минус $90 комиссии (0,09%) минус ~$0,20 газа в обычный день декабря 2026 = ~$210 чистыми.`
       ],
       inputs: [
         `Сумма займа определяет капитал — Aave V3 поддерживает до полного размера пула ликвидности. Ценовой спред — разница между ценами на двух площадках. Стоимость газа за хоп вводится сразу в долларах и умножается на количество хопов в маршруте — так получается общая стоимость газа, поэтому заранее переведите оценку газа в USD.`,
@@ -5156,7 +5156,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'arbitrage-calculator': {
     en: {
-      quickAnswer: 'Enter the same asset\'s price on two exchanges to calculate the arbitrage spread, net profit after fees, and ROI. A 0.5% price gap on a $10,000 position (~$50 gross) nets only about $20 after 0.1% trading fees on both legs plus withdrawal costs, so the spread must clear your break-even first.',
+      quickAnswer: 'Enter the same asset\'s price on two exchanges to calculate the arbitrage spread, net profit after fees, and ROI. A 0.5% price gap on a $10,000 position (~$50 gross) nets about $29 after 0.1% taker fees on both legs and a ~$1 Bitcoin withdrawal (December 2026). At entry-level taker fees of 0.8–0.9% the same trade loses about $120, so the spread must clear your break-even first.',
       how: [
         `The Arbitrage Calculator identifies profit opportunities from price discrepancies of the same cryptocurrency across different exchanges. Enter the buy price on one exchange and the sell price on another, along with trading fees and transfer costs, to see the net profit and percentage return. The tool accounts for maker/taker fees on both legs plus network withdrawal fees.`,
         `Real arbitrage windows typically last seconds to minutes. Use this calculator to determine your minimum profitable spread, the price gap needed to cover all fees and still make money. Compare multiple exchange pairs to find the most consistent opportunities, and factor in transfer times: a 30-minute BTC confirmation window means the price gap must be wide enough to survive volatility during the transfer.`
@@ -5167,7 +5167,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Introduce el precio del mismo activo en dos exchanges para calcular el spread de arbitraje, el beneficio neto después de comisiones y el ROI. Una diferencia de precio del 0,5% sobre una posición de $10.000 (~$50 brutos) deja solo unos $20 tras comisiones del 0,1% en ambas patas más costos de retiro, por lo que el spread debe superar tu punto de equilibrio.',
+      quickAnswer: 'Introduce el precio del mismo activo en dos exchanges para calcular el spread de arbitraje, el beneficio neto después de comisiones y el ROI. Una diferencia de precio del 0,5% sobre una posición de $10.000 (~$50 brutos) deja unos $29 tras comisiones taker del 0,1% en ambas patas y un retiro de Bitcoin de ~$1 (diciembre de 2026). Con comisiones taker de entrada del 0,8–0,9%, la misma operación pierde unos $120, por lo que el spread debe superar tu punto de equilibrio.',
       how: [
         `La Calculadora de Arbitraje identifica oportunidades de beneficio por discrepancias de precio de la misma criptomoneda en diferentes exchanges. Introduce el precio de compra en un exchange y el precio de venta en otro, junto con las comisiones de trading y costos de transferencia, para ver el beneficio neto y el porcentaje de retorno.`,
         `Las ventanas de arbitraje real duran de segundos a minutos. Usa esta calculadora para determinar tu spread mínimo rentable — la diferencia de precio necesaria para cubrir todas las comisiones. Considera los tiempos de transferencia: una confirmación de 30 minutos de BTC implica que la brecha debe ser suficiente para sobrevivir la volatilidad durante la transferencia.`
@@ -5178,7 +5178,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Insira o preço do mesmo ativo em duas exchanges para calcular o spread de arbitragem, o lucro líquido após taxas e o ROI. Uma diferença de preço de 0,5% sobre uma posição de $10.000 (~$50 brutos) deixa apenas cerca de $20 após taxas de 0,1% nas duas pontas mais custos de saque, por isso o spread precisa superar o seu ponto de equilíbrio.',
+      quickAnswer: 'Insira o preço do mesmo ativo em duas exchanges para calcular o spread de arbitragem, o lucro líquido após taxas e o ROI. Uma diferença de preço de 0,5% sobre uma posição de $10.000 (~$50 brutos) deixa cerca de $29 após taxas taker de 0,1% nas duas pontas e um saque de Bitcoin de ~$1 (dezembro de 2026). Com taxas taker de entrada de 0,8–0,9%, a mesma operação perde cerca de $120, por isso o spread precisa superar o seu ponto de equilíbrio.',
       how: [
         `A Calculadora de Arbitragem identifica oportunidades de lucro a partir de discrepâncias de preço da mesma criptomoeda em exchanges diferentes. Insira o preço de compra em uma exchange e o preço de venda em outra, junto com taxas de negociação e custos de transferência, para ver o lucro líquido e retorno percentual.`,
         `Janelas reais de arbitragem duram de segundos a minutos. Use esta calculadora para determinar o spread mínimo lucrativo — a diferença de preço necessária para cobrir todas as taxas. Considere o tempo de transferência: uma confirmação de 30 minutos de BTC exige que a diferença seja ampla o suficiente para sobreviver à volatilidade durante a transferência.`
@@ -5189,7 +5189,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Aynı varlığın iki borsadaki fiyatını girerek arbitraj spreadini, ücretler sonrası net kârı ve ROI\'yi hesaplayın. $10.000 pozisyonda %0,5 fiyat farkı (~$50 brüt), iki bacakta %0,1 işlem ücreti ve çekim maliyetlerinden sonra yalnızca ~$20 bırakır; bu yüzden spread önce başabaş noktanızı aşmalıdır.',
+      quickAnswer: 'Aynı varlığın iki borsadaki fiyatını girerek arbitraj spreadini, ücretler sonrası net kârı ve ROI\'yi hesaplayın. $10.000 pozisyonda %0,5 fiyat farkı (~$50 brüt), iki bacakta %0,1 taker ücreti ve ~$1\'lık Bitcoin çekiminden sonra (Aralık 2026) yaklaşık $29 bırakır. %0,8–0,9\'luk giriş seviyesi taker ücretleriyle aynı işlem yaklaşık $120 zarar eder; bu yüzden spread önce başabaş noktanızı aşmalıdır.',
       how: [
         `Arbitraj Hesaplayıcısı, aynı kripto paranın farklı borsalardaki fiyat farklılıklarından kâr fırsatlarını belirler. Bir borsadaki alış fiyatını ve diğerindeki satış fiyatını, işlem ücretleri ve transfer maliyetleriyle birlikte girerek net kârı ve getiri yüzdesini görün.`,
         `Gerçek arbitraj pencereleri genellikle saniyelerden dakikalara kadar sürer. Minimum kârlı spreadinizi — tüm ücretleri karşılayıp yine de para kazanmak için gereken fiyat farkını — belirlemek için kullanın. Transfer sürelerini göz önünde bulundurun: 30 dakikalık BTC onay süresi, fiyat farkının transfer sırasındaki oynaklığa dayanacak kadar geniş olması gerektiği anlamına gelir.`
@@ -5200,7 +5200,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'दो एक्सचेंज पर एक ही एसेट का प्राइस दर्ज करके आर्बिट्राज स्प्रेड, फीस के बाद नेट प्रॉफिट और ROI कैलकुलेट करें। $10,000 पोजीशन पर 0.5% प्राइस गैप (~$50 ग्रॉस) दोनों लेग पर 0.1% ट्रेडिंग फीस और विड्रॉल कॉस्ट के बाद केवल ~$20 नेट देता है — इसलिए स्प्रेड को पहले आपका ब्रेक-ईवन पार करना चाहिए।',
+      quickAnswer: 'दो एक्सचेंज पर एक ही एसेट का प्राइस दर्ज करके आर्बिट्राज स्प्रेड, फीस के बाद नेट प्रॉफिट और ROI कैलकुलेट करें। $10,000 पोजीशन पर 0.5% प्राइस गैप (~$50 ग्रॉस) दोनों लेग पर 0.1% taker फीस और ~$1 के Bitcoin विड्रॉल (दिसंबर 2026) के बाद लगभग $29 नेट देता है। 0.8–0.9% की entry-level taker फीस पर यही सौदा लगभग $120 के घाटे में जाता है — इसलिए स्प्रेड को पहले आपका ब्रेक-ईवन पार करना चाहिए।',
       how: [
         `आर्बिट्राज कैलकुलेटर विभिन्न एक्सचेंज पर एक ही क्रिप्टोकरेंसी की प्राइस भिन्नता से प्रॉफिट के अवसर पहचानता है। एक एक्सचेंज पर बाय प्राइस और दूसरे पर सेल प्राइस, ट्रेडिंग फीस और ट्रांसफर कॉस्ट के साथ दर्ज करें।`,
         `असली आर्बिट्राज विंडो सेकंड से मिनट तक चलती हैं। इस कैलकुलेटर का उपयोग अपना मिनिमम प्रॉफिटेबल स्प्रेड निर्धारित करने के लिए करें। ट्रांसफर टाइम का ध्यान रखें: 30 मिनट BTC कन्फर्मेशन में प्राइस गैप ट्रांसफर के दौरान वोलैटिलिटी सहने के लिए पर्याप्त होना चाहिए।`
@@ -5211,7 +5211,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Введите цену одного и того же актива на двух биржах для расчёта арбитражного спреда, чистой прибыли после комиссий и ROI. Разрыв цен в 0,5% на позиции $10 000 (~$50 валовой прибыли) оставляет лишь около $20 после комиссий 0,1% на обеих сторонах и затрат на вывод — поэтому спред должен сначала превысить точку безубыточности.',
+      quickAnswer: 'Введите цену одного и того же актива на двух биржах для расчёта арбитражного спреда, чистой прибыли после комиссий и ROI. Разрыв цен в 0,5% на позиции $10 000 (~$50 валовой прибыли) оставляет около $29 после taker-комиссий 0,1% на обеих сторонах и вывода биткоина за ~$1 (декабрь 2026). На стартовых taker-тарифах 0,8–0,9% та же сделка теряет около $120 — поэтому спред должен сначала превысить точку безубыточности.',
       how: [
         `Арбитражный калькулятор выявляет возможности заработка на разнице цен одной криптовалюты на разных биржах. Введите цену покупки на одной бирже и цену продажи на другой вместе с комиссиями и стоимостью перевода, чтобы увидеть чистую прибыль и процент доходности.`,
         `Реальные арбитражные окна длятся от секунд до минут. Используйте калькулятор для определения минимально прибыльного спреда — ценового разрыва, покрывающего все комиссии. Учитывайте время перевода: 30-минутное подтверждение BTC означает, что разрыв должен быть достаточным, чтобы пережить волатильность за время трансфера.`
@@ -6040,7 +6040,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'validator-calculator': {
     en: {
-      quickAnswer: 'Estimate validator node rewards, costs, and ROI for Ethereum and other PoS networks. Running a solo Ethereum validator with 32 ETH earns ~2.7% APY including MEV (about 0.86 ETH, ~$1,570/year at ~$1,815/ETH, November 2026) minus ~$50–100/month in server costs.',
+      quickAnswer: 'Estimate validator node rewards, costs, and ROI for Ethereum and other PoS networks. Running a solo Ethereum validator with 32 ETH earns ~2.7% APY including MEV (about 0.86 ETH, ~$1,290/year at ~$1,500/ETH, December 2026) minus ~$50–100/month in server costs.',
       how: [
         `The Validator Calculator models the economics of running a proof-of-stake validator node. Pick one of five networks (Ethereum, Solana, Polkadot, Cosmos, Avalanche), enter your stake, the token price, the reward APY and your monthly hardware cost, and the tool computes gross annual rewards, net profit after hosting expenses, ROI on the stake value and a break-even period in months.`,
         `On every network, including Ethereum, rewards come from the single APY you enter (pre-filled with a reference yield for the network), scaled by your uptime and reduced by the commission rate; consensus rewards, MEV tips and the size of the validator set are not modelled separately, so build them into that APY. The tool also shows the network's slashing risk level, a one-year slashing probability and the expected slash loss. Compare running a solo validator versus delegating to a staking pool to see when the infrastructure overhead is justified.`
@@ -6051,7 +6051,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     es: {
-      quickAnswer: 'Estima recompensas, costos y ROI de un nodo validador para Ethereum y otras redes PoS. Ejecutar un validador Ethereum con 32 ETH genera ~2,7% APY con MEV (unos 0,86 ETH, ~$1.570/año a ~$1.815/ETH, noviembre de 2026) menos ~$50–100/mes en costos de servidor.',
+      quickAnswer: 'Estima recompensas, costos y ROI de un nodo validador para Ethereum y otras redes PoS. Ejecutar un validador Ethereum con 32 ETH genera ~2,7% APY con MEV (unos 0,86 ETH, ~$1.290/año a ~$1.500/ETH, diciembre de 2026) menos ~$50–100/mes en costos de servidor.',
       how: [
         `La Calculadora de Validador modela la economía de ejecutar un nodo validador proof-of-stake. Elige una de cinco redes (Ethereum, Solana, Polkadot, Cosmos, Avalanche) e introduce tu cantidad stakeada, el precio del token, el APY de recompensas y el costo mensual de hardware — la herramienta calcula las recompensas anuales brutas, el beneficio neto, el ROI sobre el valor del staking y un punto de equilibrio en meses.`,
         `En todas las redes, Ethereum incluida, las recompensas salen del APY único que introduces (precargado con un rendimiento de referencia para cada red), ajustado por tu tiempo activo y reducido por la tasa de comisión; las recompensas de consenso, las propinas MEV y el número de validadores no se modelan por separado, así que inclúyelos en ese APY. La herramienta también muestra el nivel de riesgo de slashing de la red, la probabilidad de slashing a un año y la pérdida esperada. Compara ejecutar un validador propio versus delegar a un pool.`
@@ -6062,7 +6062,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     pt: {
-      quickAnswer: 'Estime recompensas, custos e ROI de nó validador para Ethereum e outras redes PoS. Executar um validador Ethereum com 32 ETH gera ~2,7% APY com MEV (cerca de 0,86 ETH, ~$1.570/ano a ~$1.815/ETH, novembro de 2026) menos ~$50–100/mês em custos de servidor.',
+      quickAnswer: 'Estime recompensas, custos e ROI de nó validador para Ethereum e outras redes PoS. Executar um validador Ethereum com 32 ETH gera ~2,7% APY com MEV (cerca de 0,86 ETH, ~$1.290/ano a ~$1.500/ETH, dezembro de 2026) menos ~$50–100/mês em custos de servidor.',
       how: [
         `A Calculadora de Validador modela a economia de executar um nó validador proof-of-stake. Escolha uma de cinco redes (Ethereum, Solana, Polkadot, Cosmos, Avalanche) e insira sua quantidade em stake, o preço do token, o APY de recompensas e o custo mensal de hardware — a ferramenta calcula recompensas anuais brutas, lucro líquido, ROI sobre o valor do staking e um ponto de equilíbrio em meses.`,
         `Em todas as redes, inclusive Ethereum, as recompensas vêm do APY único que você informa (pré-preenchido com um rendimento de referência para cada rede), ajustado pela disponibilidade e reduzido pela taxa de comissão; recompensas de consenso, gorjetas MEV e o número de validadores não são modelados à parte, então inclua-os nesse APY. A ferramenta também mostra o nível de risco de slashing da rede, a probabilidade de slashing em um ano e a perda esperada. Compare executar validador solo versus delegar a um pool.`
@@ -6073,7 +6073,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     tr: {
-      quickAnswer: 'Ethereum ve diğer PoS ağları için doğrulayıcı düğüm ödüllerini, maliyetlerini ve ROI\'sini tahmin edin. 32 ETH ile solo Ethereum doğrulayıcısı çalıştırmak MEV dahil ~%2,7 APY (~$1.815/ETH\'de yaklaşık 0,86 ETH, ~$1.570/yıl, Kasım 2026) kazandırır, eksi ~$50–100/ay sunucu maliyeti.',
+      quickAnswer: 'Ethereum ve diğer PoS ağları için doğrulayıcı düğüm ödüllerini, maliyetlerini ve ROI\'sini tahmin edin. 32 ETH ile solo Ethereum doğrulayıcısı çalıştırmak MEV dahil ~%2,7 APY (~$1.500/ETH\'de yaklaşık 0,86 ETH, ~$1.290/yıl, Aralık 2026) kazandırır, eksi ~$50–100/ay sunucu maliyeti.',
       how: [
         `Doğrulayıcı Hesaplayıcısı, bir proof-of-stake doğrulayıcı düğümü çalıştırmanın ekonomisini modeller. Beş ağdan birini (Ethereum, Solana, Polkadot, Cosmos, Avalanche) seçin; stake miktarınızı, token fiyatını, ödül APY'sini ve aylık donanım maliyetini girin — araç brüt yıllık ödülleri, barındırma giderleri sonrası net kârı, stake değerine göre ROI'yi ve ay cinsinden başa baş süresini hesaplar.`,
         `Ethereum dahil her ağda ödüller, girdiğiniz tek APY değerinden (her ağ için referans bir getiriyle önceden doldurulur) gelir; bu değer çalışma sürenizle ölçeklenir ve komisyon oranı kadar düşürülür. Konsensüs ödülleri, MEV bahşişleri ve doğrulayıcı sayısı ayrıca modellenmez, bu yüzden bunları APY'ye siz katın; araç ayrıca ağın slashing risk düzeyini, bir yıllık slashing olasılığını ve beklenen slash kaybını gösterir. Solo doğrulayıcı çalıştırmayı staking havuzuna delege etmeyle karşılaştırın.`
@@ -6084,7 +6084,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     hi: {
-      quickAnswer: 'Ethereum और अन्य PoS नेटवर्क के लिए वैलिडेटर नोड रिवॉर्ड, कॉस्ट और ROI का अनुमान लगाएं। 32 ETH के साथ सोलो Ethereum वैलिडेटर चलाना MEV सहित ~2.7% APY (~$1,815/ETH पर लगभग 0.86 ETH, ~$1,570/वर्ष, नवंबर 2026) कमाता है, ~$50–100/महीना सर्वर कॉस्ट घटाकर।',
+      quickAnswer: 'Ethereum और अन्य PoS नेटवर्क के लिए वैलिडेटर नोड रिवॉर्ड, कॉस्ट और ROI का अनुमान लगाएं। 32 ETH के साथ सोलो Ethereum वैलिडेटर चलाना MEV सहित ~2.7% APY (~$1,500/ETH पर लगभग 0.86 ETH, ~$1,290/वर्ष, दिसंबर 2026) कमाता है, ~$50–100/महीना सर्वर कॉस्ट घटाकर।',
       how: [
         `वैलिडेटर कैलकुलेटर proof-of-stake वैलिडेटर नोड चलाने की इकोनॉमिक्स मॉडल करता है। पाँच नेटवर्क (Ethereum, Solana, Polkadot, Cosmos, Avalanche) में से एक चुनें और स्टेक्ड अमाउंट, टोकन मूल्य, रिवॉर्ड APY और मासिक हार्डवेयर लागत दर्ज करें — टूल ग्रॉस एनुअल रिवॉर्ड, होस्टिंग खर्चों के बाद नेट प्रॉफिट, स्टेक मूल्य पर ROI और महीनों में ब्रेक-ईवन कैलकुलेट करता है।`,
         `Ethereum समेत हर नेटवर्क पर रिवॉर्ड उसी एक APY से आता है जो आप दर्ज करते हैं (हर नेटवर्क के लिए एक संदर्भ यील्ड पहले से भरी रहती है), जिसे अपटाइम से स्केल किया जाता है और कमीशन दर से घटाया जाता है; कंसेंसस रिवॉर्ड, MEV टिप्स और वैलिडेटर काउंट अलग से मॉडल नहीं होते, इसलिए इन्हें उसी APY में जोड़ें। टूल नेटवर्क का स्लैशिंग जोखिम स्तर, एक साल की स्लैशिंग संभावना और अपेक्षित स्लैश हानि भी दिखाता है। सोलो वैलिडेटर vs. स्टेकिंग पूल को डेलीगेट करने की तुलना करें।`
@@ -6095,7 +6095,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Оцените вознаграждение, затраты и ROI ноды валидатора для Ethereum и других PoS-сетей. Соло-валидатор Ethereum с 32 ETH приносит ~2,7% APY с учётом MEV (около 0,86 ETH, ~$1 570/год при ~$1 815/ETH, ноябрь 2026) минус ~$50–100/мес. на серверные расходы.',
+      quickAnswer: 'Оцените вознаграждение, затраты и ROI ноды валидатора для Ethereum и других PoS-сетей. Соло-валидатор Ethereum с 32 ETH приносит ~2,7% APY с учётом MEV (около 0,86 ETH, ~$1 290/год при ~$1 500/ETH, декабрь 2026) минус ~$50–100/мес. на серверные расходы.',
       how: [
         `Калькулятор валидатора моделирует экономику запуска PoS-ноды. Выберите одну из пяти сетей (Ethereum, Solana, Polkadot, Cosmos, Avalanche), введите сумму стейка, цену токена, APY вознаграждений и ежемесячную стоимость оборудования — инструмент рассчитает валовое годовое вознаграждение, чистую прибыль после хостинга, ROI от стоимости стейка и срок безубыточности в месяцах.`,
         `Во всех сетях, включая Ethereum, вознаграждение считается из одной APY, которую вы вводите (для каждой сети подставлена справочная доходность), с поправкой на аптайм и за вычетом комиссии; вознаграждения консенсуса, чаевые MEV и число валидаторов отдельно не моделируются, поэтому заложите их в эту APY. Инструмент также показывает уровень риска слэшинга сети, вероятность слэшинга за год и ожидаемый убыток от него. Сравните соло-валидатор с делегированием в стейкинг-пул.`

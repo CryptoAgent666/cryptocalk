@@ -61,7 +61,7 @@ function ArbitrageCalculator({ lang = 'en' }: { lang?: string }) {
     const [sellPrice, setSellPrice] = useState('');
     const [feeA, setFeeA] = useState('0.1');
     const [feeB, setFeeB] = useState('0.1');
-    const [withdrawalFee, setWithdrawalFee] = useState('5');
+    const [withdrawalFee, setWithdrawalFee] = useState('1'); // ~0.00002 BTC at Binance, Dec 2026
     const [tradeAmount, setTradeAmount] = useState('');
     const [results, setResults] = useState<Results | null>(null);
 
@@ -107,7 +107,7 @@ function ArbitrageCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setBuyPrice(''); setSellPrice(''); setFeeA('0.1'); setFeeB('0.1');
-        setWithdrawalFee('5'); setTradeAmount(''); setResults(null);
+        setWithdrawalFee('1'); setTradeAmount(''); setResults(null);
     };
 
     const formatUSD = (n: number) => {

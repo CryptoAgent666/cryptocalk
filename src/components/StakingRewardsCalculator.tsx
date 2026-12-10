@@ -23,7 +23,7 @@ interface CoinSuggestion {
     thumb?: string;
 }
 
-// APY & price defaults updated 2026-05-03 (post-cycle staking yields normalized).
+// APY & price defaults updated 2026-05-03 (post-cycle staking yields normalized); ETH/SOL preset prices 2026-12-10.
 const POPULAR_STAKES = [
     { name: 'Ethereum', symbol: 'ETH', apy: 2.8, id: 'ethereum' },
     { name: 'Solana', symbol: 'SOL', apy: 6.8, id: 'solana' },
@@ -39,7 +39,7 @@ const STAKING_SCENARIOS = [
     {
         label: 'ETH Conservative',
         stakingAmount: '1000',
-        tokenPrice: '2419',
+        tokenPrice: '1500',
         stakingApy: '3.2',
         validatorFee: '5',
         stakingDays: '365',
@@ -48,7 +48,7 @@ const STAKING_SCENARIOS = [
     {
         label: 'SOL Growth',
         stakingAmount: '2500',
-        tokenPrice: '89',
+        tokenPrice: '61',
         stakingApy: '7',
         validatorFee: '5',
         stakingDays: '365',

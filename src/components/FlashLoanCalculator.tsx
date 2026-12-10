@@ -27,7 +27,7 @@ const SCENARIOS = [
         loanAmount: '100000',
         arbSpread: '0.5',
         protocolFee: '0.09',
-        gasCost: '50',
+        gasCost: '0.1',
         numHops: '2',
     },
     {
@@ -35,7 +35,7 @@ const SCENARIOS = [
         loanAmount: '250000',
         arbSpread: '0.3',
         protocolFee: '0',
-        gasCost: '120',
+        gasCost: '0.1',
         numHops: '4',
     },
     {
@@ -43,7 +43,7 @@ const SCENARIOS = [
         loanAmount: '1000000',
         arbSpread: '0.8',
         protocolFee: '0.09',
-        gasCost: '200',
+        gasCost: '0.1',
         numHops: '3',
     },
 ] as const;
@@ -52,7 +52,7 @@ function FlashLoanCalculator({ lang = 'en' }: { lang?: string }) {
     const [loanAmount, setLoanAmount] = useState('100000');
     const [arbSpread, setArbSpread] = useState('0.5');
     const [protocolFee, setProtocolFee] = useState('0.09');
-    const [gasCost, setGasCost] = useState('50');
+    const [gasCost, setGasCost] = useState('0.1');
     const [numHops, setNumHops] = useState('2');
 
     const loc = lang === 'en' ? 'en-US' : lang;
@@ -112,7 +112,7 @@ function FlashLoanCalculator({ lang = 'en' }: { lang?: string }) {
         setLoanAmount('100000');
         setArbSpread('0.5');
         setProtocolFee('0.09');
-        setGasCost('50');
+        setGasCost('0.1');
         setNumHops('2');
     };
 
