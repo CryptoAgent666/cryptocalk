@@ -5,9 +5,18 @@ function isContactEndpoint(pathname) {
   return pathname === "/api/contact";
 }
 
+// ES/PT/TR/HI were retired on 2026-12-11 (CONSOLIDATION-PLAN.md, phase 2). Every other retired
+// locale URL is redirected by public/.htaccess, but /<lang>/contact* is routed to this Worker
+// (wrangler.toml) and never reaches Apache, so the redirect has to live here as well.
+const RETIRED_LOCALE_CONTACT = /^\/(es|pt|tr|hi)\/contact(\/|$)/;
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (RETIRED_LOCALE_CONTACT.test(url.pathname)) {
+      return Response.redirect(`${url.origin}/contact/${url.search}`, 301);
+    }
 
     if (isContactEndpoint(url.pathname)) {
       if (request.method !== "POST") {
