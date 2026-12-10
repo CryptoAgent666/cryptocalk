@@ -19,7 +19,7 @@ const webPageSchema = {
   description: 'See what\'s new on CryptoCalk, new calculators, features, and improvements to our free crypto calculator suite.',
   url: 'https://cryptocalk.com/updates/',
   inLanguage: 'en',
-  dateModified: '2026-12-10T00:00:00+00:00',
+  dateModified: '2026-12-11T00:00:00+00:00',
 };
 ---
 
@@ -37,6 +37,19 @@ const webPageSchema = {
 
     <div class="updates-content">
 
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2026-12-11">December 11, 2026</time>
+        </div>
+        <h2>Fewer Pages, Same Tools: Related Calculators Now Share One Page</h2>
+        <p>The site had grown to 128 calculator pages, and many did nearly the same job: five separate pages for risk-adjusted return ratios, three for staking, two for loans. We merged them, so the site now has <strong>55 calculator pages</strong>.</p>
+        <ul>
+          <li><strong>Tabs instead of separate pages:</strong> 30 tools now live as tabs on a related page. The Sharpe ratio page also holds Sortino, Calmar, Treynor, information ratio and drawdown recovery; the trade expectancy page holds profit factor, the Kelly criterion and risk of ruin; the staking page holds liquid staking and restaking; the GPU mining page holds the coin switcher. Each tab is the same calculator as before.</li>
+          <li><strong>Duplicates merged:</strong> pages that repeated another tool (a second gas fee page, a second loan page, a second compound interest page, several ROI and "what if" variants) now open the one that remains.</li>
+          <li><strong>28 tools retired:</strong> ones that few people used or that relied on figures we could not keep current, such as the Pizza Day, MicroStrategy mNAV, on-chain metrics and dust attack calculators.</li>
+        </ul>
+        <p>Old links still work: every retired address, in every language, now sends you to the page or tab that replaced it. All figures are estimates for general information, not financial advice.</p>
+      </article>
       <article class="update-entry">
         <div class="update-date">
           <time datetime="2026-12-10">December 10, 2026</time>
@@ -509,12 +522,12 @@ const webPageSchema = {
         <h2>6 More Specialized Calculators</h2>
         <p>Six new specialized calculators have been added:</p>
         <ul>
-          <li><a href="/retirement-calculator/">Crypto Retirement / FIRE Calculator</a> — plan your path to financial independence</li>
-          <li><a href="/rainbow-chart-calculator/">Bitcoin Rainbow Chart Calculator</a> — logarithmic regression with 9 price bands</li>
-          <li><a href="/etf-fee-calculator/">Bitcoin ETF Fee Calculator</a> — compare IBIT, FBTC, GBTC, ARKB expense ratios</li>
-          <li><a href="/token-burn-calculator/">Token Burn Rate Calculator</a> — analyze deflationary token economics</li>
-          <li><a href="/futures-basis-calculator/">Futures Basis Calculator</a> — spot-vs-futures spread and carry yield</li>
-          <li><a href="/defi-insurance-calculator/">DeFi Insurance Calculator</a> — is the insurance premium worth it?</li>
+          <li><a href="/dca-calculator/">Crypto Retirement / FIRE Calculator</a> — plan your path to financial independence</li>
+          <li><a href="/stock-to-flow-calculator/#rainbow-chart-calculator">Bitcoin Rainbow Chart Calculator</a> — logarithmic regression with 9 price bands</li>
+          <li><a href="/exchange-fees/">Bitcoin ETF Fee Calculator</a> — compare IBIT, FBTC, GBTC, ARKB expense ratios</li>
+          <li><a href="/market-cap-calculator/">Token Burn Rate Calculator</a> — analyze deflationary token economics</li>
+          <li><a href="/funding-rate-calculator/#futures-basis-calculator">Futures Basis Calculator</a> — spot-vs-futures spread and carry yield</li>
+          <li><a href="/calculators/defi-yield/">DeFi Insurance Calculator</a> — is the insurance premium worth it?</li>
         </ul>
         <p>All calculators are available in English, Spanish, Portuguese, Turkish, Hindi, and Russian.</p>
       </article>
@@ -532,20 +545,20 @@ const webPageSchema = {
           <li><a href="/stock-to-flow-calculator/">Stock-to-Flow Calculator</a> — model Bitcoin's scarcity valuation</li>
           <li><a href="/options-calculator/">Crypto Options Calculator</a> — price calls and puts with Black-Scholes</li>
           <li><a href="/tax-loss-harvesting-calculator/">Tax-Loss Harvesting Calculator</a> — optimize your tax strategy</li>
-          <li><a href="/restaking-calculator/">Restaking Calculator</a> — estimate EigenLayer restaking yields</li>
-          <li><a href="/liquid-staking-calculator/">Liquid Staking Calculator</a> — compare Lido, Rocket Pool, Coinbase</li>
+          <li><a href="/staking-calculator/#restaking-calculator">Restaking Calculator</a> — estimate EigenLayer restaking yields</li>
+          <li><a href="/staking-calculator/#liquid-staking-calculator">Liquid Staking Calculator</a> — compare Lido, Rocket Pool, Coinbase</li>
           <li><a href="/perpetual-futures-calculator/">Perpetual Futures Calculator</a> — full P&L with funding costs</li>
-          <li><a href="/payback-period-calculator/">Mining Payback Period Calculator</a> — find your break-even date</li>
-          <li><a href="/dva-calculator/">Dollar Value Averaging Calculator</a> — target-value DCA strategy</li>
-          <li><a href="/bitcoin-energy-calculator/">Bitcoin Energy Calculator</a> — estimate mining power consumption</li>
-          <li><a href="/on-chain-metrics-calculator/">On-Chain Metrics Calculator</a> — NVT, MVRV, and more</li>
+          <li><a href="/profit-calculator/">Mining Payback Period Calculator</a> — find your break-even date</li>
+          <li><a href="/dca-calculator/#dva-calculator">Dollar Value Averaging Calculator</a> — target-value DCA strategy</li>
+          <li><a href="/mining-calculator/">Bitcoin Energy Calculator</a> — estimate mining power consumption</li>
+          <li><a href="/stock-to-flow-calculator/">On-Chain Metrics Calculator</a> — NVT, MVRV, and more</li>
           <li><a href="/grid-trading-calculator/">Grid Trading Bot Calculator</a> — simulate grid trading profits</li>
           <li><a href="/inheritance-tax-calculator/">Crypto Inheritance Tax Calculator</a> — estate planning for digital assets</li>
           <li><a href="/validator-calculator/">Validator Node Calculator</a> — full validator economics</li>
-          <li><a href="/token-valuation-calculator/">Token Valuation Calculator</a> — DCF and comparable analysis</li>
-          <li><a href="/if-i-had-bought/">If I Had Bought… Calculator</a> — see what your past investment would be worth</li>
-          <li><a href="/millionaire-calculator/">Crypto Millionaire Calculator</a> — how much crypto to reach $1M</li>
-          <li><a href="/pizza-day-calculator/">Pizza Day Calculator</a> — the legendary 10,000 BTC pizza in today's value</li>
+          <li><a href="/market-cap-calculator/">Token Valuation Calculator</a> — DCF and comparable analysis</li>
+          <li><a href="/what-if/">If I Had Bought… Calculator</a> — see what your past investment would be worth</li>
+          <li><a href="/what-if/">Crypto Millionaire Calculator</a> — how much crypto to reach $1M</li>
+          <li><a href="/what-if/">Pizza Day Calculator</a> — the legendary 10,000 BTC pizza in today's value</li>
         </ul>
         <p>All calculators are available in English, Spanish, Portuguese, Turkish, Hindi, and Russian.</p>
       </article>

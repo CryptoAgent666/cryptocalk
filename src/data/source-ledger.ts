@@ -251,27 +251,21 @@ export const LEDGER_STATS = {
  * page changes, so the page's dateModified moves because the page really changed.
  */
 
-/** React component name in the ledger -> EN page slug. */
-export const LEDGER_COMPONENT_BY_SLUG: Record<string, string> = {
-  'tax-calculator': 'TaxCalculator',
-  'inheritance-tax-calculator': 'InheritanceTaxCalculator',
-  'crypto-inheritance-calculator': 'CryptoInheritanceCalculator',
-  'tax-loss-harvesting-calculator': 'TaxLossHarvestingCalculator',
-  'airdrop-calculator': 'AirdropCalculator',
-  'asic-mining-calculator': 'AsicMiningCalculator',
-  'gpu-mining-calculator': 'GpuMiningCalculator',
-  'mining-calculator': 'MiningCalculator',
-  'mining-coin-switcher-calculator': 'MiningCoinSwitcherCalculator',
-  'bitcoin-energy-calculator': 'BitcoinEnergyCalculator',
-  'halving-calculator': 'HalvingCalculator',
-  'difficulty-calculator': 'DifficultyEstimatorCalculator',
-  'stock-to-flow-calculator': 'StockToFlowCalculator',
-  'dust-attack-calculator': 'DustAttackCalculator',
-  'validator-calculator': 'ValidatorCalculator',
-  'staking-rewards-calculator': 'StakingRewardsCalculator',
-  'liquid-staking-calculator': 'LiquidStakingCalculator',
-  'restaking-calculator': 'RestakingCalculator',
-  'retirement-calculator': 'RetirementCalculator',
+/** EN page slug -> React component(s) in the ledger. A page that hosts absorbed tools as tabs
+ * (src/data/calculator-suites.ts) lists their components too, so their sources stay on the page. */
+export const LEDGER_COMPONENT_BY_SLUG: Record<string, string[]> = {
+  'tax-calculator': ['TaxCalculator'],
+  'inheritance-tax-calculator': ['InheritanceTaxCalculator', 'CryptoInheritanceCalculator'],
+  'tax-loss-harvesting-calculator': ['TaxLossHarvestingCalculator'],
+  'airdrop-calculator': ['AirdropCalculator'],
+  'asic-mining-calculator': ['AsicMiningCalculator'],
+  'gpu-mining-calculator': ['GpuMiningCalculator', 'MiningCoinSwitcherCalculator'],
+  'mining-calculator': ['MiningCalculator'],
+  'halving-calculator': ['HalvingCalculator'],
+  'difficulty-calculator': ['DifficultyEstimatorCalculator'],
+  'stock-to-flow-calculator': ['StockToFlowCalculator'],
+  'validator-calculator': ['ValidatorCalculator'],
+  'staking-calculator': ['StakingRewardsCalculator', 'LiquidStakingCalculator', 'RestakingCalculator'],
 };
 
 export interface CalcConstantRow {
@@ -294,9 +288,10 @@ function shortLabel(text: string): string {
 }
 
 
-export function constantsForComponent(component: string): CalcConstantRow[] {
+export function constantsForComponent(component: string | string[]): CalcConstantRow[] {
+  const comps = Array.isArray(component) ? component : [component];
   return CONSTANTS
-    .filter((c) => c.calculator === component && c.status !== 'removed')
+    .filter((c) => comps.includes(c.calculator) && c.status !== 'removed')
     .map((c) => {
       const juris = c.jurisdiction && JURISDICTION_NAMES[c.jurisdiction]
         ? JURISDICTION_NAMES[c.jurisdiction]
@@ -330,7 +325,7 @@ export interface CalcVerification {
   secondaryCount: number;
 }
 
-export function verificationFor(component: string): CalcVerification | null {
+export function verificationFor(component: string | string[]): CalcVerification | null {
   const rows = constantsForComponent(component);
   if (!rows.length) return null;
   const dates = rows.map((r) => r.verified).filter(Boolean) as string[];

@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../../components/SuiteTabs.tsx';
+import { suiteTabs } from '../../data/calculator-suites';
 import LocalizedCalculatorPage from '../../components/LocalizedCalculatorPage.astro';
 import TradeExpectancyCalculator from '../../components/TradeExpectancyCalculator.tsx';
 import type { Lang } from '../../i18n/utils';
@@ -16,5 +18,6 @@ const { lang } = Astro.params as { lang: Lang };
   title="Trade Expectancy Calculator"
   description="Estimate strategy edge per trade and project monthly outcomes using win rate, R-multiples, and risk per trade."
 >
+  <SuiteTabs slot="calculator" lang={lang} tabs={suiteTabs('trade-expectancy-calculator', lang)!} client:load />
   <TradeExpectancyCalculator slot="calculator" lang={lang} client:load />
 </LocalizedCalculatorPage>

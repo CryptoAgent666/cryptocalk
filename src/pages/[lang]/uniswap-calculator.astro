@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../../components/SuiteTabs.tsx';
+import { suiteTabs } from '../../data/calculator-suites';
 import LocalizedCalculatorPage from '../../components/LocalizedCalculatorPage.astro';
 import UniswapCalculator from '../../components/UniswapCalculator.tsx';
 import type { Lang } from '../../i18n/utils';
@@ -18,5 +20,6 @@ const { lang } = Astro.params as { lang: Lang };
   title="Uniswap Fee Calculator"
   description="Estimate Uniswap LP fee income, impermanent loss impact, break-even time, and net outcome for selected pool assumptions."
 >
+  <SuiteTabs slot="calculator" lang={lang} tabs={suiteTabs('uniswap-calculator', lang)!} client:load />
   <UniswapCalculator slot="calculator" lang={lang} client:load />
 </LocalizedCalculatorPage>

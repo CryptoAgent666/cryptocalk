@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../../components/SuiteTabs.tsx';
+import { suiteTabs } from '../../data/calculator-suites';
 import LocalizedCalculatorPage from '../../components/LocalizedCalculatorPage.astro';
 import StockToFlowCalculator from '../../components/StockToFlowCalculator.tsx';
 import type { Lang } from '../../i18n/utils';
@@ -18,5 +20,6 @@ const { lang } = Astro.params as { lang: Lang };
   title="Bitcoin Stock-to-Flow Calculator"
   description="Evaluate Bitcoin's scarcity using the S2F model — compare actual price to model prediction and see halving impact."
 >
+  <SuiteTabs slot="calculator" lang={lang} tabs={suiteTabs('stock-to-flow-calculator', lang)!} client:load />
   <StockToFlowCalculator slot="calculator" lang={lang} client:load />
 </LocalizedCalculatorPage>

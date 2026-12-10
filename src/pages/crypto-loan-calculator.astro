@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../components/SuiteTabs.tsx';
+import { suiteTabs } from '../data/calculator-suites';
 import LocalizedCalculatorPage from '../components/LocalizedCalculatorPage.astro';
 import LoanCalculator from '../components/LoanCalculator.tsx';
 ---
@@ -9,6 +11,7 @@ import LoanCalculator from '../components/LoanCalculator.tsx';
   title="Crypto Loan Calculator"
   description="Estimate crypto-backed loan amount, interest costs, margin call threshold, and liquidation risk."
 >
+  <SuiteTabs slot="calculator" lang={'en'} tabs={suiteTabs('crypto-loan-calculator', 'en')!} client:load />
   <LoanCalculator slot="calculator" lang={'en'} client:load />
 </LocalizedCalculatorPage>
 

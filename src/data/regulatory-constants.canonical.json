@@ -364,8 +364,8 @@
       "last_updated_hint": null,
       "source_hint": "144 × 3.125 = 450 BTC/day. Bitcoin protocol issuance.",
       "conflict": false,
-      "status": "current",
-      "notes": "Total network BTC issued per day = 144 blocks/day × 3.125 BTC = 450 BTC/day. This is a deterministic consequence of the block reward and ~10-min block time (consensus), used to estimate a miner's BTC share. Will drop to 225 BTC/day after the 5th halving. Marked regulatory (derived from consensus issuance), though it ignores transaction fees.",
+      "status": "removed",
+      "notes": "Total network BTC issued per day = 144 blocks/day × 3.125 BTC = 450 BTC/day. This is a deterministic consequence of the block reward and ~10-min block time (consensus), used to estimate a miner's BTC share. Will drop to 225 BTC/day after the 5th halving. Marked regulatory (derived from consensus issuance), though it ignores transaction fees. Calculator retired 2026-12-11 (site consolidation, CONSOLIDATION-PLAN.md); its URL 301s to a sibling page.",
       "source_url": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/validation.cpp"
     },
     {
@@ -431,8 +431,8 @@
       "last_updated_hint": null,
       "source_hint": "Bitcoin Core policy.cpp GetDustThreshold() / DUST_RELAY_TX_FEE; 546 sats for P2PKH",
       "conflict": false,
-      "status": "current",
-      "notes": "546 sats is the canonical Bitcoin Core dust limit for a standard legacy (P2PKH) output. Here it is only a default/preset input value (avgDustSats) seeded into scenarios and reset state; there is no hard threshold check in the formula, so this is a MILD protocol-fact finding (a network-policy constant reused in a market/security calc). Note real dust limit varies by script type (e.g. 294 sats for P2WPKH) and with relay fee.",
+      "status": "removed",
+      "notes": "546 sats is the canonical Bitcoin Core dust limit for a standard legacy (P2PKH) output. Here it is only a default/preset input value (avgDustSats) seeded into scenarios and reset state; there is no hard threshold check in the formula, so this is a MILD protocol-fact finding (a network-policy constant reused in a market/security calc). Note real dust limit varies by script type (e.g. 294 sats for P2WPKH) and with relay fee. Calculator retired 2026-12-11 (site consolidation, CONSOLIDATION-PLAN.md); its URL 301s to a sibling page.",
       "source_url": "https://github.com/bitcoin/bitcoin/blob/master/src/policy/policy.cpp"
     },
     {
@@ -1844,8 +1844,8 @@
       "last_updated_hint": null,
       "source_hint": "IPCC / lifecycle emission studies (e.g. IPCC AR5 median gCO2eq/kWh).",
       "conflict": false,
-      "status": "unverified",
-      "notes": "Lifecycle carbon-intensity factors per energy source. Scientific reference data, not a crypto protocol constant. is_regulatory=false. Included for completeness."
+      "status": "removed",
+      "notes": "Lifecycle carbon-intensity factors per energy source. Scientific reference data, not a crypto protocol constant. is_regulatory=false. Included for completeness. Calculator retired 2026-12-11 (site consolidation, CONSOLIDATION-PLAN.md); its URL 301s to a sibling page."
     },
     {
       "id": "BitcoinEnergyCalculator__HOUSEHOLD_KWH_YEAR",
@@ -1864,8 +1864,8 @@
       "last_updated_hint": null,
       "source_hint": "US EIA average residential consumption (~10,632 kWh/yr).",
       "conflict": false,
-      "status": "unverified",
-      "notes": "Average US household annual electricity use, for the 'household equivalent' metric. Reference statistic, not protocol. is_regulatory=false."
+      "status": "removed",
+      "notes": "Average US household annual electricity use, for the 'household equivalent' metric. Reference statistic, not protocol. is_regulatory=false. Calculator retired 2026-12-11 (site consolidation, CONSOLIDATION-PLAN.md); its URL 301s to a sibling page."
     },
     {
       "id": "BitcoinEnergyCalculator__NETWORK_HASHRATE_THS",
@@ -1885,8 +1885,8 @@
       "last_updated_hint": null,
       "source_hint": "blockchain.com / mempool.space (live).",
       "conflict": false,
-      "status": "unverified",
-      "notes": "Assumed network hashrate for the BTC-mined share estimate. Market metric, is_regulatory=false. | 2026-10-14 calkcheck-2: 850 -> 1,000 EH/s (difficulty 132.7T on 13 Oct 2026 implies ~950 EH/s; mempool.space 3-day ~1,008 EH/s), same figure as HalvingCalculator since 2026-10-13."
+      "status": "removed",
+      "notes": "Assumed network hashrate for the BTC-mined share estimate. Market metric, is_regulatory=false. | 2026-10-14 calkcheck-2: 850 -> 1,000 EH/s (difficulty 132.7T on 13 Oct 2026 implies ~950 EH/s; mempool.space 3-day ~1,008 EH/s), same figure as HalvingCalculator since 2026-10-13. Calculator retired 2026-12-11 (site consolidation, CONSOLIDATION-PLAN.md); its URL 301s to a sibling page."
     },
     {
       "id": "DifficultyEstimatorCalculator__DIFFICULTY_PILLS / scenarios (145T)",
@@ -2074,8 +2074,8 @@
       "last_updated_hint": null,
       "source_hint": "Trinity study / FIRE community (not a tax authority)",
       "conflict": false,
-      "status": "unverified",
-      "notes": "4% rule used for FIRE number (withdraw/0.04), monthly passive income (portfolio*0.04/12), and years-to-FIRE. This is a financial planning heuristic, not a jurisdiction-specific tax constant — flagged is_regulatory:false. No pension/retirement-account tax modeling exists in this component."
+      "status": "removed",
+      "notes": "4% rule used for FIRE number (withdraw/0.04), monthly passive income (portfolio*0.04/12), and years-to-FIRE. This is a financial planning heuristic, not a jurisdiction-specific tax constant — flagged is_regulatory:false. No pension/retirement-account tax modeling exists in this component. Calculator retired 2026-12-11 (site consolidation, CONSOLIDATION-PLAN.md); its URL 301s to a sibling page."
     },
     {
       "id": "StakingRewardsCalculator__POPULAR_STAKES.apy",

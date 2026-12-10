@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../components/SuiteTabs.tsx';
+import { suiteTabs } from '../data/calculator-suites';
 import LocalizedCalculatorPage from '../components/LocalizedCalculatorPage.astro';
 import StockToFlowCalculator from '../components/StockToFlowCalculator.tsx';
 ---
@@ -9,5 +11,6 @@ import StockToFlowCalculator from '../components/StockToFlowCalculator.tsx';
   title="Bitcoin Stock-to-Flow Calculator"
   description="Evaluate Bitcoin's scarcity using the S2F model, compare actual price to model prediction and see halving impact."
 >
+  <SuiteTabs slot="calculator" lang={'en'} tabs={suiteTabs('stock-to-flow-calculator', 'en')!} client:load />
   <StockToFlowCalculator slot="calculator" lang={'en'} client:load />
 </LocalizedCalculatorPage>

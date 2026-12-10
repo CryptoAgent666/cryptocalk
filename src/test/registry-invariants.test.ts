@@ -75,17 +75,9 @@ describe('calculator slug registry stays in sync across files', () => {
   });
 
   it('localized slugs round-trip back to their canonical slug', () => {
-    // Alias calculators (see SLUG_ALIASES in Layout.astro) may share a localized
-    // slug with their canonical counterpart. Known case: in `hi`,
-    // gas-fee-calculator/gas-calculator and compound-interest-calculator/
-    // compound-calculator collide on one localized slug, so the reverse lookup
-    // returns the alias. Accepted while `hi` is fully noindexed (prune policy);
-    // revisit if the locale is ever re-indexed.
+    // The alias calculators that used to share a localized slug with their canonical page
+    // (gas-fee, compound-interest, ...) were retired on 2026-12-11; the map stays for future aliases.
     const ALIAS_TO_CANONICAL: Record<string, string> = {
-      'gas-fee-calculator': 'gas-calculator',
-      'staking-rewards-calculator': 'staking-calculator',
-      'compound-interest-calculator': 'compound-calculator',
-      'loan-calculator': 'crypto-loan-calculator',
     };
     const samePair = (a: string, b: string) =>
       a === b || ALIAS_TO_CANONICAL[a] === b || ALIAS_TO_CANONICAL[b] === a;
@@ -123,30 +115,16 @@ describe('calculator slug registry stays in sync across files', () => {
  * never grow — shrinking it (deleting legacy aliases) is fine.
  */
 const FROZEN_LEGACY_ALIAS_PAGES = new Set([
-  'airdrop-calculator', 'apy-apr-calculator', 'arbitrage-calculator', 'asic-mining-calculator',
-  'bitcoin-energy-calculator', 'break-even-calculator', 'bridge-comparator', 'calmar-calculator',
-  'compound-calculator', 'compound-interest-calculator', 'converter', 'crypto-loan-calculator',
-  'dca-calculator', 'difficulty-calculator', 'drawdown-calculator', 'dva-calculator',
-  'electricity-cost-calculator', 'exchange-fees', 'funding-rate-calculator', 'gamefi-calculator',
-  'gas-calculator', 'gas-fee-calculator', 'gpu-mining-calculator', 'grid-trading-calculator',
-  'gwei-converter', 'halving-calculator', 'hashrate-converter', 'hodl-vs-trade',
-  'ico-roi-calculator', 'if-i-had-bought', 'impermanent-loss-calculator', 'inflation-hedge',
-  'information-ratio-calculator', 'inheritance-tax-calculator', 'kelly-calculator',
-  'lending-calculator', 'leverage-calculator', 'liquid-staking-calculator',
-  'liquidation-calculator', 'loan-calculator', 'margin-calculator', 'market-cap-calculator',
-  'market-cap-comparator', 'mev-calculator', 'millionaire-calculator', 'mining-calculator',
-  'mining-roi-calculator', 'nft-profit-calculator', 'node-calculator',
-  'on-chain-metrics-calculator', 'options-calculator', 'payback-period-calculator',
-  'perpetual-futures-calculator', 'pip-calculator', 'pizza-day-calculator',
-  'portfolio-calculator', 'position-size-calculator', 'profit-calculator',
-  'rebalancing-calculator', 'restaking-calculator', 'reverse-roi', 'risk-of-ruin-calculator',
-  'risk-reward-calculator', 'roi-calculator', 'salary-calculator', 'satoshi-converter',
-  'sharpe-calculator', 'slippage-calculator', 'sortino-calculator', 'staking-calculator',
-  'staking-rewards-calculator', 'stock-to-flow-calculator', 'tax-calculator',
-  'tax-loss-harvesting-calculator', 'timestamp-converter', 'token-valuation-calculator',
-  'tp-sl-calculator', 'trade-expectancy-calculator', 'treynor-calculator',
-  'uniswap-calculator', 'unit-converter', 'validator-calculator', 'var-calculator',
-  'vesting-calculator', 'what-if', 'yield-farming-calculator',
+  'airdrop-calculator', 'apy-apr-calculator', 'arbitrage-calculator', 'asic-mining-calculator', 'break-even-calculator',
+  'bridge-comparator', 'compound-calculator', 'converter', 'crypto-loan-calculator', 'dca-calculator',
+  'difficulty-calculator', 'exchange-fees', 'funding-rate-calculator', 'gas-calculator', 'gpu-mining-calculator',
+  'grid-trading-calculator', 'gwei-converter', 'halving-calculator', 'hashrate-converter', 'impermanent-loss-calculator',
+  'inheritance-tax-calculator', 'leverage-calculator', 'liquidation-calculator', 'margin-calculator', 'market-cap-calculator',
+  'mining-calculator', 'nft-profit-calculator', 'options-calculator', 'perpetual-futures-calculator', 'pip-calculator',
+  'portfolio-calculator', 'position-size-calculator', 'profit-calculator', 'rebalancing-calculator', 'satoshi-converter',
+  'sharpe-calculator', 'slippage-calculator', 'staking-calculator', 'stock-to-flow-calculator', 'tax-calculator',
+  'tax-loss-harvesting-calculator', 'tp-sl-calculator', 'trade-expectancy-calculator', 'uniswap-calculator', 'validator-calculator',
+  'var-calculator', 'vesting-calculator', 'what-if', 'yield-farming-calculator',
 ]);
 
 describe('legacy EN-slug alias pages stay frozen', () => {
@@ -161,5 +139,26 @@ describe('legacy EN-slug alias pages stay frozen', () => {
       newcomers,
       'New [lang]/<en-slug>.astro alias pages are forbidden — new calculators are served by [...slug].astro with localized slugs only',
     ).toEqual([]);
+  });
+});
+
+/**
+ * Calculator suites (consolidation 2026-12-11): an absorbed tool has no page of its own, only a tab
+ * on a kept page. Each needs a label, a lazy loader in SuiteTabs, and must not come back as a page.
+ */
+describe('calculator suites', () => {
+  it('suite pages are live, absorbed tools are not, and every tab has a label and a loader', async () => {
+    const { CALCULATOR_SUITES, SUITE_TAB_SLUGS } = await import('../data/calculator-suites');
+    const loaders = read('src/components/SuiteTabs.tsx');
+    const spec = new Set<string>(SPEC_CALCULATOR_SLUGS);
+    for (const [page, absorbed] of Object.entries(CALCULATOR_SUITES)) {
+      expect(spec.has(page), `suite page ${page} is not a live calculator`).toBe(true);
+      expect(SUITE_TAB_SLUGS, `no tab label for ${page}`).toContain(page);
+      for (const slug of absorbed) {
+        expect(spec.has(slug), `${slug} is absorbed but still has a page`).toBe(false);
+        expect(SUITE_TAB_SLUGS, `no tab label for ${slug}`).toContain(slug);
+        expect(loaders.includes(`'${slug}': () => import(`), `no SuiteTabs loader for ${slug}`).toBe(true);
+      }
+    }
   });
 });

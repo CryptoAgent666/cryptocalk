@@ -13,8 +13,8 @@
 import { verificationFor, TIER_LABEL, type SourceTier } from '../data/source-ledger';
 
 interface Props {
-  /** React component name as recorded in the constants ledger, e.g. "TaxCalculator". */
-  calculator: string;
+  /** React component name(s) as recorded in the constants ledger, e.g. "TaxCalculator". */
+  calculator: string | string[];
   lang?: string;
   /** How many rows to show inline before pointing at the full table. */
   limit?: number;

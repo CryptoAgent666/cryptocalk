@@ -10,17 +10,11 @@ const buildDate = '2026-05-22'; // honest last-content-change date from git hist
 // Common comparison pairs people search for
 const COMPARISONS = [
   { a: 'dca-calculator', b: 'profit-calculator', label: 'DCA vs Lump Sum' },
-  { a: 'hodl-vs-trade', b: 'profit-calculator', label: 'HODL vs Active Trading' },
   { a: 'staking-calculator', b: 'yield-farming-calculator', label: 'Staking vs Yield Farming' },
   { a: 'asic-mining-calculator', b: 'gpu-mining-calculator', label: 'ASIC vs GPU Mining' },
   { a: 'leverage-calculator', b: 'liquidation-calculator', label: 'Leverage vs Liquidation Risk' },
-  { a: 'apy-apr-calculator', b: 'compound-interest-calculator', label: 'APY vs Compound Interest' },
-  { a: 'gas-calculator', b: 'gas-fee-calculator', label: 'Gas Cost Calculators' },
   { a: 'tax-calculator', b: 'tax-loss-harvesting-calculator', label: 'Tax Calc vs Tax-Loss Harvesting' },
-  { a: 'sharpe-calculator', b: 'sortino-calculator', label: 'Sharpe Ratio vs Sortino Ratio' },
-  { a: 'mining-calculator', b: 'mining-roi-calculator', label: 'Mining Profit vs Mining ROI' },
   { a: 'rebalancing-calculator', b: 'portfolio-calculator', label: 'Rebalancing vs Portfolio Builder' },
-  { a: 'kelly-calculator', b: 'risk-of-ruin-calculator', label: 'Kelly Criterion vs Risk of Ruin' },
 ];
 
 const allCalcs = SPEC_CALCULATOR_SLUGS.map((s) => ({
@@ -29,7 +23,7 @@ const allCalcs = SPEC_CALCULATOR_SLUGS.map((s) => ({
 })).sort((a, b) => a.title.localeCompare(b.title));
 
 const title = 'Compare Crypto Calculators — Side-by-Side Tools — CryptoCalk';
-const description = 'Compare 128 free crypto calculators side-by-side: DCA vs Lump Sum, HODL vs Trading, ASIC vs GPU Mining, Sharpe vs Sortino, and more. Pick the right tool for any crypto decision.';
+const description = 'Compare 55 free crypto calculators side-by-side: DCA vs Lump Sum, ASIC vs GPU Mining, Staking vs Yield Farming, Leverage vs Liquidation, and more. Pick the right tool for any crypto decision.';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -76,7 +70,7 @@ const collectionSchema = {
         <span>Compare Calculators</span>
       </nav>
       <h1>Compare Crypto Calculators</h1>
-      <p class="hero-intro">Pick the right tool for any crypto decision. Browse popular calculator comparisons below or build your own pairing from all 128 calculators.</p>
+      <p class="hero-intro">Pick the right tool for any crypto decision. Browse popular calculator comparisons below or build your own pairing from all 55 calculators.</p>
     </section>
 
     <section class="compare-popular">
@@ -104,7 +98,7 @@ const collectionSchema = {
 
     <section class="compare-all">
       <h2>All Calculators (A–Z)</h2>
-      <p class="section-sub">Open any two in separate tabs to compare side-by-side. 128 free tools across 6 languages.</p>
+      <p class="section-sub">Open any two in separate tabs to compare side-by-side. 55 free tools across 6 languages.</p>
       <ul class="all-calcs-list">
         {allCalcs.map((c) => (
           <li><a href={`/${c.slug}/`}>{c.title}</a></li>
@@ -124,7 +118,7 @@ const collectionSchema = {
       </details>
       <details class="faq-item">
         <summary>Which calculators should I always pair?</summary>
-        <p>Pair <a href="/leverage-calculator/">leverage</a> with <a href="/liquidation-calculator/">liquidation</a> before any leveraged trade. Pair <a href="/profit-calculator/">profit</a> with <a href="/tax-calculator/">tax</a> to see your net take-home. Pair <a href="/mining-calculator/">mining</a> with <a href="/electricity-cost-calculator/">electricity cost</a> to validate true profitability.</p>
+        <p>Pair <a href="/leverage-calculator/">leverage</a> with <a href="/liquidation-calculator/">liquidation</a> before any leveraged trade. Pair <a href="/profit-calculator/">profit</a> with <a href="/tax-calculator/">tax</a> to see your net take-home. Pair <a href="/mining-calculator/">mining</a> with <a href="/mining-calculator/">electricity cost</a> to validate true profitability.</p>
       </details>
     </section>
   </main>

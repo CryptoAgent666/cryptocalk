@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../components/SuiteTabs.tsx';
+import { suiteTabs } from '../data/calculator-suites';
 import LocalizedCalculatorPage from '../components/LocalizedCalculatorPage.astro';
 import AsicMiningCalculator from '../components/AsicMiningCalculator.tsx';
 ---
@@ -9,6 +11,7 @@ import AsicMiningCalculator from '../components/AsicMiningCalculator.tsx';
   title="ASIC Mining Calculator"
   description="Calculate ASIC mining profitability, electricity cost, and break-even period across leading mining hardware models."
 >
+  <SuiteTabs slot="calculator" lang={'en'} tabs={suiteTabs('asic-mining-calculator', 'en')!} client:load />
   <AsicMiningCalculator slot="calculator" lang={'en'} client:load />
 </LocalizedCalculatorPage>
 

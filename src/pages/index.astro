@@ -26,7 +26,6 @@ const popularCalculators = [
   { name: 'Crypto Converter', href: '/converter/', tag: 'Popular', tagType: 'popular' },
   { name: 'Bitcoin Mining Calculator', href: '/mining-calculator/', tag: 'Popular', tagType: 'popular' },
   { name: 'GPU Mining Calculator', href: '/gpu-mining-calculator/', tag: 'Popular', tagType: 'popular' },
-  { name: 'Mining Electricity Cost', href: '/electricity-cost-calculator/', tag: 'Popular', tagType: 'popular' },
   { name: 'DCA Calculator', href: '/dca-calculator/', tag: 'Popular', tagType: 'popular' },
   { name: 'Crypto Tax Calculator', href: '/tax-calculator/', tag: 'Popular', tagType: 'popular' },
   { name: 'Position Size Calculator', href: '/position-size-calculator/', tag: 'Popular', tagType: 'popular' },
@@ -36,42 +35,14 @@ const popularCalculators = [
   { name: 'Portfolio VaR Calculator', href: '/var-calculator/', tag: 'Trending', tagType: 'trending' },
   { name: 'Break-Even Calculator', href: '/break-even-calculator/', tag: 'Trending', tagType: 'trending' },
   { name: 'What If Calculator', href: '/what-if/', tag: 'Trending', tagType: 'trending' },
-  { name: 'Mayer Multiple Calculator', href: '/mayer-multiple-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'Iron Condor Options', href: '/iron-condor-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'Concentrated Liquidity (Uni V3)', href: '/concentrated-liquidity-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'DePIN Earnings Calculator', href: '/depin-earnings-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'RWA Yield Calculator', href: '/rwa-yield-calculator/', tag: 'New', tagType: 'new' },
   { name: 'Polymarket Odds Calculator', href: '/polymarket-odds-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'Trailing Stop Loss', href: '/trailing-stop-loss-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'LP Value Calculator', href: '/lp-value-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'Crypto Card Cashback', href: '/crypto-card-cashback-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'Mining Coin Switcher', href: '/mining-coin-switcher-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'AI Token Sector', href: '/ai-token-sector-calculator/', tag: 'New', tagType: 'new' },
-  { name: 'Wallet Net Worth', href: '/wallet-net-worth-calculator/', tag: 'New', tagType: 'new' },
 ];
 
-// All 20 new calculators (May 2026), used in dedicated Schema.org ItemList for indexing boost.
+// Calculators added in May 2026 that are still live, used in a dedicated Schema.org ItemList.
 const newCalculators2026 = [
-  { name: 'Mayer Multiple Calculator', href: '/mayer-multiple-calculator/' },
-  { name: 'Geometric Mean Return Calculator', href: '/geometric-mean-return-calculator/' },
-  { name: 'MicroStrategy mNAV Premium Calculator', href: '/mstr-mnav-calculator/' },
   { name: 'Lightning Network Fee Calculator', href: '/lightning-network-fee-calculator/' },
-  { name: 'Pump.fun Bonding Curve Calculator', href: '/pumpfun-bonding-curve-calculator/' },
-  { name: 'Profit Factor Calculator', href: '/profit-factor-calculator/' },
-  { name: 'Covered Call Calculator', href: '/covered-call-calculator/' },
-  { name: 'Iron Condor Calculator', href: '/iron-condor-calculator/' },
-  { name: 'Perpetual Funding Arbitrage Calculator', href: '/perpetual-funding-arbitrage-calculator/' },
-  { name: 'Concentrated Liquidity (Uniswap V3) Calculator', href: '/concentrated-liquidity-calculator/' },
   { name: 'Looping / Recursive Lending Calculator', href: '/looping-yield-calculator/' },
-  { name: 'DePIN Earnings Calculator', href: '/depin-earnings-calculator/' },
-  { name: 'LP Value Calculator', href: '/lp-value-calculator/' },
-  { name: 'Trailing Stop Loss Calculator', href: '/trailing-stop-loss-calculator/' },
-  { name: 'RWA Yield Calculator', href: '/rwa-yield-calculator/' },
   { name: 'Polymarket Odds Calculator', href: '/polymarket-odds-calculator/' },
-  { name: 'Crypto Card Cashback Calculator', href: '/crypto-card-cashback-calculator/' },
-  { name: 'Multi-Coin Mining Switcher', href: '/mining-coin-switcher-calculator/' },
-  { name: 'AI Token Sector Calculator', href: '/ai-token-sector-calculator/' },
-  { name: 'Wallet Net Worth Calculator', href: '/wallet-net-worth-calculator/' },
 ];
 
 const footerCoreLinks = [
@@ -102,7 +73,7 @@ const websiteSchema = {
   name: 'CryptoCalk',
   url: homepageUrl,
   description:
-    'Free online cryptocurrency calculators: profit & loss, mining profitability, DCA simulator, tax estimator, staking rewards, and 128 more tools.',
+    'Free online cryptocurrency calculators: profit & loss, mining profitability, DCA simulator, tax estimator, staking rewards, and 50 more tools.',
   inLanguage: 'en',
   publisher: { '@type': 'Organization', '@id': `${siteUrl}/#organization` },
   potentialAction: {
@@ -185,7 +156,7 @@ const softwareAppSchema = {
   url: homepageUrl,
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',
-  description: 'Free online cryptocurrency calculators: profit & loss, mining profitability, DCA simulator, tax estimator, staking rewards, and 128 more tools.',
+  description: 'Free online cryptocurrency calculators: profit & loss, mining profitability, DCA simulator, tax estimator, staking rewards, and 50 more tools.',
   inLanguage: 'en',
   datePublished: '2025-11-01T00:00:00+00:00',
   dateModified: buildDateTime,
@@ -207,7 +178,7 @@ const homepageFaqSchema = {
       name: 'Is CryptoCalk free to use?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, completely free. All 128 calculators work without signup, payment, or a premium tier. The site is funded by display advertising, and the codebase is open source on GitHub.',
+        text: 'Yes, completely free. All 55 calculators work without signup, payment, or a premium tier. The site is funded by display advertising, and the codebase is open source on GitHub.',
       },
     },
     {
@@ -249,8 +220,8 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
 ---
 
 <Layout
-  title="CryptoCalk — 128 Free Crypto Calculators"
-  description="Free crypto calculators: profit & loss, mining, DCA, tax, staking, and 128 more tools. Fast, accurate, no signup required."
+  title="CryptoCalk — 55 Free Crypto Calculators"
+  description="Free crypto calculators: profit & loss, mining, DCA, tax, staking, and 50 more tools. Fast, accurate, no signup required."
   lang="en"
 >
   <!-- Header -->
@@ -284,10 +255,10 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
       <div class="hero-inner">
         <div class="hero-badge">
           <Globe size={14} />
-          <span>128 Free Calculators • No Signup Required</span>
+          <span>55 Free Calculators • No Signup Required</span>
         </div>
         <h1>
-          128 Free <span class="hero-accent">Crypto</span><br />
+          55 Free <span class="hero-accent">Crypto</span><br />
           Calculators
         </h1>
         <p class="hero-subtitle">
@@ -425,7 +396,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
       <div class="section-container">
         <h2 class="section-title">What Is CryptoCalk?</h2>
         <div class="about-prose">
-          <p>CryptoCalk is a free, open-source suite of <strong>128 cryptocurrency calculators</strong> available in <strong>6 languages</strong> (English, Spanish, Portuguese, Turkish, Hindi, and Russian). Every calculation runs entirely in your browser: no data is sent to our servers and no account is required.</p>
+          <p>CryptoCalk is a free, open-source suite of <strong>55 cryptocurrency calculators</strong> available in <strong>6 languages</strong> (English, Spanish, Portuguese, Turkish, Hindi, and Russian). Every calculation runs entirely in your browser: no data is sent to our servers and no account is required.</p>
           <p>Our tools cover the full spectrum of crypto decision-making: <a href="/profit-calculator/">profit and loss analysis</a>, <a href="/mining-calculator/">mining profitability</a>, <a href="/asic-mining-calculator/">ASIC miner profitability</a>, <a href="/dca-calculator/">dollar-cost averaging simulation</a>, <a href="/tax-calculator/">tax estimation for 17 countries</a>, <a href="/staking-calculator/">staking rewards projection</a>, <a href="/rebalancing-calculator/">portfolio rebalancing</a>, <a href="/leverage-calculator/">leverage and liquidation</a>, risk-adjusted performance metrics (Sharpe, Sortino, VaR), and DeFi yield comparison. Each calculator includes detailed methodology, worked examples, and search-targeted FAQ.</p>
           <p>Useful conversion tools include the <a href="/satoshi-converter/">Satoshi-to-USD converter</a>, <a href="/apy-apr-calculator/">APR to APY converter</a>, and <a href="/converter/">live crypto-to-fiat converter</a> for quick lookups during research.</p>
           <p>Built with <a href="/methodology/">documented formulas</a> and real-time market data from CoinGecko, CryptoCalk is designed for traders, investors, and researchers who want reliable numbers without signup walls or premium tiers.</p>
@@ -435,7 +406,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
         <div class="home-faq">
           <details class="faq-item">
             <summary>Is CryptoCalk free to use?</summary>
-            <p>Yes, completely free. All 128 calculators work without signup, payment, or a premium tier. The site is funded by display advertising, and the codebase is open source on GitHub.</p>
+            <p>Yes, completely free. All 55 calculators work without signup, payment, or a premium tier. The site is funded by display advertising, and the codebase is open source on GitHub.</p>
           </details>
           <details class="faq-item">
             <summary>Are my calculations private?</summary>

@@ -154,11 +154,9 @@ const hreflangRegionMap: Record<string, string> = { en: 'en', es: 'es', pt: 'pt'
 // Slug aliases — map alias slug → canonical slug.
 // Localized pages routed via alias slug should hreflang-point to the canonical EN URL,
 // not to the alias (which is noindex). Mirrors EN_ALIAS_SLUGS in astro.config.mjs.
+// The four alias pages (gas-fee, staking-rewards, compound-interest, loan) were retired on 2026-12-11
+// and now 301 to their canonical page (public/.htaccess), so nothing is left to map.
 const SLUG_ALIASES: Record<string, string> = {
-  'gas-fee-calculator': 'gas-calculator',
-  'staking-rewards-calculator': 'staking-calculator',
-  'compound-interest-calculator': 'compound-calculator',
-  'loan-calculator': 'crypto-loan-calculator',
 };
 function normalizeBasePathForHreflang(p: string): string {
   // p is like '/gas-fee-calculator' or '/staking-rewards-calculator'

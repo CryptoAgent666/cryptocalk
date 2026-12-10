@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../components/SuiteTabs.tsx';
+import { suiteTabs } from '../data/calculator-suites';
 import LocalizedCalculatorPage from '../components/LocalizedCalculatorPage.astro';
 import UniswapCalculator from '../components/UniswapCalculator.tsx';
 ---
@@ -9,6 +11,7 @@ import UniswapCalculator from '../components/UniswapCalculator.tsx';
   title="Uniswap V3 Fee Calculator — LP Returns & IL"
   description="Free Uniswap V3 fee calculator. Estimate LP fee income, impermanent loss, break-even time, and net returns for concentrated liquidity ranges. Works for ETH, USDC, USDT, and any V3 pool pair."
 >
+  <SuiteTabs slot="calculator" lang={'en'} tabs={suiteTabs('uniswap-calculator', 'en')!} client:load />
   <UniswapCalculator slot="calculator" lang={'en'} client:load />
 </LocalizedCalculatorPage>
 

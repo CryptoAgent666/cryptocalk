@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../components/SuiteTabs.tsx';
+import { suiteTabs } from '../data/calculator-suites';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -62,6 +64,7 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
           </div>
         </div>
         <div class="calc-scope">
+        <SuiteTabs lang={'en'} tabs={suiteTabs('satoshi-converter', 'en')!} client:load />
         <SatoshiConverter lang={'en'} client:load />
                 <ShareCalculator lang="en" />
         </div>

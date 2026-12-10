@@ -1,5 +1,7 @@
 ---
 import LocalizedCalculatorPage from '../../components/LocalizedCalculatorPage.astro';
+import SuiteTabs from '../../components/SuiteTabs.tsx';
+import { suiteTabs } from '../../data/calculator-suites';
 import CryptoConverter from '../../components/CryptoConverter.tsx';
 import ProfitCalculator from '../../components/ProfitCalculator.tsx';
 import MiningCalculator from '../../components/MiningCalculator.tsx';
@@ -13,7 +15,6 @@ import TpSlCalculator from '../../components/TpSlCalculator.tsx';
 import MarginCalculator from '../../components/MarginCalculator.tsx';
 import PipCalculator from '../../components/PipCalculator.tsx';
 import BreakEvenCalculator from '../../components/BreakEvenCalculator.tsx';
-import RiskRewardCalculator from '../../components/RiskRewardCalculator.tsx';
 import StakingRewardsCalculator from '../../components/StakingRewardsCalculator.tsx';
 import ImpermanentLossCalculator from '../../components/ImpermanentLossCalculator.tsx';
 import ApyAprCalculator from '../../components/ApyAprCalculator.tsx';
@@ -21,108 +22,41 @@ import YieldFarmingCalculator from '../../components/YieldFarmingCalculator.tsx'
 import GasFeeCalculator from '../../components/GasFeeCalculator.tsx';
 import UniswapCalculator from '../../components/UniswapCalculator.tsx';
 import BridgeComparator from '../../components/BridgeComparator.tsx';
-import LendingCalculator from '../../components/LendingCalculator.tsx';
 import GpuMiningCalculator from '../../components/GpuMiningCalculator.tsx';
 import AsicMiningCalculator from '../../components/AsicMiningCalculator.tsx';
-import MiningRoiCalculator from '../../components/MiningRoiCalculator.tsx';
-import ElectricityCostCalculator from '../../components/ElectricityCostCalculator.tsx';
 import DifficultyEstimatorCalculator from '../../components/DifficultyEstimatorCalculator.tsx';
 import HashrateConverter from '../../components/HashrateConverter.tsx';
 import MarketCapCalculator from '../../components/MarketCapCalculator.tsx';
-import MarketCapComparator from '../../components/MarketCapComparator.tsx';
-import RoiCalculator from '../../components/RoiCalculator.tsx';
-import ReverseRoiCalculator from '../../components/ReverseRoiCalculator.tsx';
-import HodlVsTradeCalculator from '../../components/HodlVsTradeCalculator.tsx';
 import RebalancingCalculator from '../../components/RebalancingCalculator.tsx';
 import CompoundInterestCalculator from '../../components/CompoundInterestCalculator.tsx';
-import IcoRoiCalculator from '../../components/IcoRoiCalculator.tsx';
 import AirdropCalculator from '../../components/AirdropCalculator.tsx';
 import SatoshiConverter from '../../components/SatoshiConverter.tsx';
 import GweiConverter from '../../components/GweiConverter.tsx';
-import TimestampConverter from '../../components/TimestampConverter.tsx';
-import CryptoUnitConverter from '../../components/CryptoUnitConverter.tsx';
 import ExchangeFeeComparator from '../../components/ExchangeFeeComparator.tsx';
 import LoanCalculator from '../../components/LoanCalculator.tsx';
 import VestingCalculator from '../../components/VestingCalculator.tsx';
 import NftProfitCalculator from '../../components/NftProfitCalculator.tsx';
 import HalvingCalculator from '../../components/HalvingCalculator.tsx';
-import MevProtectionCalculator from '../../components/MevProtectionCalculator.tsx';
-import GamefiCalculator from '../../components/GamefiCalculator.tsx';
-import NodeCalculator from '../../components/NodeCalculator.tsx';
-import CryptoSalaryCalculator from '../../components/CryptoSalaryCalculator.tsx';
-import InflationHedgeCalculator from '../../components/InflationHedgeCalculator.tsx';
-import CalmarCalculator from '../../components/CalmarCalculator.tsx';
-import DrawdownCalculator from '../../components/DrawdownCalculator.tsx';
-import InformationRatioCalculator from '../../components/InformationRatioCalculator.tsx';
-import KellyCalculator from '../../components/KellyCalculator.tsx';
 import LeverageCalculator from '../../components/LeverageCalculator.tsx';
 import PortfolioCalculator from '../../components/PortfolioCalculator.tsx';
-import RiskOfRuinCalculator from '../../components/RiskOfRuinCalculator.tsx';
 import SharpeCalculator from '../../components/SharpeCalculator.tsx';
 import SlippageCalculator from '../../components/SlippageCalculator.tsx';
-import SortinoCalculator from '../../components/SortinoCalculator.tsx';
 import TradeExpectancyCalculator from '../../components/TradeExpectancyCalculator.tsx';
-import TreynorCalculator from '../../components/TreynorCalculator.tsx';
 import VarCalculator from '../../components/VarCalculator.tsx';
 import ArbitrageCalculator from '../../components/ArbitrageCalculator.tsx';
 import StockToFlowCalculator from '../../components/StockToFlowCalculator.tsx';
 import OptionsCalculator from '../../components/OptionsCalculator.tsx';
 import TaxLossHarvestingCalculator from '../../components/TaxLossHarvestingCalculator.tsx';
-import RestakingCalculator from '../../components/RestakingCalculator.tsx';
-import LiquidStakingCalculator from '../../components/LiquidStakingCalculator.tsx';
 import PerpetualFuturesCalculator from '../../components/PerpetualFuturesCalculator.tsx';
-import PaybackPeriodCalculator from '../../components/PaybackPeriodCalculator.tsx';
-import DvaCalculator from '../../components/DvaCalculator.tsx';
-import BitcoinEnergyCalculator from '../../components/BitcoinEnergyCalculator.tsx';
-import OnChainMetricsCalculator from '../../components/OnChainMetricsCalculator.tsx';
 import GridTradingCalculator from '../../components/GridTradingCalculator.tsx';
 import InheritanceTaxCalculator from '../../components/InheritanceTaxCalculator.tsx';
 import ValidatorCalculator from '../../components/ValidatorCalculator.tsx';
-import TokenValuationCalculator from '../../components/TokenValuationCalculator.tsx';
-import IfIHadBoughtCalculator from '../../components/IfIHadBoughtCalculator.tsx';
-import MillionaireCalculator from '../../components/MillionaireCalculator.tsx';
-import PizzaDayCalculator from '../../components/PizzaDayCalculator.tsx';
-import RetirementCalculator from '../../components/RetirementCalculator.tsx';
-import RainbowChartCalculator from '../../components/RainbowChartCalculator.tsx';
-import EtfFeeCalculator from '../../components/EtfFeeCalculator.tsx';
-import TokenBurnCalculator from '../../components/TokenBurnCalculator.tsx';
-import FuturesBasisCalculator from '../../components/FuturesBasisCalculator.tsx';
-import DefiInsuranceCalculator from '../../components/DefiInsuranceCalculator.tsx';
-import BitcoinUnitConverter from '../../components/BitcoinUnitConverter.tsx';
-import CrossChainBridgeCalculator from '../../components/CrossChainBridgeCalculator.tsx';
 import CryptoCorrelationCalculator from '../../components/CryptoCorrelationCalculator.tsx';
-import CryptoIndexFundCalculator from '../../components/CryptoIndexFundCalculator.tsx';
-import CryptoInheritanceCalculator from '../../components/CryptoInheritanceCalculator.tsx';
-import CryptoPortfolioRebalanceCalculator from '../../components/CryptoPortfolioRebalanceCalculator.tsx';
-import CryptoSentimentCalculator from '../../components/CryptoSentimentCalculator.tsx';
-import DefiYieldAggregatorCalculator from '../../components/DefiYieldAggregatorCalculator.tsx';
-import DustAttackCalculator from '../../components/DustAttackCalculator.tsx';
 import FlashLoanCalculator from '../../components/FlashLoanCalculator.tsx';
-import GasOptimizationCalculator from '../../components/GasOptimizationCalculator.tsx';
-import GovernanceVotingCalculator from '../../components/GovernanceVotingCalculator.tsx';
 import NftRarityCalculator from '../../components/NftRarityCalculator.tsx';
-import TokenUnlockCalculator from '../../components/TokenUnlockCalculator.tsx';
-import WhaleAlertCalculator from '../../components/WhaleAlertCalculator.tsx';
-import MayerMultipleCalculator from '../../components/MayerMultipleCalculator.tsx';
-import GeometricMeanReturnCalculator from '../../components/GeometricMeanReturnCalculator.tsx';
-import MstrMnavCalculator from '../../components/MstrMnavCalculator.tsx';
 import LightningNetworkFeeCalculator from '../../components/LightningNetworkFeeCalculator.tsx';
-import PumpfunBondingCurveCalculator from '../../components/PumpfunBondingCurveCalculator.tsx';
-import ProfitFactorCalculator from '../../components/ProfitFactorCalculator.tsx';
-import CoveredCallCalculator from '../../components/CoveredCallCalculator.tsx';
-import IronCondorCalculator from '../../components/IronCondorCalculator.tsx';
-import PerpetualFundingArbitrageCalculator from '../../components/PerpetualFundingArbitrageCalculator.tsx';
-import ConcentratedLiquidityCalculator from '../../components/ConcentratedLiquidityCalculator.tsx';
 import LoopingYieldCalculator from '../../components/LoopingYieldCalculator.tsx';
-import DepinEarningsCalculator from '../../components/DepinEarningsCalculator.tsx';
-import LpValueCalculator from '../../components/LpValueCalculator.tsx';
-import TrailingStopLossCalculator from '../../components/TrailingStopLossCalculator.tsx';
-import RwaYieldCalculator from '../../components/RwaYieldCalculator.tsx';
 import PolymarketOddsCalculator from '../../components/PolymarketOddsCalculator.tsx';
-import CryptoCardCashbackCalculator from '../../components/CryptoCardCashbackCalculator.tsx';
-import MiningCoinSwitcherCalculator from '../../components/MiningCoinSwitcherCalculator.tsx';
-import AiTokenSectorCalculator from '../../components/AiTokenSectorCalculator.tsx';
-import WalletNetWorthCalculator from '../../components/WalletNetWorthCalculator.tsx';
 import {
   NON_DEFAULT_LANGS,
   SPEC_CALCULATOR_SLUGS,
@@ -150,7 +84,6 @@ const ALIAS_DEFINITIONS: Record<SpecCalculatorSlug, AliasDefinition> = {
   'margin-calculator': { title: 'Margin Calculator' },
   'pip-calculator': { title: 'Pip / Tick Value Calculator' },
   'break-even-calculator': { title: 'Break-Even Calculator' },
-  'risk-reward-calculator': { title: 'Risk / Reward Calculator' },
   'staking-calculator': { title: 'Crypto Staking Calculator' },
   'impermanent-loss-calculator': { title: 'Impermanent Loss Calculator' },
   'apy-apr-calculator': { title: 'APY vs APR Calculator' },
@@ -158,113 +91,41 @@ const ALIAS_DEFINITIONS: Record<SpecCalculatorSlug, AliasDefinition> = {
   'gas-calculator': { title: 'Crypto Gas Calculator' },
   'uniswap-calculator': { title: 'Uniswap Fee Calculator' },
   'bridge-comparator': { title: 'Bridge Cost Comparator' },
-  'lending-calculator': { title: 'Crypto Lending Calculator' },
   'gpu-mining-calculator': { title: 'GPU Mining Calculator' },
   'asic-mining-calculator': { title: 'ASIC Mining Calculator' },
-  'mining-roi-calculator': { title: 'Mining ROI Calculator' },
-  'electricity-cost-calculator': { title: 'Mining Electricity Cost Calculator' },
   'difficulty-calculator': { title: 'Mining Difficulty Estimator' },
   'hashrate-converter': { title: 'Hashrate Converter' },
   'market-cap-calculator': { title: 'Market Cap Calculator' },
-  'market-cap-comparator': { title: 'Market Cap Comparator' },
-  'roi-calculator': { title: 'ROI Calculator' },
-  'reverse-roi': { title: 'Reverse ROI Calculator' },
-  'hodl-vs-trade': { title: 'HODL vs Trade Calculator' },
   'rebalancing-calculator': { title: 'Portfolio Rebalancing Calculator' },
   'compound-calculator': { title: 'Compound Interest Calculator (Crypto)' },
-  'ico-roi-calculator': { title: 'ICO / IDO ROI Calculator' },
   'airdrop-calculator': { title: 'Airdrop Value Calculator' },
   'satoshi-converter': { title: 'Satoshi Converter' },
   'gwei-converter': { title: 'Gwei Converter' },
-  'timestamp-converter': { title: 'Unix Timestamp Converter' },
-  'unit-converter': { title: 'Crypto Unit Converter' },
   'exchange-fees': { title: 'Exchange Fee Comparator' },
   'crypto-loan-calculator': { title: 'Crypto Loan Calculator' },
   'vesting-calculator': { title: 'Token Vesting Calculator' },
   'nft-profit-calculator': { title: 'NFT Profit Calculator' },
   'halving-calculator': { title: 'Bitcoin Halving Calculator' },
-  'mev-calculator': { title: 'MEV Protection Calculator' },
-  'gamefi-calculator': { title: 'GameFi ROI Calculator' },
-  'node-calculator': { title: 'Validator Node Calculator' },
-  'salary-calculator': { title: 'Crypto Salary Calculator' },
-  'inflation-hedge': { title: 'Inflation Hedge Calculator' },
-  'calmar-calculator': { title: 'Calmar Ratio Calculator' },
-  'compound-interest-calculator': { title: 'Compound Interest Calculator' },
-  'drawdown-calculator': { title: 'Drawdown Recovery Calculator' },
-  'gas-fee-calculator': { title: 'Gas Fee Calculator' },
-  'information-ratio-calculator': { title: 'Information Ratio Calculator' },
-  'kelly-calculator': { title: 'Kelly Criterion Calculator' },
   'leverage-calculator': { title: 'Leverage Calculator' },
-  'loan-calculator': { title: 'Crypto Loan Calculator' },
   'portfolio-calculator': { title: 'Portfolio Allocation Calculator' },
-  'risk-of-ruin-calculator': { title: 'Risk of Ruin Calculator' },
   'sharpe-calculator': { title: 'Sharpe Ratio Calculator' },
   'slippage-calculator': { title: 'DEX Slippage Calculator' },
-  'sortino-calculator': { title: 'Sortino Ratio Calculator' },
-  'staking-rewards-calculator': { title: 'Staking Rewards Calculator' },
   'trade-expectancy-calculator': { title: 'Trade Expectancy Calculator' },
-  'treynor-calculator': { title: 'Treynor Ratio Calculator' },
   'var-calculator': { title: 'Value at Risk (VaR) Calculator' },
-  'bitcoin-unit-converter': { title: 'Bitcoin Unit Converter' },
-  'cross-chain-bridge-calculator': { title: 'Cross-Chain Bridge Calculator' },
   'crypto-correlation-calculator': { title: 'Crypto Correlation Calculator' },
-  'crypto-index-fund-calculator': { title: 'Crypto Index Fund Calculator' },
-  'crypto-inheritance-calculator': { title: 'Crypto Inheritance Calculator' },
-  'crypto-portfolio-rebalance-calculator': { title: 'Crypto Portfolio Rebalance Calculator' },
-  'crypto-sentiment-calculator': { title: 'Crypto Sentiment Calculator' },
-  'defi-yield-aggregator': { title: 'DeFi Yield Aggregator' },
-  'dust-attack-calculator': { title: 'Dust Attack Calculator' },
-  'exchange-fee-comparator': { title: 'Exchange Fee Comparator' },
   'flash-loan-calculator': { title: 'Flash Loan Calculator' },
-  'gas-optimization-calculator': { title: 'Gas Optimization Calculator' },
-  'governance-voting-calculator': { title: 'Governance Voting Calculator' },
   'nft-rarity-calculator': { title: 'NFT Rarity Calculator' },
-  'token-unlock-calculator': { title: 'Token Unlock Calculator' },
-  'whale-alert-calculator': { title: 'Whale Alert Calculator' },
   'arbitrage-calculator': { title: 'Crypto Arbitrage Calculator' },
   'stock-to-flow-calculator': { title: 'Stock-to-Flow Calculator' },
   'options-calculator': { title: 'Crypto Options Calculator' },
   'tax-loss-harvesting-calculator': { title: 'Tax Loss Harvesting Calculator' },
-  'restaking-calculator': { title: 'Restaking Calculator' },
-  'liquid-staking-calculator': { title: 'Liquid Staking Calculator' },
   'perpetual-futures-calculator': { title: 'Perpetual Futures Calculator' },
-  'payback-period-calculator': { title: 'Payback Period Calculator' },
-  'dva-calculator': { title: 'Dollar Value Averaging Calculator' },
-  'bitcoin-energy-calculator': { title: 'Bitcoin Energy Calculator' },
-  'on-chain-metrics-calculator': { title: 'On-Chain Metrics Calculator' },
   'grid-trading-calculator': { title: 'Grid Trading Calculator' },
   'inheritance-tax-calculator': { title: 'Inheritance Tax Calculator' },
   'validator-calculator': { title: 'Validator Economics Calculator' },
-  'token-valuation-calculator': { title: 'Token Valuation Calculator' },
-  'if-i-had-bought': { title: 'If I Had Bought Calculator' },
-  'millionaire-calculator': { title: 'Crypto Millionaire Calculator' },
-  'pizza-day-calculator': { title: 'Pizza Day Calculator' },
-  'retirement-calculator': { title: 'Crypto Retirement / FIRE Calculator' },
-  'rainbow-chart-calculator': { title: 'Bitcoin Rainbow Chart Calculator' },
-  'etf-fee-calculator': { title: 'Bitcoin ETF Fee Calculator' },
-  'token-burn-calculator': { title: 'Token Burn Rate Calculator' },
-  'futures-basis-calculator': { title: 'Futures Basis Calculator' },
-  'defi-insurance-calculator': { title: 'DeFi Insurance Calculator' },
-  'mayer-multiple-calculator': { title: 'Mayer Multiple Calculator' },
-  'geometric-mean-return-calculator': { title: 'Geometric Mean Return Calculator' },
-  'mstr-mnav-calculator': { title: 'MicroStrategy mNAV Premium Calculator' },
   'lightning-network-fee-calculator': { title: 'Lightning Network Fee Calculator' },
-  'pumpfun-bonding-curve-calculator': { title: 'Pump.fun Bonding Curve Calculator' },
-  'profit-factor-calculator': { title: 'Profit Factor Calculator' },
-  'covered-call-calculator': { title: 'Covered Call Calculator' },
-  'iron-condor-calculator': { title: 'Iron Condor Calculator' },
-  'perpetual-funding-arbitrage-calculator': { title: 'Perpetual Funding Arbitrage Calculator' },
-  'concentrated-liquidity-calculator': { title: 'Concentrated Liquidity (Uniswap V3) Calculator' },
   'looping-yield-calculator': { title: 'Looping / Recursive Lending Calculator' },
-  'depin-earnings-calculator': { title: 'DePIN Earnings Calculator' },
-  'lp-value-calculator': { title: 'LP Value Calculator' },
-  'trailing-stop-loss-calculator': { title: 'Trailing Stop Loss Calculator' },
-  'rwa-yield-calculator': { title: 'RWA Yield Calculator' },
   'polymarket-odds-calculator': { title: 'Polymarket Odds Calculator' },
-  'crypto-card-cashback-calculator': { title: 'Crypto Card Cashback Calculator' },
-  'mining-coin-switcher-calculator': { title: 'Multi-Coin Mining Switcher' },
-  'ai-token-sector-calculator': { title: 'AI Token Sector Calculator' },
-  'wallet-net-worth-calculator': { title: 'Wallet Net Worth Calculator' },
 };
 
 interface StaticPathProps {
@@ -309,6 +170,7 @@ const description = `Free ${routeDef.title}. Calculate crypto outcomes instantly
   description={description}
   pathOverride={pagePath}
 >
+  {suiteTabs(canonicalRouteSlug, lang) && <SuiteTabs slot="calculator" lang={lang} tabs={suiteTabs(canonicalRouteSlug, lang)!} client:load />}
   {canonicalRouteSlug === 'converter' && <CryptoConverter slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'profit-calculator' && <ProfitCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'mining-calculator' && <MiningCalculator slot="calculator" lang={lang} client:load />}
@@ -322,7 +184,6 @@ const description = `Free ${routeDef.title}. Calculate crypto outcomes instantly
   {canonicalRouteSlug === 'margin-calculator' && <MarginCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'pip-calculator' && <PipCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'break-even-calculator' && <BreakEvenCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'risk-reward-calculator' && <RiskRewardCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'staking-calculator' && <StakingRewardsCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'impermanent-loss-calculator' && <ImpermanentLossCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'apy-apr-calculator' && <ApyAprCalculator slot="calculator" lang={lang} client:load />}
@@ -330,111 +191,39 @@ const description = `Free ${routeDef.title}. Calculate crypto outcomes instantly
   {canonicalRouteSlug === 'gas-calculator' && <GasFeeCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'uniswap-calculator' && <UniswapCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'bridge-comparator' && <BridgeComparator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'lending-calculator' && <LendingCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'gpu-mining-calculator' && <GpuMiningCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'asic-mining-calculator' && <AsicMiningCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'mining-roi-calculator' && <MiningRoiCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'electricity-cost-calculator' && <ElectricityCostCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'difficulty-calculator' && <DifficultyEstimatorCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'hashrate-converter' && <HashrateConverter slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'market-cap-calculator' && <MarketCapCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'market-cap-comparator' && <MarketCapComparator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'roi-calculator' && <RoiCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'reverse-roi' && <ReverseRoiCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'hodl-vs-trade' && <HodlVsTradeCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'rebalancing-calculator' && <RebalancingCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'compound-calculator' && <CompoundInterestCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'ico-roi-calculator' && <IcoRoiCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'airdrop-calculator' && <AirdropCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'satoshi-converter' && <SatoshiConverter slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'gwei-converter' && <GweiConverter slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'timestamp-converter' && <TimestampConverter slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'unit-converter' && <CryptoUnitConverter slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'exchange-fees' && <ExchangeFeeComparator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'exchange-fee-comparator' && <ExchangeFeeComparator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'crypto-loan-calculator' && <LoanCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'vesting-calculator' && <VestingCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'nft-profit-calculator' && <NftProfitCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'halving-calculator' && <HalvingCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'mev-calculator' && <MevProtectionCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'gamefi-calculator' && <GamefiCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'node-calculator' && <NodeCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'salary-calculator' && <CryptoSalaryCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'inflation-hedge' && <InflationHedgeCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'calmar-calculator' && <CalmarCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'compound-interest-calculator' && <CompoundInterestCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'drawdown-calculator' && <DrawdownCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'gas-fee-calculator' && <GasFeeCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'information-ratio-calculator' && <InformationRatioCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'kelly-calculator' && <KellyCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'leverage-calculator' && <LeverageCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'loan-calculator' && <LoanCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'portfolio-calculator' && <PortfolioCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'risk-of-ruin-calculator' && <RiskOfRuinCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'sharpe-calculator' && <SharpeCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'slippage-calculator' && <SlippageCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'sortino-calculator' && <SortinoCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'staking-rewards-calculator' && <StakingRewardsCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'trade-expectancy-calculator' && <TradeExpectancyCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'treynor-calculator' && <TreynorCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'var-calculator' && <VarCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'arbitrage-calculator' && <ArbitrageCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'stock-to-flow-calculator' && <StockToFlowCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'options-calculator' && <OptionsCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'tax-loss-harvesting-calculator' && <TaxLossHarvestingCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'restaking-calculator' && <RestakingCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'liquid-staking-calculator' && <LiquidStakingCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'perpetual-futures-calculator' && <PerpetualFuturesCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'payback-period-calculator' && <PaybackPeriodCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'dva-calculator' && <DvaCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'bitcoin-energy-calculator' && <BitcoinEnergyCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'on-chain-metrics-calculator' && <OnChainMetricsCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'grid-trading-calculator' && <GridTradingCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'inheritance-tax-calculator' && <InheritanceTaxCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'validator-calculator' && <ValidatorCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'token-valuation-calculator' && <TokenValuationCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'if-i-had-bought' && <IfIHadBoughtCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'millionaire-calculator' && <MillionaireCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'pizza-day-calculator' && <PizzaDayCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'retirement-calculator' && <RetirementCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'rainbow-chart-calculator' && <RainbowChartCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'etf-fee-calculator' && <EtfFeeCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'token-burn-calculator' && <TokenBurnCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'futures-basis-calculator' && <FuturesBasisCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'defi-insurance-calculator' && <DefiInsuranceCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'bitcoin-unit-converter' && <BitcoinUnitConverter slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'cross-chain-bridge-calculator' && <CrossChainBridgeCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'crypto-correlation-calculator' && <CryptoCorrelationCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'crypto-index-fund-calculator' && <CryptoIndexFundCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'crypto-inheritance-calculator' && <CryptoInheritanceCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'crypto-portfolio-rebalance-calculator' && <CryptoPortfolioRebalanceCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'crypto-sentiment-calculator' && <CryptoSentimentCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'defi-yield-aggregator' && <DefiYieldAggregatorCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'dust-attack-calculator' && <DustAttackCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'flash-loan-calculator' && <FlashLoanCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'gas-optimization-calculator' && <GasOptimizationCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'governance-voting-calculator' && <GovernanceVotingCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'nft-rarity-calculator' && <NftRarityCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'token-unlock-calculator' && <TokenUnlockCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'whale-alert-calculator' && <WhaleAlertCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'mayer-multiple-calculator' && <MayerMultipleCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'geometric-mean-return-calculator' && <GeometricMeanReturnCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'mstr-mnav-calculator' && <MstrMnavCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'lightning-network-fee-calculator' && <LightningNetworkFeeCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'pumpfun-bonding-curve-calculator' && <PumpfunBondingCurveCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'profit-factor-calculator' && <ProfitFactorCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'covered-call-calculator' && <CoveredCallCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'iron-condor-calculator' && <IronCondorCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'perpetual-funding-arbitrage-calculator' && <PerpetualFundingArbitrageCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'concentrated-liquidity-calculator' && <ConcentratedLiquidityCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'looping-yield-calculator' && <LoopingYieldCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'depin-earnings-calculator' && <DepinEarningsCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'lp-value-calculator' && <LpValueCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'trailing-stop-loss-calculator' && <TrailingStopLossCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'rwa-yield-calculator' && <RwaYieldCalculator slot="calculator" lang={lang} client:load />}
   {canonicalRouteSlug === 'polymarket-odds-calculator' && <PolymarketOddsCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'crypto-card-cashback-calculator' && <CryptoCardCashbackCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'mining-coin-switcher-calculator' && <MiningCoinSwitcherCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'ai-token-sector-calculator' && <AiTokenSectorCalculator slot="calculator" lang={lang} client:load />}
-  {canonicalRouteSlug === 'wallet-net-worth-calculator' && <WalletNetWorthCalculator slot="calculator" lang={lang} client:load />}
 </LocalizedCalculatorPage>

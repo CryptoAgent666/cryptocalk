@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../../components/SuiteTabs.tsx';
+import { suiteTabs } from '../../data/calculator-suites';
 import LocalizedCalculatorPage from '../../components/LocalizedCalculatorPage.astro';
 import AsicMiningCalculator from '../../components/AsicMiningCalculator.tsx';
 import type { Lang } from '../../i18n/utils';
@@ -18,5 +20,6 @@ const { lang } = Astro.params as { lang: Lang };
   title="ASIC Mining Calculator"
   description="Calculate ASIC mining profitability, electricity cost, and break-even period across leading mining hardware models."
 >
+  <SuiteTabs slot="calculator" lang={lang} tabs={suiteTabs('asic-mining-calculator', lang)!} client:load />
   <AsicMiningCalculator slot="calculator" lang={lang} client:load />
 </LocalizedCalculatorPage>

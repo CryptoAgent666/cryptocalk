@@ -1,4 +1,6 @@
 ---
+import SuiteTabs from '../components/SuiteTabs.tsx';
+import { suiteTabs } from '../data/calculator-suites';
 import LocalizedCalculatorPage from '../components/LocalizedCalculatorPage.astro';
 import OptionsCalculator from '../components/OptionsCalculator.tsx';
 ---
@@ -9,5 +11,6 @@ import OptionsCalculator from '../components/OptionsCalculator.tsx';
   title="Crypto Options Calculator"
   description="Calculate option P&L, break-even price, and payoff table for crypto calls and puts with implied volatility."
 >
+  <SuiteTabs slot="calculator" lang={'en'} tabs={suiteTabs('options-calculator', 'en')!} client:load />
   <OptionsCalculator slot="calculator" lang={'en'} client:load />
 </LocalizedCalculatorPage>
