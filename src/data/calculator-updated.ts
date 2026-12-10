@@ -11,6 +11,9 @@
 // changed the KAS fallback block reward (2.3125 -> 2.18267645), which is rendered on the GPU mining
 // page both in the calculator and in its "Where these numbers come from" block; /updates/ gained a
 // new entry. Both are real rendered-content changes, not a build stamp.
+// 2026-12-10 (fee pass): stale gas/fee LEVELS rewritten from measurements — Ethereum base fee median 0.148 gwei
+// over 14 days (spikes 101.9 / 367.5 gwei on 3 / 5 Dec), EVM chain presets re-read from public RPCs, Bitcoin
+// 1–4 sat/vB (mempool.space), exchange BTC withdrawal fees 0.000015–0.00008 BTC. Slugs: arbitrage-calculator, bridge-comparator, dust-attack-calculator, exchange-fee-comparator, exchange-fees, gas-calculator, gas-fee-calculator, gwei-converter, lightning-network-fee-calculator, satoshi-converter, unit-converter.
 // 2026-12-10 (market pass): BTC fell from ~$65,000 to ~$50,000 (ETH ~$1,820 -> ~$1,500, SOL ~$72 -> ~$61).
 // Defaults, presets and worked examples on 41 slugs were moved to the new prices and every derived figure was
 // recomputed through each component's formula (liquidation prices, sats values, NAV/mNAV, MVRV, gas costs,
@@ -93,12 +96,12 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "ai-token-sector-calculator": "2026-10-13",
   "airdrop-calculator": "2026-10-13",
   "apy-apr-calculator": "2026-08-25",
-  "arbitrage-calculator": "2026-10-13",
+  "arbitrage-calculator": "2026-12-10",
   "asic-mining-calculator": "2026-10-13",
   "bitcoin-energy-calculator": "2026-10-14",
   "bitcoin-unit-converter": "2026-12-10",
   "break-even-calculator": "2026-12-10",
-  "bridge-comparator": "2026-10-14",
+  "bridge-comparator": "2026-12-10",
   "calmar-calculator": "2026-08-25",
   "compare": "2026-05-22",
   "compound-calculator": "2026-10-14",
@@ -121,13 +124,13 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "depin-earnings-calculator": "2026-11-17",
   "difficulty-calculator": "2026-10-14",
   "drawdown-calculator": "2026-10-13",
-  "dust-attack-calculator": "2026-10-13",
+  "dust-attack-calculator": "2026-12-10",
   "dva-calculator": "2026-12-10",
   "editorial-policy": "2026-08-25",
   "electricity-cost-calculator": "2026-12-10",
   "etf-fee-calculator": "2026-10-13",
-  "exchange-fee-comparator": "2026-10-14",
-  "exchange-fees": "2026-10-14",
+  "exchange-fee-comparator": "2026-12-10",
+  "exchange-fees": "2026-12-10",
   "flash-loan-calculator": "2026-10-13",
   "funding-rate-calculator": "2026-08-25",
   "futures-basis-calculator": "2026-12-10",
@@ -217,7 +220,7 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "trailing-stop-loss-calculator": "2026-10-13",
   "treynor-calculator": "2026-10-13",
   "uniswap-calculator": "2026-10-13",
-  "unit-converter": "2026-10-13",
+  "unit-converter": "2026-12-10",
   "updates": "2026-12-10",
   "validator-calculator": "2026-11-17",
   "var-calculator": "2026-10-13",

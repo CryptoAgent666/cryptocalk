@@ -21,7 +21,8 @@ const BRIDGES: BridgeDef[] = [
   { name: 'LayerZero OFT', feePercent: 0.05, fixedFee: 1.5, avgMinutes: 10, securityScore: 4.7, maxAmount: 1000000 },
 ];
 
-// Chains & gas estimates updated 2026-03-18.
+// Chains updated 2026-03-18; gas estimates 2026-12-10 (Ethereum ~0.15 gwei on an ordinary day: a ~250k-gas
+// approve+deposit ≈ $0.05 at ETH $1,500; L2/BSC/Polygon/Avalanche well under a cent; spikes not modelled).
 const CHAINS = ['Ethereum', 'Arbitrum', 'Optimism', 'Base', 'Polygon', 'BSC', 'Solana'];
 
 
@@ -43,8 +44,8 @@ function BridgeComparator({ lang = 'en' }: { lang?: string }) {
     const amountNum = Number(amount);
     if (!Number.isFinite(amountNum) || amountNum <= 0 || fromChain === toChain) return [];
 
-    const sourceGas = fromChain === 'Ethereum' ? 0.50 : fromChain === 'Solana' ? 0.01 : 0.10;
-    const destinationGas = toChain === 'Ethereum' ? 0.50 : toChain === 'Solana' ? 0.01 : 0.10;
+    const sourceGas = fromChain === 'Ethereum' ? 0.05 : 0.01;
+    const destinationGas = toChain === 'Ethereum' ? 0.05 : 0.01;
 
     return BRIDGES.map((bridge) => {
       const protocolFee = amountNum * (bridge.feePercent / 100) + bridge.fixedFee;

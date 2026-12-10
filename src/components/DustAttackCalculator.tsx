@@ -24,14 +24,14 @@ interface Results {
 }
 
 // Fallback only — the live price is fetched from CoinGecko at mount.
-const BTC_PRICE_DEFAULT = 73000;
+const BTC_PRICE_DEFAULT = 50000;
 
 const SCENARIOS = [
     {
         label: 'Light Dust (3 UTXOs)',
         numUtxos: '3',
         avgDustSats: '546',
-        feeRate: '10',
+        feeRate: '2',
         inputSize: '68',
         outputSize: '31',
     },
@@ -39,7 +39,7 @@ const SCENARIOS = [
         label: 'Medium Dust (10)',
         numUtxos: '10',
         avgDustSats: '546',
-        feeRate: '10',
+        feeRate: '2',
         inputSize: '68',
         outputSize: '31',
     },
@@ -47,7 +47,7 @@ const SCENARIOS = [
         label: 'Heavy Dust (50)',
         numUtxos: '50',
         avgDustSats: '546',
-        feeRate: '10',
+        feeRate: '2',
         inputSize: '68',
         outputSize: '31',
     },
@@ -56,7 +56,9 @@ const SCENARIOS = [
 function DustAttackCalculator({ lang = 'en' }: { lang?: string }) {
     const [numUtxos, setNumUtxos] = useState('5');
     const [avgDustSats, setAvgDustSats] = useState('546');
-    const [feeRate, setFeeRate] = useState('10');
+    // Default fee rate: ~2 sat/vB = next-block estimate on 2026-12-10 (mempool.space 1–3, Blockstream 2.2;
+    // last-month per-block median 1, p90 4). It was 10, which turned every default sweep into "Not Worth It".
+    const [feeRate, setFeeRate] = useState('2');
     const [inputSize, setInputSize] = useState('68');
     const [outputSize, setOutputSize] = useState('31');
     const [btcPrice, setBtcPrice] = useState<number>(BTC_PRICE_DEFAULT);
@@ -135,7 +137,7 @@ function DustAttackCalculator({ lang = 'en' }: { lang?: string }) {
     const reset = () => {
         setNumUtxos('5');
         setAvgDustSats('546');
-        setFeeRate('10');
+        setFeeRate('2');
         setInputSize('68');
         setOutputSize('31');
     };

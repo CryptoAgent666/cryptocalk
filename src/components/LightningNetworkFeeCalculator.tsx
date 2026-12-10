@@ -48,10 +48,11 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
 
     const feePctOfPayment = amt > 0 ? (totalFeeSat / amt) * 100 : 0;
 
-    // On-chain comparison: 10 sats/vB × 140 vB = 1,400 sats — a deliberately busy-hour rate (mempool.space
-    // recommended 1 sat/vB on every tier on 2026-10-13). Until then this assumed 200 sats/vB (28,000 sats,
-    // ~$21.64), which overstated the on-chain alternative ~20x and contradicted the page's own "$1–10" text.
-    const typicalOnchainSat = 1400;
+    // On-chain comparison: 4 sats/vB × 140 vB = 560 sats — the top of the ordinary range on 2026-12-10
+    // (mempool.space: recommended 1–3 sat/vB; over the last month the per-block median fee rate was 1 and the
+    // 90th percentile 4 sat/vB; Blockstream next-block estimate 2.2). Spikes (50+ sat/vB) happen when the
+    // mempool fills but are not typical. History: 200 sats/vB until 2026-10-13 (~20x overstated), then 10.
+    const typicalOnchainSat = 560;
     const typicalOnchainUsd = (typicalOnchainSat / 1e8) * price;
     const savingsVsOnchainPct = typicalOnchainSat > 0 ? ((typicalOnchainSat - totalFeeSat) / typicalOnchainSat) * 100 : 0;
 

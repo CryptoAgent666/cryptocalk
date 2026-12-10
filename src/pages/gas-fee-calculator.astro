@@ -70,7 +70,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
 
     <section class="seo-content">
       <div class="section-container">
-        <div class="quick-answer"><strong>Quick answer:</strong> Gas fee = Gas Price &times; Gas Limit &times; Token Price. For Ethereum, a basic transfer costs ~21,000 gas units. At 1 Gwei and $1,500/ETH, that's about $0.03 per transaction.</div>
+        <div class="quick-answer"><strong>Quick answer:</strong> Gas fee = Gas Price &times; Gas Limit &times; Token Price. For Ethereum, a basic transfer costs ~21,000 gas units. At 0.15 Gwei (a typical level on an ordinary day in December 2026) and $1,500/ETH, that's about $0.005 per transaction; during a sell-off spike to 100 Gwei the same transfer costs about $3.</div>
         <h2>How to Use the Gas Fee Calculator</h2>
         <ol>
           <li><strong>Select a Network</strong>: Choose from Ethereum, Arbitrum, Optimism, Base, Polygon, BNB Chain, or Solana to see network-specific gas estimates.</li>
@@ -84,7 +84,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
         <h2>Understanding Crypto Gas Fees</h2>
         <p>Gas fees are transaction costs paid to network validators for processing and securing blockchain transactions. Every operation on a blockchain network requires computational resources, and gas fees compensate validators for providing those resources. Think of gas as the "fuel" that powers transactions on decentralized networks.</p>
         <p>These fees aren't arbitrary, they serve critical functions in blockchain ecosystems. Gas fees prevent spam attacks by making it expensive to flood the network with junk transactions. They also create economic incentives for validators to maintain network security and process transactions reliably. When network demand is high, fees rise to prioritize transactions that users value most.</p>
-        <p>Gas costs vary dramatically based on network congestion, transaction complexity, and the blockchain you're using. A simple ETH transfer on Ethereum mainnet might cost $1-50 during normal conditions, while the same transaction on a Layer 2 network like Base or Arbitrum costs fractions of a cent. Understanding how gas works helps you choose the right network and timing for your transactions.</p>
+        <p>Gas costs vary dramatically based on network congestion, transaction complexity, and the blockchain you're using. In December 2026 a simple ETH transfer on Ethereum mainnet costs around half a cent on an ordinary day (base fee ~0.05–0.2 Gwei), but several dollars when gas jumps to tens or hundreds of Gwei during a market sell-off, while the same transaction on a Layer 2 network like Base or Arbitrum costs fractions of a cent. Understanding how gas works helps you choose the right network and timing for your transactions.</p>
 
         <h2>Gas Fee Formula</h2>
         <div class="formula-block">
@@ -99,8 +99,8 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
             <thead>
               <tr>
                 <th>Network</th>
-                <th>Avg Transfer</th>
-                <th>Avg Swap</th>
+                <th>Typical Transfer (Dec 2026)</th>
+                <th>Typical Swap (Dec 2026)</th>
                 <th>Token Type</th>
                 <th>Settlement</th>
               </tr>
@@ -108,43 +108,43 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
             <tbody>
               <tr>
                 <td>Ethereum</td>
-                <td>$1-50</td>
-                <td>$5-200</td>
+                <td>~$0.005 ($3+ in spikes)</td>
+                <td>~$0.03 ($20+ in spikes)</td>
                 <td>ETH</td>
                 <td>~12s</td>
               </tr>
               <tr>
                 <td>Arbitrum</td>
-                <td>$0.01-0.50</td>
-                <td>$0.05-1</td>
+                <td>~$0.001-0.002</td>
+                <td>~$0.005</td>
                 <td>ETH</td>
                 <td>~0.3s</td>
               </tr>
               <tr>
                 <td>Optimism</td>
-                <td>$0.01-0.50</td>
-                <td>$0.05-1</td>
+                <td>&lt;$0.001</td>
+                <td>&lt;$0.001</td>
                 <td>ETH</td>
                 <td>~2s</td>
               </tr>
               <tr>
                 <td>Base</td>
-                <td>$0.001-0.10</td>
-                <td>$0.01-0.50</td>
+                <td>&lt;$0.001</td>
+                <td>~$0.002</td>
                 <td>ETH</td>
                 <td>~2s</td>
               </tr>
               <tr>
                 <td>Polygon</td>
-                <td>$0.001-0.05</td>
-                <td>$0.01-0.20</td>
-                <td>MATIC</td>
+                <td>~$0.0004</td>
+                <td>~$0.003</td>
+                <td>POL</td>
                 <td>~2s</td>
               </tr>
               <tr>
                 <td>BNB Chain</td>
-                <td>$0.05-0.30</td>
-                <td>$0.10-1</td>
+                <td>~$0.0005</td>
+                <td>~$0.003</td>
                 <td>BNB</td>
                 <td>~3s</td>
               </tr>
@@ -191,7 +191,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
 
         <details>
           <summary>How much does it cost to send Ethereum right now?</summary>
-          <p>A simple ETH transfer uses exactly 21,000 gas units. At a typical base fee of 1-10 Gwei during low congestion, the cost ranges from $0.03 to $0.32 at $1,500/ETH. During peak activity, fees can spike to $10-50. This gas fee calculator uses standard gas benchmarks to show you the estimated cost at slow, standard, and fast confirmation speeds. Layer 2 networks like Arbitrum and Base reduce this to under $0.01.</p>
+          <p>A simple ETH transfer uses exactly 21,000 gas units. In December 2026 the base fee sits around 0.05-0.2 Gwei on an ordinary day (median ~0.15), so the transfer costs about $0.005 at $1,500/ETH. During market sell-offs gas can jump to tens or even hundreds of Gwei for an hour or two (101 Gwei on 3 Dec, 367 Gwei on 5 Dec 2026), and the same transfer then costs $3-12. This gas fee calculator uses standard gas benchmarks to show you the estimated cost at slow, standard, and fast confirmation speeds. Layer 2 networks like Arbitrum and Base reduce this to under $0.01.</p>
         </details>
 
         <details>
@@ -201,12 +201,12 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
 
         <details>
           <summary>Which blockchain has the cheapest gas fees?</summary>
-          <p>Solana has the lowest fees at $0.001-0.01 per transaction. Among EVM chains, Base and Polygon offer the cheapest fees at $0.001-0.10 per swap. Arbitrum and Optimism cost $0.01-1.00 per swap. BNB Chain ranges from $0.05-1.00. Ethereum mainnet is the most expensive at $1-200 per swap depending on congestion. All these networks are supported in this gas fee calculator for side-by-side comparison.</p>
+          <p>On an ordinary day in December 2026 almost every network here costs under a cent. Optimism, Base, Polygon and BNB Chain cost well under a tenth of a cent for a transfer and about $0.001-0.003 per swap, Arbitrum about $0.005 per swap, and Solana $0.001-0.01 per transaction. Ethereum mainnet is the most expensive at about $0.03 per swap at 0.15 Gwei, rising to $20 or more when gas spikes to 100 Gwei. All these networks are supported in this gas fee calculator for side-by-side comparison.</p>
         </details>
 
         <details>
           <summary>What is the best time to make Ethereum transactions?</summary>
-          <p>Gas fees are lowest on weekends (especially Saturday and Sunday mornings UTC) and weekday nights after 10 PM Eastern Time. Fees spike during US and European business hours (9 AM - 5 PM ET) when DeFi trading volume peaks. Avoid transacting during popular NFT mints, major protocol launches, or sudden market crashes, which can push fees above $100 per transaction.</p>
+          <p>In our 28-day measurement to 17 Nov 2026, Ethereum's base fee was lowest on weekends (median ~0.049 Gwei vs ~0.094 Gwei on weekdays, roughly half) and in the early UTC hours (~0.045 Gwei between 00:00 and 08:00 UTC vs 0.23-0.34 Gwei between 15:00 and 17:00 UTC). Avoid transacting during sudden market crashes, when gas can jump to hundreds of Gwei for an hour or two (367 Gwei on 5 Dec 2026). Right before sending, check the Etherscan Gas Tracker or your wallet's own estimate.</p>
         </details>
 
         <details>
@@ -267,7 +267,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
       "priceCurrency": "USD"
     },
     "datePublished": "2025-11-01",
-    "dateModified": "2026-04-19",
+    "dateModified": "2026-12-10",
     "author": {
       "@type": "Person",
       "name": "Konstantin Iakovlev",
@@ -283,7 +283,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
         "name": "How much does it cost to send Ethereum right now?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A simple ETH transfer uses 21,000 gas units. At a typical base fee of 1-10 Gwei during low congestion, the cost ranges from $0.03 to $0.32 at $1,500/ETH. During peak activity, fees can spike to $10-50. Layer 2 networks like Arbitrum and Base reduce this to under $0.01."
+          "text": "A simple ETH transfer uses 21,000 gas units. In December 2026 the base fee sits around 0.05-0.2 Gwei on an ordinary day (median ~0.15), so the transfer costs about $0.005 at $1,500/ETH. During market sell-offs gas can jump to tens or even hundreds of Gwei for an hour or two (101 Gwei on 3 Dec, 367 Gwei on 5 Dec 2026), and the same transfer then costs $3-12. Layer 2 networks like Arbitrum and Base reduce this to under $0.01."
         }
       },
       {
@@ -299,7 +299,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
         "name": "Which blockchain has the cheapest gas fees?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Solana has the lowest fees at $0.001-0.01 per transaction. Among EVM chains, Base and Polygon offer the cheapest at $0.001-0.10 per swap. Arbitrum and Optimism cost $0.01-1.00. Ethereum mainnet is the most expensive at $1-200 per swap depending on congestion."
+          "text": "On an ordinary day in December 2026 almost every network here costs under a cent. Optimism, Base, Polygon and BNB Chain cost well under a tenth of a cent for a transfer and about $0.001-0.003 per swap, Arbitrum about $0.005 per swap, and Solana $0.001-0.01 per transaction. Ethereum mainnet is the most expensive at about $0.03 per swap at 0.15 Gwei, rising to $20 or more when gas spikes to 100 Gwei."
         }
       },
       {
@@ -307,7 +307,7 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
         "name": "What is the best time to make Ethereum transactions?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Gas fees are lowest on weekends (especially Saturday and Sunday mornings UTC) and weekday nights after 10 PM Eastern Time. Fees spike during US and European business hours when DeFi trading volume peaks. Avoid transacting during popular NFT mints or sudden market crashes."
+          "text": "In our 28-day measurement to 17 Nov 2026, Ethereum's base fee was lowest on weekends (median ~0.049 Gwei vs ~0.094 Gwei on weekdays, roughly half) and in the early UTC hours (~0.045 Gwei between 00:00 and 08:00 UTC vs 0.23-0.34 Gwei between 15:00 and 17:00 UTC). Avoid transacting during sudden market crashes, when gas can jump to hundreds of Gwei (367 Gwei on 5 Dec 2026). Right before sending, check the Etherscan Gas Tracker or your wallet's own estimate."
         }
       },
       {

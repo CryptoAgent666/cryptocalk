@@ -40,6 +40,18 @@ const content: Record<Exclude<Lang, 'en'>, UpdatesContent> = {
       {
         date: '2026-12-10',
         dateLabel: '10 de diciembre de 2026',
+        title: 'Los ejemplos de comisiones de red ya reflejan lo que realmente pagas',
+        body: 'Varias páginas seguían describiendo comisiones de épocas mucho más congestionadas, por ejemplo «1–3 gwei es lo normal» en Ethereum o «$1–10» por una transacción de Bitcoin. Medimos las comisiones actuales y reescribimos esas páginas en los seis idiomas:',
+        items: [
+          '<strong>Ethereum:</strong> en las dos últimas semanas la comisión base solía estar en 0,05–0,2 gwei, así que una transferencia simple cuesta medio céntimo. Durante la caída del 3 al 5 de diciembre saltó por poco tiempo a 101 y luego a 367 gwei, cuando esa misma transferencia costaba unos $12. Las páginas de gas, gwei, puentes y conversor de unidades muestran ahora ambos casos, y los ajustes de red de la calculadora de gas para Ethereum, Polygon, Arbitrum, Optimism, BNB Chain, Avalanche y Base usan precios de gas recién medidos.',
+          '<strong>Bitcoin:</strong> las comisiones habituales en cadena son de 1–4 sat/vB, unos $0,07–0,28 por una transacción típica. La comparación con Lightning y la tarifa por defecto de la calculadora de dust usan ahora estos niveles, y el ejemplo con la mempool llena (50 sat/vB, unos $3,50) se presenta como un pico.',
+          '<strong>Retiros de exchanges:</strong> los grandes exchanges cobran ahora una tarifa fija de 0,000015–0,00008 BTC (unos $0,75–4) por retirar Bitcoin, no «$5–25». El ejemplo y los escenarios rápidos de arbitraje se recalcularon, y se corrigió el ejemplo antiguo, que no cuadraba.',
+        ],
+        footer: 'También sustituimos un sitio de seguimiento de gas que ya no existe por Etherscan Gas Tracker, y el consejo «martes y miércoles son los días más baratos» por lo que medimos: los fines de semana cuestan cerca de la mitad que los días laborables, y las primeras horas UTC son las más baratas. Las comisiones cambian cada hora, así que comprueba la cifra en vivo antes de enviar. Todas las cifras son estimaciones de carácter general, no asesoramiento financiero.',
+      },
+      {
+        date: '2026-12-10',
+        dateLabel: '10 de diciembre de 2026',
         title: 'Ejemplos de 41 calculadoras actualizados a los precios de hoy',
         body: 'Bitcoin ha caído de unos $65.000 a unos $50.000 desde nuestra última actualización de precios hace tres semanas; Ethereum, de unos $1.820 a $1.500, y Solana, de unos $72 a $61. Los valores iniciales, los ajustes rápidos y los ejemplos de 41 calculadoras usan ahora los nuevos precios en los seis idiomas. Recalculamos cada resultado que depende de ellos, no solo el precio:',
         items: [
@@ -486,6 +498,18 @@ const content: Record<Exclude<Lang, 'en'>, UpdatesContent> = {
     heading: 'Novidades',
     subtitle: 'Últimas atualizações, novas calculadoras e melhorias no CryptoCalk.',
     updates: [
+      {
+        date: '2026-12-10',
+        dateLabel: '10 de dezembro de 2026',
+        title: 'Os exemplos de taxas de rede agora refletem o que você realmente paga',
+        body: 'Várias páginas ainda descreviam taxas de épocas bem mais congestionadas, por exemplo «1–3 gwei é o normal» no Ethereum ou «$1–10» por uma transação de Bitcoin. Medimos as taxas atuais e reescrevemos essas páginas nos seis idiomas:',
+        items: [
+          '<strong>Ethereum:</strong> nas últimas duas semanas a taxa base ficou em geral em 0,05–0,2 gwei, então uma transferência simples custa meio centavo. Durante a queda de 3 a 5 de dezembro ela saltou por pouco tempo para 101 e depois 367 gwei, quando a mesma transferência custava cerca de $12. As páginas de gas, gwei, pontes e conversor de unidades agora mostram os dois casos, e as predefinições de rede da calculadora de gas para Ethereum, Polygon, Arbitrum, Optimism, BNB Chain, Avalanche e Base usam preços de gas recém-medidos.',
+          '<strong>Bitcoin:</strong> as taxas comuns on-chain são de 1–4 sat/vB, cerca de $0,07–0,28 por uma transação típica. A comparação com a Lightning e a taxa padrão da calculadora de dust agora usam esses níveis, e o exemplo com a mempool cheia (50 sat/vB, cerca de $3,50) aparece como um pico.',
+          '<strong>Saques em exchanges:</strong> as grandes exchanges agora cobram uma taxa fixa de 0,000015–0,00008 BTC (cerca de $0,75–4) para sacar Bitcoin, não «$5–25». O exemplo e os cenários rápidos de arbitragem foram recalculados, e o exemplo antigo, que não fechava, foi corrigido.',
+        ],
+        footer: 'Também trocamos um site de acompanhamento de gas que não existe mais pelo Etherscan Gas Tracker, e a dica «terça e quarta são os dias mais baratos» pelo que medimos: fins de semana custam cerca de metade dos dias úteis, e as primeiras horas UTC são as mais baratas. As taxas mudam de hora em hora, então confira o valor ao vivo antes de enviar. Todos os números são estimativas de caráter geral, não aconselhamento financeiro.',
+      },
       {
         date: '2026-12-10',
         dateLabel: '10 de dezembro de 2026',
@@ -938,6 +962,18 @@ const content: Record<Exclude<Lang, 'en'>, UpdatesContent> = {
       {
         date: '2026-12-10',
         dateLabel: '10 Aralık 2026',
+        title: 'Ağ ücreti örnekleri artık gerçekte ödediğinizi gösteriyor',
+        body: 'Birçok sayfa hâlâ çok daha yoğun dönemlerin ücretlerini anlatıyordu; örneğin Ethereum\'da «1–3 gwei normaldir» ya da bir Bitcoin işlemi için «$1–10». Güncel ücretleri ölçtük ve bu sayfaları altı dilde yeniden yazdık:',
+        items: [
+          '<strong>Ethereum:</strong> son iki haftada taban ücret genellikle 0,05–0,2 gwei oldu, yani basit bir transfer yarım sent tutuyor. 3–5 Aralık satış dalgasında kısa süreliğine 101 ve ardından 367 gwei\'ye fırladı; o sırada aynı transfer yaklaşık $12 tuttu. Gas, gwei, köprü ve birim dönüştürücü sayfaları artık ikisini de gösteriyor; gas ücreti hesaplayıcısının Ethereum, Polygon, Arbitrum, Optimism, BNB Chain, Avalanche ve Base ayarları yeni ölçülmüş gas fiyatlarını kullanıyor.',
+          '<strong>Bitcoin:</strong> olağan zincir içi ücretler 1–4 sat/vB, tipik bir işlem için yaklaşık $0,07–0,28. Lightning karşılaştırması ve dust hesaplayıcısının varsayılan ücreti artık bu seviyeleri kullanıyor; dolu mempool örneği (50 sat/vB, yaklaşık $3,50) zirve olarak gösteriliyor.',
+          '<strong>Borsa çekimleri:</strong> büyük borsalar artık Bitcoin çekimi için «$5–25» değil, sabit 0,000015–0,00008 BTC (yaklaşık $0,75–4) alıyor. Arbitraj örneği ve hızlı senaryolar yeniden hesaplandı; tutmayan eski örnek de düzeltildi.',
+        ],
+        footer: 'Ayrıca artık var olmayan bir gas takip sitesini Etherscan Gas Tracker ile, «salı ve çarşamba en ucuz günlerdir» önerisini de ölçtüğümüzle değiştirdik: hafta sonları hafta içinin yaklaşık yarısına mal oluyor, en ucuz saatler ise UTC\'nin ilk saatleri. Ücretler saatten saate değişir; göndermeden önce canlı rakamı kontrol edin. Tüm rakamlar genel bilgi amaçlı tahminlerdir; finansal tavsiye değildir.',
+      },
+      {
+        date: '2026-12-10',
+        dateLabel: '10 Aralık 2026',
         title: '41 hesaplayıcıdaki örnekler bugünkü fiyatlara taşındı',
         body: 'Bitcoin, üç hafta önceki son fiyat güncellememizden bu yana yaklaşık $65.000\'dan yaklaşık $50.000\'a, Ethereum yaklaşık $1.820\'dan $1.500\'e, Solana ise yaklaşık $72\'dan $61\'e düştü. 41 hesaplayıcıdaki başlangıç değerleri, hızlı ayarlar ve örnekler artık altı dilde de yeni fiyatları kullanıyor. Yalnızca fiyatı değil, ona bağlı her sonucu yeniden hesapladık:',
         items: [
@@ -1387,6 +1423,18 @@ const content: Record<Exclude<Lang, 'en'>, UpdatesContent> = {
       {
         date: '2026-12-10',
         dateLabel: '10 दिसंबर 2026',
+        title: 'नेटवर्क फ़ीस के उदाहरण अब वही दिखाते हैं जो आप सच में चुकाते हैं',
+        body: 'कई पेज अब भी कहीं ज़्यादा भीड़ वाले दौर की फ़ीस बता रहे थे, जैसे Ethereum पर «1–3 gwei सामान्य है» या एक Bitcoin ट्रांज़ैक्शन के लिए «$1–10»। हमने मौजूदा फ़ीस मापी और ये पेज छहों भाषाओं में दोबारा लिखे:',
+        items: [
+          '<strong>Ethereum:</strong> पिछले दो हफ़्तों में base fee आम तौर पर 0.05–0.2 gwei रही, यानी एक सामान्य ट्रांसफ़र लगभग आधे सेंट का पड़ता है। 3–5 दिसंबर की बिकवाली में यह थोड़ी देर के लिए 101 और फिर 367 gwei तक उछली, तब वही ट्रांसफ़र लगभग $12 का पड़ा। गैस, gwei, ब्रिज और यूनिट कन्वर्टर पेज अब दोनों स्थितियाँ दिखाते हैं, और गैस फ़ीस कैलकुलेटर के Ethereum, Polygon, Arbitrum, Optimism, BNB Chain, Avalanche और Base प्रीसेट ताज़ा मापे गए गैस भाव इस्तेमाल करते हैं।',
+          '<strong>Bitcoin:</strong> सामान्य ऑन-चेन फ़ीस 1–4 sat/vB है, यानी एक आम ट्रांज़ैक्शन के लिए लगभग $0.07–0.28। Lightning की तुलना और डस्ट कैलकुलेटर की डिफ़ॉल्ट फ़ीस दर अब इन्हीं स्तरों पर है, और भरे mempool का उदाहरण (50 sat/vB, लगभग $3.50) उछाल के रूप में दिखाया गया है।',
+          '<strong>एक्सचेंज से निकासी:</strong> बड़े एक्सचेंज अब Bitcoin निकालने पर «$5–25» नहीं, बल्कि तय 0.000015–0.00008 BTC (लगभग $0.75–4) लेते हैं। आर्बिट्राज का उदाहरण और क्विक सीनारियो दोबारा निकाले गए, और पुराना उदाहरण, जिसका हिसाब नहीं बैठता था, ठीक किया गया।',
+        ],
+        footer: 'हमने एक बंद हो चुकी गैस-ट्रैकिंग साइट की जगह Etherscan Gas Tracker दिया, और «मंगलवार और बुधवार सबसे सस्ते हैं» वाली सलाह की जगह हमारा माप: वीकेंड पर फ़ीस कार्यदिवसों से लगभग आधी रहती है, और UTC के शुरुआती घंटे सबसे सस्ते होते हैं। फ़ीस हर घंटे बदलती है, इसलिए भेजने से पहले लाइव आंकड़ा देख लें। सभी आंकड़े सामान्य जानकारी के लिए अनुमान हैं, वित्तीय सलाह नहीं।',
+      },
+      {
+        date: '2026-12-10',
+        dateLabel: '10 दिसंबर 2026',
         title: '41 कैलकुलेटरों के उदाहरण आज की कीमतों पर लाए गए',
         body: 'तीन हफ़्ते पहले हमारे पिछले कीमत-अपडेट के बाद से Bitcoin लगभग $65,000 से गिरकर लगभग $50,000 पर आ गया है, Ethereum लगभग $1,820 से $1,500 पर और Solana लगभग $72 से $61 पर। 41 कैलकुलेटरों की शुरुआती वैल्यू, क्विक प्रीसेट और उदाहरण अब छहों भाषाओं में नई कीमतें इस्तेमाल करते हैं। हमने सिर्फ़ कीमत नहीं, उस पर टिका हर नतीजा दोबारा निकाला:',
         items: [
@@ -1833,6 +1881,18 @@ const content: Record<Exclude<Lang, 'en'>, UpdatesContent> = {
     heading: 'Что нового',
     subtitle: 'Последние обновления, новые калькуляторы и улучшения CryptoCalk.',
     updates: [
+      {
+        date: '2026-12-10',
+        dateLabel: '10 декабря 2026',
+        title: 'Примеры сетевых комиссий теперь соответствуют тому, что вы реально платите',
+        body: 'Несколько страниц всё ещё описывали комиссии из куда более загруженных времён — например, «1–3 gwei — норма» для Ethereum или «$1–10» за транзакцию в Bitcoin. Мы замерили текущие комиссии и переписали эти страницы на всех шести языках:',
+        items: [
+          '<strong>Ethereum:</strong> за последние две недели базовая комиссия обычно держалась на 0,05–0,2 gwei, так что простой перевод стоит около полуцента. Во время распродажи 3–5 декабря она ненадолго подскочила до 101, а затем до 367 gwei — тогда тот же перевод стоил около $12. Страницы о газе, gwei, мостах и конвертере единиц теперь показывают оба случая, а пресеты сетей в калькуляторе газа для Ethereum, Polygon, Arbitrum, Optimism, BNB Chain, Avalanche и Base используют свежезамеренные цены газа.',
+          '<strong>Bitcoin:</strong> обычные ончейн-комиссии — 1–4 сат/vB, около $0,07–0,28 за типичную транзакцию. Сравнение с Lightning и ставка по умолчанию в калькуляторе пыли теперь опираются на эти уровни, а пример с заполненным мемпулом (50 сат/vB, около $3,50) подан как всплеск.',
+          '<strong>Вывод с бирж:</strong> крупные биржи сейчас берут за вывод биткоина фиксированные 0,000015–0,00008 BTC (около $0,75–4), а не «$5–25». Пример и быстрые сценарии арбитража пересчитаны, а старый пример, который не сходился, исправлен.',
+        ],
+        footer: 'Ещё мы заменили закрывшийся сайт мониторинга газа на Etherscan Gas Tracker, а совет «вторник и среда — самые дешёвые дни» — на наш замер: в выходные комиссия примерно вдвое ниже, чем в будни, а дешевле всего ранние часы по UTC. Комиссии меняются ежечасно, поэтому перед отправкой проверяйте живую цифру. Все цифры — оценки для общей информации, не финансовая консультация.',
+      },
       {
         date: '2026-12-10',
         dateLabel: '10 декабря 2026',

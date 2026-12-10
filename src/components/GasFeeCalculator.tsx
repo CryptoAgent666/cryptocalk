@@ -24,15 +24,17 @@ const TX_TYPES = [
     { id: 'custom', label: 'Custom Gas', gas: 0 },
 ];
 
-// Gas & price fallbacks updated 2026-04-18 (ETH price 2026-12-10). Fetch live data when available.
+// Gas & price fallbacks measured 2026-12-10: eth_gasPrice/eth_feeHistory on two+ public RPCs per chain
+// (Ethereum: 14-day median base fee 0.148 + ~0.02 tip; drpc/publicnode eth_gasPrice 0.12), native prices
+// CoinGecko + CoinPaprika. Fetch live data when available.
 const NETWORKS = [
-    { id: 'ethereum', label: 'Ethereum', symbol: 'ETH', baseGwei: 1, defaultPrice: 1500, color: '#627EEA' },
-    { id: 'polygon', label: 'Polygon', symbol: 'POL', baseGwei: 30, defaultPrice: 0.09, color: '#8247E5' },
-    { id: 'arbitrum', label: 'Arbitrum', symbol: 'ETH', baseGwei: 0.1, defaultPrice: 1500, color: '#28A0F0' },
-    { id: 'optimism', label: 'Optimism', symbol: 'ETH', baseGwei: 0.01, defaultPrice: 1500, color: '#FF0420' },
-    { id: 'bsc', label: 'BNB Chain', symbol: 'BNB', baseGwei: 3, defaultPrice: 643, color: '#F3BA2F' },
-    { id: 'avalanche', label: 'Avalanche', symbol: 'AVAX', baseGwei: 25, defaultPrice: 9.70, color: '#E84142' },
-    { id: 'base', label: 'Base', symbol: 'ETH', baseGwei: 0.01, defaultPrice: 1500, color: '#0052FF' },
+    { id: 'ethereum', label: 'Ethereum', symbol: 'ETH', baseGwei: 0.15, defaultPrice: 1500, color: '#627EEA' },
+    { id: 'polygon', label: 'Polygon', symbol: 'POL', baseGwei: 275, defaultPrice: 0.062, color: '#8247E5' },
+    { id: 'arbitrum', label: 'Arbitrum', symbol: 'ETH', baseGwei: 0.02, defaultPrice: 1500, color: '#28A0F0' },
+    { id: 'optimism', label: 'Optimism', symbol: 'ETH', baseGwei: 0.001, defaultPrice: 1500, color: '#FF0420' },
+    { id: 'bsc', label: 'BNB Chain', symbol: 'BNB', baseGwei: 0.05, defaultPrice: 450, color: '#F3BA2F' },
+    { id: 'avalanche', label: 'Avalanche', symbol: 'AVAX', baseGwei: 7.5, defaultPrice: 5.70, color: '#E84142' },
+    { id: 'base', label: 'Base', symbol: 'ETH', baseGwei: 0.006, defaultPrice: 1500, color: '#0052FF' },
 ];
 
 const SPEED_MULTIPLIERS = [
@@ -51,7 +53,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
     const [network, setNetwork] = useState('ethereum');
     const [txType, setTxType] = useState('transfer');
     const [customGas, setCustomGas] = useState('21000');
-    const [gasPrice, setGasPrice] = useState('1');
+    const [gasPrice, setGasPrice] = useState('0.15');
     const [ethPrice, setEthPrice] = useState('1500');
     const [speed, setSpeed] = useState('standard');
     const [txCount, setTxCount] = useState('1');
@@ -86,7 +88,8 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
     const currentSpeed = SPEED_MULTIPLIERS.find(s => s.id === speed)!;
     const gasPricePresetValues = [0.7, 1, 1.5, 2.5].map((mult) => {
         const raw = currentNetwork.baseGwei * mult;
-        const precision = currentNetwork.baseGwei < 1 ? 2 : 1;
+        // Sub-cent L2 presets (0.001–0.02 gwei) would round to 0 at 2 decimals.
+        const precision = currentNetwork.baseGwei < 0.01 ? 4 : currentNetwork.baseGwei < 1 ? 3 : 1;
         return Number(raw.toFixed(precision));
     });
 
@@ -130,7 +133,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setNetwork('ethereum'); setTxType('transfer'); setCustomGas('21000');
-        setGasPrice('1'); setEthPrice('1500'); setSpeed('standard'); setTxCount('1');
+        setGasPrice('0.15'); setEthPrice('1500'); setSpeed('standard'); setTxCount('1');
     };
 
     const formatUSD = (n: number) => {
@@ -337,7 +340,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Gas Price')}</span>
-                                    <span className="result-value">{gasPriceGwei} Gwei × {currentSpeed.mult}x = {effectiveGwei.toFixed(2)} Gwei</span>
+                                    <span className="result-value">{gasPriceGwei} Gwei × {currentSpeed.mult}x = {Number(effectiveGwei.toPrecision(3))} Gwei</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Cost in')} {currentNetwork.symbol}</span>
@@ -361,7 +364,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                             {/* All Tx Types Comparison */}
                             <div style={{ marginTop: '20px' }}>
                                 <h2 style={{ fontSize: '0.9rem', fontWeight: 600, marginBottom: '10px', color: 'var(--color-text)' }}>
-                                    {getUiString(lang, 'Fee Comparison')} — {getUiString(lang, currentNetwork.label)} {getUiString(lang, 'at')} {effectiveGwei.toFixed(1)} Gwei
+                                    {getUiString(lang, 'Fee Comparison')} — {getUiString(lang, currentNetwork.label)} {getUiString(lang, 'at')} {Number(effectiveGwei.toPrecision(3))} Gwei
                                 </h2>
                                 <div style={{ overflowX: 'auto' }}>
                                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
