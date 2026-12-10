@@ -108,24 +108,12 @@ describe('calculator slug registry stays in sync across files', () => {
 });
 
 /**
- * The /{lang}/{en-slug} alias pages under src/pages/[lang]/ are a frozen legacy
- * of the original slug migration. Calculators added after the migration get
- * localized slugs only (served by [...slug].astro); creating a new EN-slug page
- * under [lang]/ would put a noindex'd URL into the sitemap. This list must
- * never grow — shrinking it (deleting legacy aliases) is fine.
+ * The /{lang}/{en-slug} alias pages under src/pages/[lang]/ (a legacy of the original slug migration:
+ * noindexed second copies, canonical to the localized slug) were all deleted on 2026-12-11
+ * (consolidation phase 3); their URLs 301 to the localized page in public/.htaccess. Calculators are
+ * served by [...slug].astro with localized slugs only — no EN-slug page may come back under [lang]/.
  */
-const FROZEN_LEGACY_ALIAS_PAGES = new Set([
-  'airdrop-calculator', 'apy-apr-calculator', 'arbitrage-calculator', 'asic-mining-calculator', 'break-even-calculator',
-  'bridge-comparator', 'compound-calculator', 'converter', 'crypto-loan-calculator', 'dca-calculator',
-  'difficulty-calculator', 'exchange-fees', 'funding-rate-calculator', 'gas-calculator', 'gpu-mining-calculator',
-  'grid-trading-calculator', 'gwei-converter', 'halving-calculator', 'hashrate-converter', 'impermanent-loss-calculator',
-  'inheritance-tax-calculator', 'leverage-calculator', 'liquidation-calculator', 'margin-calculator', 'market-cap-calculator',
-  'mining-calculator', 'nft-profit-calculator', 'options-calculator', 'perpetual-futures-calculator', 'pip-calculator',
-  'portfolio-calculator', 'position-size-calculator', 'profit-calculator', 'rebalancing-calculator', 'satoshi-converter',
-  'sharpe-calculator', 'slippage-calculator', 'staking-calculator', 'stock-to-flow-calculator', 'tax-calculator',
-  'tax-loss-harvesting-calculator', 'tp-sl-calculator', 'trade-expectancy-calculator', 'uniswap-calculator', 'validator-calculator',
-  'var-calculator', 'vesting-calculator', 'what-if', 'yield-farming-calculator',
-]);
+const FROZEN_LEGACY_ALIAS_PAGES = new Set<string>([]);
 
 describe('legacy EN-slug alias pages stay frozen', () => {
   it('no new /{lang}/{en-slug}.astro page is added for a spec calculator', () => {
