@@ -32,6 +32,23 @@ Crypto calculator site. **Astro 5 + React 19**, multilingual (`src/pages/[lang]`
      `MiningRoiCalculator`, `ValidatorCalculator`, `StockToFlowCalculator`, `DustAttackCalculator`,
      `StakingRewardsCalculator` (block reward, halving schedule, 21M supply, 32-ETH validator, dust 546).
 
+### Газ-свип 10.12.2026 (ещё 25 страниц) + арбитраж/gwei, ЗАДЕПЛОЕНО + OTA 1.7.18, запушено
+- Коммит `50f6470b5`: 829 правок 3 агентов + ручные. Те же замеры газа (0,15 gwei обычный день, пики 101,9/367,5) на DeFi
+  (concentrated-liquidity, uniswap, yield-farming, defi-yield-aggregator, flash-loan, compound×2, index-fund), staking/validator/node,
+  governance, cross-chain-bridge, airdrop, nft-profit, gpu/asic-mining и прочих. Выводы «минимальный размер позиции из-за газа»,
+  «компаундить раз в месяц», «индекс дешевле до $5k» пересчитаны — многие перевернулись. Дефолты компонентов: газ YieldFarming/
+  FlashLoan/NFT/Bridge, цены Validator/StakingRewards/ConcentratedLiquidity. ASIC: S21 при BTC $50k/145T безубыточен ~$0,05.
+- Арбитраж: пример FAQ на площадках с тейкером 0,10% (Binance→Bybit, ~$174 нетто) + контрпример на входных тарифах Kraken 0,80 /
+  Coinbase 0,90 (−$578); quickAnswer «~$20» → **~$29** по формуле (вывод $1); дефолт вывода $5 → $1. Gwei-конвертер: кнопки и
+  таблица `[0.05, 0.15, 1, 10, 50, 100]`. Yield farming quickAnswer: $411 (простой %) → **$339** (формула компонента для APY).
+  Валидатор Solana: «5–7% нетто на 5 000 SOL» было невозможно (голоса ~400 SOL/год) — исправлено. UNI 10 000 = ~$39 000.
+- ⚠️ НЕ тронуто, найдено агентами: **Zcash** — whattomine теперь даёт блок **25 с и награду 0,41667 ZEC** (в компоненте 75 с и 1,25),
+  сложность согласуется с 25 с — похоже на сетевой апгрейд, не проверено по первоисточнику; если подтвердится, пересчитать Z15 и
+  `asic-mining.test.ts`. Фолбэк-снимок `AsicMiningCalculator` датирован 13.10 (BTC $83 960) — показывается с датой только при падении фида.
+  LP-value пресет «после ралли» ETH $3 000 → $3 500 оставлен как сценарий; compound-interest FAQ считает стейкинг ETH 4% (сейчас ~2,3–3,3%).
+- `deploy.sh --no-build` (IndexNow 168, чанки 200, sitemap 294/294 = 200, живые страницы и остров GweiConverter сверены).
+  **OTA 1.7.18** (sha256 `ebb9fe9d…dda813f75`, ключ в 28 чанках; `updates.php`: 1.7.17 → 1.7.18, 1.7.18 → `{}`). **Следующая OTA — 1.7.19+.**
+
 ### Проход по комиссиям 10.12.2026 — уровни газа/сборов по замерам, ЗАДЕПЛОЕНО + OTA 1.7.17, запушено
 - Коммит `f1feaa0c7`, 345 правок + 2 ручные, 12 слагов × 6 языков. **ETH**: eth_feeHistory 14 дней (101 376 блоков, drpc + фолбэки,
   скрипт в скретчпаде сессии) — base fee медиана **0,148 gwei**, обычные дни 0,05–0,2, >1 gwei 11% блоков, пики **101,9 (03.12)
