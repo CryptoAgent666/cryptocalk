@@ -11,6 +11,7 @@
 // changed the KAS fallback block reward (2.3125 -> 2.18267645), which is rendered on the GPU mining
 // page both in the calculator and in its "Where these numbers come from" block; /updates/ gained a
 // new entry. Both are real rendered-content changes, not a build stamp.
+// 2026-12-11 (tax note): tax-calculator's France note corrected (the €305 rule is about total sales, not gains).
 // 2026-12-11 (consolidation phase 3, part 1): five generic prose sections (scenarios, checklist, execution,
 // hygiene, validation) retired and FAQ capped at 5 on every page built from LocalizedCalculatorPage. The 31 EN
 // template slugs move; the 24 hand-written EN pages did not change in English, so their dates stay.
@@ -155,7 +156,7 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "slippage-calculator": "2026-12-11",
   "staking-calculator": "2026-12-11",
   "stock-to-flow-calculator": "2026-12-11",
-  "tax-calculator": "2026-12-10",
+  "tax-calculator": "2026-12-11",
   "tax-loss-harvesting-calculator": "2026-12-11",
   "terms": "2026-05-17",
   "tp-sl-calculator": "2026-12-11",

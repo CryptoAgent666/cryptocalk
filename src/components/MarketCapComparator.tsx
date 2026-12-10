@@ -449,7 +449,10 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                             {/* Hero Result */}
                             <div className={`result-hero ${growthMultiplier >= 1 ? 'profit' : 'loss'}`}>
                                 <span className="result-hero-label">
-                                    {getUiString(lang, 'If')} {targetData.symbol.toUpperCase()} {getUiString(lang, 'had')} {refData.symbol.toUpperCase()}{getUiString(lang, "'s market cap")}
+                                    {/* One key with placeholders: Russian needs a different word order than "If X had Y's market cap". */}
+                                    {getUiString(lang, "If {target} had {ref}'s market cap")
+                                        .replace('{target}', targetData.symbol.toUpperCase())
+                                        .replace('{ref}', refData.symbol.toUpperCase())}
                                 </span>
                                 <span className="result-hero-value">
                                     <DollarSign size={28} />

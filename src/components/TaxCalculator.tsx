@@ -158,7 +158,7 @@ const COUNTRIES: Record<string, CountryConfig> = {
         brackets: [
             { label: 'All gains', shortTermRate: 31.4, longTermRate: 31.4 },
         ],
-        notes: 'France: 31.4% flat tax (PFU, raised from 30% effective 2026). Crypto-to-crypto swaps are NOT taxable. Gains under €305/year exempt.',
+        notes: 'France: 31.4% flat tax (PFU, raised from 30% effective 2026). Crypto-to-crypto swaps are NOT taxable. No tax if your total crypto sales in the year are €305 or less.',
     },
     es_country: {
         name: 'Spain',
@@ -476,7 +476,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 id="tax-bracket"
                             >
                                 {config.brackets.map((b, i) => (
-                                    <option key={i} value={i}>{b.label}</option>
+                                    <option key={i} value={i}>{getUiString(lang, b.label)}</option>
                                 ))}
                             </select>
                             <ChevronDown size={14} className="select-icon" />
@@ -664,7 +664,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Income Bracket')}</span>
-                                    <span className="breakdown-value">{result.bracketLabel}</span>
+                                    <span className="breakdown-value">{getUiString(lang, result.bracketLabel)}</span>
                                 </div>
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Holding Period')}</span>
