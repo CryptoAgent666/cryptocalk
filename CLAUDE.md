@@ -36,12 +36,19 @@ ES/PT/TR/HI retired and 301 to English — see «Консолидация, фа�
      `StakingRewardsCalculator` (block reward, halving schedule, 21M supply, 32-ETH validator, dust 546).
 
 ## 🔑 Рыночный проход теперь = правка ОДНОГО файла: `src/data/market-snapshot.ts` (с 11.12.2026)
-- ⏸ **Статус 11.12.2026 17:20 NZDT: ЗАКОММИЧЕНО и запушено (`22a256591`, `1f9fcf191`), НЕ ЗАДЕПЛОЕНО, OTA НЕ выпущена.**
-  `deploy.sh --no-build` упал (`cd: Fatal error: max-retries exceeded` до загрузки файлов — живой сайт = состояние фазы 3
-  часть 2, OTA 1.7.23): текущая сеть подменяет TLS (сертификат cryptocalk.com от `Fortinet CN=FG120GTK25046210`, как в
-  глобальной заметке FortiGuard). Проверку TLS не отключать, CA не ставить. Деплой + OTA **1.7.24** — из другой сети:
-  `npm run build && bash scripts/deploy.sh --no-build`, затем `bash scripts/ota-publish.sh 1.7.24`. Сервер DATA_HUB для
-  проверки живого сайта не годится: хостинг отдаёт датацентровым IP антибот-заглушку «One moment, please...» (200).
+- ✅ **ЗАДЕПЛОЕНО 11.12 18:04 NZDT + OTA 1.7.24 (12.12), запушено** (`22a256591`, `1f9fcf191`). Сеть 11.12 подменяла TLS
+  (Fortinet `FG120GTK25046210`): FTPS на `cloud-7.hoster.kz` висел после `AUTH TLS`. Деплой прошёл через SOCKS-туннель на DATA_HUB
+  с ПРОВЕРКОЙ сертификата: `ssh -N -D 127.0.0.1:18085 ovh-datahub` + обёртка `lftp` первой в PATH
+  (`exec proxychains4 -q -f <conf: strict_chain, socks5 127.0.0.1 18085, без proxy_dns> /opt/homebrew/bin/lftp "$@"`) →
+  `PATH=<обёртка>:$PATH bash scripts/deploy.sh --no-build`. SIP не мешает: `/bin/bash` срезает DYLD_*, но их ставит сам
+  proxychains4 при exec Homebrew-lftp (ad-hoc подпись без hardened runtime). ⚠️ В такой сети шаги прогрева и проверки чанков
+  в `deploy.sh` пишут «Warmed 124» / «All chunks 200», хотя curl падал на сертификате (`|| true`) — это НЕ проверка. С DATA_HUB
+  сайт и `updates.php` не проверить (Imunify «One moment, please...»). Туннель дважды рвался по keepalive — проверять, что жив.
+- Проверено вживую 12.12 из нормальной сети: 1 331 редирект = 301, sitemap 124/124 = 200, 162/162 чанка = 200, 119/124 страниц
+  побайтно = `dist` (+ вставка Cloudflare Web Analytics `static.cloudflareinsights.com` — делает CDN, CSP у HTML нет, не ломает);
+  остальные 5 — email-обфускация Cloudflare на privacy/terms и `/contact/` из ассетов Worker (те же тексты, старые хэши чанков,
+  все 6 ассетов = 200). **OTA 1.7.24** (sha256 `316c6a6e…2d5aafaa`, 4,0 МБ, 145 html, ключ в 25 чанках; `updates.php`:
+  1.0/1.7.23 → 1.7.24, 1.7.24 → `{}`; what-if в бандле = живой). **Следующая OTA — 1.7.25+.**
 - **`MARKET_SNAPSHOT`**: `asOf` (месяц), `btc`, `eth`, `sol`, `bnb`, `doge`, `btcDifficultyT`. Значения сверять по двум источникам
   (CoinGecko + CoinPaprika; mempool.space + blockchain.info), округление как сейчас (BTC — до $1 000, ETH — до $100).
 - **Проза** (`calculator-seo-*.ts`, `calculator-faq.ts`, массивы `FAQ = withMarket([...])` в рукописных `.astro`, `faq={[...]}`)
