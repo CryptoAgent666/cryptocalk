@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -8,7 +10,40 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
-const buildDate = '2026-05-11'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['apy-apr-calculator'] ?? '2026-05-11';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "Is APY always higher than APR?", a: "Yes, APY is always equal to or higher than APR. They are equal only when compounding happens once per year (n = 1). With any compounding frequency greater than annual, APY will exceed APR because you earn interest on previously earned interest." },
+  { q: "Which is more accurate for comparing DeFi yields — APR or APY?", a: "APY is more accurate for comparison because it reflects the actual return you receive after compounding. Two protocols with the same APR but different compounding frequencies will produce different APYs. Always compare APY to APY or convert both to the same metric using this calculator." },
+  { q: "How does compounding frequency affect my earnings?", a: "More frequent compounding means your earned interest is reinvested sooner, generating additional interest. Daily compounding on a 12% APR produces about 0.75% more yield per year than annual compounding. The effect becomes more pronounced with higher rates and longer time periods." },
+  { q: "Do DeFi protocols really compound daily?", a: "Many DeFi yield aggregators and auto-compounding vaults compound multiple times per day. However, each compounding event requires a blockchain transaction, which has gas costs. On expensive networks like Ethereum, daily compounding may not be cost-effective for small positions. Layer 2 networks and alternative blockchains with lower fees make frequent compounding more practical." },
+  { q: "Can APY be higher than 100%?", a: "Yes, APY can exceed 100%, especially in DeFi. A 100% APR compounded daily produces an APY of approximately 171.46%. However, extremely high APYs in DeFi often come with significant risks including impermanent loss, smart contract vulnerabilities, and token inflation. Always research the source of yield before depositing funds." },
+];
+
+const LD_0 = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "APY vs APR Calculator",
+  "url": "https://cryptocalk.com/apy-apr-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free APY vs APR calculator for crypto investors. Convert between APR and APY, compare compounding frequencies, and calculate real earnings on DeFi yields and staking rewards.",
+  "datePublished": "2025-11-01",
+  "dateModified": buildDate,
+  "author": {
+    "@type": "Person",
+    "name": "Konstantin Iakovlev",
+    "url": "https://cryptocalk.com/about/"
+  }
+};
+const LD_1 = faqPageSchema(FAQ);
 ---
 
 <Layout
@@ -173,35 +208,12 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>Is APY always higher than APR?</summary>
-          <p>Yes, APY is always equal to or higher than APR. They are equal only when compounding happens once per year (n = 1). With any compounding frequency greater than annual, APY will exceed APR because you earn interest on previously earned interest.</p>
-        </details>
-
-        <details>
-          <summary>Which is more accurate for comparing DeFi yields — APR or APY?</summary>
-          <p>APY is more accurate for comparison because it reflects the actual return you receive after compounding. Two protocols with the same APR but different compounding frequencies will produce different APYs. Always compare APY to APY or convert both to the same metric using this calculator.</p>
-        </details>
-
-        <details>
-          <summary>How does compounding frequency affect my earnings?</summary>
-          <p>More frequent compounding means your earned interest is reinvested sooner, generating additional interest. Daily compounding on a 12% APR produces about 0.75% more yield per year than annual compounding. The effect becomes more pronounced with higher rates and longer time periods.</p>
-        </details>
-
-        <details>
-          <summary>Do DeFi protocols really compound daily?</summary>
-          <p>Many DeFi yield aggregators and auto-compounding vaults compound multiple times per day. However, each compounding event requires a blockchain transaction, which has gas costs. On expensive networks like Ethereum, daily compounding may not be cost-effective for small positions. Layer 2 networks and alternative blockchains with lower fees make frequent compounding more practical.</p>
-        </details>
-
-        <details>
-          <summary>Can APY be higher than 100%?</summary>
-          <p>Yes, APY can exceed 100%, especially in DeFi. A 100% APR compounded daily produces an APY of approximately 171.46%. However, extremely high APYs in DeFi often come with significant risks including impermanent loss, smart contract vulnerabilities, and token inflation. Always research the source of yield before depositing funds.</p>
-        </details>
-
-        <details>
-          <summary>How do I convert between APR and APY manually?</summary>
-          <p>To convert APR to APY: APY = (1 + APR/n)^n - 1, where n is the number of compounding periods per year. To convert APY to APR: APR = n * ((1 + APY)^(1/n) - 1). For quick estimation, daily-compounded APY is roughly APR * 1.0618 for rates around 12%.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <ul>
@@ -240,83 +252,6 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "APY vs APR Calculator",
-  "url": "https://cryptocalk.com/apy-apr-calculator/",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "Free APY vs APR calculator for crypto investors. Convert between APR and APY, compare compounding frequencies, and calculate real earnings on DeFi yields and staking rewards.",
-  "datePublished": "2025-11-01",
-  "dateModified": "2026-05-11",
-  "author": {
-    "@type": "Person",
-    "name": "Konstantin Iakovlev",
-    "url": "https://cryptocalk.com/about/"
-  }
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is APY always higher than APR?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, APY is always equal to or higher than APR. They are equal only when compounding happens once per year. With any compounding frequency greater than annual, APY will exceed APR because you earn interest on previously earned interest."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which is more accurate for comparing DeFi yields — APR or APY?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "APY is more accurate for comparison because it reflects the actual return you receive after compounding. Two protocols with the same APR but different compounding frequencies will produce different APYs."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does compounding frequency affect my earnings?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "More frequent compounding means your earned interest is reinvested sooner, generating additional interest. Daily compounding on a 12% APR produces about 0.75% more yield per year than annual compounding."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do DeFi protocols really compound daily?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Many DeFi yield aggregators and auto-compounding vaults compound multiple times per day. However, each compounding event requires a blockchain transaction with gas costs. Lower-fee networks make frequent compounding more practical."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can APY be higher than 100%?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, APY can exceed 100%, especially in DeFi. A 100% APR compounded daily produces an APY of approximately 171.46%. However, extremely high APYs often come with significant risks including impermanent loss and smart contract vulnerabilities."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I convert between APR and APY manually?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "To convert APR to APY: APY = (1 + APR/n)^n - 1, where n is the number of compounding periods per year. To convert APY to APR: APR = n * ((1 + APY)^(1/n) - 1)."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_1)} />

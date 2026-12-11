@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -10,7 +12,40 @@ import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 import DataVerification from '../components/DataVerification.astro';
 
-const buildDate = '2026-07-03'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['mining-calculator'] ?? '2026-07-03';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "Is Bitcoin mining still profitable in 2026?", a: "Yes, but only with efficient hardware and cheap electricity. After the April 2024 halving cut the block reward to 3.125 BTC, miners need electricity below about $0.06/kWh and a modern ASIC like the Antminer S21 Pro (15 J/TH) to remain profitable. At $0.05/kWh a 200 TH/s Antminer S21 only about breaks even (roughly $0.10/day net at December 2026 difficulty, with BTC near $50,000). Use this mining calculator to model your specific setup." },
+  { q: "How much does it cost to mine 1 Bitcoin?", a: "At December 2026 network difficulty (~145 trillion), mining 1 BTC requires enormous hashpower over time. A single Antminer S21 at 200 TH/s earns approximately 0.000087 BTC per day, so it would take roughly 32 years to accumulate a full Bitcoin. Electricity cost per BTC mined varies by rate: at $0.05/kWh it costs roughly $48,000 in power alone, nearly the whole BTC price of about $50,000, while at $0.12/kWh it exceeds $115,000, more than twice that price." },
+  { q: "What is the best ASIC miner to buy right now?", a: "The most efficient miners available in 2026 are the Antminer S21 XP at 13.5 J/TH (270 TH/s, ~$4,800) and the Antminer S21 Pro at 15 J/TH. For the best balance of price and performance, the standard Antminer S21 at 200 TH/s (~$3,500) remains popular. The key metric is joules per terahash (J/TH), lower means more energy-efficient and more profitable at any electricity rate." },
+  { q: "How much electricity does a Bitcoin miner use per month?", a: "A typical ASIC miner like the Antminer S21 consumes 3,500W continuously, which equals 2,520 kWh per month (3.5 kW x 24 hours x 30 days). At the US average of $0.12/kWh, that costs $302/month. At Texas industrial rates of $0.05/kWh, the cost drops to $126/month. Electricity is the single largest ongoing expense and determines whether mining is profitable or not." },
+  { q: "How long does it take to break even on a mining rig?", a: "Break-even time depends on your hardware cost, electricity rate, and current BTC price. For an Antminer S21 ($3,500) running at $0.05/kWh, it barely covers its power bill at December 2026 difficulty and price (roughly $0.09/day after power and a 1% pool fee, with BTC near $50,000), so payback would take decades. At $0.03/kWh payback is about 65 months; at $0.10/kWh the same machine no longer covers its electricity, so it never pays back unless BTC rises or difficulty falls. Enter your hardware cost in this calculator to see a personalized break-even estimate based on current network difficulty and BTC price." },
+];
+
+const LD_0 = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bitcoin Mining Calculator",
+  "url": "https://cryptocalk.com/mining-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free Bitcoin mining profitability calculator. Enter your hashrate, power consumption, and electricity cost to estimate daily, monthly, and yearly BTC mining revenue.",
+  "datePublished": "2025-11-01",
+  "dateModified": buildDate,
+  "author": {
+    "@type": "Person",
+    "name": "Konstantin Iakovlev",
+    "url": "https://cryptocalk.com/about/"
+  }
+};
+const LD_1 = faqPageSchema(FAQ);
 ---
 
 <Layout
@@ -145,67 +180,18 @@ const buildDate = '2026-07-03'; // honest last-content-change date from git hist
         </div>
         <p>Industrial miners often negotiate rates below $0.05/kWh through direct agreements with power plants, renewable energy sources, or by locating in regions with excess generation capacity. Texas, Kazakhstan, and parts of the Middle East have become mining hotspots due to favorable energy markets. Conversely, Europe's high electricity costs make small-scale mining nearly impossible without access to subsidized or renewable power.</p>
 
-        <h2>Understanding Bitcoin Halvings</h2>
-        <p>Bitcoin's monetary policy includes a halving event approximately every four years (every 210,000 blocks). During a halving, the block reward paid to miners is cut in half. This mechanism ensures Bitcoin's supply remains capped at 21 million coins and makes the asset deflationary over time.</p>
-        <p>For miners, halvings are both predictable and disruptive. When the reward drops by 50%, revenue is immediately halved (assuming constant BTC price and difficulty). Inefficient miners are forced offline, difficulty decreases slightly, and the network stabilizes at a new equilibrium. Historically, Bitcoin's price has risen following halvings, but this is never guaranteed.</p>
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr><th>Year</th><th>Block Reward (BTC)</th><th>Event</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>2009</td><td>50.00</td><td>Genesis Block</td></tr>
-              <tr><td>2012</td><td>25.00</td><td>1st Halving</td></tr>
-              <tr><td>2016</td><td>12.50</td><td>2nd Halving</td></tr>
-              <tr><td>2020</td><td>6.25</td><td>3rd Halving</td></tr>
-              <tr><td>2024</td><td>3.125</td><td>4th Halving</td></tr>
-              <tr><td>2028 (est.)</td><td>1.5625</td><td>5th Halving</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Miners must plan for halvings by upgrading to more efficient hardware, securing cheaper electricity, or scaling operations. The 2024 halving eliminated many older-generation ASICs (like the S19 series) from profitability at average electricity rates. Only the most efficient miners (S21, M60S) remain competitive.</p>
-
-        <h2>Mining Pool vs Solo Mining</h2>
-        <p>Solo mining means operating independently and keeping 100% of block rewards if you find a block. However, with current network difficulty, a 200 TH/s miner has only about a 1% chance of finding a single block in a year (November 2026 difficulty). Most miners would go months or years without earning anything, making solo mining economically unviable for individuals.</p>
-        <p>Mining pools solve this problem by combining hashrate from thousands of miners. When the pool finds a block, the reward is distributed proportionally based on each miner's contributed work. This creates predictable, steady income rather than rare, massive payouts.</p>
-        <p>Pools use different reward distribution methods:</p>
-        <ul class="seo-list">
-          <li><strong>PPS (Pay Per Share)</strong>: you're paid a fixed amount for each share submitted, regardless of whether the pool finds a block. Lowest variance, but pools charge higher fees (2-3%).</li>
-          <li><strong>PPLNS (Pay Per Last N Shares)</strong>: rewards are distributed only when the pool finds a block, based on shares submitted in the recent window. Lower fees (1-2%) but slightly more variance.</li>
-          <li><strong>FPPS (Full Pay Per Share)</strong>: like PPS, but includes transaction fees in addition to the block reward.</li>
-        </ul>
-        <p>Popular pools include Foundry USA, F2Pool, Antpool, and ViaBTC. Most charge 1-2% fees and pay out daily or weekly once you reach the minimum threshold (typically 0.001-0.01 BTC).</p>
-
         <DataVerification calculator="MiningCalculator" lang="en" limit={6} />
 
 
         <AuthoritativeSources category="mining" />
 
         <h2>Frequently Asked Questions</h2>
-        <details>
-          <summary>Is Bitcoin mining still profitable in 2026?</summary>
-          <p>Yes, but only with efficient hardware and cheap electricity. After the April 2024 halving cut the block reward to 3.125 BTC, miners need electricity below about $0.06/kWh and a modern ASIC like the Antminer S21 Pro (15 J/TH) to remain profitable. At $0.05/kWh a 200 TH/s Antminer S21 only about breaks even (roughly $0.10/day net at December 2026 difficulty, with BTC near $50,000). Use this mining calculator to model your specific setup.</p>
-        </details>
-        <details>
-          <summary>How much does it cost to mine 1 Bitcoin?</summary>
-          <p>At December 2026 network difficulty (~145 trillion), mining 1 BTC requires enormous hashpower over time. A single Antminer S21 at 200 TH/s earns approximately 0.000087 BTC per day, so it would take roughly 32 years to accumulate a full Bitcoin. Electricity cost per BTC mined varies by rate: at $0.05/kWh it costs roughly $48,000 in power alone, nearly the whole BTC price of about $50,000, while at $0.12/kWh it exceeds $115,000, more than twice that price.</p>
-        </details>
-        <details>
-          <summary>What is the best ASIC miner to buy right now?</summary>
-          <p>The most efficient miners available in 2026 are the Antminer S21 XP at 13.5 J/TH (270 TH/s, ~$4,800) and the Antminer S21 Pro at 15 J/TH. For the best balance of price and performance, the standard Antminer S21 at 200 TH/s (~$3,500) remains popular. The key metric is joules per terahash (J/TH), lower means more energy-efficient and more profitable at any electricity rate.</p>
-        </details>
-        <details>
-          <summary>How much electricity does a Bitcoin miner use per month?</summary>
-          <p>A typical ASIC miner like the Antminer S21 consumes 3,500W continuously, which equals 2,520 kWh per month (3.5 kW x 24 hours x 30 days). At the US average of $0.12/kWh, that costs $302/month. At Texas industrial rates of $0.05/kWh, the cost drops to $126/month. Electricity is the single largest ongoing expense and determines whether mining is profitable or not.</p>
-        </details>
-        <details>
-          <summary>How long does it take to break even on a mining rig?</summary>
-          <p>Break-even time depends on your hardware cost, electricity rate, and current BTC price. For an Antminer S21 ($3,500) running at $0.05/kWh, it barely covers its power bill at December 2026 difficulty and price (roughly $0.09/day after power and a 1% pool fee, with BTC near $50,000), so payback would take decades. At $0.03/kWh payback is about 65 months; at $0.10/kWh the same machine no longer covers its electricity, so it never pays back unless BTC rises or difficulty falls. Enter your hardware cost in this calculator to see a personalized break-even estimate based on current network difficulty and BTC price.</p>
-        </details>
-        <details>
-          <summary>What happens to mining profitability after the next halving?</summary>
-          <p>The next Bitcoin halving (expected around 2028) will cut the block reward from 3.125 to 1.5625 BTC, immediately halving miner revenue if BTC price stays constant. Historically, BTC price has risen significantly in the 12-18 months following each halving, partially offsetting the reward reduction. Miners with the most efficient hardware and cheapest power survive, while less efficient operations are forced offline.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <p>Explore more crypto calculators to optimize your investment and trading strategies:</p>
@@ -652,82 +638,5 @@ const buildDate = '2026-07-03'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Bitcoin Mining Calculator",
-  "url": "https://cryptocalk.com/mining-calculator/",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "Free Bitcoin mining profitability calculator. Enter your hashrate, power consumption, and electricity cost to estimate daily, monthly, and yearly BTC mining revenue.",
-  "datePublished": "2025-11-01",
-  "dateModified": "2026-12-10",
-  "author": {
-    "@type": "Person",
-    "name": "Konstantin Iakovlev",
-    "url": "https://cryptocalk.com/about/"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is Bitcoin mining still profitable in 2026?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, but only with efficient hardware and cheap electricity. After the April 2024 halving cut the block reward to 3.125 BTC, miners need electricity below about $0.06/kWh and a modern ASIC like the Antminer S21 Pro (15 J/TH) to remain profitable. At $0.05/kWh a 200 TH/s Antminer S21 only about breaks even (roughly $0.10/day net at December 2026 difficulty, with BTC near $50,000)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much does it cost to mine 1 Bitcoin?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "At December 2026 network difficulty (~145 trillion), a single Antminer S21 at 200 TH/s earns approximately 0.000087 BTC per day. Electricity cost per BTC mined varies by rate: at $0.05/kWh it costs roughly $48,000 in power alone, while at $0.12/kWh it exceeds $115,000."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the best ASIC miner to buy right now?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The most efficient miners available in 2026 are the Antminer S21 XP at 13.5 J/TH (270 TH/s, ~$4,800) and the Antminer S21 Pro at 15 J/TH. The key metric is joules per terahash (J/TH), lower means more energy-efficient and more profitable at any electricity rate."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much electricity does a Bitcoin miner use per month?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A typical ASIC miner like the Antminer S21 consumes 3,500W continuously, which equals 2,520 kWh per month. At the US average of $0.12/kWh, that costs $302/month. At Texas industrial rates of $0.05/kWh, the cost drops to $126/month."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long does it take to break even on a mining rig?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Break-even time depends on hardware cost, electricity rate, and BTC price. For an Antminer S21 ($3,500) at $0.05/kWh, it barely covers its power bill at December 2026 difficulty and price (BTC near $50,000), so payback would take decades; at $0.03/kWh it is about 65 months. At $0.10/kWh it no longer covers its electricity, so it never pays back unless BTC rises or difficulty falls."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens to mining profitability after the next halving?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The next Bitcoin halving (expected around 2028) will cut the block reward from 3.125 to 1.5625 BTC, immediately halving miner revenue if BTC price stays constant. Historically, BTC price has risen significantly in the 12-18 months following each halving, partially offsetting the reward reduction."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />
+<script type="application/ld+json" set:html={JSON.stringify(LD_1)} />

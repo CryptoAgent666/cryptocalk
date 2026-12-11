@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -8,7 +10,40 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
-const buildDate = '2026-04-19'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['portfolio-calculator'] ?? '2026-04-19';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "How often should I rebalance my crypto portfolio?", a: "Most investors rebalance monthly or quarterly. Calendar-based rebalancing is simple and effective. Some prefer threshold-based rebalancing, only adjusting when an asset drifts 5-10% from its target. In highly volatile crypto markets, quarterly rebalancing strikes a good balance between maintaining targets and avoiding excessive trading fees." },
+  { q: "What is a good diversification level for crypto?", a: "Having 5-10 assets with no single position over 40% of the portfolio provides good diversification. A core of BTC (30-50%) and ETH (20-30%) with smaller allocations to altcoins and stablecoins works well for most investors. Over-diversifying into 20+ coins can dilute returns and make tracking difficult." },
+  { q: "Should I include stablecoins in my portfolio?", a: "Yes, maintaining a 5-20% stablecoin allocation is recommended. Stablecoins provide stability during downturns, liquidity for buying opportunities, and can earn yield through lending or staking (typically 3-8% APY). They also reduce overall portfolio volatility." },
+  { q: "What is buy-only rebalancing?", a: "Buy-only rebalancing means directing new investments into underweight assets instead of selling overweight ones. This avoids triggering taxable events from selling and reduces trading fees. It works best when you regularly add new capital to your portfolio through DCA or periodic deposits." },
+  { q: "How do I handle a coin that has dropped 80%?", a: "First, evaluate whether the fundamentals have changed. If you still believe in the project, it may be underweight and a rebalancing buy. If fundamentals have deteriorated, consider selling even at a loss to redeploy capital into stronger assets. Tax-loss harvesting can offset gains from profitable trades." },
+];
+
+const LD_0 = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crypto Portfolio Allocation Calculator",
+  "url": "https://cryptocalk.com/portfolio-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free portfolio allocation calculator. Visualize asset weights, set target allocations, and get rebalancing suggestions.",
+  "datePublished": "2025-11-01",
+  "dateModified": buildDate,
+  "author": {
+    "@type": "Person",
+    "name": "Konstantin Iakovlev",
+    "url": "https://cryptocalk.com/about/"
+  }
+};
+const LD_1 = faqPageSchema(FAQ);
 ---
 
 <Layout
@@ -149,35 +184,12 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>How often should I rebalance my crypto portfolio?</summary>
-          <p>Most investors rebalance monthly or quarterly. Calendar-based rebalancing is simple and effective. Some prefer threshold-based rebalancing, only adjusting when an asset drifts 5-10% from its target. In highly volatile crypto markets, quarterly rebalancing strikes a good balance between maintaining targets and avoiding excessive trading fees.</p>
-        </details>
-
-        <details>
-          <summary>What is a good diversification level for crypto?</summary>
-          <p>Having 5-10 assets with no single position over 40% of the portfolio provides good diversification. A core of BTC (30-50%) and ETH (20-30%) with smaller allocations to altcoins and stablecoins works well for most investors. Over-diversifying into 20+ coins can dilute returns and make tracking difficult.</p>
-        </details>
-
-        <details>
-          <summary>Should I include stablecoins in my portfolio?</summary>
-          <p>Yes, maintaining a 5-20% stablecoin allocation is recommended. Stablecoins provide stability during downturns, liquidity for buying opportunities, and can earn yield through lending or staking (typically 3-8% APY). They also reduce overall portfolio volatility.</p>
-        </details>
-
-        <details>
-          <summary>What is buy-only rebalancing?</summary>
-          <p>Buy-only rebalancing means directing new investments into underweight assets instead of selling overweight ones. This avoids triggering taxable events from selling and reduces trading fees. It works best when you regularly add new capital to your portfolio through DCA or periodic deposits.</p>
-        </details>
-
-        <details>
-          <summary>How do I handle a coin that has dropped 80%?</summary>
-          <p>First, evaluate whether the fundamentals have changed. If you still believe in the project, it may be underweight and a rebalancing buy. If fundamentals have deteriorated, consider selling even at a loss to redeploy capital into stronger assets. Tax-loss harvesting can offset gains from profitable trades.</p>
-        </details>
-
-        <details>
-          <summary>Is it better to hold more BTC or altcoins?</summary>
-          <p>It depends on your risk tolerance. BTC is the safest crypto asset with the lowest drawdowns in bear markets (typically -70% vs -90% for altcoins). Altcoins offer higher potential returns in bull markets but carry significantly more risk. A balanced approach with 40-60% BTC and 20-40% altcoins is common for most investors.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <ul>
@@ -216,36 +228,5 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Crypto Portfolio Allocation Calculator",
-  "url": "https://cryptocalk.com/portfolio-calculator/",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Free portfolio allocation calculator. Visualize asset weights, set target allocations, and get rebalancing suggestions.",
-  "datePublished": "2025-11-01",
-  "dateModified": "2026-04-19",
-  "author": {
-    "@type": "Person",
-    "name": "Konstantin Iakovlev",
-    "url": "https://cryptocalk.com/about/"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "How often should I rebalance my crypto portfolio?", "acceptedAnswer": { "@type": "Answer", "text": "Most investors rebalance monthly or quarterly. Threshold-based rebalancing when an asset drifts 5-10% from target is also effective." } },
-    { "@type": "Question", "name": "What is a good diversification level for crypto?", "acceptedAnswer": { "@type": "Answer", "text": "5-10 assets with no single position over 40% provides good diversification. A core of BTC and ETH with smaller altcoin allocations works well." } },
-    { "@type": "Question", "name": "Should I include stablecoins in my portfolio?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, maintaining 5-20% in stablecoins provides stability, liquidity for buying dips, and can earn 3-8% APY through lending." } },
-    { "@type": "Question", "name": "What is buy-only rebalancing?", "acceptedAnswer": { "@type": "Answer", "text": "Buy-only rebalancing directs new investments into underweight assets instead of selling overweight ones, avoiding taxable events and trading fees." } },
-    { "@type": "Question", "name": "How do I handle a coin that has dropped 80%?", "acceptedAnswer": { "@type": "Answer", "text": "Evaluate fundamentals. If still strong, it may be a rebalancing buy. If deteriorated, consider selling for tax-loss harvesting and redeploy capital." } },
-    { "@type": "Question", "name": "Is it better to hold more BTC or altcoins?", "acceptedAnswer": { "@type": "Answer", "text": "Depends on risk tolerance. BTC has lower drawdowns (-70% vs -90% for alts). A balanced approach with 40-60% BTC and 20-40% altcoins is common." } }
-  ]
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />
+<script type="application/ld+json" set:html={JSON.stringify(LD_1)} />

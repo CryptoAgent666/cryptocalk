@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import SuiteTabs from '../components/SuiteTabs.tsx';
 import { suiteTabs } from '../data/calculator-suites';
 import Layout from '../layouts/Layout.astro';
@@ -11,7 +13,42 @@ import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 
-const buildDate = '2026-05-11'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['satoshi-converter'] ?? '2026-05-11';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "How many satoshis are in one Bitcoin?", a: "There are exactly 100,000,000 (one hundred million) satoshis in one Bitcoin. This ratio is fixed and never changes. A satoshi is the smallest unit that can be recorded on the Bitcoin blockchain, though the Lightning Network supports even smaller units called millisatoshis (1/1000th of a satoshi)." },
+  { q: "How much is 1 satoshi worth in USD?", a: "The USD value of 1 satoshi depends on the current Bitcoin price. Divide the current BTC price by 100,000,000 to find the value of a single sat. For example, at a Bitcoin price of $100,000, one satoshi equals $0.001 (one tenth of a cent). Use the converter above to see the exact value at the current market price." },
+  { q: "Why do people use satoshis instead of Bitcoin?", a: "As Bitcoin's price has grown into the tens of thousands of dollars, most people own fractions of a coin. Saying \"I have 50,000 sats\" is more intuitive than \"I have 0.0005 BTC.\" Satoshis also eliminate confusing decimal points and make it easier to compare prices, tip content creators, and transact on the Lightning Network where small amounts are common." },
+  { q: "Can I buy satoshis directly?", a: "Yes, many exchanges and apps let you buy Bitcoin in satoshi amounts. Platforms like Strike, Cash App, River, and Kraken allow you to purchase as little as 1 sat (though practical minimums are usually a few hundred sats due to fees). When you buy any fraction of a Bitcoin, you are effectively buying satoshis." },
+  { q: "What is the symbol for satoshi?", a: "There is no universally standardized symbol for satoshi yet, but the community commonly uses \"sat\" or \"sats\" as the abbreviation. Some proposals suggest using a lowercase \"s\" with a vertical stroke (similar to the dollar sign), and others use the lightning bolt emoji as an informal symbol. The ticker \"SAT\" or \"SATS\" is also widely recognized on social media and in Bitcoin communities." },
+];
+
+const LD_0 = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Satoshi Converter",
+    "description": "Free Satoshi converter and calculator. Convert between Bitcoin, Satoshis, and USD/EUR instantly with live BTC price from CoinGecko.",
+    "url": "https://cryptocalk.com/satoshi-converter/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "datePublished": "2025-11-01",
+    "dateModified": buildDate,
+    "author": {
+      "@type": "Person",
+      "name": "Konstantin Iakovlev",
+      "url": "https://cryptocalk.com/about/"
+    }
+  },
+  faqPageSchema(FAQ)
+];
 ---
 
 <Layout
@@ -134,11 +171,6 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
         </div>
         <p>The conversion between satoshis and Bitcoin is always fixed: 1 BTC = 100,000,000 sats. The fiat value, however, fluctuates in real-time based on Bitcoin's market price. For example, if Bitcoin is trading at $100,000, then 1,000 satoshis equals $0.001. If Bitcoin rises to $200,000, the same 1,000 satoshis would be worth $0.002.</p>
 
-        <h2>Why Satoshis Matter</h2>
-        <p>As Bitcoin adoption grows, thinking in satoshis becomes more natural and practical for several reasons. First, most people cannot afford to buy a whole Bitcoin, but they can easily understand owning 50,000 or 500,000 satoshis. Denominating in sats removes the psychological barrier of fractional ownership and makes Bitcoin feel more accessible.</p>
-        <p>Second, the Lightning Network — Bitcoin's layer-2 scaling solution, operates natively in satoshis. Lightning payments can be as small as 1 satoshi, enabling true micropayments for content tipping, pay-per-use APIs, streaming money, and machine-to-machine transactions. Understanding satoshi denominations is essential for anyone using Lightning.</p>
-        <p>Third, many Bitcoin exchanges and wallets now display balances in satoshis by default. Platforms like Strike, Cash App, and River allow users to buy and send specific satoshi amounts, and the "stacking sats" movement encourages people to regularly accumulate small amounts of Bitcoin over time through dollar-cost averaging.</p>
-
         <h2>Satoshis and the Lightning Network</h2>
         <p>The Lightning Network is a payment protocol built on top of Bitcoin that enables instant, low-cost transactions. While on-chain Bitcoin transactions can take 10-60 minutes to confirm and usually cost well under a dollar in fees (about $0.07–0.28 for a typical transaction at the 1–4 sat/vB that was ordinary in December 2026, though several dollars when the mempool fills), Lightning transactions settle in milliseconds for fees measured in fractions of a satoshi. This makes Lightning ideal for small everyday payments.</p>
         <p>On Lightning, the base unit is the millisatoshi (msat), which is one-thousandth of a satoshi. While millisatoshis cannot exist on the Bitcoin blockchain (the minimum on-chain unit is 1 sat), they allow Lightning nodes to route payments with sub-satoshi precision. This ultra-fine granularity enables use cases like streaming payments where you pay per second of content consumption.</p>
@@ -148,35 +180,12 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>How many satoshis are in one Bitcoin?</summary>
-          <p>There are exactly 100,000,000 (one hundred million) satoshis in one Bitcoin. This ratio is fixed and never changes. A satoshi is the smallest unit that can be recorded on the Bitcoin blockchain, though the Lightning Network supports even smaller units called millisatoshis (1/1000th of a satoshi).</p>
-        </details>
-
-        <details>
-          <summary>How much is 1 satoshi worth in USD?</summary>
-          <p>The USD value of 1 satoshi depends on the current Bitcoin price. Divide the current BTC price by 100,000,000 to find the value of a single sat. For example, at a Bitcoin price of $100,000, one satoshi equals $0.001 (one tenth of a cent). Use the converter above to see the exact value at the current market price.</p>
-        </details>
-
-        <details>
-          <summary>Why do people use satoshis instead of Bitcoin?</summary>
-          <p>As Bitcoin's price has grown into the tens of thousands of dollars, most people own fractions of a coin. Saying "I have 50,000 sats" is more intuitive than "I have 0.0005 BTC." Satoshis also eliminate confusing decimal points and make it easier to compare prices, tip content creators, and transact on the Lightning Network where small amounts are common.</p>
-        </details>
-
-        <details>
-          <summary>Can I buy satoshis directly?</summary>
-          <p>Yes, many exchanges and apps let you buy Bitcoin in satoshi amounts. Platforms like Strike, Cash App, River, and Kraken allow you to purchase as little as 1 sat (though practical minimums are usually a few hundred sats due to fees). When you buy any fraction of a Bitcoin, you are effectively buying satoshis.</p>
-        </details>
-
-        <details>
-          <summary>What is the symbol for satoshi?</summary>
-          <p>There is no universally standardized symbol for satoshi yet, but the community commonly uses "sat" or "sats" as the abbreviation. Some proposals suggest using a lowercase "s" with a vertical stroke (similar to the dollar sign), and others use the lightning bolt emoji as an informal symbol. The ticker "SAT" or "SATS" is also widely recognized on social media and in Bitcoin communities.</p>
-        </details>
-
-        <details>
-          <summary>Are satoshis the same on Lightning Network and on-chain?</summary>
-          <p>Satoshis represent the same unit of value whether on-chain or on Lightning. However, Lightning can handle sub-satoshi amounts called millisatoshis (1 msat = 0.001 sat) for routing precision. When a Lightning payment settles on-chain, amounts are rounded to the nearest satoshi. For all practical purposes, 1 sat on Lightning equals 1 sat on the Bitcoin blockchain.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <ul>
@@ -212,82 +221,4 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Satoshi Converter",
-    "description": "Free Satoshi converter and calculator. Convert between Bitcoin, Satoshis, and USD/EUR instantly with live BTC price from CoinGecko.",
-    "url": "https://cryptocalk.com/satoshi-converter/",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "datePublished": "2025-11-01",
-    "dateModified": "2026-05-11",
-    "author": {
-      "@type": "Person",
-      "name": "Konstantin Iakovlev",
-      "url": "https://cryptocalk.com/about/"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How many satoshis are in one Bitcoin?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "There are exactly 100,000,000 (one hundred million) satoshis in one Bitcoin. This ratio is fixed and never changes. A satoshi is the smallest unit that can be recorded on the Bitcoin blockchain."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much is 1 satoshi worth in USD?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The USD value of 1 satoshi depends on the current Bitcoin price. Divide the current BTC price by 100,000,000 to find the value of a single sat. For example, at a Bitcoin price of $100,000, one satoshi equals $0.001."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why do people use satoshis instead of Bitcoin?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "As Bitcoin's price has grown into the tens of thousands of dollars, most people own fractions of a coin. Saying 'I have 50,000 sats' is more intuitive than 'I have 0.0005 BTC.' Satoshis also eliminate confusing decimal points and make it easier to compare prices."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I buy satoshis directly?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, many exchanges and apps let you buy Bitcoin in satoshi amounts. Platforms like Strike, Cash App, River, and Kraken allow you to purchase as little as a few hundred sats. When you buy any fraction of a Bitcoin, you are effectively buying satoshis."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the symbol for satoshi?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "There is no universally standardized symbol for satoshi yet, but the community commonly uses 'sat' or 'sats' as the abbreviation. The ticker 'SAT' or 'SATS' is also widely recognized on social media and in Bitcoin communities."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are satoshis the same on Lightning Network and on-chain?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Satoshis represent the same unit of value whether on-chain or on Lightning. However, Lightning can handle sub-satoshi amounts called millisatoshis (1 msat = 0.001 sat) for routing precision. For all practical purposes, 1 sat on Lightning equals 1 sat on the Bitcoin blockchain."
-        }
-      }
-    ]
-  }
-]
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />

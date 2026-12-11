@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -8,7 +10,41 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
-const buildDate = '2026-05-11'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['leverage-calculator'] ?? '2026-05-11';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "Can I lose more than my margin?", a: "On most crypto exchanges using isolated margin mode, your maximum loss is capped at your margin, you cannot owe the exchange money. However, in cross margin mode, your entire wallet balance acts as collateral and can be lost. In extreme market conditions (flash crashes, exchange outages), it's theoretically possible to lose more than your margin, but reputable exchanges have insurance funds to cover this. Always use isolated margin as a beginner to limit risk to only the margin you allocate to each position." },
+  { q: "What leverage should beginners use?", a: "Beginners should start with 2×–3× leverage maximum, or better yet, avoid leverage entirely until they're consistently profitable trading spot. Higher leverage requires precise timing, tight risk management, and emotional discipline that comes from experience. Most professional traders use 3×–10× leverage. The myth that you need 50-100× leverage to make meaningful profits is false, proper position sizing with moderate leverage is far more sustainable." },
+  { q: "How does leverage affect liquidation?", a: "The higher your leverage, the closer your liquidation price is to your entry price. At 100× leverage, just a 1% price move against you triggers liquidation. At 10× leverage, you can withstand a 10% adverse move. At 2× leverage, you have 50% buffer. This calculator shows your exact liquidation distance for any leverage level. Always factor in the volatility of the asset you're trading — Bitcoin can easily move 5-10% in a day, which would instantly liquidate high-leverage positions." },
+  { q: "What is the difference between margin and leverage?", a: "Margin is the amount of your own capital you deposit as collateral to open a position. Leverage is the multiplier applied to your margin to determine your total position size. For example, with $1,000 margin and 10× leverage, your position size is $10,000. Your margin is your \"skin in the game\" — if the trade goes against you, losses are deducted from this margin until you're liquidated. Higher leverage means you need less margin to control the same position size, but it also means you get liquidated faster." },
+  { q: "Do I pay interest on leveraged positions?", a: "Yes, but it works differently than traditional margin loans. Crypto perpetual futures (the most common leveraged product) charge funding rates, typically every 8 hours. The rate varies based on market conditions, when longs dominate, longs pay shorts; when shorts dominate, shorts pay longs. Rates typically range from -0.1% to +0.1% per funding period. Over days or weeks, these can add up to several percent of your position value. Check your exchange's funding rate before holding leveraged positions long-term." },
+];
+
+const LD_0 = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Crypto Leverage Calculator",
+    "description": "Free leverage calculator for crypto trading. Calculate required margin, ROI, and liquidation distance with side-by-side spot vs leveraged comparison.",
+    "url": "https://cryptocalk.com/leverage-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "datePublished": "2025-11-01",
+    "dateModified": buildDate,
+    "author": {
+      "@type": "Person",
+      "name": "Konstantin Iakovlev",
+      "url": "https://cryptocalk.com/about/"
+    }
+  },
+  faqPageSchema(FAQ)
+];
 ---
 
 <Layout
@@ -167,47 +203,16 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
         <p><strong>Slippage at Liquidation:</strong> Liquidations execute as market orders, often during volatile conditions. You may be liquidated at prices worse than the theoretical liquidation price, losing more than expected. In flash crashes, liquidation engines can fail to close positions fast enough, potentially creating negative balances.</p>
         <p><strong>Emotional Trading:</strong> High leverage amplifies emotional responses. Small price movements create large P&L swings, leading to panic selling, revenge trading, and abandoning your strategy. The psychological pressure of being one 2% move from liquidation causes poor decision-making.</p>
 
-        <h2>Leverage Risk Management Tips</h2>
-        <p>If you choose to trade with leverage, following strict risk management rules is essential for survival:</p>
-        <p><strong>Always Use Stop-Loss Orders:</strong> Never enter a leveraged position without a predetermined stop-loss. Set it at a level where your loss is acceptable (typically 1-2% of total capital). Don't move your stop-loss further away when losing, this is how accounts get blown up.</p>
-        <p><strong>Never Risk More Than 1-2% Per Trade:</strong> Calculate your position size based on your stop-loss distance so that if you're stopped out, you only lose 1-2% of your total trading capital. This allows you to survive 50+ consecutive losses before blowing up your account, giving your edge time to play out.</p>
-        <p><strong>Start With Low Leverage:</strong> Begin with 2-3× leverage maximum while you learn. Only increase leverage gradually as you prove consistent profitability. Many professional traders never exceed 5-10× leverage even after years of experience. You don't need 100× to make money.</p>
-        <p><strong>Use Isolated Margin Mode:</strong> Isolated margin limits your risk to only the margin allocated to that specific position. Cross margin mode puts your entire account balance at risk. Until you're extremely experienced, always use isolated margin to prevent one bad trade from wiping out your entire account.</p>
-        <p><strong>Scale In and Out of Positions:</strong> Don't enter your full position size at once. Scale in with 25-50% of your planned size, and add more only if the trade moves in your favor. Similarly, take partial profits at key levels rather than trying to time the perfect exit. This reduces the impact of being wrong about exact entry and exit points.</p>
-
         <AuthoritativeSources category="trading-tools" />
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>Can I lose more than my margin?</summary>
-          <p>On most crypto exchanges using isolated margin mode, your maximum loss is capped at your margin, you cannot owe the exchange money. However, in cross margin mode, your entire wallet balance acts as collateral and can be lost. In extreme market conditions (flash crashes, exchange outages), it's theoretically possible to lose more than your margin, but reputable exchanges have insurance funds to cover this. Always use isolated margin as a beginner to limit risk to only the margin you allocate to each position.</p>
-        </details>
-
-        <details>
-          <summary>What leverage should beginners use?</summary>
-          <p>Beginners should start with 2×–3× leverage maximum, or better yet, avoid leverage entirely until they're consistently profitable trading spot. Higher leverage requires precise timing, tight risk management, and emotional discipline that comes from experience. Most professional traders use 3×–10× leverage. The myth that you need 50-100× leverage to make meaningful profits is false, proper position sizing with moderate leverage is far more sustainable.</p>
-        </details>
-
-        <details>
-          <summary>How does leverage affect liquidation?</summary>
-          <p>The higher your leverage, the closer your liquidation price is to your entry price. At 100× leverage, just a 1% price move against you triggers liquidation. At 10× leverage, you can withstand a 10% adverse move. At 2× leverage, you have 50% buffer. This calculator shows your exact liquidation distance for any leverage level. Always factor in the volatility of the asset you're trading — Bitcoin can easily move 5-10% in a day, which would instantly liquidate high-leverage positions.</p>
-        </details>
-
-        <details>
-          <summary>What is the difference between margin and leverage?</summary>
-          <p>Margin is the amount of your own capital you deposit as collateral to open a position. Leverage is the multiplier applied to your margin to determine your total position size. For example, with $1,000 margin and 10× leverage, your position size is $10,000. Your margin is your "skin in the game" — if the trade goes against you, losses are deducted from this margin until you're liquidated. Higher leverage means you need less margin to control the same position size, but it also means you get liquidated faster.</p>
-        </details>
-
-        <details>
-          <summary>Do I pay interest on leveraged positions?</summary>
-          <p>Yes, but it works differently than traditional margin loans. Crypto perpetual futures (the most common leveraged product) charge funding rates, typically every 8 hours. The rate varies based on market conditions, when longs dominate, longs pay shorts; when shorts dominate, shorts pay longs. Rates typically range from -0.1% to +0.1% per funding period. Over days or weeks, these can add up to several percent of your position value. Check your exchange's funding rate before holding leveraged positions long-term.</p>
-        </details>
-
-        <details>
-          <summary>Is 100× leverage ever appropriate?</summary>
-          <p>For 99.9% of traders, no. The only theoretical use case is ultra-high-frequency scalping strategies where positions are held for seconds or minutes, with stop-losses tighter than 0.5%. Even then, the liquidation risk from a single volatility spike or exchange lag makes it extremely dangerous. Professional trading firms that do use extreme leverage have sophisticated risk systems, direct exchange connections, and can afford to lose. For retail traders, 100× leverage is essentially gambling with a massive house edge against you. Most exchanges offering 100×+ leverage profit from liquidations, they're not offering it for your benefit.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <p>Explore our other crypto trading calculators to improve your risk management:</p>
@@ -242,81 +247,4 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Crypto Leverage Calculator",
-    "description": "Free leverage calculator for crypto trading. Calculate required margin, ROI, and liquidation distance with side-by-side spot vs leveraged comparison.",
-    "url": "https://cryptocalk.com/leverage-calculator/",
-    "applicationCategory": "FinanceApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "datePublished": "2025-11-01",
-    "dateModified": "2026-05-11",
-    "author": {
-      "@type": "Person",
-      "name": "Konstantin Iakovlev",
-      "url": "https://cryptocalk.com/about/"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Can I lose more than my margin?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "On most crypto exchanges using isolated margin mode, your maximum loss is capped at your margin. You cannot owe the exchange money. However, in cross margin mode, your entire wallet balance acts as collateral and can be lost."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What leverage should beginners use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Beginners should start with 2x-3x leverage maximum, or avoid leverage entirely until consistently profitable. Most professional traders use 3x-10x leverage."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does leverage affect liquidation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The higher your leverage, the closer your liquidation price is to your entry. At 100x leverage, just a 1% price move against you triggers liquidation. At 10x leverage, you can withstand a 10% adverse move."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the difference between margin and leverage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Margin is the amount of your own capital you deposit as collateral. Leverage is the multiplier applied to your margin to determine your total position size. For example, with $1,000 margin and 10x leverage, your position size is $10,000."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do I pay interest on leveraged positions?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Crypto perpetual futures charge funding rates, typically every 8 hours. Rates vary based on market conditions and typically range from -0.1% to +0.1% per funding period. Over time, these can add up to several percent of your position value."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is 100x leverage ever appropriate?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "For 99.9% of traders, no. The only theoretical use case is ultra-high-frequency scalping with positions held for seconds and stop-losses tighter than 0.5%. The liquidation risk from volatility spikes makes it extremely dangerous for retail traders."
-        }
-      }
-    ]
-  }
-]
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />

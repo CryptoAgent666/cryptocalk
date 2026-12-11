@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -12,7 +14,40 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 // Honest last-reviewed date. Bump ONLY when the page's content/data is actually revised —
 // NOT on every build. (Was `new Date()`, which faked "Updated today" on every deploy → a
 // core-update freshness-manipulation signal flagged in the 2026-06 anti-spam audit.)
-const lastReviewed = '2026-12-10';
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const lastReviewed = CALCULATOR_UPDATED['nft-profit-calculator'] ?? '2026-12-10';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "How do I calculate profit from selling an NFT?", a: "Subtract the total cost (buy price + buy gas + sell gas + marketplace fee + creator royalty) from the sell price. The marketplace fee and royalty are percentages of the sell price, so they scale with the sale amount. Our calculator handles this math automatically and shows your net profit in both crypto and USD." },
+  { q: "What are NFT marketplace fees?", a: "Marketplace fees are commissions charged by the platform where you sell your NFT. They differ by platform and change over time; the calculator's presets are 1% for OpenSea, 0.5% for Blur and 2% for Magic Eden, and Custom takes any other figure. These fees are deducted from the seller's proceeds at the time of the sale and go to the marketplace operator." },
+  { q: "Are creator royalties mandatory?", a: "It depends on the marketplace and the collection's smart contract. Several large marketplaces have made creator royalties optional or set minimums for some collections, and their rules change, so check the royalty shown on the listing screen. Some newer smart contract standards (like ERC-2981) encode royalties on-chain, but enforcement ultimately depends on the marketplace honouring those settings." },
+  { q: "Which NFT marketplace has the lowest fees?", a: "Fees change, so compare the platforms you actually use on the day you sell. Among the calculator's presets, Blur is the lowest at 0.5% and Magic Eden the highest at 2%. Remember that the marketplace fee is only one layer: creator royalty often costs more, and so can gas during network spikes, especially on cheaper NFTs." },
+  { q: "How do gas fees affect NFT trading?", a: "Gas fees are fixed costs per transaction that impact lower-priced NFTs disproportionately. On an ordinary December 2026 day, buying and selling an NFT on Ethereum costs around $0.05&ndash;0.10 in total gas, so even a 0.05 ETH NFT loses only about 0.1% of its value to gas. During sell-off spikes, when the base fee jumps to tens or hundreds of gwei, the same round trip can cost $10&ndash;60, a large share of any NFT priced under 0.1 ETH ($150), so avoid trading cheap NFTs on L1 at those moments." },
+];
+
+const LD_0 = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "NFT Profit Calculator",
+  "url": "https://cryptocalk.com/nft-profit-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free NFT profit calculator. Calculate true NFT trading profit after marketplace fees, creator royalties, and gas costs.",
+  "datePublished": "2025-11-01",
+  "dateModified": lastReviewed,
+  "author": {
+    "@type": "Person",
+    "name": "Konstantin Iakovlev",
+    "url": "https://cryptocalk.com/about/"
+  }
+};
+const LD_1 = faqPageSchema(FAQ);
 const lastReviewedISO = `${lastReviewed}T00:00:00+00:00`;
 ---
 
@@ -125,49 +160,16 @@ const lastReviewedISO = `${lastReviewed}T00:00:00+00:00`;
         </div>
         <p>For example, if you buy an NFT for 0.5 ETH with 0.00003 ETH of gas on each side (about $0.045 at $1,500, an ordinary December 2026 day), and the marketplace charges a 1% fee plus a 5% royalty, your break-even is (0.5 + 0.00003 + 0.00003) / (1 - 0.01 - 0.05) = 0.50006 / 0.94 = 0.5320 ETH. You need a 6.4% price increase just to break even, almost all of it fee and royalty. With 0.005 ETH of gas on each side ($7.50 each, what a sell-off spike can cost), the break-even rises to 0.51 / 0.94 = 0.5426 ETH, an 8.5% increase. In the calculator, enter that gas in US dollars.</p>
 
-        <h2>Tips to Maximize NFT Trading Profits</h2>
-        <ul>
-          <li><strong>Time your transactions for low gas</strong>: Ethereum gas prices fluctuate dramatically throughout the day. Weekends and late-night UTC hours typically see the lowest gas costs, and hours of market sell-offs the highest: the base fee went from an ordinary ~0.15 gwei to 101 gwei on 3 December and 367 gwei on 5 December 2026. Use gas trackers to find optimal windows.</li>
-          <li><strong>Use low-fee marketplaces for trading</strong>: if you are actively trading (not collecting), a lower marketplace fee lowers your break-even price on every trade. Compare the presets, then confirm each platform's current fee before you list.</li>
-          <li><strong>Account for royalties in your target price</strong>: always calculate your net profit after royalties. A 10% price gain on a collection with 7.5% combined fees leaves you with only about 1.75% actual profit, because the fees are charged on the higher sale price.</li>
-          <li><strong>Consider bulk listing tools</strong>: some platforms offer bulk listing that can save gas by batching multiple operations into a single transaction.</li>
-          <li><strong>Factor in opportunity cost</strong>: capital locked in an illiquid NFT cannot be deployed elsewhere. If an NFT sits unsold for months, the true cost includes the opportunity cost of that capital.</li>
-          <li><strong>Trade on L2 or Solana for small-value NFTs</strong>: gas costs on Polygon or Solana are negligible, making them far more efficient for trading NFTs priced under 0.1 ETH equivalent.</li>
-        </ul>
-
         <AuthoritativeSources category="profit-loss" />
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>How do I calculate profit from selling an NFT?</summary>
-          <p>Subtract the total cost (buy price + buy gas + sell gas + marketplace fee + creator royalty) from the sell price. The marketplace fee and royalty are percentages of the sell price, so they scale with the sale amount. Our calculator handles this math automatically and shows your net profit in both crypto and USD.</p>
-        </details>
-
-        <details>
-          <summary>What are NFT marketplace fees?</summary>
-          <p>Marketplace fees are commissions charged by the platform where you sell your NFT. They differ by platform and change over time; the calculator's presets are 1% for OpenSea, 0.5% for Blur and 2% for Magic Eden, and Custom takes any other figure. These fees are deducted from the seller's proceeds at the time of the sale and go to the marketplace operator.</p>
-        </details>
-
-        <details>
-          <summary>Are creator royalties mandatory?</summary>
-          <p>It depends on the marketplace and the collection's smart contract. Several large marketplaces have made creator royalties optional or set minimums for some collections, and their rules change, so check the royalty shown on the listing screen. Some newer smart contract standards (like ERC-2981) encode royalties on-chain, but enforcement ultimately depends on the marketplace honouring those settings.</p>
-        </details>
-
-        <details>
-          <summary>Which NFT marketplace has the lowest fees?</summary>
-          <p>Fees change, so compare the platforms you actually use on the day you sell. Among the calculator's presets, Blur is the lowest at 0.5% and Magic Eden the highest at 2%. Remember that the marketplace fee is only one layer: creator royalty often costs more, and so can gas during network spikes, especially on cheaper NFTs.</p>
-        </details>
-
-        <details>
-          <summary>How do gas fees affect NFT trading?</summary>
-          <p>Gas fees are fixed costs per transaction that impact lower-priced NFTs disproportionately. On an ordinary December 2026 day, buying and selling an NFT on Ethereum costs around $0.05&ndash;0.10 in total gas, so even a 0.05 ETH NFT loses only about 0.1% of its value to gas. During sell-off spikes, when the base fee jumps to tens or hundreds of gwei, the same round trip can cost $10&ndash;60, a large share of any NFT priced under 0.1 ETH ($150), so avoid trading cheap NFTs on L1 at those moments.</p>
-        </details>
-
-        <details>
-          <summary>What is the break-even price for my NFT?</summary>
-          <p>The break-even price is the minimum sell price at which you recover your total costs including the buy price, gas fees, marketplace commission, and creator royalty. Use the formula: Break-Even = (Buy Price + Total Gas) / (1 - Marketplace Fee% - Royalty%). This price is always higher than your purchase price due to the cumulative fees.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <ul>
@@ -206,78 +208,5 @@ const lastReviewedISO = `${lastReviewed}T00:00:00+00:00`;
 
 </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "NFT Profit Calculator",
-  "url": "https://cryptocalk.com/nft-profit-calculator/",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Free NFT profit calculator. Calculate true NFT trading profit after marketplace fees, creator royalties, and gas costs.",
-  "datePublished": "2025-11-01",
-  "dateModified": "2026-12-10",
-  "author": {
-    "@type": "Person",
-    "name": "Konstantin Iakovlev",
-    "url": "https://cryptocalk.com/about/"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do I calculate profit from selling an NFT?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Subtract the total cost (buy price + buy gas + sell gas + marketplace fee + creator royalty) from the sell price. The marketplace fee and royalty are percentages of the sell price, so they scale with the sale amount."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What are NFT marketplace fees?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Marketplace fees are commissions charged by the platform where you sell your NFT. They differ by platform and change over time; the calculator's presets are 1% for OpenSea, 0.5% for Blur and 2% for Magic Eden. They are deducted from the seller's proceeds."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are creator royalties mandatory?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It depends on the marketplace and the collection's smart contract. Several large marketplaces have made creator royalties optional or set minimums for some collections, and their rules change, so check the royalty shown on the listing screen."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which NFT marketplace has the lowest fees?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Fees change, so compare the platforms you actually use on the day you sell. Among the calculator's presets, Blur is the lowest at 0.5% and Magic Eden the highest at 2%."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do gas fees affect NFT trading?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Gas fees are fixed costs per transaction that impact lower-priced NFTs disproportionately. On an ordinary December 2026 day, buying and selling an NFT on Ethereum costs around $0.05-0.10 in total gas, about 0.1% of a 0.05 ETH NFT. During sell-off spikes the same round trip can cost $10-60, a large share of any NFT priced under 0.1 ETH ($150)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the break-even price for my NFT?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The break-even price is the minimum sell price at which you recover all costs. Use the formula: Break-Even = (Buy Price + Total Gas) / (1 - Marketplace Fee% - Royalty%). This is always higher than your purchase price due to cumulative fees."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />
+<script type="application/ld+json" set:html={JSON.stringify(LD_1)} />

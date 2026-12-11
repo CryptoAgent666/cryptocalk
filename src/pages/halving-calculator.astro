@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -9,7 +11,40 @@ import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 import DataVerification from '../components/DataVerification.astro';
-const buildDate = '2026-03-31'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['halving-calculator'] ?? '2026-03-31';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "When is the next Bitcoin halving?", a: "The next Bitcoin halving is estimated to occur around March–April 2028, at block height 1,050,000. The exact date depends on the average block mining time between now and that block. Our live countdown above provides a real-time estimate based on current network conditions." },
+  { q: "What happens during a Bitcoin halving?", a: "During a halving, the block reward that miners receive for successfully mining a new block is cut in half. This reduces the rate of new Bitcoin entering circulation. The 2024 halving cut the reward from 6.25 BTC to 3.125 BTC per block. The next halving will reduce it to 1.5625 BTC. This mechanism ensures Bitcoin's total supply never exceeds 21 million coins." },
+  { q: "Does Bitcoin price always go up after halving?", a: "Historically, Bitcoin has experienced significant price increases in the 12 to 18 months following each halving. However, past performance does not guarantee future results. The price impact may diminish over time as each halving represents a smaller absolute reduction in supply. Market conditions, regulation, and macroeconomic factors also play major roles in price determination." },
+  { q: "How does halving affect miners?", a: "Halvings immediately cut miners' block reward revenue in half. Less efficient miners with higher electricity costs are forced offline, reducing network hash rate until difficulty adjusts. Surviving miners benefit from reduced competition. Transaction fees become a proportionally larger share of mining revenue after each halving event." },
+  { q: "Will Bitcoin mining still be profitable after the halving?", a: "Profitability after the halving depends on the BTC price, your electricity cost, and your hardware efficiency. If BTC price rises enough to compensate for the reward reduction, mining remains profitable. Miners with electricity costs below $0.05/kWh and latest-generation ASICs are best positioned to survive. Use our mining calculator to model your specific scenario." },
+];
+
+const LD_0 = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bitcoin Halving Countdown & Impact Calculator",
+  "url": "https://cryptocalk.com/halving-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Live Bitcoin halving countdown timer with mining impact calculator. See how the next BTC halving affects your mining revenue with historical halving data.",
+  "datePublished": "2025-11-01",
+  "dateModified": buildDate,
+  "author": {
+    "@type": "Person",
+    "name": "Konstantin Iakovlev",
+    "url": "https://cryptocalk.com/about/"
+  }
+};
+const LD_1 = faqPageSchema(FAQ);
 ---
 
 <Layout
@@ -107,22 +142,9 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
         <p>The theoretical explanation for this pattern is straightforward supply-demand economics. The halving reduces the daily supply of new Bitcoin entering the market. If demand remains constant or grows, the reduced supply creates upward price pressure. However, each successive halving reduces the new supply by a smaller absolute amount, which means the supply shock effect may diminish over time.</p>
         <p>It is crucial to note that correlation does not imply causation. Bull runs following halvings have coincided with broader macroeconomic trends, increased institutional adoption, and growing mainstream awareness. Many analysts argue that the "halving rally" may partly be a self-fulfilling prophecy driven by market expectations rather than pure supply dynamics.</p>
 
-        <h2>Stock-to-Flow Model</h2>
-        <p>The Stock-to-Flow (S2F) model, popularized by the pseudonymous analyst PlanB, attempts to quantify the relationship between Bitcoin's scarcity and its price. The model calculates the ratio of existing supply (stock) to annual new production (flow). After each halving, the flow is cut in half, doubling the S2F ratio and, according to the model, implying a higher fair value for Bitcoin.</p>
-        <p>Before the 2024 halving, Bitcoin's S2F ratio was approximately 57, comparable to gold. After the halving, it increased to roughly 114, making Bitcoin one of the scarcest assets by this metric. While the S2F model accurately described Bitcoin's price trajectory through 2020, it overestimated the 2021-2022 cycle peak, leading to widespread criticism. The model remains a useful framework for understanding Bitcoin's scarcity narrative but should not be treated as a reliable price predictor.</p>
-
         <h2>When Is the Next Bitcoin Halving?</h2>
         <p>The next Bitcoin halving is estimated to occur around March–April 2028, at block height 1,050,000. The block reward will be reduced from the current 3.125 BTC to 1.5625 BTC per block. At the current average block time of approximately 10 minutes, this translates to a daily issuance drop from approximately 450 BTC to 225 BTC.</p>
         <p>The exact date depends on the network's average block time between now and the target block. If hash rate increases cause blocks to be mined faster than the 10-minute target (before the next difficulty adjustment), the halving will arrive slightly earlier. Conversely, a sustained hash rate decline could push it later. Our live countdown timer above updates in real time based on the current block height and average block interval.</p>
-
-        <h2>How to Prepare for the Halving as a Miner</h2>
-        <ul>
-          <li><strong>Upgrade to latest-generation hardware</strong>: newer ASIC miners like the Antminer S21 series deliver significantly more hash power per watt. Efficiency measured in joules per terahash (J/TH) is the single most important metric for post-halving survival.</li>
-          <li><strong>Secure the lowest possible electricity rate</strong>: after the halving, your electricity cost per BTC mined doubles in fiat terms. Miners with rates above $0.06/kWh may struggle to remain profitable at moderate BTC prices.</li>
-          <li><strong>Build a cash reserve or BTC treasury</strong>: having reserves to cover 3 to 6 months of operating expenses allows you to ride out the period immediately after the halving before a potential price increase restores profitability.</li>
-          <li><strong>Consider hosting or cloud mining contracts</strong>: if running your own operation becomes uneconomical, hosting your machines at a lower-cost facility or transitioning to cloud mining contracts can reduce your overhead.</li>
-          <li><strong>Diversify revenue streams</strong>: explore merged mining, transaction fee optimization, or providing hash rate to mining pools that offer additional token rewards beyond the BTC block reward.</li>
-        </ul>
 
         <DataVerification calculator="HalvingCalculator" lang="en" limit={6} />
 
@@ -131,35 +153,12 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>When is the next Bitcoin halving?</summary>
-          <p>The next Bitcoin halving is estimated to occur around March–April 2028, at block height 1,050,000. The exact date depends on the average block mining time between now and that block. Our live countdown above provides a real-time estimate based on current network conditions.</p>
-        </details>
-
-        <details>
-          <summary>What happens during a Bitcoin halving?</summary>
-          <p>During a halving, the block reward that miners receive for successfully mining a new block is cut in half. This reduces the rate of new Bitcoin entering circulation. The 2024 halving cut the reward from 6.25 BTC to 3.125 BTC per block. The next halving will reduce it to 1.5625 BTC. This mechanism ensures Bitcoin's total supply never exceeds 21 million coins.</p>
-        </details>
-
-        <details>
-          <summary>Does Bitcoin price always go up after halving?</summary>
-          <p>Historically, Bitcoin has experienced significant price increases in the 12 to 18 months following each halving. However, past performance does not guarantee future results. The price impact may diminish over time as each halving represents a smaller absolute reduction in supply. Market conditions, regulation, and macroeconomic factors also play major roles in price determination.</p>
-        </details>
-
-        <details>
-          <summary>How does halving affect miners?</summary>
-          <p>Halvings immediately cut miners' block reward revenue in half. Less efficient miners with higher electricity costs are forced offline, reducing network hash rate until difficulty adjusts. Surviving miners benefit from reduced competition. Transaction fees become a proportionally larger share of mining revenue after each halving event.</p>
-        </details>
-
-        <details>
-          <summary>Will Bitcoin mining still be profitable after the halving?</summary>
-          <p>Profitability after the halving depends on the BTC price, your electricity cost, and your hardware efficiency. If BTC price rises enough to compensate for the reward reduction, mining remains profitable. Miners with electricity costs below $0.05/kWh and latest-generation ASICs are best positioned to survive. Use our mining calculator to model your specific scenario.</p>
-        </details>
-
-        <details>
-          <summary>How many Bitcoin halvings are left?</summary>
-          <p>There will be a total of 32 halvings before the block reward reaches zero (which will happen around the year 2140). As of 2026, four halvings have already occurred (2012, 2016, 2020, 2024), meaning there are approximately 28 halvings remaining. After the final halving, miners will rely entirely on transaction fees for revenue.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <ul>
@@ -198,78 +197,5 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Bitcoin Halving Countdown & Impact Calculator",
-  "url": "https://cryptocalk.com/halving-calculator/",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Live Bitcoin halving countdown timer with mining impact calculator. See how the next BTC halving affects your mining revenue with historical halving data.",
-  "datePublished": "2025-11-01",
-  "dateModified": "2026-03-31",
-  "author": {
-    "@type": "Person",
-    "name": "Konstantin Iakovlev",
-    "url": "https://cryptocalk.com/about/"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "When is the next Bitcoin halving?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The next Bitcoin halving is estimated to occur around March–April 2028, at block height 1,050,000. The exact date depends on the average block mining time between now and that block."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens during a Bitcoin halving?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "During a halving, the block reward miners receive is cut in half. This reduces the rate of new Bitcoin entering circulation. The 2024 halving cut the reward from 6.25 BTC to 3.125 BTC per block."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does Bitcoin price always go up after halving?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Historically, Bitcoin has experienced significant price increases in the 12-18 months following each halving. However, past performance does not guarantee future results, and market conditions play major roles."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does halving affect miners?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Halvings immediately cut miners' block reward revenue in half. Less efficient miners are forced offline, reducing network hash rate until difficulty adjusts. Transaction fees become proportionally more important."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will Bitcoin mining still be profitable after the halving?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Profitability depends on BTC price, electricity cost, and hardware efficiency. Miners with electricity below $0.05/kWh and latest-generation ASICs are best positioned. If BTC price rises enough to compensate, mining remains profitable."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How many Bitcoin halvings are left?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "There will be 32 total halvings before the block reward reaches zero around 2140. Four have occurred so far (2012, 2016, 2020, 2024), leaving approximately 28 halvings remaining."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />
+<script type="application/ld+json" set:html={JSON.stringify(LD_1)} />

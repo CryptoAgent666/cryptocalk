@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -10,7 +12,40 @@ import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 import DataVerification from '../components/DataVerification.astro';
 
-const buildDate = '2026-03-31'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['airdrop-calculator'] ?? '2026-03-31';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "Are crypto airdrops taxable?", a: "In most countries, yes. Receiving an airdrop is typically treated as taxable income valued at the fair market value of the tokens on the date of receipt. This means you owe income tax even if you haven't sold the tokens. The specific tax rate depends on your jurisdiction and income bracket. Some countries like Germany offer exemptions if you hold the tokens for more than one year before selling. Always consult a tax professional for guidance specific to your situation." },
+  { q: "How do I calculate the value of an airdrop for taxes?", a: "The taxable value is determined by the fair market value (FMV) of the tokens at the time you receive or claim them. Multiply the number of tokens received by the market price at the exact time of the claiming transaction. For example, if you claimed 400 UNI tokens when UNI was trading at $3, your taxable income is $1,200. This value also becomes your cost basis for calculating capital gains if you sell later." },
+  { q: "What if I received an airdrop but haven't claimed it?", a: "Tax treatment of unclaimed airdrops varies by jurisdiction. In the US, the IRS generally considers airdrops taxable when you gain \"dominion and control\" over the tokens, meaning when you can access and sell them. If tokens were sent directly to your wallet, they may be considered received immediately. If you need to actively claim them via a transaction, the taxable event likely occurs at the time of claiming. Consult a tax advisor for clarity on your specific situation." },
+  { q: "How do I report airdrop capital gains?", a: "When you sell airdropped tokens, you calculate capital gains as: Sell Price minus Cost Basis (value at time of receipt). If you received 400 UNI at $3 each (cost basis $1,200) and sold at $10 each ($4,000), your capital gain is $2,800. Short-term gains (held less than 1 year) are taxed at your ordinary income rate, while long-term gains (held more than 1 year) typically receive preferential lower tax rates. Report these on the appropriate tax forms for your jurisdiction." },
+  { q: "What are the best upcoming airdrops?", a: "Predicting future airdrops is speculative, but you can position yourself by being an active user of protocols that haven't launched tokens yet. Look for well-funded projects with active testnets or mainnets but no governance token. Engage genuinely with protocols, bridge assets, make swaps, provide liquidity, participate in governance proposals, and interact across multiple chains. However, never invest more than you can afford to lose in pursuit of potential airdrops, as many protocols never distribute tokens." },
+];
+
+const LD_0 = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Airdrop Value Calculator",
+  "url": "https://cryptocalk.com/airdrop-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free airdrop calculator. Calculate the value of received crypto airdrops and estimate tax liability across different jurisdictions.",
+  "datePublished": "2025-11-01",
+  "dateModified": buildDate,
+  "author": {
+    "@type": "Person",
+    "name": "Konstantin Iakovlev",
+    "url": "https://cryptocalk.com/about/"
+  }
+};
+const LD_1 = faqPageSchema(FAQ);
 ---
 
 <Layout
@@ -202,13 +237,6 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
           </table>
         </div>
 
-        <h2>Strategies for Maximizing Airdrop Value</h2>
-        <p>While no airdrop is guaranteed, there are strategies that active crypto users employ to position themselves for potential token distributions. Engaging with new protocols early, providing liquidity, participating in testnets, and actively using bridges and DEXes across multiple chains are all common approaches. Many of the most valuable airdrops have rewarded users who performed specific on-chain actions months or even years before the token launch.</p>
-        <p>Once you receive an airdrop, the decision of when to sell is crucial. Historical data shows mixed results, some airdrops like UNI increased significantly after claiming, while others like ARB traded near or below their claim price. Consider your tax situation, market conditions, and the project's long-term potential when deciding whether to hold, sell immediately, or sell gradually.</p>
-
-        <h2>Recording Airdrops for Tax Purposes</h2>
-        <p>Proper record-keeping is essential for airdrop tax compliance. For each airdrop you receive, document the following: the exact date and time of receipt (or claiming), the number of tokens received, the fair market value per token at the time of receipt, the transaction hash, and the total dollar value. This information establishes both your taxable income and your cost basis for future capital gains calculations. Consider using crypto tax software like CoinLedger, Koinly, or CoinTracking to automate this process.</p>
-
         <DataVerification calculator="AirdropCalculator" lang="en" limit={6} />
 
 
@@ -216,35 +244,12 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>Are crypto airdrops taxable?</summary>
-          <p>In most countries, yes. Receiving an airdrop is typically treated as taxable income valued at the fair market value of the tokens on the date of receipt. This means you owe income tax even if you haven't sold the tokens. The specific tax rate depends on your jurisdiction and income bracket. Some countries like Germany offer exemptions if you hold the tokens for more than one year before selling. Always consult a tax professional for guidance specific to your situation.</p>
-        </details>
-
-        <details>
-          <summary>How do I calculate the value of an airdrop for taxes?</summary>
-          <p>The taxable value is determined by the fair market value (FMV) of the tokens at the time you receive or claim them. Multiply the number of tokens received by the market price at the exact time of the claiming transaction. For example, if you claimed 400 UNI tokens when UNI was trading at $3, your taxable income is $1,200. This value also becomes your cost basis for calculating capital gains if you sell later.</p>
-        </details>
-
-        <details>
-          <summary>What if I received an airdrop but haven't claimed it?</summary>
-          <p>Tax treatment of unclaimed airdrops varies by jurisdiction. In the US, the IRS generally considers airdrops taxable when you gain "dominion and control" over the tokens, meaning when you can access and sell them. If tokens were sent directly to your wallet, they may be considered received immediately. If you need to actively claim them via a transaction, the taxable event likely occurs at the time of claiming. Consult a tax advisor for clarity on your specific situation.</p>
-        </details>
-
-        <details>
-          <summary>How do I report airdrop capital gains?</summary>
-          <p>When you sell airdropped tokens, you calculate capital gains as: Sell Price minus Cost Basis (value at time of receipt). If you received 400 UNI at $3 each (cost basis $1,200) and sold at $10 each ($4,000), your capital gain is $2,800. Short-term gains (held less than 1 year) are taxed at your ordinary income rate, while long-term gains (held more than 1 year) typically receive preferential lower tax rates. Report these on the appropriate tax forms for your jurisdiction.</p>
-        </details>
-
-        <details>
-          <summary>What are the best upcoming airdrops?</summary>
-          <p>Predicting future airdrops is speculative, but you can position yourself by being an active user of protocols that haven't launched tokens yet. Look for well-funded projects with active testnets or mainnets but no governance token. Engage genuinely with protocols, bridge assets, make swaps, provide liquidity, participate in governance proposals, and interact across multiple chains. However, never invest more than you can afford to lose in pursuit of potential airdrops, as many protocols never distribute tokens.</p>
-        </details>
-
-        <details>
-          <summary>Can I claim a tax loss on an airdrop that lost value?</summary>
-          <p>If you sell airdropped tokens for less than their value at receipt, you can claim a capital loss in most jurisdictions. For example, if you received tokens worth $1,000 (your cost basis) and sold them for $300, you have a $700 capital loss that can offset other capital gains. However, be aware of "wash sale" rules, in some jurisdictions, you cannot claim a loss if you repurchase the same or substantially identical asset within 30 days.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <ul>
@@ -284,78 +289,5 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Airdrop Value Calculator",
-  "url": "https://cryptocalk.com/airdrop-calculator/",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Free airdrop calculator. Calculate the value of received crypto airdrops and estimate tax liability across different jurisdictions.",
-  "datePublished": "2025-11-01",
-  "dateModified": "2026-03-31",
-  "author": {
-    "@type": "Person",
-    "name": "Konstantin Iakovlev",
-    "url": "https://cryptocalk.com/about/"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Are crypto airdrops taxable?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "In most countries, yes. Receiving an airdrop is typically treated as taxable income valued at the fair market value of the tokens on the date of receipt. Some countries like Germany offer exemptions if you hold for more than one year."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I calculate the value of an airdrop for taxes?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Multiply the number of tokens received by the market price at the exact time of the claiming transaction. This value becomes both your taxable income and your cost basis for future capital gains calculations."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What if I received an airdrop but haven't claimed it?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Tax treatment varies by jurisdiction. In the US, airdrops are generally taxable when you gain dominion and control over the tokens. If sent directly to your wallet, they may be immediately taxable. If you must claim them, the taxable event occurs at the time of claiming."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I report airdrop capital gains?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Calculate capital gains as Sell Price minus Cost Basis (value at time of receipt). Short-term gains (held less than 1 year) are taxed at ordinary income rates, while long-term gains typically receive preferential lower tax rates."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What are the best upcoming airdrops?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Predicting future airdrops is speculative. Position yourself by actively using protocols that haven't launched tokens yet, bridge assets, make swaps, provide liquidity, and participate in governance. Never invest more than you can afford to lose."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I claim a tax loss on an airdrop that lost value?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "If you sell airdropped tokens for less than their value at receipt, you can claim a capital loss in most jurisdictions. This can offset other capital gains. Be aware of wash sale rules in some countries."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />
+<script type="application/ld+json" set:html={JSON.stringify(LD_1)} />

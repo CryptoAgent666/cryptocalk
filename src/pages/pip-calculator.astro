@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -9,7 +11,40 @@ import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 
-const buildDate = '2026-03-31'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['pip-calculator'] ?? '2026-03-31';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "What is the difference between a pip and a tick in crypto?", a: "In crypto, the terms \"pip\" and \"tick\" are often used interchangeably. Both refer to the minimum price increment a trading pair can move on an exchange. Unlike forex, there is no standardized pip definition in crypto, it varies by exchange and pair." },
+  { q: "How do I find the tick size for my trading pair?", a: "Check your exchange's market info or trading rules. On Binance, go to the pair's info page and look for \"Tick Size\" or \"Price Filter.\" On Bybit, it's listed in the contract specifications. Our calculator provides smart presets based on the coin's price." },
+  { q: "Does pip value change with leverage?", a: "The pip value per coin stays the same regardless of leverage. However, leverage increases your position size (in coins) for a given margin, which increases the total pip value. A 10x leveraged position has 10x the pip value compared to 1x with the same margin." },
+  { q: "How do I calculate pip value for a short position?", a: "The pip value calculation is identical for long and short positions. The only difference is the direction of profit: for shorts, you profit when price moves down (negative pips), and lose when it moves up." },
+  { q: "Why are different exchanges showing different tick sizes?", a: "Each exchange sets its own tick sizes based on the pair's liquidity, price level, and trading volume. Higher-volume pairs typically have smaller tick sizes, allowing more granular price discovery. Always verify the tick size on your specific exchange." },
+];
+
+const LD_0 = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crypto Pip / Tick Value Calculator",
+  "url": "https://cryptocalk.com/pip-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free pip and tick value calculator for crypto traders. Calculate the dollar value of price movements for any position size.",
+  "datePublished": "2025-11-01",
+  "dateModified": buildDate,
+  "author": {
+    "@type": "Person",
+    "name": "Konstantin Iakovlev",
+    "url": "https://cryptocalk.com/about/"
+  }
+};
+const LD_1 = faqPageSchema(FAQ);
 ---
 
 <Layout
@@ -167,35 +202,12 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>What is the difference between a pip and a tick in crypto?</summary>
-          <p>In crypto, the terms "pip" and "tick" are often used interchangeably. Both refer to the minimum price increment a trading pair can move on an exchange. Unlike forex, there is no standardized pip definition in crypto, it varies by exchange and pair.</p>
-        </details>
-
-        <details>
-          <summary>How do I find the tick size for my trading pair?</summary>
-          <p>Check your exchange's market info or trading rules. On Binance, go to the pair's info page and look for "Tick Size" or "Price Filter." On Bybit, it's listed in the contract specifications. Our calculator provides smart presets based on the coin's price.</p>
-        </details>
-
-        <details>
-          <summary>Does pip value change with leverage?</summary>
-          <p>The pip value per coin stays the same regardless of leverage. However, leverage increases your position size (in coins) for a given margin, which increases the total pip value. A 10x leveraged position has 10x the pip value compared to 1x with the same margin.</p>
-        </details>
-
-        <details>
-          <summary>How do I calculate pip value for a short position?</summary>
-          <p>The pip value calculation is identical for long and short positions. The only difference is the direction of profit: for shorts, you profit when price moves down (negative pips), and lose when it moves up.</p>
-        </details>
-
-        <details>
-          <summary>Why are different exchanges showing different tick sizes?</summary>
-          <p>Each exchange sets its own tick sizes based on the pair's liquidity, price level, and trading volume. Higher-volume pairs typically have smaller tick sizes, allowing more granular price discovery. Always verify the tick size on your specific exchange.</p>
-        </details>
-
-        <details>
-          <summary>How does pip value relate to stop-loss placement?</summary>
-          <p>Pip value tells you how much you'll lose per tick if the price moves against you. Multiply the pip value by your stop-loss distance (in ticks) to get your total risk in dollars. This is the foundation of proper position sizing and risk management.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <ul>
@@ -234,83 +246,6 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Crypto Pip / Tick Value Calculator",
-  "url": "https://cryptocalk.com/pip-calculator/",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": "Free pip and tick value calculator for crypto traders. Calculate the dollar value of price movements for any position size.",
-  "datePublished": "2025-11-01",
-  "dateModified": "2026-03-31",
-  "author": {
-    "@type": "Person",
-    "name": "Konstantin Iakovlev",
-    "url": "https://cryptocalk.com/about/"
-  }
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the difference between a pip and a tick in crypto?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "In crypto, the terms pip and tick are often used interchangeably. Both refer to the minimum price increment a trading pair can move on an exchange. Unlike forex, there is no standardized pip definition in crypto."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I find the tick size for my trading pair?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Check your exchange's market info or trading rules. On Binance, go to the pair's info page and look for Tick Size or Price Filter. On Bybit, it's listed in the contract specifications."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does pip value change with leverage?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The pip value per coin stays the same regardless of leverage. However, leverage increases your position size in coins for a given margin, which increases the total pip value."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I calculate pip value for a short position?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The pip value calculation is identical for long and short positions. The only difference is the direction of profit: for shorts, you profit when price moves down."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why are different exchanges showing different tick sizes?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Each exchange sets its own tick sizes based on the pair's liquidity, price level, and trading volume. Higher-volume pairs typically have smaller tick sizes."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does pip value relate to stop-loss placement?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Pip value tells you how much you'll lose per tick if the price moves against you. Multiply the pip value by your stop-loss distance in ticks to get your total risk in dollars."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_1)} />

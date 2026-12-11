@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -8,7 +10,42 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
-const buildDate = '2026-04-19'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['margin-calculator'] ?? '2026-04-19';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "How much margin do I need for 10x leverage?", a: "At 10x leverage, you need exactly 10% of the position value as margin. For example, if you want to open a $10,000 position, you'll need $1,000 in margin. The formula is simple: Required Margin = Position Value ÷ Leverage. Higher leverage (like 20x or 50x) requires less margin but brings your liquidation price much closer to your entry price, increasing risk substantially." },
+  { q: "What triggers a margin call?", a: "A margin call is triggered when your account equity falls below the maintenance margin requirement set by the exchange. This happens when your unrealized losses reduce your equity to a dangerous level. In traditional finance, brokers issue a margin call giving you time to deposit more funds. However, most crypto exchanges liquidate positions automatically at the maintenance margin level without warning, making the term \"margin call\" somewhat of a misnomer in crypto, it's more accurately an immediate liquidation." },
+  { q: "What's the difference between isolated and cross margin?", a: "Isolated margin allocates a specific amount of collateral to a single position, limiting your maximum loss to only that margin. If liquidated, the rest of your account remains safe. Cross margin uses your entire wallet balance as shared collateral across all positions, providing more buffer against liquidation but risking your full account if positions move against you. Isolated is better for risky trades you want to firewall, while cross margin suits hedging strategies or when managing multiple correlated positions." },
+  { q: "Can I add margin to an open position?", a: "Yes, most exchanges allow you to add margin to open positions, and this is often necessary to prevent liquidation when positions move against you. In isolated margin mode, you manually transfer additional funds to the position. In cross margin mode, the exchange automatically uses available wallet balance as margin. Adding margin increases your liquidation price distance, giving your position more room to survive volatility. However, it also increases your total capital at risk." },
+  { q: "What happens when I get liquidated?", a: "When liquidation occurs, the exchange automatically closes your position at the current market price to prevent further losses. You lose the margin allocated to that position, and exchanges typically charge a liquidation fee (often 0.5% to 1% of position value). In volatile markets, liquidations can execute at worse prices than the theoretical liquidation price due to slippage. In isolated margin mode, only that position's margin is lost. In cross margin, your entire account balance can be depleted if losses exceed your equity." },
+];
+
+const LD_0 = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Crypto Margin Calculator",
+    "description": "Free margin calculator for crypto futures. Calculate required margin, margin level, free margin, and margin call price. Works for Binance, Bybit, and OKX.",
+    "url": "https://cryptocalk.com/margin-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "datePublished": "2025-11-01",
+    "dateModified": buildDate,
+    "author": {
+      "@type": "Person",
+      "name": "Konstantin Iakovlev",
+      "url": "https://cryptocalk.com/about/"
+    }
+  },
+  faqPageSchema(FAQ)
+];
 ---
 
 <Layout
@@ -194,50 +231,16 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
           </table>
         </div>
 
-        <h2>How to Avoid Margin Calls</h2>
-        <p>Preventing margin calls requires proactive risk management and disciplined trading practices. Here are essential strategies:</p>
-        <ul>
-          <li><strong>Use Lower Leverage</strong>: While 100x leverage might seem attractive, it leaves almost no room for market fluctuations. Starting with 5x-10x leverage provides a much larger buffer and reduces liquidation risk significantly.</li>
-          <li><strong>Set Stop-Loss Orders</strong>: Always use stop-loss orders to automatically close positions if they move against you. This ensures you exit with a controlled loss rather than facing liquidation and exchange fees. Place stop-losses beyond your liquidation price as a safety net.</li>
-          <li><strong>Diversify Positions</strong>: Don't concentrate all margin in a single position. Spreading capital across multiple uncorrelated trades reduces the impact of any single position going wrong, especially when using cross margin mode.</li>
-          <li><strong>Monitor Margin Level Continuously</strong>: Set up alerts on your exchange for margin level thresholds. Many platforms allow push notifications when your margin level drops below 200% or other custom levels. Regular monitoring helps you react before it's too late.</li>
-          <li><strong>Keep Reserve Funds Available</strong>: Don't use 100% of your account balance as margin. Maintain at least 20-30% as free margin to handle unexpected volatility. This buffer can be the difference between weathering a temporary drawdown and forced liquidation.</li>
-          <li><strong>Understand Exchange-Specific Rules</strong>: Different exchanges have varying maintenance margin requirements, liquidation mechanisms, and fee structures. Binance, Bybit, and OKX each handle margin differently. Read your exchange's documentation to understand exactly when and how liquidation occurs.</li>
-        </ul>
-
         <AuthoritativeSources category="trading-tools" />
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>How much margin do I need for 10x leverage?</summary>
-          <p>At 10x leverage, you need exactly 10% of the position value as margin. For example, if you want to open a $10,000 position, you'll need $1,000 in margin. The formula is simple: Required Margin = Position Value ÷ Leverage. Higher leverage (like 20x or 50x) requires less margin but brings your liquidation price much closer to your entry price, increasing risk substantially.</p>
-        </details>
-
-        <details>
-          <summary>What triggers a margin call?</summary>
-          <p>A margin call is triggered when your account equity falls below the maintenance margin requirement set by the exchange. This happens when your unrealized losses reduce your equity to a dangerous level. In traditional finance, brokers issue a margin call giving you time to deposit more funds. However, most crypto exchanges liquidate positions automatically at the maintenance margin level without warning, making the term "margin call" somewhat of a misnomer in crypto, it's more accurately an immediate liquidation.</p>
-        </details>
-
-        <details>
-          <summary>What's the difference between isolated and cross margin?</summary>
-          <p>Isolated margin allocates a specific amount of collateral to a single position, limiting your maximum loss to only that margin. If liquidated, the rest of your account remains safe. Cross margin uses your entire wallet balance as shared collateral across all positions, providing more buffer against liquidation but risking your full account if positions move against you. Isolated is better for risky trades you want to firewall, while cross margin suits hedging strategies or when managing multiple correlated positions.</p>
-        </details>
-
-        <details>
-          <summary>Can I add margin to an open position?</summary>
-          <p>Yes, most exchanges allow you to add margin to open positions, and this is often necessary to prevent liquidation when positions move against you. In isolated margin mode, you manually transfer additional funds to the position. In cross margin mode, the exchange automatically uses available wallet balance as margin. Adding margin increases your liquidation price distance, giving your position more room to survive volatility. However, it also increases your total capital at risk.</p>
-        </details>
-
-        <details>
-          <summary>What happens when I get liquidated?</summary>
-          <p>When liquidation occurs, the exchange automatically closes your position at the current market price to prevent further losses. You lose the margin allocated to that position, and exchanges typically charge a liquidation fee (often 0.5% to 1% of position value). In volatile markets, liquidations can execute at worse prices than the theoretical liquidation price due to slippage. In isolated margin mode, only that position's margin is lost. In cross margin, your entire account balance can be depleted if losses exceed your equity.</p>
-        </details>
-
-        <details>
-          <summary>Is margin trading available on all exchanges?</summary>
-          <p>No, not all cryptocurrency exchanges offer margin trading. Major exchanges like Binance, Bybit, OKX, Kraken, and Bitfinex provide margin and futures trading with leverage ranging from 2x to 125x. However, some exchanges offer only spot trading. Additionally, margin trading availability varies by region due to regulations, for example, Binance restricts leverage limits for users in certain countries. Always verify that margin trading is available in your jurisdiction and understand your exchange's specific leverage limits, margin requirements, and liquidation policies.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <p>Explore these related tools to better manage your leveraged trading:</p>
@@ -272,82 +275,4 @@ const buildDate = '2026-04-19'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Crypto Margin Calculator",
-    "description": "Free margin calculator for crypto futures. Calculate required margin, margin level, free margin, and margin call price. Works for Binance, Bybit, and OKX.",
-    "url": "https://cryptocalk.com/margin-calculator/",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "datePublished": "2025-11-01",
-    "dateModified": "2026-04-19",
-    "author": {
-      "@type": "Person",
-      "name": "Konstantin Iakovlev",
-      "url": "https://cryptocalk.com/about/"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How much margin do I need for 10x leverage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "At 10x leverage, you need exactly 10% of the position value as margin. For example, if you want to open a $10,000 position, you'll need $1,000 in margin. The formula is simple: Required Margin = Position Value ÷ Leverage. Higher leverage (like 20x or 50x) requires less margin but brings your liquidation price much closer to your entry price, increasing risk substantially."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What triggers a margin call?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A margin call is triggered when your account equity falls below the maintenance margin requirement set by the exchange. This happens when your unrealized losses reduce your equity to a dangerous level. Most crypto exchanges liquidate positions automatically at the maintenance margin level without warning."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What's the difference between isolated and cross margin?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Isolated margin allocates a specific amount of collateral to a single position, limiting your maximum loss to only that margin. Cross margin uses your entire wallet balance as shared collateral across all positions, providing more buffer against liquidation but risking your full account if positions move against you."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I add margin to an open position?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, most exchanges allow you to add margin to open positions. In isolated margin mode, you manually transfer additional funds to the position. In cross margin mode, the exchange automatically uses available wallet balance as margin. Adding margin increases your liquidation price distance, giving your position more room to survive volatility."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What happens when I get liquidated?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "When liquidation occurs, the exchange automatically closes your position at the current market price to prevent further losses. You lose the margin allocated to that position, and exchanges typically charge a liquidation fee (often 0.5% to 1% of position value). In isolated margin mode, only that position's margin is lost. In cross margin, your entire account balance can be depleted if losses exceed your equity."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is margin trading available on all exchanges?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No, not all cryptocurrency exchanges offer margin trading. Major exchanges like Binance, Bybit, OKX, Kraken, and Bitfinex provide margin and futures trading with leverage ranging from 2x to 125x. However, some exchanges offer only spot trading. Additionally, margin trading availability varies by region due to regulations."
-        }
-      }
-    ]
-  }
-]
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />

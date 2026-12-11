@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -9,7 +11,42 @@ import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 
-const buildDate = '2026-05-11'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['exchange-fees'] ?? '2026-05-11';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "Which crypto exchange has the lowest fees?", a: "At the base tier without any discounts, MEXC currently offers the lowest fees with 0% maker and 0.05% taker for spot, and 0% maker and 0.02% taker for futures. Among larger, more established exchanges, Binance and OKX offer competitive rates at 0.10% or less for spot and 0.02-0.05% for futures. However, \"lowest fees\" depends on your specific situation: your trading volume (higher tiers unlock deeper discounts), whether you hold native tokens for discounts, and whether you primarily use maker or taker orders. A high-volume trader on Binance VIP tier might pay lower effective fees than a low-volume trader on a \"cheaper\" exchange." },
+  { q: "What's the difference between maker and taker fees?", a: "Maker fees are charged when your order adds liquidity to the order book, typically a limit order placed at a price away from the current market price that waits to be filled. Taker fees are charged when your order removes liquidity, a market order or a limit order that fills immediately against an existing order. Makers get lower fees because they provide liquidity, which benefits the exchange and other traders. To pay maker fees, place limit orders below the current price when buying, or above the current price when selling, and wait for the market to come to your price." },
+  { q: "How do native token discounts work?", a: "Many exchanges issue their own token (BNB for Binance, KCS for KuCoin, MX for MEXC, etc.) and offer fee discounts for users who hold or use these tokens. On Binance, enabling BNB fee payment gives a 25% discount on spot trading fees, reducing the 0.10% rate to 0.075%. On KuCoin, holding KCS provides a tiered discount based on how many tokens you hold. These discounts typically stack with volume-tier discounts. The economics work because it creates demand for the exchange's token, increasing its value and creating a loyal user base. For active traders, the fee savings from holding native tokens often far exceed the cost of purchasing and holding them." },
+  { q: "Are futures fees lower than spot fees?", a: "Yes, in almost all cases. Futures trading fees are significantly lower than spot fees because futures exchanges compete aggressively for high-volume derivatives traders. Base-tier futures maker fees are typically 0.01-0.02%, compared to 0.08-0.10% for spot. Taker fees are typically 0.04-0.06% for futures versus 0.10-0.60% for spot. However, futures traders face additional costs: funding rates (periodic payments between longs and shorts, typically every 8 hours), which can range from 0.01% to 0.10% per period depending on market conditions. During strong trends, funding rates can be substantial and may negate the lower base trading fees." },
+  { q: "How do volume tiers affect trading fees?", a: "Every major exchange uses a tiered fee structure where higher monthly trading volume unlocks progressively lower fees. On Binance, the base tier (under $1M monthly volume) charges 0.10%/0.10% maker/taker for spot. At VIP 1 ($1M+ monthly), fees drop to 0.09%/0.10%. At VIP 9 ($4B+ monthly), fees are just 0.02%/0.04%. The savings compound significantly for active traders. A trader doing $500,000 in monthly volume at the base tier pays $1,000 in fees. The same volume at VIP 3 rates might cost $350. If you trade across multiple exchanges, consider consolidating onto one platform to reach higher tiers faster. Some exchanges also count both spot and futures volume toward tier progression." },
+];
+
+const LD_0 = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Exchange Fee Comparator",
+    "description": "Compare trading fees across Binance, Bybit, OKX, Coinbase, Kraken, and more. Find the cheapest exchange for spot and futures trading.",
+    "url": "https://cryptocalk.com/exchange-fees/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "datePublished": "2025-11-01",
+    "dateModified": buildDate,
+    "author": {
+      "@type": "Person",
+      "name": "Konstantin Iakovlev",
+      "url": "https://cryptocalk.com/about/"
+    }
+  },
+  faqPageSchema(FAQ)
+];
 ---
 
 <Layout
@@ -88,14 +125,6 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
         <p><strong>Taker fees</strong> are charged when you place an order that removes liquidity from the order book, typically a market order or a limit order that fills immediately against an existing order. Takers consume liquidity, so they pay higher fees. Taker fees typically range from 0.04% to 0.60% depending on the exchange and market type.</p>
         <p><strong>Spot fees vs futures fees:</strong> Spot trading (buying and selling actual crypto) generally has higher base fees than futures trading. This is because futures exchanges compete aggressively on fees to attract high-volume derivatives traders. A spot taker fee might be 0.10% while the same exchange charges only 0.04-0.06% for futures takers. However, futures traders also pay funding rates (periodic payments between longs and shorts), which are a separate and often overlooked cost.</p>
         <p><strong>Withdrawal fees</strong> are fixed or variable charges applied when you transfer crypto off the exchange to an external wallet. These vary significantly by asset and network. Withdrawing Bitcoin costs a flat 0.000015–0.00008 BTC at major exchanges in December 2026 (about $0.75–$4 at $50,000), while withdrawing USDT on the Tron network costs $1–2. Always check withdrawal fees before choosing an exchange if you plan to move assets off-platform frequently.</p>
-
-        <h2>How to Reduce Trading Fees</h2>
-        <p>Experienced traders employ several strategies to minimize their fee burden. Even small fee reductions compound significantly over hundreds or thousands of trades.</p>
-        <p><strong>Use limit orders instead of market orders.</strong> This is the single most impactful fee reduction strategy. By placing limit orders (which become maker orders when they rest on the book), you pay maker fees instead of taker fees. The difference can be 50% or more. On Binance, for example, the base spot taker fee is 0.10% while the maker fee is 0.10%, but with BNB discount, the maker fee drops to 0.075%. On some exchanges at higher tiers, maker fees can be 0% or even negative (you get paid to provide liquidity).</p>
-        <p><strong>Hold native exchange tokens.</strong> Binance (BNB), KuCoin (KCS), MEXC (MX), and other exchanges offer fee discounts of 10-25% when you hold their native token or use it to pay fees. On Binance, paying fees with BNB saves 25% on spot trading. This discount stacks with volume-based tier discounts.</p>
-        <p><strong>Increase your volume tier.</strong> Every major exchange has a tiered fee structure where higher monthly trading volume unlocks lower fees. The top tiers on Binance charge just 0.02% maker and 0.04% taker for spot, five times cheaper than the base tier. If you trade enough volume, consolidating your activity on a single exchange to hit higher tiers can save thousands in annual fees.</p>
-        <p><strong>Use referral programs.</strong> Many exchanges offer fee kickbacks through referral links. If you sign up through a referral, you might receive a 10-20% fee discount for a set period or permanently. Some affiliate deals offer even deeper discounts for high-volume traders.</p>
-        <p><strong>Consider fee-free promotions.</strong> Exchanges periodically offer zero-fee trading on specific pairs (often BTC/USDT or new listings). Taking advantage of these promotions for your core trading pairs can eliminate fees entirely during the promotional period.</p>
 
         <h2>Complete Fee Comparison Table</h2>
         <p>Below is a comparison of base-tier fees across major cryptocurrency exchanges for both spot and futures markets. These are the standard rates for new users with no volume discounts or token holdings.</p>
@@ -203,35 +232,12 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>Which crypto exchange has the lowest fees?</summary>
-          <p>At the base tier without any discounts, MEXC currently offers the lowest fees with 0% maker and 0.05% taker for spot, and 0% maker and 0.02% taker for futures. Among larger, more established exchanges, Binance and OKX offer competitive rates at 0.10% or less for spot and 0.02-0.05% for futures. However, "lowest fees" depends on your specific situation: your trading volume (higher tiers unlock deeper discounts), whether you hold native tokens for discounts, and whether you primarily use maker or taker orders. A high-volume trader on Binance VIP tier might pay lower effective fees than a low-volume trader on a "cheaper" exchange.</p>
-        </details>
-
-        <details>
-          <summary>What's the difference between maker and taker fees?</summary>
-          <p>Maker fees are charged when your order adds liquidity to the order book, typically a limit order placed at a price away from the current market price that waits to be filled. Taker fees are charged when your order removes liquidity, a market order or a limit order that fills immediately against an existing order. Makers get lower fees because they provide liquidity, which benefits the exchange and other traders. To pay maker fees, place limit orders below the current price when buying, or above the current price when selling, and wait for the market to come to your price.</p>
-        </details>
-
-        <details>
-          <summary>How do native token discounts work?</summary>
-          <p>Many exchanges issue their own token (BNB for Binance, KCS for KuCoin, MX for MEXC, etc.) and offer fee discounts for users who hold or use these tokens. On Binance, enabling BNB fee payment gives a 25% discount on spot trading fees, reducing the 0.10% rate to 0.075%. On KuCoin, holding KCS provides a tiered discount based on how many tokens you hold. These discounts typically stack with volume-tier discounts. The economics work because it creates demand for the exchange's token, increasing its value and creating a loyal user base. For active traders, the fee savings from holding native tokens often far exceed the cost of purchasing and holding them.</p>
-        </details>
-
-        <details>
-          <summary>Are futures fees lower than spot fees?</summary>
-          <p>Yes, in almost all cases. Futures trading fees are significantly lower than spot fees because futures exchanges compete aggressively for high-volume derivatives traders. Base-tier futures maker fees are typically 0.01-0.02%, compared to 0.08-0.10% for spot. Taker fees are typically 0.04-0.06% for futures versus 0.10-0.60% for spot. However, futures traders face additional costs: funding rates (periodic payments between longs and shorts, typically every 8 hours), which can range from 0.01% to 0.10% per period depending on market conditions. During strong trends, funding rates can be substantial and may negate the lower base trading fees.</p>
-        </details>
-
-        <details>
-          <summary>How do volume tiers affect trading fees?</summary>
-          <p>Every major exchange uses a tiered fee structure where higher monthly trading volume unlocks progressively lower fees. On Binance, the base tier (under $1M monthly volume) charges 0.10%/0.10% maker/taker for spot. At VIP 1 ($1M+ monthly), fees drop to 0.09%/0.10%. At VIP 9 ($4B+ monthly), fees are just 0.02%/0.04%. The savings compound significantly for active traders. A trader doing $500,000 in monthly volume at the base tier pays $1,000 in fees. The same volume at VIP 3 rates might cost $350. If you trade across multiple exchanges, consider consolidating onto one platform to reach higher tiers faster. Some exchanges also count both spot and futures volume toward tier progression.</p>
-        </details>
-
-        <details>
-          <summary>Should I choose an exchange based only on fees?</summary>
-          <p>No. While fees are important, they are just one factor among many. Security is paramount, a 0.02% fee savings is meaningless if the exchange gets hacked and you lose your funds. Liquidity matters because thin order books lead to slippage, which can cost more than the fee difference. Available trading pairs determine whether you can actually trade the assets you want. Regulatory compliance affects whether the exchange will remain accessible in your jurisdiction. User experience, customer support, and deposit/withdrawal options also matter. Choose an exchange that balances competitive fees with strong security practices, deep liquidity on your preferred pairs, and regulatory compliance in your region.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <ul>
@@ -267,78 +273,4 @@ const buildDate = '2026-05-11'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Exchange Fee Comparator",
-    "description": "Compare trading fees across Binance, Bybit, OKX, Coinbase, Kraken, and more. Find the cheapest exchange for spot and futures trading.",
-    "url": "https://cryptocalk.com/exchange-fees/",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Any",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "datePublished": "2025-11-01",
-    "dateModified": "2026-05-11",
-    "author": {
-      "@type": "Person",
-      "name": "Konstantin Iakovlev",
-      "url": "https://cryptocalk.com/about/"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Which crypto exchange has the lowest fees?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "At the base tier, MEXC currently offers the lowest fees with 0% maker for both spot and futures. Among larger exchanges, Binance and OKX are competitive at 0.10% or less for spot and 0.02-0.05% for futures. The best exchange for you depends on your trading volume, native token holdings, and order type."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What's the difference between maker and taker fees?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Maker fees are charged when your order adds liquidity (typically limit orders that rest on the book). Taker fees are charged when your order removes liquidity (market orders or immediately-filling limit orders). Makers get lower fees because they provide liquidity that benefits the exchange."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do native token discounts work?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Exchanges like Binance (BNB), KuCoin (KCS), and MEXC (MX) offer 10-25% fee discounts for holding or using their native tokens to pay fees. On Binance, paying with BNB saves 25% on spot fees. These discounts typically stack with volume-tier discounts."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are futures fees lower than spot fees?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Futures maker fees are typically 0.01-0.02% versus 0.08-0.10% for spot. However, futures traders also pay funding rates every 8 hours, which can range from 0.01% to 0.10% per period. During strong trends, funding rates can negate the lower base trading fees."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do volume tiers affect trading fees?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Every major exchange uses tiered fees where higher monthly volume unlocks lower rates. On Binance, base-tier spot fees are 0.10%, while VIP 9 ($4B+ monthly) pays just 0.02%/0.04%. Consolidating trading onto one exchange to reach higher tiers can save thousands annually."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Should I choose an exchange based only on fees?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Security, liquidity, available trading pairs, regulatory compliance, and user experience all matter. A 0.02% fee savings is meaningless if the exchange gets hacked. Choose an exchange that balances competitive fees with strong security, deep liquidity, and compliance in your region."
-        }
-      }
-    ]
-  }
-]
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />

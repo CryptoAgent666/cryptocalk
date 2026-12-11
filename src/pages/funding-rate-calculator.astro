@@ -1,4 +1,6 @@
 ---
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
 import SuiteTabs from '../components/SuiteTabs.tsx';
 import { suiteTabs } from '../data/calculator-suites';
 import Layout from '../layouts/Layout.astro';
@@ -11,7 +13,41 @@ import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 
-const buildDate = '2026-03-31'; // honest last-content-change date from git history (not the build date)
+// Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
+const buildDate = CALCULATOR_UPDATED['funding-rate-calculator'] ?? '2026-03-31';
+
+// Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
+const FAQ: FaqItem[] = [
+  { q: "What is a typical funding rate?", a: "In neutral market conditions, funding rates typically range from 0.005% to 0.01% per 8-hour interval (approximately 0.015%-0.03% daily). During strong bullish trends or significant market events, rates can spike to 0.1% or higher per interval. Conversely, during extreme bearish sentiment or short squeezes, rates can go deeply negative, sometimes reaching -0.1% or lower. The average funding rate over longer periods tends to be slightly positive, reflecting a general bias toward long positions in crypto markets." },
+  { q: "How often is funding paid?", a: "Payment frequency varies by exchange. Most major platforms including Binance, Bybit, and OKX settle funding every 8 hours at 00:00, 08:00, and 16:00 UTC (3 times per day). Some exchanges like dYdX and Hyperliquid use 1-hour intervals for more frequent settlements. A few platforms use 4-hour intervals. You only pay or receive funding if you hold a position at the exact settlement timestamp. If you close your position even one second before settlement, you owe nothing. This creates opportunities for short-term traders to avoid funding costs entirely." },
+  { q: "Can I earn money from funding rates?", a: "Absolutely. If you're on the receiving side of the funding payment, you earn income. This means shorting perpetuals when the funding rate is positive, or going long when it's negative. Many professional traders use delta-neutral strategies (like cash-and-carry arbitrage) to capture funding income while hedging out directional price risk. During periods of extreme positive funding, shorts can earn annualized returns of 50-100% or more just from funding, though this requires taking bearish exposure during bullish market conditions." },
+  { q: "Does funding rate change my liquidation price?", a: "Yes, funding payments directly affect your margin balance. When you pay funding, it's deducted from your available margin, which effectively brings your liquidation price closer to the current market price. Over extended holding periods, accumulated funding costs can significantly erode your margin buffer. Conversely, if you're receiving funding, it's added to your margin, giving you more breathing room and pushing your liquidation price further away. Always monitor your margin ratio when holding leveraged positions long-term, especially during high-funding environments." },
+  { q: "What causes funding rates to spike?", a: "Funding rates spike when there's a significant imbalance between long and short interest in the perpetual market. The most common cause is strong directional momentum, during rapid bull runs, overwhelming demand for long positions pushes the perpetual price above spot, triggering high positive funding. Market events like major announcements, regulatory news, or macro developments can cause sudden shifts. Liquidation cascades can also create temporary spikes as one-sided liquidations force the perpetual price away from spot. High leverage usage amplifies these effects." },
+];
+
+const LD_0 = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Crypto Funding Rate Calculator",
+    "description": "Free funding rate calculator for perpetual futures. Calculate the daily, weekly, monthly, and annual cost of holding a leveraged position based on current funding rates.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "datePublished": "2025-11-01",
+    "dateModified": buildDate,
+    "author": {
+      "@type": "Person",
+      "name": "Konstantin Iakovlev",
+      "url": "https://cryptocalk.com/about/"
+    }
+  },
+  faqPageSchema(FAQ)
+];
 ---
 
 <Layout
@@ -161,18 +197,6 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
           </table>
         </div>
 
-        <h2>Funding Rate Trading Strategies</h2>
-        <p><strong>Cash-and-Carry Arbitrage:</strong> This is a delta-neutral strategy that captures funding rate income with minimal directional risk. Here's how it works step-by-step:</p>
-        <ol>
-          <li>Identify a perpetual contract with a consistently positive funding rate (0.05% or higher is attractive)</li>
-          <li>Simultaneously buy the underlying asset in the spot market and open an equal-sized short position on the perpetual contract</li>
-          <li>Hold both positions through funding intervals to collect funding payments from long holders</li>
-          <li>Your profit is the funding rate minus transaction fees and any basis risk from price divergence</li>
-          <li>Close both positions when the funding rate normalizes or becomes negative</li>
-        </ol>
-        <p><strong>Funding Farming:</strong> This strategy involves taking positions specifically to be on the receiving end of funding payments during extreme market conditions. When funding rates spike to 0.1% or higher during high volatility, shorts can earn substantial income by providing liquidity to the market. However, this strategy carries significant risks: you're taking a directional position against the prevailing trend, which can result in losses that exceed funding income if the market continues moving against you. Proper risk management and stop losses are essential.</p>
-        <p><strong>Cost-Aware Holding:</strong> For swing traders and position holders, monitoring funding rates is crucial to avoid unnecessary costs. If you're planning to hold a long position for several weeks during a bullish trend, you might face persistently positive funding rates that can eat into your profits. Consider these tactics: close positions before high-funding intervals and reopen after if you're actively monitoring, switch to spot holdings if you have the capital and don't need leverage, or factor the expected funding cost into your profit targets and stop losses to ensure your edge remains positive after costs.</p>
-
         <h2>How Funding Rates Affect Your P&amp;L</h2>
         <p>Funding rates can have a substantial impact on your profitability, especially for longer-term positions. Let's examine a realistic scenario to understand the cumulative effect.</p>
         <p><strong>Example scenario:</strong> You hold a $50,000 long position for 30 days with an average funding rate of 0.02%, settled 3 times daily.</p>
@@ -195,35 +219,12 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
 
         <h2>Frequently Asked Questions</h2>
 
-        <details>
-          <summary>What is a typical funding rate?</summary>
-          <p>In neutral market conditions, funding rates typically range from 0.005% to 0.01% per 8-hour interval (approximately 0.015%-0.03% daily). During strong bullish trends or significant market events, rates can spike to 0.1% or higher per interval. Conversely, during extreme bearish sentiment or short squeezes, rates can go deeply negative, sometimes reaching -0.1% or lower. The average funding rate over longer periods tends to be slightly positive, reflecting a general bias toward long positions in crypto markets.</p>
-        </details>
-
-        <details>
-          <summary>How often is funding paid?</summary>
-          <p>Payment frequency varies by exchange. Most major platforms including Binance, Bybit, and OKX settle funding every 8 hours at 00:00, 08:00, and 16:00 UTC (3 times per day). Some exchanges like dYdX and Hyperliquid use 1-hour intervals for more frequent settlements. A few platforms use 4-hour intervals. You only pay or receive funding if you hold a position at the exact settlement timestamp. If you close your position even one second before settlement, you owe nothing. This creates opportunities for short-term traders to avoid funding costs entirely.</p>
-        </details>
-
-        <details>
-          <summary>Can I earn money from funding rates?</summary>
-          <p>Absolutely. If you're on the receiving side of the funding payment, you earn income. This means shorting perpetuals when the funding rate is positive, or going long when it's negative. Many professional traders use delta-neutral strategies (like cash-and-carry arbitrage) to capture funding income while hedging out directional price risk. During periods of extreme positive funding, shorts can earn annualized returns of 50-100% or more just from funding, though this requires taking bearish exposure during bullish market conditions.</p>
-        </details>
-
-        <details>
-          <summary>Does funding rate change my liquidation price?</summary>
-          <p>Yes, funding payments directly affect your margin balance. When you pay funding, it's deducted from your available margin, which effectively brings your liquidation price closer to the current market price. Over extended holding periods, accumulated funding costs can significantly erode your margin buffer. Conversely, if you're receiving funding, it's added to your margin, giving you more breathing room and pushing your liquidation price further away. Always monitor your margin ratio when holding leveraged positions long-term, especially during high-funding environments.</p>
-        </details>
-
-        <details>
-          <summary>What causes funding rates to spike?</summary>
-          <p>Funding rates spike when there's a significant imbalance between long and short interest in the perpetual market. The most common cause is strong directional momentum, during rapid bull runs, overwhelming demand for long positions pushes the perpetual price above spot, triggering high positive funding. Market events like major announcements, regulatory news, or macro developments can cause sudden shifts. Liquidation cascades can also create temporary spikes as one-sided liquidations force the perpetual price away from spot. High leverage usage amplifies these effects.</p>
-        </details>
-
-        <details>
-          <summary>Should I avoid holding positions during high funding?</summary>
-          <p>It depends on your trading strategy and conviction. If you're paying high funding (holding a long during positive funding spikes), you need to ensure your expected return exceeds the funding cost. For example, if funding is costing you 0.1% per 8 hours (0.3% daily), you need very strong conviction that the price will move significantly in your favor. Consider closing before funding intervals and reopening after, switching to spot if you don't need leverage, or accepting the cost if you believe the trend will continue. For short-term trades, high funding often signals overbought conditions and potential reversal opportunities.</p>
-        </details>
+        {FAQ.map((f) => (
+          <details>
+            <summary set:html={f.q} />
+            <p set:html={f.a} />
+          </details>
+        ))}
 
         <h2>Related Calculators</h2>
         <ul>
@@ -258,81 +259,4 @@ const buildDate = '2026-03-31'; // honest last-content-change date from git hist
 
 </style>
 
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Crypto Funding Rate Calculator",
-    "description": "Free funding rate calculator for perpetual futures. Calculate the daily, weekly, monthly, and annual cost of holding a leveraged position based on current funding rates.",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "datePublished": "2025-11-01",
-    "dateModified": "2026-03-31",
-    "author": {
-      "@type": "Person",
-      "name": "Konstantin Iakovlev",
-      "url": "https://cryptocalk.com/about/"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is a typical funding rate?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "In neutral market conditions, funding rates typically range from 0.005% to 0.01% per 8-hour interval (approximately 0.015%-0.03% daily). During strong bullish trends or significant market events, rates can spike to 0.1% or higher per interval. Conversely, during extreme bearish sentiment or short squeezes, rates can go deeply negative, sometimes reaching -0.1% or lower."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How often is funding paid?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Payment frequency varies by exchange. Most major platforms including Binance, Bybit, and OKX settle funding every 8 hours at 00:00, 08:00, and 16:00 UTC (3 times per day). Some exchanges like dYdX and Hyperliquid use 1-hour intervals for more frequent settlements. You only pay or receive funding if you hold a position at the exact settlement timestamp."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I earn money from funding rates?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. If you're on the receiving side of the funding payment, you earn income. This means shorting perpetuals when the funding rate is positive, or going long when it's negative. Many professional traders use delta-neutral strategies (like cash-and-carry arbitrage) to capture funding income while hedging out directional price risk."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does funding rate change my liquidation price?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, funding payments directly affect your margin balance. When you pay funding, it's deducted from your available margin, which effectively brings your liquidation price closer to the current market price. Over extended holding periods, accumulated funding costs can significantly erode your margin buffer. Always monitor your margin ratio when holding leveraged positions long-term."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What causes funding rates to spike?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Funding rates spike when there's a significant imbalance between long and short interest in the perpetual market. The most common cause is strong directional momentum. During rapid bull runs, overwhelming demand for long positions pushes the perpetual price above spot, triggering high positive funding. Market events, liquidation cascades, and high leverage usage can also amplify these effects."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Should I avoid holding positions during high funding?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It depends on your trading strategy and conviction. If you're paying high funding, ensure your expected return exceeds the funding cost. For example, if funding is costing you 0.1% per 8 hours (0.3% daily), you need strong conviction that the price will move significantly in your favor. Consider closing before funding intervals and reopening after, or switching to spot if you don't need leverage."
-        }
-      }
-    ]
-  }
-]
-</script>
+<script type="application/ld+json" set:html={JSON.stringify(LD_0)} />
