@@ -57,9 +57,10 @@ footprint in a YMYL niche. The plan shrinks it to a site that is small, deep and
 > (incl. EN blocks of the 24 hand-written EN pages, never rendered). 49 noindexed `/ru/<en-slug>/` copies → 301.
 > 892 dead RU UI strings removed (`ru.js` 278 → 190 KB); 63 missing RU strings added (tax/inheritance notes had
 > been English on RU pages since June). Build 145 HTML, sitemap 124.
-> **Part 2 (not started):** the 24 hand-written EN pages (profit, tax, dca, mining, what-if, converter… still
-> 1,200–2,900 words, own FAQs of 6–9); `src/data/market-snapshot.ts` for worked-example prices; one unique
-> data block per page (fee table, live rate, sourced comparison).
+> **Part 2 done 2026-12-11** (commit `15f5f01f4`): 30 generic advice sections removed from the 24 hand-written EN
+> pages (median 2,008 → 1,639 words); FAQ ≤5 from one list that feeds both the visible FAQ and the schema (141 of
+> 147 schema answers had drifted); page dates from `calculator-updated.ts`.
+> **Still open:** `src/data/market-snapshot.ts` for worked-example prices; one unique data block per page.
 - For each of the 55 × EN+RU pages: a short, unique explanation of what the calculator does, one worked example
   produced by the calculator itself, 3–5 FAQ — target **600–900 words instead of ~2,000**. The long programmatic
   seo-ext sections go. Each page gets something no template can produce: live data (exchange fee tables, funding
