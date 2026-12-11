@@ -36,6 +36,12 @@ ES/PT/TR/HI retired and 301 to English — see «Консолидация, фа�
      `StakingRewardsCalculator` (block reward, halving schedule, 21M supply, 32-ETH validator, dust 546).
 
 ## 🔑 Рыночный проход теперь = правка ОДНОГО файла: `src/data/market-snapshot.ts` (с 11.12.2026)
+- ⏸ **Статус 11.12.2026 17:20 NZDT: ЗАКОММИЧЕНО и запушено (`22a256591`, `1f9fcf191`), НЕ ЗАДЕПЛОЕНО, OTA НЕ выпущена.**
+  `deploy.sh --no-build` упал (`cd: Fatal error: max-retries exceeded` до загрузки файлов — живой сайт = состояние фазы 3
+  часть 2, OTA 1.7.23): текущая сеть подменяет TLS (сертификат cryptocalk.com от `Fortinet CN=FG120GTK25046210`, как в
+  глобальной заметке FortiGuard). Проверку TLS не отключать, CA не ставить. Деплой + OTA **1.7.24** — из другой сети:
+  `npm run build && bash scripts/deploy.sh --no-build`, затем `bash scripts/ota-publish.sh 1.7.24`. Сервер DATA_HUB для
+  проверки живого сайта не годится: хостинг отдаёт датацентровым IP антибот-заглушку «One moment, please...» (200).
 - **`MARKET_SNAPSHOT`**: `asOf` (месяц), `btc`, `eth`, `sol`, `bnb`, `doge`, `btcDifficultyT`. Значения сверять по двум источникам
   (CoinGecko + CoinPaprika; mempool.space + blockchain.info), округление как сейчас (BTC — до $1 000, ETH — до $100).
 - **Проза** (`calculator-seo-*.ts`, `calculator-faq.ts`, массивы `FAQ = withMarket([...])` в рукописных `.astro`, `faq={[...]}`)
