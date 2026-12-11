@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market } from '../utils/market-template';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -14,13 +15,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['position-size-calculator'] ?? '2026-04-19';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "How do I calculate the right position size for a crypto trade?", a: "Divide your risk amount by the stop-loss distance as a percentage. For example, with a $10,000 account risking 2% ($200) and a 5% stop-loss distance, your position size is $200 / 0.05 = $4,000. This ensures you lose exactly $200 if your stop-loss is hit, regardless of the asset or leverage used. Enter your parameters in this position size calculator for instant results." },
   { q: "What percentage of my account should I risk per trade?", a: "Professional traders risk 1-2% per trade. At 1% risk, you can survive 69 consecutive losses before a 50% drawdown. At 5% risk, just 13 losses wipe half your account. Beginners should start at 0.5-1% until their strategy proves profitable over at least 50-100 trades. Never exceed 3% on any single trade, no matter how strong the setup looks." },
   { q: "Does leverage increase my risk in crypto trading?", a: "Leverage itself does not increase your dollar risk if you keep position size constant. A $4,000 position at 1x and 10x leverage risks the same $200 at a 5% stop-loss. However, leverage moves your liquidation price closer to entry, at 10x, a 10% drop liquidates you; at 50x, a 2% drop does. The danger is that liquidation can occur before your stop-loss triggers during flash crashes." },
   { q: "What is a good risk-to-reward ratio for crypto trading?", a: "A minimum 1:2 risk-to-reward ratio is recommended for most strategies. This means risking $100 to potentially make $200. With a 1:2 R:R, you only need a 34% win rate to break even. Swing traders often target 1:3 to 1:5 R:R. Higher ratios are better mathematically but harder to achieve since targets are further away and less likely to be reached." },
   { q: "How do I size my position when trading volatile altcoins?", a: "Volatile altcoins require wider stop-losses (8-15% vs 2-5% for Bitcoin) to avoid being stopped out by normal price noise. Since position size = risk amount / stop-loss distance, a wider stop automatically produces a smaller position. For a $200 risk with a 10% stop-loss, your position is only $2,000 versus $4,000 with a 5% stop. Some traders also reduce their risk percentage from 2% to 1% for altcoins." },
-];
+]);
 
 const LD_0 = [
   {
@@ -110,7 +111,7 @@ const LD_0 = [
     <!-- SEO Content -->
     <section class="seo-content">
       <div class="section-container">
-        <div class="quick-answer"><strong>Quick answer:</strong> Position size = (Account Balance &times; Risk %) / (Entry &minus; Stop Loss). Risking 2% of a $10,000 account with a $500 stop distance means 0.4 BTC ($200 ÷ $500), a $20,000 position at a $50,000 entry &mdash; this keeps you in the game long-term.</div>
+        <div class="quick-answer"><strong>Quick answer:</strong> Position size = (Account Balance &times; Risk %) / (Entry &minus; Stop Loss). Risking 2% of a $10,000 account with a $500 stop distance means 0.4 BTC ($200 ÷ $500), a ${market('200/500*btc')} position at a ${market('btc')} entry &mdash; this keeps you in the game long-term.</div>
         <h2>How to Use the Position Size Calculator</h2>
         <p>Our free position size calculator helps you determine the optimal trade size for any cryptocurrency trade. Proper position sizing is the cornerstone of risk management, it ensures that no single trade can blow up your account. Whether you're trading Bitcoin, Ethereum, or any altcoin on spot or futures markets, this tool calculates the exact position size that aligns with your risk tolerance and trading strategy.</p>
 
@@ -137,7 +138,7 @@ const LD_0 = [
           <code>Stop-Loss Distance = |Entry Price − Stop-Loss Price| ÷ Entry Price × 100</code>
         </div>
 
-        <p><strong>Worked Example:</strong> Let's say you have a $10,000 account and want to risk 2% ($200) on a Bitcoin trade. Your entry price is $50,000 and your stop-loss is at $47,500. First, calculate the stop-loss distance: ($50,000 - $47,500) ÷ $50,000 × 100 = 5%. Then calculate position size: $200 ÷ 0.05 = $4,000. Your optimal position size is $4,000 worth of Bitcoin, which at $50,000 per BTC equals 0.08 BTC. If the trade hits your stop-loss, you'll lose exactly $200 (2% of your account).</p>
+        <p><strong>Worked Example:</strong> Let's say you have a $10,000 account and want to risk 2% ($200) on a Bitcoin trade. Your entry price is ${market('btc')} and your stop-loss is at ${market('btc*(1-0.05)')}. First, calculate the stop-loss distance: (${market('btc')} - ${market('btc*(1-0.05)')}) ÷ ${market('btc')} × 100 = 5%. Then calculate position size: $200 ÷ 0.05 = $4,000. Your optimal position size is $4,000 worth of Bitcoin, which at ${market('btc')} per BTC equals {market('4000/btc','num:2')} BTC. If the trade hits your stop-loss, you'll lose exactly $200 (2% of your account).</p>
 
         <h2>The 1-2% Rule Explained</h2>
         <p>Professional traders understand that protecting capital is more important than chasing profits. The 1-2% rule, risking only 1-2% of your account per trade, is the golden standard of risk management. This approach ensures your trading career survives inevitable losing streaks and gives you enough runway to let your edge play out over hundreds of trades.</p>
@@ -186,11 +187,11 @@ const LD_0 = [
         <p>Here's how leverage actually works: Without leverage (1x), if you want to open a $10,000 position, you need $10,000 in margin. With 10x leverage, you only need $1,000 in margin to control that same $10,000 position. The key insight: your dollar risk remains identical if you set the same stop-loss distance. What changes is your liquidation price, the point where the exchange forcibly closes your position.</p>
 
         <p><strong>Example: Same Risk, Different Leverage</strong></p>
-        <p>Scenario: You have a $10,000 account and want to risk $200 (2%) on a Bitcoin long from $50,000 with a stop-loss at $47,500 (5% away).</p>
+        <p>Scenario: You have a $10,000 account and want to risk $200 (2%) on a Bitcoin long from ${market('btc')} with a stop-loss at ${market('btc*(1-0.05)')} (5% away).</p>
         <ul>
           <li><strong>1x Leverage (Spot):</strong> Position size = $4,000. Margin required = $4,000. Liquidation price = N/A (spot can't liquidate). If stop-loss hits, you lose $200.</li>
-          <li><strong>10x Leverage:</strong> Position size = $4,000. Margin required = $400. Liquidation price ≈ $45,000. If stop-loss hits, you lose $200.</li>
-          <li><strong>50x Leverage:</strong> Position size = $4,000. Margin required = $80. Liquidation price ≈ $49,000. If stop-loss hits, you lose $200.</li>
+          <li><strong>10x Leverage:</strong> Position size = $4,000. Margin required = $400. Liquidation price ≈ ${market('btc*(1-1/10)')}. If stop-loss hits, you lose $200.</li>
+          <li><strong>50x Leverage:</strong> Position size = $4,000. Margin required = $80. Liquidation price ≈ ${market('btc*(1-1/50)')}. If stop-loss hits, you lose $200.</li>
         </ul>
 
         <p>Notice that your actual risk ($200) stays the same across all leverage levels, but with higher leverage, your liquidation price creeps dangerously close to your entry. At 50x, a mere 2% move against you triggers liquidation, potentially closing your position before your stop-loss even triggers. This is why experienced traders keep leverage moderate (5-20x) and always place stop-losses well before liquidation levels.</p>

@@ -1,6 +1,6 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -14,13 +14,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['portfolio-calculator'] ?? '2026-04-19';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "How often should I rebalance my crypto portfolio?", a: "Most investors rebalance monthly or quarterly. Calendar-based rebalancing is simple and effective. Some prefer threshold-based rebalancing, only adjusting when an asset drifts 5-10% from its target. In highly volatile crypto markets, quarterly rebalancing strikes a good balance between maintaining targets and avoiding excessive trading fees." },
   { q: "What is a good diversification level for crypto?", a: "Having 5-10 assets with no single position over 40% of the portfolio provides good diversification. A core of BTC (30-50%) and ETH (20-30%) with smaller allocations to altcoins and stablecoins works well for most investors. Over-diversifying into 20+ coins can dilute returns and make tracking difficult." },
   { q: "Should I include stablecoins in my portfolio?", a: "Yes, maintaining a 5-20% stablecoin allocation is recommended. Stablecoins provide stability during downturns, liquidity for buying opportunities, and can earn yield through lending or staking (typically 3-8% APY). They also reduce overall portfolio volatility." },
   { q: "What is buy-only rebalancing?", a: "Buy-only rebalancing means directing new investments into underweight assets instead of selling overweight ones. This avoids triggering taxable events from selling and reduces trading fees. It works best when you regularly add new capital to your portfolio through DCA or periodic deposits." },
   { q: "How do I handle a coin that has dropped 80%?", a: "First, evaluate whether the fundamentals have changed. If you still believe in the project, it may be underweight and a rebalancing buy. If fundamentals have deteriorated, consider selling even at a loss to redeploy capital into stronger assets. Tax-loss harvesting can offset gains from profitable trades." },
-];
+]);
 
 const LD_0 = {
   "@context": "https://schema.org",

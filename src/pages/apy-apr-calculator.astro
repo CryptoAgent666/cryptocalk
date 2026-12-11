@@ -1,6 +1,6 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -14,13 +14,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['apy-apr-calculator'] ?? '2026-05-11';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "Is APY always higher than APR?", a: "Yes, APY is always equal to or higher than APR. They are equal only when compounding happens once per year (n = 1). With any compounding frequency greater than annual, APY will exceed APR because you earn interest on previously earned interest." },
   { q: "Which is more accurate for comparing DeFi yields — APR or APY?", a: "APY is more accurate for comparison because it reflects the actual return you receive after compounding. Two protocols with the same APR but different compounding frequencies will produce different APYs. Always compare APY to APY or convert both to the same metric using this calculator." },
   { q: "How does compounding frequency affect my earnings?", a: "More frequent compounding means your earned interest is reinvested sooner, generating additional interest. Daily compounding on a 12% APR produces about 0.75% more yield per year than annual compounding. The effect becomes more pronounced with higher rates and longer time periods." },
   { q: "Do DeFi protocols really compound daily?", a: "Many DeFi yield aggregators and auto-compounding vaults compound multiple times per day. However, each compounding event requires a blockchain transaction, which has gas costs. On expensive networks like Ethereum, daily compounding may not be cost-effective for small positions. Layer 2 networks and alternative blockchains with lower fees make frequent compounding more practical." },
   { q: "Can APY be higher than 100%?", a: "Yes, APY can exceed 100%, especially in DeFi. A 100% APR compounded daily produces an APY of approximately 171.46%. However, extremely high APYs in DeFi often come with significant risks including impermanent loss, smart contract vulnerabilities, and token inflation. Always research the source of yield before depositing funds." },
-];
+]);
 
 const LD_0 = {
   "@context": "https://schema.org",

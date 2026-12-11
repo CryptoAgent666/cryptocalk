@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market } from '../utils/market-template';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -14,13 +15,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['break-even-calculator'] ?? '2026-07-03';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "How much do I need to gain to recover from a 50% crypto loss?", a: "You need a 100% gain to recover from a 50% loss. If your $10,000 portfolio drops to $5,000, that remaining $5,000 must double to reach $10,000 again. The math is asymmetric because gains are calculated on the smaller post-loss balance. A 75% loss requires a 300% gain, and a 90% loss requires a 900% gain (10x) to fully recover." },
   { q: "What is my break-even price if I bought Bitcoin at different prices?", a: "Your break-even is the weighted average of all purchases. For example, buying 0.1 BTC at $60,000 ($6,000) and 0.2 BTC at $50,000 ($10,000) gives you 0.3 BTC for $16,000 total. Your break-even price is $16,000 / 0.3 = $53,333 per BTC. This calculator handles multiple entries automatically and shows your exact average cost basis." },
   { q: "How much do trading fees add to my break-even price?", a: "Fees push your break-even above your entry price. With 0.1% entry and exit fees on a $10,000 trade, you need $20 in price movement just to cover fees. On Coinbase at 0.6% fees, that jumps to $120. For leveraged positions, fees apply to the full notional value, a 10x position multiplies fee impact by 10x, making the break-even gap even wider." },
   { q: "Should I buy more crypto to lower my average price?", a: "Averaging down reduces your break-even price but increases your total risk exposure. Only do this with a predetermined plan: set a maximum total position size, define the price levels where you will add, and place a hard stop-loss below your final entry. Never average down on leveraged positions or speculative altcoins without strong fundamentals. Disciplined averaging can work; emotional panic buying rarely does." },
   { q: "Why is my portfolio down 80% but the coin only needs to 5x to recover?", a: "An 80% loss requires a 400% gain (5x) to break even. This dramatic asymmetry is why risk management is more important than finding winning trades. The deeper the drawdown, the more unrealistic recovery becomes. A 90% loss needs 900% (10x), and a 95% loss needs 1,900% (20x). This calculator visualizes this relationship so you can understand exactly how far you need to go." },
-];
+]);
 
 const LD_0 = {
   "@context": "https://schema.org",
@@ -104,7 +105,7 @@ const LD_1 = faqPageSchema(FAQ);
 
     <section class="seo-content">
       <div class="section-container">
-        <div class="quick-answer"><strong>Quick answer:</strong> Break-even price = Entry Price &times; (1 + entry fee) &divide; (1 &minus; exit fee). Buying BTC at $50,000 with 0.1% fees on each side, you break even at $50,100; at 0.2% each side it is $50,200. To recover a 20% account loss you need a 25% gain.</div>
+        <div class="quick-answer"><strong>Quick answer:</strong> Break-even price = Entry Price &times; (1 + entry fee) &divide; (1 &minus; exit fee). Buying BTC at ${market('btc')} with 0.1% fees on each side, you break even at ${market('btc*(1+0.001)/(1-0.001)')}; at 0.2% each side it is ${market('btc*(1+0.002)/(1-0.002)')}. To recover a 20% account loss you need a 25% gain.</div>
         <h2>How to Use the Crypto Break-Even Calculator</h2>
         <p>Our free break-even calculator helps crypto traders understand two critical concepts: how much gain is needed to recover from a portfolio loss, and the exact exit price required to cover all trading fees. Both modes are essential for realistic trading expectations and proper risk management.</p>
         <ol>

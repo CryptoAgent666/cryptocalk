@@ -1,6 +1,6 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -16,13 +16,13 @@ import DataVerification from '../components/DataVerification.astro';
 const buildDate = CALCULATOR_UPDATED['tax-calculator'] ?? '2026-05-11';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "How much tax do I pay on crypto profits in the US?", a: "In the US, crypto profits held less than 1 year are taxed as ordinary income at 10-37% depending on your tax bracket. Profits on crypto held longer than 1 year qualify for long-term capital gains rates of 0%, 15%, or 20%. For example, a $10,000 profit on crypto held for 14 months in the 15% bracket results in $1,500 in federal tax, compared to potentially $2,200-3,700 if held short-term." },
   { q: "Do I have to pay taxes if I convert Bitcoin to Ethereum?", a: "Yes, in most countries including the US, UK, and Australia, swapping one cryptocurrency for another is a taxable event. The IRS treats it as selling the first crypto at fair market value and buying the second. Exceptions exist in a few jurisdictions: Austria and Poland exempt crypto-to-crypto swaps from tax, and France only taxes when converting to fiat currency." },
   { q: "Which countries have zero crypto tax?", a: "Switzerland charges no capital gains tax on crypto for private investors (only a small wealth tax). Germany taxes crypto gains at 0% if held over 12 months. Portugal exempts crypto held over 365 days. The UAE, Bermuda, and the Cayman Islands have no personal income or capital gains tax at all. Use our crypto tax calculator to compare rates across 17 supported countries." },
   { q: "Can I deduct crypto losses from my taxes?", a: "Yes. In the US, capital losses offset capital gains dollar-for-dollar, and you can deduct up to $3,000 in net losses against ordinary income per year, carrying unused losses forward indefinitely. This makes tax-loss harvesting a powerful strategy: sell underperforming crypto to realize losses, then immediately repurchase since wash sale rules currently do not apply to cryptocurrency." },
   { q: "Are staking rewards and airdrops taxable?", a: "Yes. In most jurisdictions, staking rewards, mining income, and airdrops are taxed as ordinary income at their fair market value when received. In the US, staking rewards are taxed at your income tax rate (10-37%) when you receive them, then subject to capital gains tax when you later sell them. This creates a double-taxation effect that many crypto investors fail to plan for." },
-];
+]);
 
 const LD_0 = {
   "@context": "https://schema.org",

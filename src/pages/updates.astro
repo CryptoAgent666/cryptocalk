@@ -41,6 +41,21 @@ const webPageSchema = {
         <div class="update-date">
           <time datetime="2026-12-11">December 11, 2026</time>
         </div>
+        <h2>Example Prices Come From One Dated Snapshot</h2>
+        <p>Worked examples and starting values across the site now take Bitcoin, Ether and Solana prices and network difficulty from a single dated snapshot (December 2026: BTC $50,000, ETH $1,500, SOL $61, difficulty 145T). Every figure that follows from those prices, such as a position's value, a liquidation price or a miner's daily revenue, is recalculated from them, so an example can no longer quote one price and compute with another. While moving the examples over we corrected a few that had fallen out of date:</p>
+        <ul>
+          <li><strong>What-if calculator:</strong> the "Notable Crypto Returns" table overstated today's value of early investments by 1.4 to 3 times. $100 of Bitcoin bought in January 2013 is about $375,900 at the snapshot price, not $530,000.</li>
+          <li><strong>Bitcoin network size:</strong> pages quoted 850–856 EH/s and a difficulty of 133T from earlier in the year. At December's difficulty of 145T the network is about 1,039 EH/s, and the difficulty calculator now starts from 145T.</li>
+          <li><strong>Mining:</strong> an Antminer S21 at $0.05/kWh nets about $0.09 a day after a 1% pool fee, not $0.10; mining cost per Bitcoin and ASIC examples now follow the snapshot.</li>
+          <li><strong>Covered calls:</strong> the presets were still built around a $77,000 Bitcoin; they now use the current example price with the same strikes and premiums relative to it.</li>
+          <li><strong>Concentrated liquidity:</strong> the Reset button restored an old $2,400 Ether price instead of the starting values; it now resets to them.</li>
+        </ul>
+        <p>All figures are estimates for general information, not financial advice.</p>
+      </article>
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2026-12-11">December 11, 2026</time>
+        </div>
         <h2>Crypto Tax Calculator: France's €305 Rule Stated Correctly</h2>
         <p>The note for France said gains under €305 a year are exempt. The rule is about your sales, not your gains: there is no tax if the total of your crypto sales in the year is €305 or less. The note now says so. The calculator's figures do not change. All figures are estimates for general information, not financial advice.</p>
       </article>

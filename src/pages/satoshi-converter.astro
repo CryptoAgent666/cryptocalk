@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market, marketText } from '../utils/market-template';
 import SuiteTabs from '../components/SuiteTabs.tsx';
 import { suiteTabs } from '../data/calculator-suites';
 import Layout from '../layouts/Layout.astro';
@@ -17,13 +18,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['satoshi-converter'] ?? '2026-05-11';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "How many satoshis are in one Bitcoin?", a: "There are exactly 100,000,000 (one hundred million) satoshis in one Bitcoin. This ratio is fixed and never changes. A satoshi is the smallest unit that can be recorded on the Bitcoin blockchain, though the Lightning Network supports even smaller units called millisatoshis (1/1000th of a satoshi)." },
   { q: "How much is 1 satoshi worth in USD?", a: "The USD value of 1 satoshi depends on the current Bitcoin price. Divide the current BTC price by 100,000,000 to find the value of a single sat. For example, at a Bitcoin price of $100,000, one satoshi equals $0.001 (one tenth of a cent). Use the converter above to see the exact value at the current market price." },
   { q: "Why do people use satoshis instead of Bitcoin?", a: "As Bitcoin's price has grown into the tens of thousands of dollars, most people own fractions of a coin. Saying \"I have 50,000 sats\" is more intuitive than \"I have 0.0005 BTC.\" Satoshis also eliminate confusing decimal points and make it easier to compare prices, tip content creators, and transact on the Lightning Network where small amounts are common." },
   { q: "Can I buy satoshis directly?", a: "Yes, many exchanges and apps let you buy Bitcoin in satoshi amounts. Platforms like Strike, Cash App, River, and Kraken allow you to purchase as little as 1 sat (though practical minimums are usually a few hundred sats due to fees). When you buy any fraction of a Bitcoin, you are effectively buying satoshis." },
   { q: "What is the symbol for satoshi?", a: "There is no universally standardized symbol for satoshi yet, but the community commonly uses \"sat\" or \"sats\" as the abbreviation. Some proposals suggest using a lowercase \"s\" with a vertical stroke (similar to the dollar sign), and others use the lightning bolt emoji as an informal symbol. The ticker \"SAT\" or \"SATS\" is also widely recognized on social media and in Bitcoin communities." },
-];
+]);
 
 const LD_0 = [
   {
@@ -111,7 +112,7 @@ const LD_0 = [
     <section class="seo-content">
       <div class="section-container">
         <div class="quick-answer">
-          <strong>Quick answer:</strong> 1 BTC = 100,000,000 satoshis. Enter any amount in satoshis, BTC, or USD to see instant conversions with a live reference table. At $50,000 per BTC (December 2026), 1 satoshi &asymp; $0.0005.
+          <strong>Quick answer:</strong> 1 BTC = 100,000,000 satoshis. Enter any amount in satoshis, BTC, or USD to see instant conversions with a live reference table. At ${market('btc')} per BTC ({marketText('asof')}), 1 satoshi &asymp; ${market('btc/1e8','num:4')}.
         </div>
         <h2>How to Use the Satoshi Converter</h2>
         <p>Our free Satoshi converter makes it easy to translate between Bitcoin's smallest unit and fiat currencies like USD and EUR. Whether you want to know how many satoshis your dollars can buy or what your sats are worth in Bitcoin, this tool gives you instant answers using live market data from CoinGecko.</p>
@@ -172,7 +173,7 @@ const LD_0 = [
         <p>The conversion between satoshis and Bitcoin is always fixed: 1 BTC = 100,000,000 sats. The fiat value, however, fluctuates in real-time based on Bitcoin's market price. For example, if Bitcoin is trading at $100,000, then 1,000 satoshis equals $0.001. If Bitcoin rises to $200,000, the same 1,000 satoshis would be worth $0.002.</p>
 
         <h2>Satoshis and the Lightning Network</h2>
-        <p>The Lightning Network is a payment protocol built on top of Bitcoin that enables instant, low-cost transactions. While on-chain Bitcoin transactions can take 10-60 minutes to confirm and usually cost well under a dollar in fees (about $0.07–0.28 for a typical transaction at the 1–4 sat/vB that was ordinary in December 2026, though several dollars when the mempool fills), Lightning transactions settle in milliseconds for fees measured in fractions of a satoshi. This makes Lightning ideal for small everyday payments.</p>
+        <p>The Lightning Network is a payment protocol built on top of Bitcoin that enables instant, low-cost transactions. While on-chain Bitcoin transactions can take 10-60 minutes to confirm and usually cost well under a dollar in fees (about ${market('1*141/1e8*btc','num:2')}–{market('4*141/1e8*btc','num:2')} for a typical transaction at the 1–4 sat/vB that was ordinary in December 2026, though several dollars when the mempool fills), Lightning transactions settle in milliseconds for fees measured in fractions of a satoshi. This makes Lightning ideal for small everyday payments.</p>
         <p>On Lightning, the base unit is the millisatoshi (msat), which is one-thousandth of a satoshi. While millisatoshis cannot exist on the Bitcoin blockchain (the minimum on-chain unit is 1 sat), they allow Lightning nodes to route payments with sub-satoshi precision. This ultra-fine granularity enables use cases like streaming payments where you pay per second of content consumption.</p>
         <p>Popular Lightning wallets and exchanges include Phoenix, Breez, Wallet of Satoshi, and Kraken. These platforms make it easy to send and receive satoshis instantly, and many support both on-chain and Lightning transactions. Converting between satoshis and fiat helps users understand exactly how much value they are sending or receiving through Lightning channels.</p>
 

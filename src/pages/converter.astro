@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market } from '../utils/market-template';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -15,13 +16,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['converter'] ?? '2026-03-31';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "How much is 1 Bitcoin worth in US dollars right now?", a: "Bitcoin's price changes every few seconds. This converter fetches real-time data from CoinGecko, which aggregates prices across 900+ exchanges. Select BTC and USD, enter 1, and you will see the current global average price. Prices update each time you load the page or click the Refresh button, with CoinGecko updating every 1-2 minutes." },
   { q: "How do I convert Bitcoin to my local currency?", a: "Select Bitcoin (BTC) in the \"From\" field, then choose your local currency from the \"To\" dropdown. This converter supports 10+ fiat currencies including USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR, and RUB. Enter any amount of BTC and the equivalent fiat value appears instantly using live exchange rates." },
   { q: "Why is the crypto price different on this converter vs my exchange?", a: "This converter shows a volume-weighted global average from 900+ exchanges via CoinGecko. Your specific exchange may show a slightly different price due to local liquidity, regional demand, and order book depth. Differences are typically under 0.5% for major coins like BTC and ETH, but can reach 1-5% for low-cap tokens on smaller exchanges." },
-  { q: "How many satoshis are in 1 Bitcoin?", a: "One Bitcoin equals 100,000,000 satoshis (100 million). A satoshi is the smallest unit of Bitcoin. At a BTC price of $50,000, one satoshi equals $0.0005. This converter lets you enter fractional BTC amounts (like 0.001 BTC) to see the exact fiat equivalent for any amount, down to the satoshi level." },
+  { q: "How many satoshis are in 1 Bitcoin?", a: "One Bitcoin equals 100,000,000 satoshis (100 million). A satoshi is the smallest unit of Bitcoin. At a BTC price of {{btc|usd}}, one satoshi equals {{btc/1e8|usd:4}}. This converter lets you enter fractional BTC amounts (like 0.001 BTC) to see the exact fiat equivalent for any amount, down to the satoshi level." },
   { q: "Can I use this to convert Ethereum to USD?", a: "Yes. Search for Ethereum in the crypto dropdown, select it, and the converter will show the current ETH/USD rate. You can convert any amount in either direction, enter ETH to see USD, or enter USD to see how much ETH you could buy. Over 500 cryptocurrencies are supported including SOL, XRP, DOGE, ADA, and all major tokens." },
-];
+]);
 
 const LD_0 = {
   "@context": "https://schema.org",
@@ -146,7 +147,7 @@ const LD_1 = faqPageSchema(FAQ);
         <div class="formula-block">
           <code>Converted Value = Amount × Current Price in Target Currency</code>
         </div>
-        <p>For example, if Bitcoin is trading at $50,000 and you want to convert 0.5 BTC to USD: 0.5 × $50,000 = $25,000. The same principle applies to any crypto-to-fiat pair.</p>
+        <p>For example, if Bitcoin is trading at ${market('btc')} and you want to convert 0.5 BTC to USD: 0.5 × ${market('btc')} = ${market('0.5*btc')}. The same principle applies to any crypto-to-fiat pair.</p>
 
         <h3>Why Prices Differ Between Exchanges</h3>
         <p>Several factors cause price differences between exchanges. Regional demand can push prices higher in countries with capital controls or strong retail interest. Liquidity depth affects how much the price moves with each trade, thin order books on smaller exchanges lead to wider spreads. Deposit and withdrawal speeds also matter: if it takes hours to move funds between exchanges, arbitrageurs cannot instantly equalize prices.</p>

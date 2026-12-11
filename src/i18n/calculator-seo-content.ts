@@ -7,7 +7,7 @@ type CalcContent = Partial<Record<Lang, CalcOverride>>;
 export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   'converter': {
     ru: {
-      quickAnswer: 'Введите любое количество криптовалюты для мгновенной конвертации между монетами и фиатными валютами по ценам CoinGecko в реальном времени. Например, 1 BTC ≈ $50 000 USD (декабрь 2026).',
+      quickAnswer: 'Введите любое количество криптовалюты для мгновенной конвертации между монетами и фиатными валютами по ценам CoinGecko в реальном времени. Например, 1 BTC ≈ {{btc|rusd}} USD ({{asof_ru}}).',
       how: [
       `Крипто-конвертер переводит любую сумму криптовалюты в одну из 10 фиатных валют по актуальным рыночным ценам в реальном времени. Выберите исходный актив, введите сумму, укажите целевую валюту — результат обновляется мгновенно. Используйте перед размещением ордера, чтобы точно знать, сколько одного актива эквивалентно нужной позиции в другом.`,
       `Чтобы рассчитать размер ордера, откройте конвертер рядом с формой ордера на бирже, введите количество монет, которое собираетесь купить или продать, и скопируйте их стоимость в фиате прямо в тикет сделки. Конвертер поддерживает 500+ криптовалют и 10 фиатных валют (USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR и RUB).`
@@ -33,7 +33,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'mining-calculator': {
     ru: {
-      quickAnswer: 'Введите хешрейт, энергопотребление и стоимость электричества для оценки суточного дохода от майнинга Bitcoin. При 140 TH/s (Antminer S19 XP, 3010 Вт) и $0,06/кВт·ч выручка — около $3,03 в день, заметно меньше примерно $4,33 в день за электричество (убыток около $1,30 в день; сложность и цена декабря 2026, BTC ~$50 000).',
+      quickAnswer: 'Введите хешрейт, энергопотребление и стоимость электричества для оценки суточного дохода от майнинга Bitcoin. При 140 TH/s (Antminer S19 XP, 3010 Вт) и $0,06/кВт·ч выручка — около {{140e12/(btcDifficultyT*1e12*4294967296)*86400*3.125*btc|rusd:2}} в день, заметно меньше примерно $4,33 в день за электричество (убыток около {{3010/1000*24*0.06-140e12/(btcDifficultyT*1e12*4294967296)*86400*3.125*btc|rusd:2}} в день; сложность и цена {{asof_ru_gen}}, BTC ~{{btc|rusd}}).',
       how: [
       `Калькулятор майнинга показывает, прибыльна ли ваша конфигурация оборудования, сравнивая расчётный суточный доход с затратами на электроэнергию и операционными расходами. Введите хешрейт, потребляемую мощность в ваттах, тариф на электричество и процент комиссии пула.`,
       `Используйте для оценки покупки оборудования: введите характеристики и цену рассматриваемого ASIC и ваш тариф на электроэнергию, чтобы увидеть срок окупаемости. Цена Bitcoin подтягивается в реальном времени и не редактируется, поэтому для стресс-теста при цене на 30% ниже возьмите 70% дохода в USD и вычтите стоимость электричества.`
@@ -85,7 +85,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'position-size-calculator': {
     ru: {
-      quickAnswer: 'Размер позиции = (Баланс × % риска) / (Вход − Стоп-лосс). Рискуя 2% от счёта $10 000 при стопе в $500, размер позиции составит 0,4 BTC ($200 ÷ $500), то есть $20 000 при входе по $50 000 — это сохраняет вас в игре надолго.',
+      quickAnswer: 'Размер позиции = (Баланс × % риска) / (Вход − Стоп-лосс). Рискуя 2% от счёта $10 000 при стопе в $500, размер позиции составит 0,4 BTC ($200 ÷ $500), то есть {{10000*0.02/500*btc|rusd}} при входе по {{btc|rusd}} — это сохраняет вас в игре надолго.',
       how: [
       `Калькулятор размера позиции показывает, сколько монет или долларов выставлять на сделку, исходя из того, какой процент счёта вы готовы рискнуть. Введите баланс счёта, процент риска на сделку, цену входа и уровень стоп-лосса.`,
       `Используйте перед каждой сделкой для поддержания дисциплины риска. Для сделок с тесным стопом размер позиции будет больше; с широким — меньше. Это гарантирует одинаковую долларовую потерю при любом стопе.`
@@ -98,7 +98,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'liquidation-calculator': {
     ru: {
-      quickAnswer: 'Цена ликвидации = Цена входа × (1 − 1/Плечо) для лонга или Цена входа × (1 + 1/Плечо) для шорта. При 10x плече на лонг BTC по $50 000 ликвидация наступает при ~$45 000.',
+      quickAnswer: 'Цена ликвидации = Цена входа × (1 − 1/Плечо) для лонга или Цена входа × (1 + 1/Плечо) для шорта. При 10x плече на лонг BTC по {{btc|rusd}} ликвидация наступает при ~{{btc*(1-1/10)|rusd}}.',
       how: [
       `Калькулятор ликвидации показывает точную цену, при которой биржа принудительно закроет вашу позицию с плечом. Введите цену входа, кратность плеча и направление позиции (лонг или шорт).`,
       `Используйте перед открытием любой позиции с плечом для установки стоп-лоссов выше уровня ликвидации. Если цена ликвидации слишком близка к текущей рыночной цене — снизьте плечо или увеличьте маржу.`
@@ -148,7 +148,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'break-even-calculator': {
     ru: {
-      quickAnswer: 'Цена безубыточности = Цена покупки × (1 + % общей комиссии). Купив BTC по $50 000 при комиссии 0,2%, для выхода в ноль цена должна достичь $50 100.',
+      quickAnswer: 'Цена безубыточности = Цена покупки × (1 + % общей комиссии). Купив BTC по {{btc|rusd}} при комиссии 0,2%, для выхода в ноль цена должна достичь {{btc*(1+0.2/100)|rusd}}.',
       how: [
       `Калькулятор безубыточности находит точную цену, при которой сделка становится прибыльной после всех затрат. В режиме «Безубыточность сделки» выберите лонг или шорт и введите цену входа, размер позиции в USD и комиссии за вход и за выход — каждую в своём поле.`,
       `Используйте для установки реалистичных минимальных целей прибыли. Многие трейдеры забывают, что комиссии биржи 0,1% в каждую сторону означают необходимость движения цены на 0,2% только для покрытия издержек.`
@@ -235,7 +235,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'satoshi-converter': {
     ru: {
-      quickAnswer: 'Мгновенная конвертация между Bitcoin и сатоши. 1 BTC = 100 000 000 сатоши. При цене $50 000/BTC (декабрь 2026) один сатоши равен $0,0005 — удобно для микроплатежей и Lightning Network.',
+      quickAnswer: 'Мгновенная конвертация между Bitcoin и сатоши. 1 BTC = 100 000 000 сатоши. При цене {{btc|rusd}}/BTC ({{asof_ru}}) один сатоши равен {{1/1e8*btc|rusd:4}} — удобно для микроплатежей и Lightning Network.',
       how: [
       `Конвертер сатоши переводит суммы Bitcoin между сатоши и BTC, а также конвертирует их в текущий эквивалент в USD или EUR.`,
       `Используйте при чтении сумм транзакций Bitcoin в сатошах (распространено в Lightning Network и надписях), или при установке комиссий в сат/vByte.`
@@ -248,9 +248,9 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'gwei-converter': {
     en: {
-      quickAnswer: 'Convert between ETH, Gwei, and Wei instantly. 1 ETH = 1,000,000,000 Gwei = 10^18 Wei. At 0.15 Gwei, a typical gas price in December 2026, and $1,500/ETH, a standard 21,000-gas transfer costs about $0.005; during a 100-Gwei spike in a sell-off it costs about $3.15.',
+      quickAnswer: 'Convert between ETH, Gwei, and Wei instantly. 1 ETH = 1,000,000,000 Gwei = 10^18 Wei. At 0.15 Gwei, a typical gas price in December 2026, and {{eth|usd}}/ETH, a standard 21,000-gas transfer costs about {{21000*0.15/1e9*eth|usd:3}}; during a 100-Gwei spike in a sell-off it costs about {{21000*100/1e9*eth|usd:2}}.',
       how: [
-      `The Gwei Converter translates Ethereum gas price units between wei, gwei, and ETH, shows the amount's current USD value, and adds a reference table of what typical transactions cost at 1 to 100 gwei. Understanding gwei is essential for Ethereum users, when you set a gas price of 20 gwei, you're specifying 20 × 10⁻⁹ ETH per unit of gas consumed.`,
+      `The Gwei Converter translates Ethereum gas price units between wei, gwei, and ETH, shows the amount's current USD value, and adds a reference table of what typical transactions cost at 0.05 to 100 gwei. Understanding gwei is essential for Ethereum users, when you set a gas price of 20 gwei, you're specifying 20 × 10⁻⁹ ETH per unit of gas consumed.`,
       `Use it when MetaMask or your wallet shows a gas price in gwei and you want to understand the actual dollar cost. For EIP-1559 transactions, add your priority fee (tip) to the base fee yourself and enter the total as one gwei amount. The calculator also shows the total transaction cost for standard ETH transfers (21,000 gas) and ERC-20 token transfers (≈65,000 gas).`
       ],
       inputs: [
@@ -259,9 +259,9 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Мгновенная конвертация между ETH, Gwei и Wei. 1 ETH = 1 000 000 000 Gwei = 10^18 Wei. При цене газа 0,15 Gwei (типичный уровень в декабре 2026 года) и $1 500/ETH стандартный перевод (21 000 газа) стоит около $0,005; при всплеске до 100 Gwei во время распродажи — около $3,15.',
+      quickAnswer: 'Мгновенная конвертация между ETH, Gwei и Wei. 1 ETH = 1 000 000 000 Gwei = 10^18 Wei. При цене газа 0,15 Gwei (типичный уровень в декабре 2026 года) и {{eth|rusd}}/ETH стандартный перевод (21 000 газа) стоит около {{21000*0.15/1e9*eth|rusd:3}}; при всплеске до 100 Gwei во время распродажи — около {{21000*100/1e9*eth|rusd:2}}.',
       how: [
-      `Конвертер Gwei переводит единицы цены газа Ethereum между wei, gwei и ETH, показывает текущую стоимость суммы в USD и приводит справочную таблицу стоимости типичных транзакций при цене газа от 1 до 100 gwei.`,
+      `Конвертер Gwei переводит единицы цены газа Ethereum между wei, gwei и ETH, показывает текущую стоимость суммы в USD и приводит справочную таблицу стоимости типичных транзакций при цене газа от 0,05 до 100 gwei.`,
       `Используйте, когда MetaMask или ваш кошелёк показывает цену газа в gwei и вы хотите понять реальную стоимость в долларах.`
       ],
       inputs: [
@@ -272,7 +272,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'gas-calculator': {
     en: {
-      quickAnswer: 'Ethereum gas fee = Gas Price (Gwei) × Gas Limit × ETH Price. A standard ETH transfer (21,000 gas) at 0.15 Gwei and ETH at $1,500 costs about $0.005. At the ~0.05–0.2 Gwei base fee of an ordinary day in December 2026 a DeFi swap costs only a few cents; it takes a spike to 10–20 Gwei to push a complex swap to $2–9, and during sell-offs the base fee has briefly jumped to tens or hundreds of Gwei (367 Gwei on 5 December 2026).',
+      quickAnswer: 'Ethereum gas fee = Gas Price (Gwei) × Gas Limit × ETH Price. A standard ETH transfer (21,000 gas) at 0.15 Gwei and ETH at {{eth|usd}} costs about {{21000*0.15/1e9*eth|usd:3}}. At the ~0.05–0.2 Gwei base fee of an ordinary day in December 2026 a DeFi swap costs only a few cents; it takes a spike to 10–20 Gwei to push a complex swap to {{150000*10/1e9*eth|usd}}–{{300000*20/1e9*eth|num}}, and during sell-offs the base fee has briefly jumped to tens or hundreds of Gwei (367 Gwei on 5 December 2026).',
       how: [
       `The Gas Calculator estimates the total transaction fee in USD for Ethereum and EVM-compatible network transactions. Enter the current gas price in gwei, the gas limit for your transaction type, and the current ETH price to instantly see the total fee, allowing you to decide whether to proceed now or wait for network congestion to ease.`,
       `Use it to compare transaction costs across different networks: enter the same gas limit with the native token price for Polygon, BNB Chain, or Arbitrum to see how much cheaper layer-2 transactions are compared to Ethereum mainnet. For time-sensitive trades, use the 'fast' gas preset; for non-urgent transfers, 'standard' saves significant fees during peak hours.`
@@ -283,7 +283,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Комиссия газа Ethereum = Цена газа (Gwei) × Лимит газа × Цена ETH. Стандартный перевод ETH (21 000 газа) при 0,15 Gwei и ETH $1 500 стоит около $0,005. При базовой плате ~0,05–0,2 Gwei, как в обычный день декабря 2026, DeFi-своп стоит считанные центы; чтобы сложный своп обошёлся в $2–9, нужен всплеск до 10–20 Gwei, а при резких распродажах базовая плата на час-два подскакивала до десятков и сотен Gwei (367 Gwei 5 декабря 2026).',
+      quickAnswer: 'Комиссия газа Ethereum = Цена газа (Gwei) × Лимит газа × Цена ETH. Стандартный перевод ETH (21 000 газа) при 0,15 Gwei и ETH {{eth|rusd}} стоит около {{21000*0.15/1e9*eth|rusd:3}}. При базовой плате ~0,05–0,2 Gwei, как в обычный день декабря 2026, DeFi-своп стоит считанные центы; чтобы сложный своп обошёлся в {{150000*10/1e9*eth|rusd}}–{{300000*20/1e9*eth|rnum}}, нужен всплеск до 10–20 Gwei, а при резких распродажах базовая плата на час-два подскакивала до десятков и сотен Gwei (367 Gwei 5 декабря 2026).',
       how: [
       `Калькулятор газа оценивает общую стоимость транзакции в USD для Ethereum и EVM-совместимых сетей. Введите текущую цену газа в gwei, лимит газа и цену ETH.`,
       `Используйте для сравнения стоимости транзакций в разных сетях: введите одинаковый лимит газа с ценой нативного токена для Polygon, BNB Chain или Arbitrum.`
@@ -409,7 +409,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'tp-sl-calculator': {
     ru: {
-      quickAnswer: 'Установите уровни тейк-профита и стоп-лосса на основе допустимого риска. Для лонга BTC по $50 000 с R:R 2:1 стоп-лосс $48 000 означает, что тейк-профит должен быть на $54 000.',
+      quickAnswer: 'Установите уровни тейк-профита и стоп-лосса на основе допустимого риска. Для лонга BTC по {{btc|rusd}} с R:R 2:1 стоп-лосс {{btc*(1-0.04)|rusd}} означает, что тейк-профит должен быть на {{btc+2*(btc-btc*(1-0.04))|rusd}}.',
       how: [
       `Калькулятор тейк-профита и стоп-лосса помогает установить точные уровни выхода из сделки, показывая целевые цены для тейк-профита и стоп-лосса в процентах от цены входа.`,
       `Используйте для предварительного расчёта уровней выхода перед открытием позиции, а затем сразу выставляйте ордера после открытия сделки.`
@@ -435,10 +435,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'asic-mining-calculator': {
     en: {
-      quickAnswer: 'Compare ASIC profitability across models and algorithms. With BTC at $50,000 and difficulty at 145T (December 2026), the Antminer S21 Pro (234 TH/s, 3,510W) grosses about $5/day, which only just covers power at $0.06/kWh (about −$0.04/day after a 1% pool fee); at $0.04/kWh it nets about $1.65/day. ROI depends on BTC price and difficulty.',
+      quickAnswer: 'Compare ASIC profitability across models and algorithms. With BTC at {{btc|usd}} and difficulty at {{btcDifficultyT|num}}T ({{asof}}), the Antminer S21 Pro (234 TH/s, 3,510W) grosses about {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc|usd}}/day; after power and a 1% pool fee that is about {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.06|susd:2}}/day at $0.06/kWh and {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04|susd:2}}/day at $0.04/kWh. ROI depends on BTC price and difficulty.',
       how: [
       `The ASIC Mining Calculator estimates profitability for Bitcoin and other ASIC-mineable coins based on your hardware's rated hashrate and power consumption. Enter the ASIC model's hashrate (TH/s for SHA-256), power draw in watts, electricity rate, pool fee, and the current hardware acquisition cost to get daily profit and break-even timeline.`,
-      `Use it before purchasing ASIC hardware to see how long a machine takes to pay for itself at today's coin price and network difficulty, which the calculator loads from a live network feed. With BTC at $50,000 (December 2026), a $4,500 S21 Pro no longer covers its electricity at $0.06/kWh, and even at $0.04/kWh it needs about 2,700 days, roughly seven and a half years, to pay for itself. There is no coin-price field, but revenue scales in direct proportion to hashrate while electricity depends only on the power figure, so entering half your hashrate with the same power shows the result at half the coin price. Always check the manufacturer's hashrate versus independently benchmarked community results, which often run 5–10% lower.`
+      `Use it before purchasing ASIC hardware to see how long a machine takes to pay for itself at today's coin price and network difficulty, which the calculator loads from a live network feed. With BTC at {{btc|usd}} ({{asof}}), a $4,500 S21 Pro nets about {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.06|susd:2}}/day at $0.06/kWh; at $0.04/kWh it nets {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04|susd:2}}/day and needs about {{4500/(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04)|num!}} days, roughly {{4500/(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04)/365|num!:1}} years, to pay for itself. There is no coin-price field, but revenue scales in direct proportion to hashrate while electricity depends only on the power figure, so entering half your hashrate with the same power shows the result at half the coin price. Always check the manufacturer's hashrate versus independently benchmarked community results, which often run 5–10% lower.`
       ],
       inputs: [
       `Hashrate for SHA-256 ASIC miners is measured in TH/s (terahashes per second). Modern top-tier miners range from 100 to 300+ TH/s. Power consumption is the rated TDP from the manufacturer's spec sheet, add 10% for PSU inefficiency. Pool fee is typically 1–2% for major Bitcoin pools (Foundry, Antpool, F2Pool).`,
@@ -446,10 +446,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Сравните прибыльность ASIC по моделям и алгоритмам. При BTC $50 000 и сложности 145T (декабрь 2026) Antminer S21 Pro (234 TH/s, 3 510 Вт) приносит около $5/день брутто, что при $0,06/кВт·ч едва покрывает электричество (около −$0,04/день после 1% пула); при $0,04/кВт·ч — около $1,65/день чистыми. ROI зависит от цены BTC и сложности.',
+      quickAnswer: 'Сравните прибыльность ASIC по моделям и алгоритмам. При BTC {{btc|rusd}} и сложности {{btcDifficultyT|rnum}}T ({{asof_ru}}) Antminer S21 Pro (234 TH/s, 3 510 Вт) приносит около {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc|rusd}}/день брутто; после электричества и 1% пула это около {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.06|rsusd:2}}/день при $0,06/кВт·ч и {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04|rsusd:2}}/день при $0,04/кВт·ч. ROI зависит от цены BTC и сложности.',
       how: [
       `Калькулятор майнинга ASIC оценивает прибыльность для Bitcoin и других монет на ASIC на основе хешрейта и энергопотребления вашего оборудования.`,
-      `Используйте перед покупкой ASIC, чтобы увидеть, за сколько времени машина окупится при текущей цене монеты и сложности сети — калькулятор берёт их из живого потока сетевых данных. При BTC $50 000 (декабрь 2026) S21 Pro за $4 500 уже не покрывает электричество при $0,06/кВт·ч, а даже при $0,04/кВт·ч окупается примерно за 2 700 дней, то есть около семи с половиной лет. Поля для цены монеты нет, но доход пропорционален хешрейту, а электричество зависит только от мощности: введите половину своего хешрейта при той же мощности — и увидите результат при вдвое меньшей цене.`
+      `Используйте перед покупкой ASIC, чтобы увидеть, за сколько времени машина окупится при текущей цене монеты и сложности сети — калькулятор берёт их из живого потока сетевых данных. При BTC {{btc|rusd}} ({{asof_ru}}) S21 Pro за $4 500 приносит около {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.06|rsusd:2}}/день при $0,06/кВт·ч; при $0,04/кВт·ч — {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04|rsusd:2}}/день, и окупается он примерно за {{4500/(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04)/365|rnum!:1}} года (около {{4500/(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04)|rnum!}} дн.). Поля для цены монеты нет, но доход пропорционален хешрейту, а электричество зависит только от мощности: введите половину своего хешрейта при той же мощности — и увидите результат при вдвое меньшей цене.`
       ],
       inputs: [
       `Хешрейт ASIC для SHA-256 измеряется в TH/s. Мощность потребления — номинальный TDP из спецификации производителя плюс 10% на КПД блока питания.`,
@@ -516,32 +516,32 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'difficulty-calculator': {
     en: {
-      quickAnswer: 'Bitcoin mining difficulty adjusts every 2,016 blocks (~2 weeks). Difficulty in October 2026: ~133T. A 10% difficulty increase reduces daily mining revenue by approximately 10% for the same hash rate.',
+      quickAnswer: 'Bitcoin mining difficulty adjusts every 2,016 blocks (~2 weeks). Difficulty in {{asof}}: ~{{btcDifficultyT|num}}T. A 10% difficulty increase reduces daily mining revenue by approximately 10% for the same hash rate.',
       how: [
       `The Mining Difficulty Calculator shows what a Bitcoin difficulty adjustment of the size you expect does to network difficulty and to your mining revenue. You enter the current difficulty in trillions (T), the expected change in percent and your current daily revenue in USD, and it returns the projected difficulty, the projected daily revenue with its daily change, and the monthly revenue delta; it does not fetch block data or predict the adjustment itself.`,
       `Use it to anticipate revenue changes before the next difficulty adjustment. If blocks are being mined faster than the 10-minute target, difficulty will increase and your share of the block reward will decrease proportionally. During rapid hash rate growth periods, difficulty can jump 5–10% per adjustment, the calculator helps you model this impact on profitability.`
       ],
       inputs: [
-      `Current Difficulty (T) is Bitcoin's network difficulty in trillions, typed in or picked from presets between 100T and 170T (default 133T, the October 2026 level); nothing is fetched from the network, so check a block explorer for today's figure. Current Daily Revenue (USD) is what your hardware earns per day at that difficulty. Your Network Share (fraction) is your slice of total hashrate, for example 0.0025 = 0.25%; it is shown back as a percentage and does not change the revenue math.`,
+      `Current Difficulty (T) is Bitcoin's network difficulty in trillions, typed in or picked from presets between 100T and 170T (default {{btcDifficultyT|num}}T, the {{asof}} level); nothing is fetched from the network, so check a block explorer for today's figure. Current Daily Revenue (USD) is what your hardware earns per day at that difficulty. Your Network Share (fraction) is your slice of total hashrate, for example 0.0025 = 0.25%; it is shown back as a percentage and does not change the revenue math.`,
       `Expected Difficulty Change (%) is your own estimate of the next adjustment (presets from -10% to +15%, default +8%); the calculator multiplies difficulty by (1 + change) and divides your daily revenue by the same factor. A positive percentage means difficulty will increase; negative means it will decrease. This directly impacts your hashrate's share of the network and therefore your daily coin earnings.`
       ],
     },
     ru: {
-      quickAnswer: 'Сложность майнинга биткоина корректируется каждые 2 016 блоков (~2 недели). Сложность в октябре 2026: ~133T. Рост сложности на 10% снижает дневной доход от майнинга примерно на 10% при том же хешрейте.',
+      quickAnswer: 'Сложность майнинга биткоина корректируется каждые 2 016 блоков (~2 недели). Сложность в {{asof_ru_prep}}: ~{{btcDifficultyT|rnum}}T. Рост сложности на 10% снижает дневной доход от майнинга примерно на 10% при том же хешрейте.',
 
       how: [
       `Калькулятор сложности майнинга показывает, что корректировка сложности Bitcoin ожидаемого вами размера сделает со сложностью сети и с вашим доходом от майнинга: вы вводите текущую сложность, ожидаемое изменение и дневной доход, а получаете прогнозируемую сложность, прогнозируемый дневной доход и дельту дохода за месяц.`,
       `Используйте для прогнозирования изменений дохода до следующей корректировки сложности.`
       ],
       inputs: [
-      `Текущая сложность (T) — сложность сети Bitcoin в триллионах: её вводят вручную или выбирают из пресетов от 100T до 170T (по умолчанию 133T — уровень октября 2026); из сети ничего не загружается, поэтому сверьте актуальное значение в блок-эксплорере. Текущий дневной доход (USD) — сколько ваше оборудование зарабатывает в день при этой сложности, а ваша доля в сети (дробь), например 0,0025 = 0,25%, лишь показывается в процентах и на расчёт не влияет.`,
+      `Текущая сложность (T) — сложность сети Bitcoin в триллионах: её вводят вручную или выбирают из пресетов от 100T до 170T (по умолчанию {{btcDifficultyT|rnum}}T — уровень {{asof_ru_gen}}); из сети ничего не загружается, поэтому сверьте актуальное значение в блок-эксплорере. Текущий дневной доход (USD) — сколько ваше оборудование зарабатывает в день при этой сложности, а ваша доля в сети (дробь), например 0,0025 = 0,25%, лишь показывается в процентах и на расчёт не влияет.`,
       `Ожидаемое изменение сложности (%) — ваша собственная оценка следующей корректировки (пресеты от −10% до +15%, по умолчанию +8%): калькулятор умножает сложность на (1 + изменение) и делит ваш дневной доход на тот же множитель.`
       ],
     },
   },
   'hashrate-converter': {
     en: {
-      quickAnswer: 'Convert mining speed units between H/s, KH/s, MH/s, GH/s, TH/s, PH/s, and EH/s. Each tier is exactly 1,000× the previous. The Bitcoin network runs at ~856 EH/s as of April 2026.',
+      quickAnswer: 'Convert mining speed units between H/s, KH/s, MH/s, GH/s, TH/s, PH/s, and EH/s. Each tier is exactly 1,000× the previous. The Bitcoin network runs at ~{{btcDifficultyT*1e12*4294967296/600/1e18|num}} EH/s as of {{asof}}.',
       how: [
       `The Hashrate Converter translates mining speed units between H/s, KH/s, MH/s, GH/s, TH/s, PH/s, and EH/s, eliminating confusion when comparing hardware that reports in different units. Enter a value in any unit and all other units update instantly, making it easy to convert a GPU rig's MH/s into the TH/s used by ASIC miners or network-level statistics.`,
       `Use it when reading pool statistics, block explorer data, or mining calculator inputs that use different units than your hardware reports. Bitcoin network hashrate is reported in EH/s (exahashes per second), while individual miners work in TH/s, knowing the conversion is essential for understanding your share of the network.`
@@ -552,7 +552,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Конвертируйте единицы скорости майнинга: H/s, KH/s, MH/s, GH/s, TH/s, PH/s и EH/s. Каждый уровень ровно в 1 000× больше предыдущего. Сеть биткоина работает на ~856 EH/s по состоянию на март 2026.',
+      quickAnswer: 'Конвертируйте единицы скорости майнинга: H/s, KH/s, MH/s, GH/s, TH/s, PH/s и EH/s. Каждый уровень ровно в 1 000× больше предыдущего. Сеть биткоина работает на ~{{btcDifficultyT*1e12*4294967296/600/1e18|rnum}} EH/s по состоянию на {{asof_ru}}.',
 
       how: [
       `Конвертер хешрейта переводит единицы скорости майнинга между H/s, KH/s, MH/s, GH/s, TH/s, PH/s и EH/s.`,
@@ -799,24 +799,24 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'options-calculator': {
     en: {
-      quickAnswer: 'Enter the option you actually bought or sold — spot, strike, the premium you paid, contracts and days to expiry — to see break-even, maximum loss and P&L at expiry across price levels. A $50,000 BTC call bought for $2,000 breaks even at $52,000; below the strike it expires worthless and you lose the $2,000 premium.',
+      quickAnswer: 'Enter the option you actually bought or sold — spot, strike, the premium you paid, contracts and days to expiry — to see break-even, maximum loss and P&L at expiry across price levels. A {{btc|usd}} BTC call bought for $2,000 breaks even at {{btc+2000|usd}}; below the strike it expires worthless and you lose the $2,000 premium.',
       how: [
         `The Options Calculator works out what a crypto call or put actually pays you. You enter the trade you are looking at — spot price, strike, the premium quoted or paid, number of contracts and days to expiry — and it returns break-even, maximum loss, and profit or loss at expiry across a range of underlying prices. It does not price the option for you: the premium is an input, taken from the exchange's order book.`,
         `Use it before committing capital to a Deribit or OKX position: check how far the underlying has to move before the trade breaks even, what the worst case costs you, and how the payoff changes if you buy a different strike or a longer expiry. Because the premium is your input, you can also compare two live quotes side by side and see which one needs the smaller move to pay off.`
       ],
       inputs: [
-        `Spot price is the current market price of the underlying asset (e.g., BTC at $50,000). Strike price is the level at which the option can be exercised. Premium Paid is what you pay per contract (the tool models a bought option, not a written one) — copy it from the exchange quote. Days to expiration accepts any value from 1 to 365+. Implied volatility is entered as a percentage — BTC's 30-day IV typically ranges from 40% to 90%.`,
+        `Spot price is the current market price of the underlying asset (e.g., BTC at {{btc|usd}}). Strike price is the level at which the option can be exercised. Premium Paid is what you pay per contract (the tool models a bought option, not a written one) — copy it from the exchange quote. Days to expiration accepts any value from 1 to 365+. Implied volatility is entered as a percentage — BTC's 30-day IV typically ranges from 40% to 90%.`,
         `Implied volatility is recorded alongside the trade for context — it is what the market is charging for the option, not something the calculator re-derives. The output shows break-even price, maximum loss (the premium paid, for a long option), maximum profit (unlimited for a call), intrinsic and time value per contract, P&L at expiry for the spot level you enter across all your contracts, and a payoff table for spot moves from -50% to +50%.`
       ],
     },
     ru: {
-      quickAnswer: 'Введите опцион, который реально покупаете или продаёте — спот, страйк, уплаченную премию, число контрактов и дни до экспирации — и получите точку безубыточности, максимальный убыток и P&L на экспирации по разным ценам. Колл на BTC со страйком $50 000, купленный за $2 000, окупается при $52 000; ниже страйка он сгорает, и вы теряете премию.',
+      quickAnswer: 'Введите опцион, который реально покупаете или продаёте — спот, страйк, уплаченную премию, число контрактов и дни до экспирации — и получите точку безубыточности, максимальный убыток и P&L на экспирации по разным ценам. Колл на BTC со страйком {{btc|rusd}}, купленный за $2 000, окупается при {{btc+2000|rusd}}; ниже страйка он сгорает, и вы теряете премию.',
       how: [
         `Опционный калькулятор показывает, что реально принесёт крипто-колл или пут. Вы вводите сделку, которую рассматриваете: спот-цену, страйк, премию из стакана биржи, число контрактов и дни до экспирации — и получаете точку безубыточности, максимальный убыток и прибыль или убыток на экспирации при разных ценах базового актива. Он не оценивает справедливую стоимость опциона: премия — это ваш ввод, взятый из котировок биржи.`,
         `Используйте до входа в позицию на Deribit или OKX: насколько должен сдвинуться базовый актив, чтобы сделка вышла в ноль, во что обойдётся худший сценарий и как изменится выплата при другом страйке или более длинном сроке. Поскольку премия — ваш ввод, можно сравнить две живые котировки и увидеть, какой из них нужен меньший ход цены.`
       ],
       inputs: [
-        `Спот-цена — текущая рыночная цена базового актива (напр., BTC по $50 000). Цена страйка — уровень исполнения опциона. Премия — сколько вы платите за контракт (калькулятор считает купленный опцион, а не проданный); возьмите её из котировки биржи. Дни до экспирации — от 1 до 365+. Подразумеваемая волатильность вводится в процентах — 30-дневная IV биткоина обычно в диапазоне 40–90%.`,
+        `Спот-цена — текущая рыночная цена базового актива (напр., BTC по {{btc|rusd}}). Цена страйка — уровень исполнения опциона. Премия — сколько вы платите за контракт (калькулятор считает купленный опцион, а не проданный); возьмите её из котировки биржи. Дни до экспирации — от 1 до 365+. Подразумеваемая волатильность вводится в процентах — 30-дневная IV биткоина обычно в диапазоне 40–90%.`,
         `Подразумеваемая волатильность записывается рядом со сделкой как контекст — это то, сколько рынок берёт за опцион, а не величина, которую калькулятор пересчитывает. Результат: цена безубыточности, максимальный убыток (для купленного опциона — уплаченная премия), максимальная прибыль (у колла не ограничена), внутренняя и временная стоимость на контракт, P&L на экспирации для указанной вами цены по всем контрактам и таблица выплат при движении спота от −50% до +50%.`
       ],
     },
@@ -847,7 +847,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'perpetual-futures-calculator': {
     en: {
-      quickAnswer: 'Calculate P&L, liquidation price, and funding costs for perpetual futures positions. A 10x long BTC at $50,000 with $5,000 margin has a liquidation at ~$45,035 and pays/receives funding every 8 hours based on the current rate.',
+      quickAnswer: 'Calculate P&L, liquidation price, and funding costs for perpetual futures positions. A 10x long BTC at {{btc|usd}} with $5,000 margin has a liquidation at ~{{btc*(1-1/10+(0.02+0.05)/100)|usd}} and pays/receives funding every 8 hours based on the current rate.',
       how: [
         `The Perpetual Futures Calculator models the complete economics of a perp position including entry, leverage, liquidation price, and cumulative funding rate costs. Enter the direction, entry and exit price, position size in dollars, leverage, funding rate, holding period and maker/taker fees, and the tool computes your net P&L and return on equity, the liquidation price and the total funding cost over your expected holding period.`,
         `Perps have no expiry date but charge a funding rate every 8 hours that can significantly erode profits on longer holds. The calculator shows the total funding cost over your holding period and, for holds longer than a day, a Funding Cost by Day table with a running total, so you can see how fast funding eats into your margin.`
@@ -858,7 +858,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Рассчитайте P&L, цену ликвидации и затраты на фандинг для бессрочных фьючерсных позиций. Лонг 10x BTC по $50 000 с маржой $5 000 ликвидируется при ~$45 035 и платит/получает фандинг каждые 8 часов по текущей ставке.',
+      quickAnswer: 'Рассчитайте P&L, цену ликвидации и затраты на фандинг для бессрочных фьючерсных позиций. Лонг 10x BTC по {{btc|rusd}} с маржой $5 000 ликвидируется при ~{{btc*(1-1/10+(0.02+0.05)/100)|rusd}} и платит/получает фандинг каждые 8 часов по текущей ставке.',
       how: [
         `Калькулятор бессрочных фьючерсов моделирует полную экономику перп-позиции: вход, плечо, цену ликвидации и кумулятивные затраты на ставку фандинга. Введите направление, цены входа и выхода, размер позиции в долларах, плечо, ставку фандинга, период удержания и комиссии мейкера/тейкера — инструмент рассчитает чистый P&L и ROE, цену ликвидации и спрогнозирует суммарные затраты на фандинг за период удержания.`,
         `Бессрочные фьючерсы не имеют даты экспирации, но каждые 8 часов взимают ставку фандинга, которая может существенно съесть прибыль при длительном удержании. Калькулятор показывает общие затраты на фандинг за период удержания, а при удержании дольше суток — таблицу стоимости фандинга по дням с накопленным итогом, чтобы было видно, как быстро фандинг съедает маржу.`
@@ -871,7 +871,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'grid-trading-calculator': {
     en: {
-      quickAnswer: 'Configure grid trading bot parameters: price range, grid count, and investment amount. A 20-grid bot on BTC between $45,000 and $55,000 (around the December 2026 price of ~$50,000) with $10,000 capital places orders $500 apart; each completed grid earns about $4.99 after 0.1% fees, or about 1% of the $500 behind it, and all 20 grids together about $100.',
+      quickAnswer: 'Configure grid trading bot parameters: price range, grid count, and investment amount. A 20-grid bot on BTC between {{btc*(1-0.1)|usd}} and {{btc*(1+0.1)|usd}} (around the {{asof}} price of ~{{btc|usd}}) with $10,000 capital places orders {{(btc*(1+0.1)-btc*(1-0.1))/20|usd}} apart; each completed grid earns about {{(btc*(1+0.1)-btc*(1-0.1))/20*(10000/20/(((btc*(1+0.1))+(btc*(1-0.1)))/2))*(1-2*0.1/100)|usd:2}} after 0.1% fees, or about 1% of the $500 behind it, and all 20 grids together about {{20*(btc*(1+0.1)-btc*(1-0.1))/20*(10000/20/(((btc*(1+0.1))+(btc*(1-0.1)))/2))*(1-2*0.1/100)|usd}}.',
       how: [
         `The Grid Trading Calculator helps you configure an automated grid bot by computing order spacing, capital per grid level, and projected returns in a range-bound market. Enter the upper and lower price bounds, number of grid levels, and total capital, the tool lists the grid price levels (the first ten, plus a count of the rest), the investment per grid and the profit per grid when a buy-then-sell cycle completes.`,
         `Grid trading profits from sideways volatility by placing staggered buy and sell orders across a price range. Each completed grid cycle captures the price difference as profit. The calculator models arithmetic (equal spacing) and geometric (percentage spacing) grids, and projects annualized returns based on historical volatility and fill frequency estimates.`
@@ -882,7 +882,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Настройте параметры грид-бота: ценовой диапазон, количество уровней и сумму инвестиции. 20-уровневый бот на BTC от $45 000 до $55 000 (вокруг цены ~$50 000 в декабре 2026) с капиталом $10 000 размещает ордера каждые $500; каждый отработавший грид приносит около $4,99 после комиссий 0,1%, то есть около 1% от выделенных на него $500, а все 20 гридов вместе — около $100.',
+      quickAnswer: 'Настройте параметры грид-бота: ценовой диапазон, количество уровней и сумму инвестиции. 20-уровневый бот на BTC от {{btc*(1-0.1)|rusd}} до {{btc*(1+0.1)|rusd}} (вокруг цены ~{{btc|rusd}} в {{asof_ru_prep}}) с капиталом $10 000 размещает ордера каждые {{(btc*(1+0.1)-btc*(1-0.1))/20|rusd}}; каждый отработавший грид приносит около {{(btc*(1+0.1)-btc*(1-0.1))/20*(10000/20/(((btc*(1+0.1))+(btc*(1-0.1)))/2))*(1-2*0.1/100)|rusd:2}} после комиссий 0,1%, то есть около 1% от выделенных на него $500, а все 20 гридов вместе — около {{20*(btc*(1+0.1)-btc*(1-0.1))/20*(10000/20/(((btc*(1+0.1))+(btc*(1-0.1)))/2))*(1-2*0.1/100)|rusd}}.',
       how: [
         `Калькулятор грид-трейдинга помогает настроить автоматического бота, рассчитывая интервал ордеров, капитал на каждый уровень и прогнозируемую доходность в боковом рынке. Введите верхнюю и нижнюю границы цены, количество уровней и общий капитал — инструмент покажет ценовые уровни сетки (первые десять и сколько осталось), инвестицию на сетку и прибыль за завершённый цикл.`,
         `Грид-трейдинг извлекает прибыль из бокового движения, размещая ступенчатые ордера на покупку и продажу. Каждый завершённый цикл фиксирует ценовую разницу как прибыль. Калькулятор моделирует арифметические и геометрические сетки и проецирует годовую доходность на основе исторической волатильности.`
@@ -919,7 +919,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'validator-calculator': {
     en: {
-      quickAnswer: 'Estimate validator node rewards, costs, and ROI for Ethereum and other PoS networks. Running a solo Ethereum validator with 32 ETH earns ~2.7% APY including MEV (about 0.86 ETH, ~$1,290/year at ~$1,500/ETH, December 2026) minus ~$50–100/month in server costs.',
+      quickAnswer: 'Estimate validator node rewards, costs, and ROI for Ethereum and other PoS networks. Running a solo Ethereum validator with 32 ETH earns ~2.7% APY including MEV (about 0.86 ETH, ~{{0.86*eth|usd}}/year at ~{{eth|usd}}/ETH, {{asof}}) minus ~$50–100/month in server costs.',
       how: [
         `The Validator Calculator models the economics of running a proof-of-stake validator node. Pick one of five networks (Ethereum, Solana, Polkadot, Cosmos, Avalanche), enter your stake, the token price, the reward APY and your monthly hardware cost, and the tool computes gross annual rewards, net profit after hosting expenses, ROI on the stake value and a break-even period in months.`,
         `On every network, including Ethereum, rewards come from the single APY you enter (pre-filled with a reference yield for the network), scaled by your uptime and reduced by the commission rate; consensus rewards, MEV tips and the size of the validator set are not modelled separately, so build them into that APY. The tool also shows the network's slashing risk level, a one-year slashing probability and the expected slash loss. Compare running a solo validator versus delegating to a staking pool to see when the infrastructure overhead is justified.`
@@ -930,7 +930,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Оцените вознаграждение, затраты и ROI ноды валидатора для Ethereum и других PoS-сетей. Соло-валидатор Ethereum с 32 ETH приносит ~2,7% APY с учётом MEV (около 0,86 ETH, ~$1 290/год при ~$1 500/ETH, декабрь 2026) минус ~$50–100/мес. на серверные расходы.',
+      quickAnswer: 'Оцените вознаграждение, затраты и ROI ноды валидатора для Ethereum и других PoS-сетей. Соло-валидатор Ethereum с 32 ETH приносит ~2,7% APY с учётом MEV (около 0,86 ETH, ~{{0.86*eth|rusd}}/год при ~{{eth|rusd}}/ETH, {{asof_ru}}) минус ~$50–100/мес. на серверные расходы.',
       how: [
         `Калькулятор валидатора моделирует экономику запуска PoS-ноды. Выберите одну из пяти сетей (Ethereum, Solana, Polkadot, Cosmos, Avalanche), введите сумму стейка, цену токена, APY вознаграждений и ежемесячную стоимость оборудования — инструмент рассчитает валовое годовое вознаграждение, чистую прибыль после хостинга, ROI от стоимости стейка и срок безубыточности в месяцах.`,
         `Во всех сетях, включая Ethereum, вознаграждение считается из одной APY, которую вы вводите (для каждой сети подставлена справочная доходность), с поправкой на аптайм и за вычетом комиссии; вознаграждения консенсуса, чаевые MEV и число валидаторов отдельно не моделируются, поэтому заложите их в эту APY. Инструмент также показывает уровень риска слэшинга сети, вероятность слэшинга за год и ожидаемый убыток от него. Сравните соло-валидатор с делегированием в стейкинг-пул.`
@@ -967,10 +967,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'lightning-network-fee-calculator': {
       en: {
-        quickAnswer: `Enter the payment size in sats, a channel's base fee, ppm rate, and the number of hops to size a Lightning routing fee. Example: a 100,000-sat payment over 3 hops at 1 sat base + 100 ppm costs 11 sat per hop = 33 sat total (~$0.02 at $50,000/BTC), just 0.033% of the payment and ~94.1% cheaper than a typical 560-sat on-chain fee (4 sat/vB, the top of the 1–4 sat/vB range that was ordinary in December 2026).`,
+        quickAnswer: `Enter the payment size in sats, a channel's base fee, ppm rate, and the number of hops to size a Lightning routing fee. Example: a 100,000-sat payment over 3 hops at 1 sat base + 100 ppm costs 11 sat per hop = 33 sat total (~{{3*(1+100000*100/1e6)/1e8*btc|usd:2}} at {{btc|usd}}/BTC), just 0.033% of the payment and ~94.1% cheaper than a typical 560-sat on-chain fee (4 sat/vB, the top of the 1–4 sat/vB range that was ordinary in December 2026).`,
         how: [
           `This Lightning Network Fee Calculator estimates what a Bitcoin payment costs to route across the Lightning Network instead of settling on-chain. Each forwarding node charges a fixed base fee plus a proportional rate, so the per-hop cost is base_fee + (amount times ppm divided by 1,000,000). It converts the base fee you enter in millisatoshis to sats (msat / 1000), adds the proportional part, then multiplies the per-hop fee by your number of hops to get the total routing fee in sats and in USD.`,
-          `Alongside the total it shows the fee per hop, the fee as a percentage of the payment, and a rating from Negligible to High fee %. It then benchmarks against a typical on-chain transaction (assumed 560 sats: 4 sats/vB on a 140-vB spend, the top of the 1–4 sats/vB range that was ordinary in December 2026; when the mempool fills, rates can jump to 50 sats/vB or more, about 7,000 sats or $3.50 at $50,000/BTC) and reports your percentage savings versus settling on layer 1. For converting any sat figure to dollars or another currency, pair it with our <a href="/converter/">crypto converter</a>.`
+          `Alongside the total it shows the fee per hop, the fee as a percentage of the payment, and a rating from Negligible to High fee %. It then benchmarks against a typical on-chain transaction (assumed 560 sats: 4 sats/vB on a 140-vB spend, the top of the 1–4 sats/vB range that was ordinary in December 2026; when the mempool fills, rates can jump to 50 sats/vB or more, about 7,000 sats or {{50*140/1e8*btc|usd:2}} at {{btc|usd}}/BTC) and reports your percentage savings versus settling on layer 1. For converting any sat figure to dollars or another currency, pair it with our <a href="/converter/">crypto converter</a>.`
         ],
         inputs: [
           `Payment Amount (sats) is the value you are sending; Base Fee is entered in millisatoshis (1,000 msat = 1 sat) and represents the flat charge per channel; PPM Rate is the proportional fee in parts per million, so 100 ppm equals 0.01% of the amount; Number of Hops is how many forwarding nodes sit along the route; and BTC Price (USD) converts the sat fee into dollars. Quick-scenario presets cover Strike, Wallet of Satoshi, Phoenix, and a tiny tip.`,
@@ -978,10 +978,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
       },
       ru: {
-        quickAnswer: `Введите сумму платежа в сатоши, базовую комиссию канала, ставку ppm и число хопов, чтобы оценить комиссию маршрутизации в Lightning. Пример: платёж 100 000 сат через 3 хопа при базе 1 сат + 100 ppm стоит 11 сат за хоп = 33 сат всего (~$0,02 при $50 000/BTC), всего 0,033% от платежа и на ~94,1% дешевле типичной ончейн-комиссии в 560 сат (4 сат/vB — верх обычного для декабря 2026 года диапазона 1–4 сат/vB).`,
+        quickAnswer: `Введите сумму платежа в сатоши, базовую комиссию канала, ставку ppm и число хопов, чтобы оценить комиссию маршрутизации в Lightning. Пример: платёж 100 000 сат через 3 хопа при базе 1 сат + 100 ppm стоит 11 сат за хоп = 33 сат всего (~{{3*(1+100000*100/1e6)/1e8*btc|rusd:2}} при {{btc|rusd}}/BTC), всего 0,033% от платежа и на ~94,1% дешевле типичной ончейн-комиссии в 560 сат (4 сат/vB — верх обычного для декабря 2026 года диапазона 1–4 сат/vB).`,
         how: [
           `Этот калькулятор оценивает, во сколько обойдётся маршрутизация платежа Bitcoin через Lightning Network вместо расчёта в ончейне. Каждый пересылающий узел берёт фиксированную базовую комиссию плюс пропорциональную ставку, поэтому стоимость за хоп равна базовая_комиссия + (сумма умножить на ppm разделить на 1 000 000). Он переводит введённую вами базовую комиссию из миллисатоши в сат (msat / 1000), прибавляет пропорциональную часть и умножает комиссию за хоп на число хопов, давая полную комиссию маршрутизации в сат и в USD.`,
-          `Рядом с итогом он показывает комиссию за хоп, комиссию как процент от платежа и оценку от Незначительной до Высокий процент комиссии. Затем он сравнивает с типичной ончейн-транзакцией (принято 560 сат: 4 сат/vB при расходе 140 vB — верх обычного для декабря 2026 года диапазона 1–4 сат/vB; когда mempool переполняется, ставка может подскочить до 50 сат/vB и выше — около 7 000 сат, или $3,50 при $50 000/BTC) и сообщает вашу процентную экономию по сравнению с расчётом на уровне 1. Чтобы перевести любую сумму в сат в доллары или другую валюту, используйте вместе с нашим <a href="/converter/">крипто-конвертером</a>.`
+          `Рядом с итогом он показывает комиссию за хоп, комиссию как процент от платежа и оценку от Незначительной до Высокий процент комиссии. Затем он сравнивает с типичной ончейн-транзакцией (принято 560 сат: 4 сат/vB при расходе 140 vB — верх обычного для декабря 2026 года диапазона 1–4 сат/vB; когда mempool переполняется, ставка может подскочить до 50 сат/vB и выше — около 7 000 сат, или {{50*140/1e8*btc|rusd:2}} при {{btc|rusd}}/BTC) и сообщает вашу процентную экономию по сравнению с расчётом на уровне 1. Чтобы перевести любую сумму в сат в доллары или другую валюту, используйте вместе с нашим <a href="/converter/">крипто-конвертером</a>.`
         ],
         inputs: [
           `Сумма платежа (сат) — это переводимое значение; Базовая комиссия вводится в миллисатоши (1 000 msat = 1 сат) и означает фиксированную плату за канал; Ставка PPM — пропорциональная комиссия в частях на миллион, так что 100 ppm равны 0,01% суммы; Число хопов — сколько пересылающих узлов на маршруте; а Цена BTC (USD) переводит комиссию в сат в доллары. Быстрые сценарии охватывают Strike, Wallet of Satoshi, Phoenix и крошечные чаевые.`,

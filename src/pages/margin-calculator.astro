@@ -1,6 +1,6 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -14,13 +14,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['margin-calculator'] ?? '2026-04-19';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "How much margin do I need for 10x leverage?", a: "At 10x leverage, you need exactly 10% of the position value as margin. For example, if you want to open a $10,000 position, you'll need $1,000 in margin. The formula is simple: Required Margin = Position Value ÷ Leverage. Higher leverage (like 20x or 50x) requires less margin but brings your liquidation price much closer to your entry price, increasing risk substantially." },
   { q: "What triggers a margin call?", a: "A margin call is triggered when your account equity falls below the maintenance margin requirement set by the exchange. This happens when your unrealized losses reduce your equity to a dangerous level. In traditional finance, brokers issue a margin call giving you time to deposit more funds. However, most crypto exchanges liquidate positions automatically at the maintenance margin level without warning, making the term \"margin call\" somewhat of a misnomer in crypto, it's more accurately an immediate liquidation." },
   { q: "What's the difference between isolated and cross margin?", a: "Isolated margin allocates a specific amount of collateral to a single position, limiting your maximum loss to only that margin. If liquidated, the rest of your account remains safe. Cross margin uses your entire wallet balance as shared collateral across all positions, providing more buffer against liquidation but risking your full account if positions move against you. Isolated is better for risky trades you want to firewall, while cross margin suits hedging strategies or when managing multiple correlated positions." },
   { q: "Can I add margin to an open position?", a: "Yes, most exchanges allow you to add margin to open positions, and this is often necessary to prevent liquidation when positions move against you. In isolated margin mode, you manually transfer additional funds to the position. In cross margin mode, the exchange automatically uses available wallet balance as margin. Adding margin increases your liquidation price distance, giving your position more room to survive volatility. However, it also increases your total capital at risk." },
   { q: "What happens when I get liquidated?", a: "When liquidation occurs, the exchange automatically closes your position at the current market price to prevent further losses. You lose the margin allocated to that position, and exchanges typically charge a liquidation fee (often 0.5% to 1% of position value). In volatile markets, liquidations can execute at worse prices than the theoretical liquidation price due to slippage. In isolated margin mode, only that position's margin is lost. In cross margin, your entire account balance can be depleted if losses exceed your equity." },
-];
+]);
 
 const LD_0 = [
   {

@@ -1,6 +1,6 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import SuiteTabs from '../components/SuiteTabs.tsx';
 import { suiteTabs } from '../data/calculator-suites';
 import Layout from '../layouts/Layout.astro';
@@ -17,13 +17,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['dca-calculator'] ?? '2026-05-11';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "What if I had invested $100 per month in Bitcoin for the last 5 years?", a: "Historical DCA performance varies by start date, but investors who consistently put $100/month into Bitcoin over any 3-5 year window have historically seen positive returns. For example, $100/month for 5 years totals $6,000 invested. Use this DCA calculator with your exact start date to see the precise result, including total coins accumulated, average buy price, and current portfolio value." },
   { q: "Is DCA better than buying crypto all at once?", a: "According to a <a href=\"https://investor.vanguard.com/investor-resources-education/news/lump-sum-investing-versus-cost-averaging-which-is-better\" target=\"_blank\" rel=\"noopener noreferrer\">Vanguard study</a>, lump-sum investing outperforms DCA about 60-70% of the time in rising markets. However, DCA dramatically reduces the risk of buying at a peak. For volatile assets like crypto, DCA provides consistent exposure without requiring market timing." },
   { q: "How much should I invest in crypto per month?", a: "Only invest what you can afford to lose entirely. A common guideline is allocating 5-15% of your investable income to high-risk assets like cryptocurrency. Even $25-50/week ($100-200/month) builds meaningful positions over time. The critical factor is consistency, maintaining your DCA schedule through both bull and bear markets is more important than the dollar amount." },
   { q: "Should I DCA daily, weekly, or monthly?", a: "Weekly and monthly DCA produce very similar long-term results, with weekly having a slight edge in volatile markets due to more frequent averaging. Daily DCA can trigger excessive exchange fees on small amounts. For most people, weekly ($25-100) or monthly ($100-500) strikes the best balance between effective averaging and manageable transaction costs." },
   { q: "When should I stop dollar-cost averaging?", a: "DCA is designed as a long-term accumulation strategy, not a permanent commitment. Consider pausing or reducing DCA when you reach your target allocation (e.g., 10% of portfolio in crypto), when you need the cash for other financial goals, or when your investment thesis changes. Some investors DCA during bear markets and take partial profits during extreme bull runs above previous all-time highs." },
-];
+]);
 
 const LD_0 = {
   "@context": "https://schema.org",

@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market } from '../utils/market-template';
 import SuiteTabs from '../components/SuiteTabs.tsx';
 import { suiteTabs } from '../data/calculator-suites';
 import Layout from '../layouts/Layout.astro';
@@ -16,13 +17,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['tp-sl-calculator'] ?? '2026-04-19';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "What's a good risk:reward ratio?", a: "Most professional traders aim for a minimum of 1:2, meaning they target profits at least twice the size of their risk. Scalpers with very high win rates (60%+) may accept 1:1 ratios, while swing traders often seek 1:3 or higher. The optimal ratio depends on your strategy's historical win rate, a 1:3 ratio with a 30% win rate is profitable, while a 1:1 ratio requires over 50% wins just to break even. Calculate your required win rate with this formula: Required Win Rate = 1 ÷ (1 + R:R ratio)." },
   { q: "Should I always use a stop-loss?", a: "Yes, absolutely. Every single trade should have a predefined stop-loss before you enter. The only exceptions are for advanced strategies like hedged positions or options strategies with defined maximum risk. Studies show that the majority of blown trading accounts come from traders who either don't use stop-losses or move them further away when losing. One bad trade without a stop-loss can erase months of gains. Place your SL at a level where, if hit, your trade thesis is invalidated, below support for longs, above resistance for shorts." },
   { q: "How do I set TP levels for crypto?", a: "Combine technical analysis with risk:reward ratios. Start by identifying key levels: previous resistance zones, Fibonacci extension levels (1.272, 1.618, 2.618), round psychological numbers ($50,000, $100,000), or swing highs/lows. Then calculate whether these levels offer an acceptable R:R ratio given your stop-loss placement. If a resistance level gives you only a 1:1 ratio, consider waiting for a better entry or widening your TP target. For partial TP strategies, place TP1 near the first resistance, TP2 at a major level, and TP3 at an ambitious extension target." },
   { q: "What is a trailing stop-loss?", a: "A trailing stop-loss is a dynamic stop that moves with the price in your favor but never moves against you. You set it at a fixed distance (dollar amount or percentage) from the highest price reached for longs, or lowest price for shorts. For example, a $500 trailing stop on a long position that enters at $50,000 starts at $49,500. If price rises to $52,000, the stop trails up to $51,500. If price then reverses to $51,500, you're stopped out with a $1,500 profit instead of watching gains evaporate. Trailing stops are excellent for trend-following strategies but can get you out too early in choppy markets." },
   { q: "Should I use partial take-profit?", a: "Partial TP strategies offer a middle ground between taking profits too early and holding too long. They're especially valuable in volatile markets like crypto where large swings are common. The main benefit is psychological, by securing some profit at TP1, you eliminate the fear of the trade reversing entirely, which allows you to hold the remaining position with confidence. The downside is increased complexity and trading fees (you pay fees at each exit point). For beginners, start with a simple two-level exit: 50% at TP1 (1:2 R:R) and 50% at TP2 (1:3 or higher). As you gain experience, experiment with three or more levels." },
-];
+]);
 
 const LD_0 = [
   {
@@ -109,7 +110,7 @@ const LD_0 = [
 
     <section class="seo-content">
       <div class="section-container">
-        <div class="quick-answer"><strong>Quick answer:</strong> Set take-profit and stop-loss levels based on your risk tolerance. For a BTC long at $50,000 with 2:1 R:R, a $48,000 stop-loss means your take-profit should be at $54,000.</div>
+        <div class="quick-answer"><strong>Quick answer:</strong> Set take-profit and stop-loss levels based on your risk tolerance. For a BTC long at ${market('btc')} with 2:1 R:R, a ${market('btc-2000')} stop-loss means your take-profit should be at ${market('btc+2*2000')}.</div>
         <h2>How to Use the TP/SL Calculator</h2>
         <ol>
           <li><strong>Enter your entry price</strong>: The exact price where you plan to open your position.</li>

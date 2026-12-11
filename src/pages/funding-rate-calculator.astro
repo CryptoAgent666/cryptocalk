@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market } from '../utils/market-template';
 import SuiteTabs from '../components/SuiteTabs.tsx';
 import { suiteTabs } from '../data/calculator-suites';
 import Layout from '../layouts/Layout.astro';
@@ -17,13 +18,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['funding-rate-calculator'] ?? '2026-03-31';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "What is a typical funding rate?", a: "In neutral market conditions, funding rates typically range from 0.005% to 0.01% per 8-hour interval (approximately 0.015%-0.03% daily). During strong bullish trends or significant market events, rates can spike to 0.1% or higher per interval. Conversely, during extreme bearish sentiment or short squeezes, rates can go deeply negative, sometimes reaching -0.1% or lower. The average funding rate over longer periods tends to be slightly positive, reflecting a general bias toward long positions in crypto markets." },
   { q: "How often is funding paid?", a: "Payment frequency varies by exchange. Most major platforms including Binance, Bybit, and OKX settle funding every 8 hours at 00:00, 08:00, and 16:00 UTC (3 times per day). Some exchanges like dYdX and Hyperliquid use 1-hour intervals for more frequent settlements. A few platforms use 4-hour intervals. You only pay or receive funding if you hold a position at the exact settlement timestamp. If you close your position even one second before settlement, you owe nothing. This creates opportunities for short-term traders to avoid funding costs entirely." },
   { q: "Can I earn money from funding rates?", a: "Absolutely. If you're on the receiving side of the funding payment, you earn income. This means shorting perpetuals when the funding rate is positive, or going long when it's negative. Many professional traders use delta-neutral strategies (like cash-and-carry arbitrage) to capture funding income while hedging out directional price risk. During periods of extreme positive funding, shorts can earn annualized returns of 50-100% or more just from funding, though this requires taking bearish exposure during bullish market conditions." },
   { q: "Does funding rate change my liquidation price?", a: "Yes, funding payments directly affect your margin balance. When you pay funding, it's deducted from your available margin, which effectively brings your liquidation price closer to the current market price. Over extended holding periods, accumulated funding costs can significantly erode your margin buffer. Conversely, if you're receiving funding, it's added to your margin, giving you more breathing room and pushing your liquidation price further away. Always monitor your margin ratio when holding leveraged positions long-term, especially during high-funding environments." },
   { q: "What causes funding rates to spike?", a: "Funding rates spike when there's a significant imbalance between long and short interest in the perpetual market. The most common cause is strong directional momentum, during rapid bull runs, overwhelming demand for long positions pushes the perpetual price above spot, triggering high positive funding. Market events like major announcements, regulatory news, or macro developments can cause sudden shifts. Liquidation cascades can also create temporary spikes as one-sided liquidations force the perpetual price away from spot. High leverage usage amplifies these effects." },
-];
+]);
 
 const LD_0 = [
   {
@@ -114,7 +115,7 @@ const LD_0 = [
         </div>
         <h2>How to Use the Funding Rate Calculator</h2>
         <ol>
-          <li><strong>Enter your position size</strong>: The total value of your perpetual futures position in USD. For example, if you hold 1 BTC at $50,000, enter 50,000.</li>
+          <li><strong>Enter your position size</strong>: The total value of your perpetual futures position in USD. For example, if you hold 1 BTC at ${market('btc')}, enter {market('1*btc')}.</li>
           <li><strong>Input the current funding rate</strong>: This is typically displayed as a percentage on your exchange. Most show it as 0.01%, 0.05%, etc. Check your exchange's perpetual contract page for the current rate.</li>
           <li><strong>Set the funding interval</strong>: Choose how often funding is paid. Most major exchanges use 8-hour intervals (3 times per day), but some like dYdX and Hyperliquid use 1-hour intervals.</li>
           <li><strong>Select your time period</strong>: Choose whether you want to calculate costs for 1 day, 7 days, 30 days, or a custom period based on how long you plan to hold the position.</li>

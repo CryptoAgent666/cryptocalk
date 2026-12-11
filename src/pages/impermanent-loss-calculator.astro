@@ -1,6 +1,6 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import SuiteTabs from '../components/SuiteTabs.tsx';
 import { suiteTabs } from '../data/calculator-suites';
 import Layout from '../layouts/Layout.astro';
@@ -16,13 +16,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['impermanent-loss-calculator'] ?? '2026-05-11';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "Is impermanent loss always negative?", a: "Yes, impermanent loss itself is always zero or negative. It represents the opportunity cost versus simply holding your tokens. A 0% IL means token prices haven't diverged from your entry ratio; any divergence results in negative IL. However, when you combine IL with trading fee earnings (and often liquidity mining rewards), your total return as an LP can be positive and can exceed what you would have earned by just holding the tokens." },
   { q: "Does impermanent loss apply to stablecoin pairs?", a: "Stablecoin pairs like USDC/USDT or DAI/USDC experience minimal impermanent loss because their prices are pegged and rarely diverge significantly. A 1% price difference between two stablecoins results in negligible IL. These pools are favored by risk-averse LPs who want predictable, steady returns from trading fees without the volatility and IL risk of crypto-to-crypto or crypto-to-stablecoin pairs. However, stablecoin pool APRs are typically lower since trading volume and fee tiers are also lower." },
   { q: "How does concentrated liquidity change impermanent loss?", a: "Concentrated liquidity (as in Uniswap V3) amplifies both fee earnings and impermanent loss. By narrowing your price range, you earn a larger share of fees when prices stay in range, but you also face sharper IL if prices move against you. If prices exit your range entirely, you stop earning fees and hold 100% of one token, maximizing your IL. Concentrated liquidity is best suited for active LPs who can monitor and adjust positions regularly, or for use with automated liquidity managers." },
   { q: "When does impermanent loss become permanent?", a: "Impermanent loss becomes permanent when you withdraw your liquidity from the pool. At that point, the divergence loss is realized. As long as your liquidity remains in the pool, there's a chance prices could revert to your entry ratio, erasing the IL. In practice, however, crypto prices are volatile and rarely return to exact previous levels, so IL usually converts to permanent loss upon withdrawal. The name \"impermanent\" is more of a technical description of the mechanism than a promise that the loss will disappear." },
   { q: "Can I provide liquidity without impermanent loss?", a: "True IL-free liquidity provision is rare. The closest alternatives are single-sided staking (lending your tokens to a protocol rather than an AMM), providing liquidity to stablecoin pairs with pegged prices, or using protocols that offered IL protection (like Bancor v2.1, though this has since changed). Some newer AMM designs experiment with dynamic fees or alternative bonding curves to reduce IL, but most standard AMM pools using the constant product formula will expose you to impermanent loss whenever prices diverge." },
-];
+]);
 
 const LD_0 = [
   {

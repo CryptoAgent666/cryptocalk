@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market } from '../utils/market-template';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -14,13 +15,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['liquidation-calculator'] ?? '2026-07-03';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
-  { q: "At what price will my Bitcoin futures position get liquidated?", a: "Your liquidation price depends on your entry price, leverage, and the exchange's maintenance margin rate. For example, a 10x long BTC position entered at $50,000 on Binance (0.4% MMR) gets liquidated at approximately $45,200, a 9.6% drop. At 20x leverage, liquidation moves to $47,700, only a 4.6% drop. Enter your exact parameters in this liquidation calculator to get a precise number for your specific trade." },
+const FAQ: FaqItem[] = withMarket([
+  { q: "At what price will my Bitcoin futures position get liquidated?", a: "Your liquidation price depends on your entry price, leverage, and the exchange's maintenance margin rate. For example, a 10x long BTC position entered at {{btc|usd}} on Binance (0.4% MMR) gets liquidated at approximately {{btc*(1-1/10+0.004)|usd}}, a 9.6% drop. At 20x leverage, liquidation moves to {{btc*(1-1/20+0.004)|usd}}, only a 4.6% drop. Enter your exact parameters in this liquidation calculator to get a precise number for your specific trade." },
   { q: "What is the difference between isolated and cross margin liquidation?", a: "In isolated margin, only the margin allocated to that specific position is at risk. If liquidated, you lose only that position's collateral. In cross margin, your entire futures wallet balance serves as collateral for all positions. This gives each position more breathing room but means one bad trade can wipe out your entire wallet. Most beginners should use isolated margin to limit losses per trade." },
   { q: "How do I avoid getting liquidated on Binance or Bybit?", a: "Set stop-loss orders at least 20-30% above your liquidation price to exit before forced closure. Use conservative leverage (5x-10x instead of 20x+), which gives the market more room to move against you. Monitor your margin ratio and add collateral in isolated mode when it drops below 50%. Avoid holding positions during high-volatility events like FOMC announcements or major token unlocks." },
   { q: "Does leverage change how much I can lose?", a: "Higher leverage does not change your dollar loss if you use a stop-loss at the same price. However, it brings your liquidation price dangerously close to your entry. At 100x leverage, a 1% move against you triggers liquidation, complete loss of your margin. At 5x leverage, the market must drop 20% before liquidation. The real danger of high leverage is that your position can be forcibly closed before your stop-loss triggers during fast-moving markets." },
   { q: "Why was I liquidated even though my stop-loss was set?", a: "During extreme volatility or flash crashes, the market price can gap through your stop-loss level without filling it. This is common during cascading liquidation events where thousands of positions are force-closed simultaneously. If the price gaps past your stop-loss directly to your liquidation price, the exchange liquidates you before the stop-loss can execute. To prevent this, keep your stop-loss at least 2-3% above your liquidation price and avoid ultra-high leverage." },
-];
+]);
 
 const LD_0 = [
   {
@@ -111,7 +112,7 @@ const LD_0 = [
     <!-- SEO Content -->
     <section class="seo-content">
       <div class="section-container">
-        <div class="quick-answer"><strong>Quick answer:</strong> Liquidation price = Entry Price &times; (1 &minus; 1/Leverage) for longs, or Entry Price &times; (1 + 1/Leverage) for shorts. At 10x leverage on a $50,000 BTC long, liquidation hits at ~$45,000. Exchanges add a maintenance margin, so the real level sits slightly closer to entry; the calculator below includes it.</div>
+        <div class="quick-answer"><strong>Quick answer:</strong> Liquidation price = Entry Price &times; (1 &minus; 1/Leverage) for longs, or Entry Price &times; (1 + 1/Leverage) for shorts. At 10x leverage on a ${market('btc')} BTC long, liquidation hits at ~${market('btc*(1-1/10)')}. Exchanges add a maintenance margin, so the real level sits slightly closer to entry; the calculator below includes it.</div>
         <h2>How to Use the Liquidation Calculator</h2>
         <ol>
           <li><strong>Select your exchange</strong>: Choose Binance, Bybit, or OKX. Each has different maintenance margin rates that directly affect your liquidation price.</li>
@@ -142,19 +143,19 @@ const LD_0 = [
         <p>Let's calculate the liquidation price for a realistic scenario on Binance:</p>
         <ul>
           <li><strong>Position:</strong> Long BTC/USDT</li>
-          <li><strong>Entry Price:</strong> $50,000</li>
+          <li><strong>Entry Price:</strong> ${market('btc')}</li>
           <li><strong>Leverage:</strong> 20x</li>
           <li><strong>Exchange:</strong> Binance (MMR = 0.4% = 0.004)</li>
           <li><strong>Margin Mode:</strong> Isolated</li>
         </ul>
         <p>Using the formula:</p>
         <div class="formula-block">
-          <code>Liquidation Price = $50,000 × (1 − 1/20 + 0.004)</code><br>
-          <code>= $50,000 × (1 − 0.05 + 0.004)</code><br>
-          <code>= $50,000 × 0.954</code><br>
-          <code>= $47,700</code>
+          <code>Liquidation Price = ${market('btc')} × (1 − 1/20 + 0.004)</code><br>
+          <code>= ${market('btc')} × (1 − 0.05 + 0.004)</code><br>
+          <code>= ${market('btc')} × 0.954</code><br>
+          <code>= ${market('btc*(1-1/20+0.004)')}</code>
         </div>
-        <p>This means if BTC drops to $47,700 (a 4.6% decline), your position will be liquidated. At 20x leverage, you have very little room for price movement. Lowering leverage to 10x would push the liquidation price down to $45,200, giving you nearly double the buffer.</p>
+        <p>This means if BTC drops to ${market('btc*(1-1/20+0.004)')} (a 4.6% decline), your position will be liquidated. At 20x leverage, you have very little room for price movement. Lowering leverage to 10x would push the liquidation price down to ${market('btc*(1-1/10+0.004)')}, giving you nearly double the buffer.</p>
 
         <h2>Isolated vs Cross Margin</h2>
         <p>Understanding the difference between isolated and cross margin is essential for managing liquidation risk. Both modes have distinct advantages and use cases depending on your trading strategy and risk tolerance.</p>

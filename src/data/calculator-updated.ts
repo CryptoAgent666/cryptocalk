@@ -11,6 +11,9 @@
 // changed the KAS fallback block reward (2.3125 -> 2.18267645), which is rendered on the GPU mining
 // page both in the calculator and in its "Where these numbers come from" block; /updates/ gained a
 // new entry. Both are real rendered-content changes, not a build stamp.
+// 2026-12-11 (market snapshot): worked examples now render from src/data/market-snapshot.ts; stale figures fixed on
+// hashrate-converter, difficulty, mining, what-if, asic-mining, validator, gwei, nft-profit, flash-loan, options (covered
+// call tab), uniswap (concentrated-liquidity reset).
 // 2026-12-11 (consolidation phase 3, part 2): the 24 hand-written EN pages lost their generic advice sections,
 // FAQ capped at 5 and generated into the schema from the visible list; they now read their date from here.
 // 2026-12-11 (tax note): tax-calculator's France note corrected (the €305 rule is about total sales, not gains).

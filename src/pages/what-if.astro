@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market, marketText } from '../utils/market-template';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -15,13 +16,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['what-if'] ?? '2026-03-31';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "Where does the price data come from?", a: "We use CoinGecko's historical price API, which provides daily price data for thousands of cryptocurrencies. Data availability depends on when the coin was first listed on exchanges." },
   { q: "How far back can I calculate?", a: "Bitcoin data goes back to 2010. For other coins, data is available from their first listing on major exchanges. If a date is too early, the calculator will let you know." },
   { q: "Does this account for fees and taxes?", a: "No, this is a simplified \"what if\" scenario. Real-world returns would be reduced by exchange fees, network fees, and capital gains taxes. Use our <a href=\"/tax-calculator/\">Tax Calculator</a> to estimate your tax liability." },
   { q: "Should I invest based on past performance?", a: "Never. Past returns are not a guarantee of future results. This calculator is for educational and entertainment purposes. Always do your own research (DYOR) and consult a financial advisor before making investment decisions." },
   { q: "Why did some cryptos have million-percent returns?", a: "Million-percent returns occurred when projects went from near-zero valuations to mass adoption. Bitcoin went from a $0.08 experiment to a $69,000 global asset. Ethereum went from a $0.31 ICO to a $4,800 platform powering DeFi and NFTs. These weren't overnight gains, they took years of development, community building, and surviving multiple bear markets. Early investors took enormous risk betting on unproven technology." },
-];
+]);
 
 const LD_0 = {
   "@context": "https://schema.org",
@@ -144,40 +145,40 @@ const LD_1 = faqPageSchema(FAQ);
                 <td>$100 in BTC</td>
                 <td>Jan 2013</td>
                 <td>$13.30</td>
-                <td>~$530,000+</td>
-                <td>530,000%+</td>
+                <td>~{market('100/13.30*btc','usd')}</td>
+                <td>{market('(btc/13.30-1)*100')}%</td>
               </tr>
               <tr>
                 <td>$1,000 in ETH</td>
                 <td>Aug 2015</td>
                 <td>$1.20</td>
-                <td>~$2,800,000+</td>
-                <td>280,000%+</td>
+                <td>~{market('1000/1.20*eth','usd')}</td>
+                <td>{market('(eth/1.20-1)*100')}%</td>
               </tr>
               <tr>
                 <td>$500 in SOL</td>
                 <td>Apr 2020</td>
                 <td>$0.68</td>
-                <td>~$100,000+</td>
-                <td>20,000%+</td>
+                <td>~{market('500/0.68*sol','usd')}</td>
+                <td>{market('(sol/0.68-1)*100')}%</td>
               </tr>
               <tr>
                 <td>$200 in BNB</td>
                 <td>Jul 2017</td>
                 <td>$0.15</td>
-                <td>~$800,000+</td>
-                <td>400,000%+</td>
+                <td>~{market('200/0.15*bnb','usd')}</td>
+                <td>{market('(bnb/0.15-1)*100')}%</td>
               </tr>
               <tr>
                 <td>$100 in DOGE</td>
                 <td>Jan 2019</td>
                 <td>$0.002</td>
-                <td>~$8,000+</td>
-                <td>8,000%+</td>
+                <td>~{market('100/0.002*doge','usd')}</td>
+                <td>{market('(doge/0.002-1)*100')}%</td>
               </tr>
             </tbody>
           </table>
-          <p class="table-note">*Approximate values based on peak-to-current performance. Actual results vary by exact date and current price.</p>
+          <p class="table-note">*Value of the original amount at the example prices of {marketText('asof')}: BTC ${market('btc')}, ETH ${market('eth')}, SOL ${market('sol')}, BNB ${market('bnb')}, DOGE ${market('doge','num:3')}. Actual results vary by exact date and price.</p>
         </div>
 
         <AuthoritativeSources category="profit-loss" />

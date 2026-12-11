@@ -1,6 +1,6 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -14,13 +14,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['vesting-calculator'] ?? '2026-04-19';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "What is a token vesting schedule?", a: "A token vesting schedule is a predetermined timeline that controls when locked tokens become available to their holders. Instead of receiving all tokens at once, holders gradually gain access over weeks, months, or years. This mechanism is used for team tokens, investor allocations, advisor grants, and sometimes community rewards. The schedule typically includes a TGE (immediate) unlock, a cliff period with no releases, and then regular unlocks until all tokens are distributed." },
   { q: "Why do crypto projects use vesting?", a: "Vesting serves multiple purposes: it prevents early investors and team members from dumping tokens immediately after launch, which would crash the price. It aligns incentives by ensuring key stakeholders remain committed to the project's long-term success. It provides a more predictable token supply schedule for the market. And it helps maintain healthy tokenomics by controlling inflation. Without vesting, many tokens would see massive sell-offs at launch as all holders rush to take profits simultaneously." },
   { q: "What happens when tokens unlock?", a: "When tokens unlock, they move from a locked state to a freely tradeable state. The holder can now sell, transfer, stake, or use them in DeFi protocols. In practice, not all unlocked tokens are sold immediately, some holders may continue to hold or stake them. However, large unlock events often create temporary downward price pressure as some holders sell. The actual impact depends on the unlock size relative to circulating supply, market conditions, and holder profiles." },
   { q: "How does cliff period work?", a: "The cliff period is a waiting time after the Token Generation Event during which no tokens vest (beyond the initial TGE unlock, if any). For example, with a 6-month cliff and 10% TGE: you receive 10% of tokens at TGE, then nothing for 6 months. After the cliff ends, regular vesting begins (monthly, quarterly, or linear). In employment contexts, if someone leaves before the cliff ends, they typically forfeit all unvested tokens. The cliff creates a minimum commitment period." },
   { q: "What is the difference between linear and monthly vesting?", a: "Monthly vesting releases a fixed batch of tokens once per month, creating discrete unlock events. For example, 100,000 tokens over 24 months means 4,167 tokens unlock on the same day each month. Linear (daily) vesting continuously releases tokens, in the same example, roughly 137 tokens would unlock every day. Monthly creates larger, more noticeable sell pressure events, while linear distributes the pressure more evenly. Most projects use monthly for simplicity, but some DeFi protocols implement linear vesting through smart contracts." },
-];
+]);
 
 const LD_0 = {
   "@context": "https://schema.org",

@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
-import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market, marketText } from '../utils/market-template';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -15,13 +16,13 @@ import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 const buildDate = CALCULATOR_UPDATED['pip-calculator'] ?? '2026-03-31';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
-const FAQ: FaqItem[] = [
+const FAQ: FaqItem[] = withMarket([
   { q: "What is the difference between a pip and a tick in crypto?", a: "In crypto, the terms \"pip\" and \"tick\" are often used interchangeably. Both refer to the minimum price increment a trading pair can move on an exchange. Unlike forex, there is no standardized pip definition in crypto, it varies by exchange and pair." },
   { q: "How do I find the tick size for my trading pair?", a: "Check your exchange's market info or trading rules. On Binance, go to the pair's info page and look for \"Tick Size\" or \"Price Filter.\" On Bybit, it's listed in the contract specifications. Our calculator provides smart presets based on the coin's price." },
   { q: "Does pip value change with leverage?", a: "The pip value per coin stays the same regardless of leverage. However, leverage increases your position size (in coins) for a given margin, which increases the total pip value. A 10x leveraged position has 10x the pip value compared to 1x with the same margin." },
   { q: "How do I calculate pip value for a short position?", a: "The pip value calculation is identical for long and short positions. The only difference is the direction of profit: for shorts, you profit when price moves down (negative pips), and lose when it moves up." },
   { q: "Why are different exchanges showing different tick sizes?", a: "Each exchange sets its own tick sizes based on the pair's liquidity, price level, and trading volume. Higher-volume pairs typically have smaller tick sizes, allowing more granular price discovery. Always verify the tick size on your specific exchange." },
-];
+]);
 
 const LD_0 = {
   "@context": "https://schema.org",
@@ -106,7 +107,7 @@ const LD_1 = faqPageSchema(FAQ);
     <section class="seo-content">
       <div class="section-container">
         <div class="quick-answer">
-          <strong>Quick answer:</strong> Pip Value = Position Size (in coins) &times; Tick Size. For a standard BTC/USD position of 1 BTC at $50,000, one pip ($1) = $1. A 100-pip move means $100 profit or loss. Use this calculator to convert price ticks into exact dollar risk per trade.
+          <strong>Quick answer:</strong> Pip Value = Position Size (in coins) &times; Tick Size. For a standard BTC/USD position of 1 BTC at ${market('btc')}, one pip ($1) = $1. A 100-pip move means $100 profit or loss. Use this calculator to convert price ticks into exact dollar risk per trade.
         </div>
         <h2>How to Use the Pip / Tick Value Calculator</h2>
         <p>Our free pip value calculator helps crypto traders understand exactly how much money they gain or lose for every price tick. This is critical for setting accurate take-profit and stop-loss levels, and for managing risk across different position sizes.</p>
@@ -154,24 +155,24 @@ const LD_1 = faqPageSchema(FAQ);
               <tr>
                 <th>Pair</th>
                 <th>Typical Tick Size</th>
-                <th>Example: $10K Position (Dec 2026 prices)</th>
+                <th>Example: $10K Position ({marketText('asof_short')} prices)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>BTC/USDT</td>
                 <td>$0.10 — $10.00</td>
-                <td>$0.02 — $2.00 per tick</td>
+                <td>${market('10000/btc*0.10','num:2')} — ${market('10000/btc*10','num:2')} per tick</td>
               </tr>
               <tr>
                 <td>ETH/USDT</td>
                 <td>$0.01 — $1.00</td>
-                <td>$0.067 — $6.67 per tick</td>
+                <td>${market('10000/eth*0.01','num:3')} — ${market('10000/eth*1','num:2')} per tick</td>
               </tr>
               <tr>
                 <td>SOL/USDT</td>
                 <td>$0.001 — $0.10</td>
-                <td>$0.16 — $16.39 per tick</td>
+                <td>${market('10000/sol*0.001','num:2')} — ${market('10000/sol*0.10','num:2')} per tick</td>
               </tr>
               <tr>
                 <td>XRP/USDT</td>
