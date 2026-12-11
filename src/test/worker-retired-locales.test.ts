@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error — plain JS Worker module, no type declarations
 import worker from '../../worker.js';
 
 const env = { ASSETS: { fetch: async () => new Response('asset', { status: 200 }) } };

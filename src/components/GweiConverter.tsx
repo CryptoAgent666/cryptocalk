@@ -9,6 +9,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { ethx } from '../data/market-snapshot';
 
 const UNITS = [
     { id: 'wei', label: 'Wei', exp: 0, alias: '' },
@@ -99,7 +100,7 @@ function formatDisplay(val: string, maxDecimals: number = 18): string {
 function GweiConverter({ lang = 'en' }: { lang?: string }) {
     const [amount, setAmount] = useState('1');
     const [selectedUnit, setSelectedUnit] = useState('gwei');
-    const [ethPrice, setEthPrice] = useState('1500');
+    const [ethPrice, setEthPrice] = useState(ethx(1));
     const [fetchingPrice, setFetchingPrice] = useState(false);
 
     const currentUnit = UNITS.find(u => u.id === selectedUnit)!;

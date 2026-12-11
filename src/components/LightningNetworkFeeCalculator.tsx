@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Zap, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 const LN_SCENARIOS = [
   { label: 'Strike Direct (1 hop)', amountSat: '100000', baseFeeMsat: '1000', ppm: '100', hops: '1' },
@@ -16,7 +17,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
   const [baseFeeMsat, setBaseFeeMsat] = useState('1000');
   const [ppm, setPpm] = useState('100');
   const [hops, setHops] = useState('3');
-  const [btcPrice, setBtcPrice] = useState('50000');
+  const [btcPrice, setBtcPrice] = useState(btcx(1));
 
   const applyScenario = (s: (typeof LN_SCENARIOS)[number]) => {
     setAmountSat(s.amountSat); setBaseFeeMsat(s.baseFeeMsat);
@@ -70,7 +71,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
 
   const reset = () => {
     setAmountSat('100000'); setBaseFeeMsat('1000');
-    setPpm('100'); setHops('3'); setBtcPrice('50000');
+    setPpm('100'); setHops('3'); setBtcPrice(btcx(1));
   };
 
   const formatUSD = (v: number) =>

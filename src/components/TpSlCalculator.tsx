@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 interface CoinSuggestion {
     id: string;
@@ -47,39 +48,39 @@ const TP_LEVEL_CONFIGS = [
 const TPSL_SCENARIOS = [
     {
         label: 'Long 1:2',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         isShort: false,
         rrRatio: '2',
-        stopLoss: '48000',
+        stopLoss: btcx(0.96),
         tpLevelCount: 1,
         autoCalcTP: true,
-        tpLevels: [{ price: '54000', percent: 100 }],
+        tpLevels: [{ price: btcx(1.08), percent: 100 }],
     },
     {
         label: 'Short 1:2',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         isShort: true,
         rrRatio: '2',
-        stopLoss: '52000',
+        stopLoss: btcx(1.04),
         tpLevelCount: 1,
         autoCalcTP: true,
-        tpLevels: [{ price: '46000', percent: 100 }],
+        tpLevels: [{ price: btcx(0.92), percent: 100 }],
     },
     {
         label: 'Long 3TP Scale',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         isShort: false,
         rrRatio: '2',
-        stopLoss: '49000',
+        stopLoss: btcx(0.98),
         tpLevelCount: 3,
         autoCalcTP: false,
         tpLevels: [
-            { price: '52000', percent: 50 },
-            { price: '53500', percent: 30 },
-            { price: '55000', percent: 20 },
+            { price: btcx(1.04), percent: 50 },
+            { price: btcx(1.07), percent: 30 },
+            { price: btcx(1.1), percent: 20 },
         ],
     },
 ] as const;

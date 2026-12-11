@@ -3,21 +3,22 @@ import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, Layers } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { ethx } from '../data/market-snapshot';
 
 const FEE_TIERS = ['0.01', '0.05', '0.30', '1.00'] as const;
 
 const CL_SCENARIOS = [
-  { label: 'Tight ±5%', deposit: '10000', currentPrice: '1500', priceLower: '1425', priceUpper: '1575', feeTier: '0.05', dailyVolume: '500000000' },
-  { label: 'Medium ±20%', deposit: '10000', currentPrice: '1500', priceLower: '1200', priceUpper: '1800', feeTier: '0.05', dailyVolume: '500000000' },
-  { label: 'Wide ±50%', deposit: '10000', currentPrice: '1500', priceLower: '750', priceUpper: '2250', feeTier: '0.05', dailyVolume: '500000000' },
+  { label: 'Tight ±5%', deposit: '10000', currentPrice: ethx(1), priceLower: ethx(0.95), priceUpper: ethx(1.05), feeTier: '0.05', dailyVolume: '500000000' },
+  { label: 'Medium ±20%', deposit: '10000', currentPrice: ethx(1), priceLower: ethx(0.8), priceUpper: ethx(1.2), feeTier: '0.05', dailyVolume: '500000000' },
+  { label: 'Wide ±50%', deposit: '10000', currentPrice: ethx(1), priceLower: ethx(0.5), priceUpper: ethx(1.5), feeTier: '0.05', dailyVolume: '500000000' },
   { label: 'Stable Pair (USDC/USDT)', deposit: '10000', currentPrice: '1', priceLower: '0.999', priceUpper: '1.001', feeTier: '0.01', dailyVolume: '100000000' },
 ] as const;
 
 function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
   const [deposit, setDeposit] = useState('10000');
-  const [currentPrice, setCurrentPrice] = useState('1500');
-  const [priceLower, setPriceLower] = useState('1200');
-  const [priceUpper, setPriceUpper] = useState('1800');
+  const [currentPrice, setCurrentPrice] = useState(ethx(1));
+  const [priceLower, setPriceLower] = useState(ethx(0.8));
+  const [priceUpper, setPriceUpper] = useState(ethx(1.2));
   const [feeTier, setFeeTier] = useState('0.05');
   const [dailyVolume, setDailyVolume] = useState('500000000');
   const [poolTvl, setPoolTvl] = useState('100000000');
@@ -129,8 +130,8 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
   }, [deposit, currentPrice, priceLower, priceUpper, feeTier, dailyVolume, poolTvl, daysHeld]);
 
   const reset = () => {
-    setDeposit('10000'); setCurrentPrice('2400');
-    setPriceLower('1920'); setPriceUpper('2880');
+    setDeposit('10000'); setCurrentPrice(ethx(1));
+    setPriceLower(ethx(0.8)); setPriceUpper(ethx(1.2));
     setFeeTier('0.05'); setDailyVolume('500000000');
     setPoolTvl('100000000'); setDaysHeld('30');
   };

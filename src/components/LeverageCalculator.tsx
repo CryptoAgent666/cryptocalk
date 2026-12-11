@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 interface CoinSuggestion {
     id: string;
@@ -30,7 +31,7 @@ const POSITION_SIZE_PILLS = ['1000', '5000', '10000', '25000'];
 const LEVERAGE_SCENARIOS = [
     {
         label: 'Long 10x',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         leverage: '10',
         priceChange: '10',
@@ -38,7 +39,7 @@ const LEVERAGE_SCENARIOS = [
     },
     {
         label: 'Short 10x',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         leverage: '10',
         priceChange: '-10',
@@ -46,7 +47,7 @@ const LEVERAGE_SCENARIOS = [
     },
     {
         label: 'High Risk 25x',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '5000',
         leverage: '25',
         priceChange: '5',

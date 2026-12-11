@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 interface CoinSuggestion {
     id: string;
@@ -54,7 +55,7 @@ const LIQUIDATION_SCENARIOS = [
         exchange: 'binance',
         isShort: false,
         leverage: '10',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         marginType: 'isolated',
         walletBalance: '',
@@ -64,7 +65,7 @@ const LIQUIDATION_SCENARIOS = [
         exchange: 'bybit',
         isShort: true,
         leverage: '10',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         marginType: 'isolated',
         walletBalance: '',
@@ -74,7 +75,7 @@ const LIQUIDATION_SCENARIOS = [
         exchange: 'binance',
         isShort: false,
         leverage: '20',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         marginType: 'cross',
         walletBalance: '10000',

@@ -3,11 +3,12 @@ import { useMemo, useState } from 'react';
 import { ArrowUpDown, Info, RotateCcw, TrendingDown, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
+import { btcx, ethx, solx } from '../data/market-snapshot';
 
 const SCENARIOS = [
-  { label: 'BTC Long 10x 24h', direction: 'long' as const, entry: '50000', exit: '51150', size: '10000', leverage: '10', funding: '0.01', hours: '24', makerFee: '0.02', takerFee: '0.05' },
-  { label: 'ETH Short 5x 72h', direction: 'short' as const, entry: '1500', exit: '1400', size: '5000', leverage: '5', funding: '0.01', hours: '72', makerFee: '0.02', takerFee: '0.05' },
-  { label: 'SOL Long 20x 8h', direction: 'long' as const, entry: '61', exit: '63', size: '2000', leverage: '20', funding: '0.015', hours: '8', makerFee: '0.02', takerFee: '0.05' },
+  { label: 'BTC Long 10x 24h', direction: 'long' as const, entry: btcx(1), exit: btcx(1 + 0.023), size: '10000', leverage: '10', funding: '0.01', hours: '24', makerFee: '0.02', takerFee: '0.05' },
+  { label: 'ETH Short 5x 72h', direction: 'short' as const, entry: ethx(1), exit: ethx(1 - 0.0667), size: '5000', leverage: '5', funding: '0.01', hours: '72', makerFee: '0.02', takerFee: '0.05' },
+  { label: 'SOL Long 20x 8h', direction: 'long' as const, entry: solx(1), exit: solx(1 + 0.033), size: '2000', leverage: '20', funding: '0.015', hours: '8', makerFee: '0.02', takerFee: '0.05' },
 ] as const;
 
 function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
@@ -15,8 +16,8 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
   const fmtPct = (v: number) => `${v >= 0 ? '+' : ''}${v.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 
   const [direction, setDirection] = useState<'long' | 'short'>('long');
-  const [entry, setEntry] = useState('50000');
-  const [exit, setExit] = useState('51150');
+  const [entry, setEntry] = useState(btcx(1));
+  const [exit, setExit] = useState(btcx(1 + 0.023));
   const [size, setSize] = useState('10000');
   const [leverage, setLeverage] = useState('10');
   const [funding, setFunding] = useState('0.01');
@@ -79,7 +80,7 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
   }, [direction, entry, exit, size, leverage, funding, hours, makerFee, takerFee]);
 
   const reset = () => {
-    setDirection('long'); setEntry('50000'); setExit('51150'); setSize('10000');
+    setDirection('long'); setEntry(btcx(1)); setExit(btcx(1 + 0.023)); setSize('10000');
     setLeverage('10'); setFunding('0.01'); setHours('24'); setMakerFee('0.02'); setTakerFee('0.05');
   };
 

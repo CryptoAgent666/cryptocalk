@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 /* ------------------------------------------------------------------ */
 /*  Constants                                                          */
@@ -36,7 +37,7 @@ const BANDS = [
 ] as const;
 
 const SCENARIOS = [
-  { label: 'Current BTC', btcPrice: '50000', investment: '10000' },
+  { label: 'Current BTC', btcPrice: btcx(1), investment: '10000' },
   { label: 'BTC at $30K', btcPrice: '30000', investment: '10000' },
   { label: 'BTC at $150K', btcPrice: '150000', investment: '10000' },
 ] as const;
@@ -64,7 +65,7 @@ function modelPrice(days: number): number {
 /* ------------------------------------------------------------------ */
 
 function RainbowChartCalculator({ lang = 'en' }: { lang?: string }) {
-  const [btcPrice, setBtcPrice] = useState('50000');
+  const [btcPrice, setBtcPrice] = useState(btcx(1));
   const [investment, setInvestment] = useState('10000');
   // days-since-genesis depends on the current date → compute client-side only
   // (post-mount) to avoid a React #418 hydration mismatch when the build day
@@ -134,7 +135,7 @@ function RainbowChartCalculator({ lang = 'en' }: { lang?: string }) {
   };
 
   const reset = () => {
-    setBtcPrice('50000');
+    setBtcPrice(btcx(1));
     setInvestment('10000');
   };
 

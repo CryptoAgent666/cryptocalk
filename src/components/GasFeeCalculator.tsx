@@ -9,6 +9,7 @@ import {
     ArrowRight,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { MARKET_SNAPSHOT, ethx } from '../data/market-snapshot';
 
 const TX_TYPES = [
     { id: 'transfer', label: 'ETH Transfer', gas: 21000 },
@@ -28,13 +29,13 @@ const TX_TYPES = [
 // (Ethereum: 14-day median base fee 0.148 + ~0.02 tip; drpc/publicnode eth_gasPrice 0.12), native prices
 // CoinGecko + CoinPaprika. Fetch live data when available.
 const NETWORKS = [
-    { id: 'ethereum', label: 'Ethereum', symbol: 'ETH', baseGwei: 0.15, defaultPrice: 1500, color: '#627EEA' },
+    { id: 'ethereum', label: 'Ethereum', symbol: 'ETH', baseGwei: 0.15, defaultPrice: MARKET_SNAPSHOT.eth, color: '#627EEA' },
     { id: 'polygon', label: 'Polygon', symbol: 'POL', baseGwei: 275, defaultPrice: 0.062, color: '#8247E5' },
-    { id: 'arbitrum', label: 'Arbitrum', symbol: 'ETH', baseGwei: 0.02, defaultPrice: 1500, color: '#28A0F0' },
-    { id: 'optimism', label: 'Optimism', symbol: 'ETH', baseGwei: 0.001, defaultPrice: 1500, color: '#FF0420' },
+    { id: 'arbitrum', label: 'Arbitrum', symbol: 'ETH', baseGwei: 0.02, defaultPrice: MARKET_SNAPSHOT.eth, color: '#28A0F0' },
+    { id: 'optimism', label: 'Optimism', symbol: 'ETH', baseGwei: 0.001, defaultPrice: MARKET_SNAPSHOT.eth, color: '#FF0420' },
     { id: 'bsc', label: 'BNB Chain', symbol: 'BNB', baseGwei: 0.05, defaultPrice: 450, color: '#F3BA2F' },
     { id: 'avalanche', label: 'Avalanche', symbol: 'AVAX', baseGwei: 7.5, defaultPrice: 5.70, color: '#E84142' },
-    { id: 'base', label: 'Base', symbol: 'ETH', baseGwei: 0.006, defaultPrice: 1500, color: '#0052FF' },
+    { id: 'base', label: 'Base', symbol: 'ETH', baseGwei: 0.006, defaultPrice: MARKET_SNAPSHOT.eth, color: '#0052FF' },
 ];
 
 const SPEED_MULTIPLIERS = [
@@ -54,7 +55,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
     const [txType, setTxType] = useState('transfer');
     const [customGas, setCustomGas] = useState('21000');
     const [gasPrice, setGasPrice] = useState('0.15');
-    const [ethPrice, setEthPrice] = useState('1500');
+    const [ethPrice, setEthPrice] = useState(ethx(1));
     const [speed, setSpeed] = useState('standard');
     const [txCount, setTxCount] = useState('1');
     const [liveGas, setLiveGas] = useState(false);
@@ -133,7 +134,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setNetwork('ethereum'); setTxType('transfer'); setCustomGas('21000');
-        setGasPrice('0.15'); setEthPrice('1500'); setSpeed('standard'); setTxCount('1');
+        setGasPrice('0.15'); setEthPrice(ethx(1)); setSpeed('standard'); setTxCount('1');
     };
 
     const formatUSD = (n: number) => {

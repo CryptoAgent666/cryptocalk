@@ -14,6 +14,7 @@ import { CATEGORY_SOURCES, localizedSourceNote } from "../data/category-sources"
 import DataVerification from "./DataVerification.astro";
 import { LEDGER_COMPONENT_BY_SLUG } from "../data/source-ledger";
 import { CALCULATOR_FAQ } from "../i18n/calculator-faq";
+import { fillMarket, fillMarketAll } from "../utils/market-template";
 import { seoBodyText } from "../i18n/seo-body-text";
 import { calculatorSeoContent } from "../i18n/calculator-seo-content";
 import { calculatorSeoExt } from "../i18n/calculator-seo-ext";
@@ -164,8 +165,8 @@ const faqTemplate = faq.length
 // both come from faqItems, so they stay identical. Order in the data = priority.
 const FAQ_LIMIT = 5;
 const faqItems = faqTemplate.slice(0, FAQ_LIMIT).map((item) => ({
-  q: item.q.replace("{title}", localizedTitle),
-  a: item.a.replace("{title}", localizedTitle),
+  q: fillMarket(item.q.replace("{title}", localizedTitle)),
+  a: fillMarket(item.a.replace("{title}", localizedTitle)),
 }));
 
 function buildHeadings(lt: string, lang: Lang) {
@@ -263,12 +264,13 @@ function renderProse(p: string): string {
 }
 
 const txt = Object.fromEntries(
-  Object.entries(rawTxt).map(([key, val]) => [key, Array.isArray(val) ? localizeLinks(val, lang) : val])
+  // {{…}} market tokens (src/data/market-snapshot.ts) are rendered before links are localized.
+  Object.entries(rawTxt).map(([key, val]) => [key, Array.isArray(val) ? localizeLinks(fillMarketAll(val), lang) : val])
 ) as typeof rawTxt;
 
 // Quick Answer
 const calcContent = calculatorSeoContent[slug as string];
-const quickAnswer = calcContent?.[lang]?.quickAnswer || calcContent?.['en']?.quickAnswer || '';
+const quickAnswer = fillMarket(calcContent?.[lang]?.quickAnswer || calcContent?.['en']?.quickAnswer || '');
 
 const siteUrl = "https://cryptocalk.com";
 const pageUrl = `${siteUrl}${pagePath}`;

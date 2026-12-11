@@ -1,0 +1,58 @@
+/**
+ * One dated market snapshot for every worked example and default on the site.
+ *
+ * Prose (src/i18n/calculator-*.ts, hand-written pages, FAQ lists) writes market-dependent figures as
+ * templates — `{{btc*0.5|num}}` — rendered by src/utils/market-template.ts, and calculator defaults read
+ * the same values. When the market moves, change the numbers HERE (and `asOf`), rebuild, and every worked
+ * example and default follows. Before this module (consolidation phase 3, 2026-12-11) a BTC move meant
+ * hand-editing ~2,000 strings in six languages (market pass of 2026-12-10: 857 edits in 50 files).
+ *
+ * These are round example prices, not live quotes; the live calculators fetch real prices themselves.
+ * Re-read two sources before changing a value (CoinGecko + CoinPaprika for prices, mempool.space +
+ * blockchain.info for difficulty) and keep the rounding style (BTC to $1,000s, ETH to $100s).
+ */
+export const MARKET_SNAPSHOT = {
+  /** Month the figures describe; prose prints it via {{asof}} / {{asof_ru}} / {{asof_ru_gen}} / {{asof_ru_prep}}. */
+  asOf: '2026-12',
+  /** USD prices used in worked examples (spot ~$49,750 / ~$1,497 / ~$61 on 2026-12-10). */
+  btc: 50_000,
+  eth: 1_500,
+  sol: 61,
+  /** BNB and DOGE, used only by the what-if returns table (BNB ~$450, DOGE ~$0.048 on 2026-12-10). */
+  bnb: 450,
+  doge: 0.048,
+  /** Bitcoin network difficulty in T (mempool.space == blockchain.info, 2026-12-10). */
+  btcDifficultyT: 145.09,
+} as const;
+
+export type MarketKey = Exclude<keyof typeof MARKET_SNAPSHOT, 'asOf'>;
+
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const RU_NOM = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const RU_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const RU_PREP = ['январе', 'феврале', 'марте', 'апреле', 'мае', 'июне', 'июле', 'августе', 'сентябре', 'октябре', 'ноябре', 'декабре'];
+
+const [ASOF_YEAR, ASOF_MONTH] = MARKET_SNAPSHOT.asOf.split('-').map(Number);
+
+/** Text tokens: {{asof}} → "December 2026", {{asof_short}} → "Dec 2026", {{asof_ru}} → "декабрь 2026", {{asof_ru_gen}} → "декабря 2026", {{asof_ru_prep}} → "декабре 2026". */
+export const MARKET_TEXT: Record<string, string> = {
+  asof: `${EN_MONTHS[ASOF_MONTH - 1]} ${ASOF_YEAR}`,
+  asof_short: `${EN_MONTHS[ASOF_MONTH - 1].slice(0, 3)} ${ASOF_YEAR}`,
+  asof_ru: `${RU_NOM[ASOF_MONTH - 1]} ${ASOF_YEAR}`,
+  asof_ru_gen: `${RU_GEN[ASOF_MONTH - 1]} ${ASOF_YEAR}`,
+  asof_ru_prep: `${RU_PREP[ASOF_MONTH - 1]} ${ASOF_YEAR}`,
+};
+
+/**
+ * Calculator defaults and presets as fractions of the snapshot price, returned as input strings:
+ * `btcx(1)` → "50000" (spot), `btcx(0.9)` → "45000" (10% below), `ethx(1.05)` → "1575".
+ * A preset keeps its shape (stop 4% below entry, strike 5% OTM) whatever the snapshot price is.
+ * `dp` = decimal places kept (default 0; use it for cheap coins, e.g. solx(1.009, 2) → "61.55").
+ */
+function priced(price: number, f: number, dp = 0): string {
+  const v = price * f;
+  return dp > 0 ? v.toFixed(dp) : String(Math.round(v));
+}
+export const btcx = (f: number, dp = 0) => priced(MARKET_SNAPSHOT.btc, f, dp);
+export const ethx = (f: number, dp = 0) => priced(MARKET_SNAPSHOT.eth, f, dp);
+export const solx = (f: number, dp = 0) => priced(MARKET_SNAPSHOT.sol, f, dp);

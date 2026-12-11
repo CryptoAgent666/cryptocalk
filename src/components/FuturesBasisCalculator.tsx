@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent } from '../i18n/format';
+import { btcx, ethx } from '../data/market-snapshot';
 
 interface Results {
     basisAbsolute: number;
@@ -31,24 +32,24 @@ interface Results {
 const SCENARIOS = [
     {
         label: 'BTC Quarterly',
-        spotPrice: '50000',
-        futuresPrice: '50690',
+        spotPrice: btcx(1),
+        futuresPrice: btcx(1 + 0.0138),
         daysToExpiry: '90',
         positionSize: '10000',
         tradingFee: '0.05',
     },
     {
         label: 'ETH Monthly',
-        spotPrice: '1500',
-        futuresPrice: '1506.7',
+        spotPrice: ethx(1),
+        futuresPrice: ethx(1 + 0.00447, 1),
         daysToExpiry: '30',
         positionSize: '10000',
         tradingFee: '0.05',
     },
     {
         label: 'Contango Hot',
-        spotPrice: '50000',
-        futuresPrice: '53080',
+        spotPrice: btcx(1),
+        futuresPrice: btcx(1 + 0.0616),
         daysToExpiry: '60',
         positionSize: '10000',
         tradingFee: '0.05',
@@ -58,8 +59,8 @@ const SCENARIOS = [
 const POSITION_PILLS = ['5000', '10000', '25000', '50000'];
 
 function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
-    const [spotPrice, setSpotPrice] = useState('50000');
-    const [futuresPrice, setFuturesPrice] = useState('50230');
+    const [spotPrice, setSpotPrice] = useState(btcx(1));
+    const [futuresPrice, setFuturesPrice] = useState(btcx(1 + 0.0046));
     const [daysToExpiry, setDaysToExpiry] = useState('30');
     const [positionSize, setPositionSize] = useState('10000');
     const [tradingFee, setTradingFee] = useState('0.05');
@@ -123,8 +124,8 @@ function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
     }, [spotPrice, futuresPrice, daysToExpiry, positionSize, tradingFee]);
 
     const reset = () => {
-        setSpotPrice('50000');
-        setFuturesPrice('50230');
+        setSpotPrice(btcx(1));
+        setFuturesPrice(btcx(1 + 0.0046));
         setDaysToExpiry('30');
         setPositionSize('10000');
         setTradingFee('0.05');

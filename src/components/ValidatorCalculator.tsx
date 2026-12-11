@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { ChevronDown, Info, RotateCcw, Server, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { MARKET_SNAPSHOT, ethx } from '../data/market-snapshot';
 
 interface NetworkConfig {
   name: string;
@@ -17,8 +18,8 @@ interface NetworkConfig {
 // Yields updated 2026-05-03 (post-cycle staking yields normalized).
 const NETWORKS: Record<string, NetworkConfig> = {
   // Prices refreshed 2026-12-10 (CoinGecko/CoinPaprika): ETH ~1,497, SOL 61.1, DOT 0.54, ATOM 1.02, AVAX 5.74.
-  ethereum: { name: 'Ethereum', ticker: 'ETH', defaultApy: 2.8, defaultPrice: 1500, minStake: 32, defaultHardware: 50, slashRisk: 'Medium' },
-  solana: { name: 'Solana', ticker: 'SOL', defaultApy: 6.8, defaultPrice: 61, minStake: 1, defaultHardware: 300, slashRisk: 'Low' },
+  ethereum: { name: 'Ethereum', ticker: 'ETH', defaultApy: 2.8, defaultPrice: MARKET_SNAPSHOT.eth, minStake: 32, defaultHardware: 50, slashRisk: 'Medium' },
+  solana: { name: 'Solana', ticker: 'SOL', defaultApy: 6.8, defaultPrice: MARKET_SNAPSHOT.sol, minStake: 1, defaultHardware: 300, slashRisk: 'Low' },
   polkadot: { name: 'Polkadot', ticker: 'DOT', defaultApy: 13.0, defaultPrice: 0.54, minStake: 250, defaultHardware: 30, slashRisk: 'Medium' },
   cosmos: { name: 'Cosmos', ticker: 'ATOM', defaultApy: 17.0, defaultPrice: 1.02, minStake: 1, defaultHardware: 20, slashRisk: 'Low' },
   avalanche: { name: 'Avalanche', ticker: 'AVAX', defaultApy: 6.5, defaultPrice: 5.7, minStake: 2000, defaultHardware: 100, slashRisk: 'Low' },
@@ -29,7 +30,7 @@ const SCENARIOS = [
     label: 'ETH 32 Solo',
     network: 'ethereum',
     stakeAmount: '32',
-    tokenPrice: '1500',
+    tokenPrice: ethx(1),
     apy: '2.8',
     hardwareCost: '50',
     commission: '0',
@@ -70,7 +71,7 @@ function ValidatorCalculator({ lang = 'en' }: { lang?: string }) {
 
   const [network, setNetwork] = useState('ethereum');
   const [stakeAmount, setStakeAmount] = useState('32');
-  const [tokenPrice, setTokenPrice] = useState('1500');
+  const [tokenPrice, setTokenPrice] = useState(ethx(1));
   const [apy, setApy] = useState('2.8');
   const [hardwareCost, setHardwareCost] = useState('50');
   const [commission, setCommission] = useState('0');
@@ -148,7 +149,7 @@ function ValidatorCalculator({ lang = 'en' }: { lang?: string }) {
   }, [stakeAmount, tokenPrice, apy, hardwareCost, commission, uptime, network]);
 
   const reset = () => {
-    setNetwork('ethereum'); setStakeAmount('32'); setTokenPrice('1500');
+    setNetwork('ethereum'); setStakeAmount('32'); setTokenPrice(ethx(1));
     setApy('2.8'); setHardwareCost('50'); setCommission('0'); setUptime('99.5');
   };
 

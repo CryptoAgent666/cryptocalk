@@ -3,6 +3,8 @@
 // answers inside the JSON-LD: 141 of 147 no longer matched the visible text and 56 quoted different
 // figures (consolidation phase 3, CONSOLIDATION-PLAN.md).
 
+import { fillMarket } from './market-template';
+
 export interface FaqItem {
   /** Question, as HTML (rendered with set:html). */
   q: string;
@@ -33,4 +35,9 @@ export function faqPageSchema(items: FaqItem[]) {
       acceptedAnswer: { '@type': 'Answer', text: plainText(i.a) },
     })),
   };
+}
+
+/** Render {{…}} market tokens (src/data/market-snapshot.ts) in a page's FAQ list. */
+export function withMarket(items: FaqItem[]): FaqItem[] {
+  return items.map((i) => ({ q: fillMarket(i.q), a: fillMarket(i.a) }));
 }

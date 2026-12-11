@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
+import { btcx, ethx, solx } from '../data/market-snapshot';
 
 interface Results {
     grossSpread: number;
@@ -27,8 +28,8 @@ interface Results {
 const SCENARIOS = [
     {
         label: 'BTC Binance→Coinbase',
-        buyPrice: '50000',
-        sellPrice: '50260',
+        buyPrice: btcx(1),
+        sellPrice: btcx(1 + 0.0052),
         feeA: '0.1',
         feeB: '0.15',
         withdrawalFee: '1',
@@ -36,8 +37,8 @@ const SCENARIOS = [
     },
     {
         label: 'ETH OKX→Kraken',
-        buyPrice: '1500',
-        sellPrice: '1511',
+        buyPrice: ethx(1),
+        sellPrice: ethx(1 + 0.00733),
         feeA: '0.08',
         feeB: '0.12',
         withdrawalFee: '0.12',
@@ -45,8 +46,8 @@ const SCENARIOS = [
     },
     {
         label: 'SOL Bybit→KuCoin',
-        buyPrice: '61.00',
-        sellPrice: '61.55',
+        buyPrice: solx(1, 2),
+        sellPrice: solx(1 + 0.009, 2),
         feeA: '0.1',
         feeB: '0.1',
         withdrawalFee: '0.06',

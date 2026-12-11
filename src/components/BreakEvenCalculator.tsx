@@ -11,12 +11,13 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 const BREAK_EVEN_SCENARIOS = [
     { label: '20% Drawdown', mode: 'loss', lossPct: '20', originalValue: '10000', currentValue: '8000' },
     { label: '50% Drawdown', mode: 'loss', lossPct: '50', originalValue: '10000', currentValue: '5000' },
-    { label: 'Long Fees', mode: 'trade', entryPrice: '50000', positionSize: '10000', entryFee: '0.1', exitFee: '0.1', isShort: false },
-    { label: 'Short Fees', mode: 'trade', entryPrice: '50000', positionSize: '10000', entryFee: '0.1', exitFee: '0.1', isShort: true },
+    { label: 'Long Fees', mode: 'trade', entryPrice: btcx(1), positionSize: '10000', entryFee: '0.1', exitFee: '0.1', isShort: false },
+    { label: 'Short Fees', mode: 'trade', entryPrice: btcx(1), positionSize: '10000', entryFee: '0.1', exitFee: '0.1', isShort: true },
 ] as const;
 
 function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {

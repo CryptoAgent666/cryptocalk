@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 interface CoinSuggestion {
     id: string;
@@ -42,7 +43,7 @@ const WALLET_BALANCE_PILLS = ['1000', '5000', '10000', '25000'];
 const MARGIN_SCENARIOS = [
     {
         label: 'Long 10x',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         leverage: '10',
         walletBalance: '',
@@ -51,7 +52,7 @@ const MARGIN_SCENARIOS = [
     },
     {
         label: 'Short 10x',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         leverage: '10',
         walletBalance: '',
@@ -60,7 +61,7 @@ const MARGIN_SCENARIOS = [
     },
     {
         label: 'Conservative 5x',
-        entryPrice: '50000',
+        entryPrice: btcx(1),
         positionSize: '10000',
         leverage: '5',
         walletBalance: '5000',

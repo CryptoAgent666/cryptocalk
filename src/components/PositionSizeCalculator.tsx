@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 interface CoinSuggestion {
     id: string;
@@ -49,9 +50,9 @@ const POSITION_SIZE_SCENARIOS = [
         label: 'BTC Swing Long',
         accountBalance: '10000',
         riskPercent: '2',
-        entryPrice: '50000',
-        stopLoss: '48000',
-        takeProfit: '55000',
+        entryPrice: btcx(1),
+        stopLoss: btcx(0.96),
+        takeProfit: btcx(1.1),
         leverage: '1',
         exchangeFee: '0.1',
         isShort: false,
@@ -60,9 +61,9 @@ const POSITION_SIZE_SCENARIOS = [
         label: 'BTC Short Setup',
         accountBalance: '5000',
         riskPercent: '1',
-        entryPrice: '50000',
-        stopLoss: '52000',
-        takeProfit: '47000',
+        entryPrice: btcx(1),
+        stopLoss: btcx(1.04),
+        takeProfit: btcx(0.94),
         leverage: '3',
         exchangeFee: '0.05',
         isShort: true,
@@ -71,9 +72,9 @@ const POSITION_SIZE_SCENARIOS = [
         label: 'Leveraged Long 10x',
         accountBalance: '25000',
         riskPercent: '1',
-        entryPrice: '50000',
-        stopLoss: '49000',
-        takeProfit: '53000',
+        entryPrice: btcx(1),
+        stopLoss: btcx(0.98),
+        takeProfit: btcx(1.06),
         leverage: '10',
         exchangeFee: '0.1',
         isShort: false,

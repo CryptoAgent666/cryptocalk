@@ -3,19 +3,20 @@ import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, Layers } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 const CC_SCENARIOS = [
-  { label: 'OTM 5% / 30d', spot: '77000', costBasis: '60000', strike: '81000', premium: '1500', daysToExpiry: '30', shares: '1' },
-  { label: 'ATM / 14d', spot: '77000', costBasis: '70000', strike: '77000', premium: '2200', daysToExpiry: '14', shares: '1' },
-  { label: 'Premium-rich ITM', spot: '77000', costBasis: '50000', strike: '70000', premium: '8500', daysToExpiry: '30', shares: '1' },
-  { label: 'Deep OTM / 60d', spot: '77000', costBasis: '70000', strike: '95000', premium: '1200', daysToExpiry: '60', shares: '1' },
+  { label: 'OTM 5% / 30d', spot: btcx(1), costBasis: btcx(0.78), strike: btcx(1.05), premium: btcx(0.0195), daysToExpiry: '30', shares: '1' },
+  { label: 'ATM / 14d', spot: btcx(1), costBasis: btcx(0.91), strike: btcx(1), premium: btcx(0.0286), daysToExpiry: '14', shares: '1' },
+  { label: 'Premium-rich ITM', spot: btcx(1), costBasis: btcx(0.65), strike: btcx(0.91), premium: btcx(0.11), daysToExpiry: '30', shares: '1' },
+  { label: 'Deep OTM / 60d', spot: btcx(1), costBasis: btcx(0.91), strike: btcx(1.23), premium: btcx(0.0156), daysToExpiry: '60', shares: '1' },
 ] as const;
 
 function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
-  const [spot, setSpot] = useState('77000');
-  const [costBasis, setCostBasis] = useState('60000');
-  const [strike, setStrike] = useState('81000');
-  const [premium, setPremium] = useState('1500');
+  const [spot, setSpot] = useState(btcx(1));
+  const [costBasis, setCostBasis] = useState(btcx(0.78));
+  const [strike, setStrike] = useState(btcx(1.05));
+  const [premium, setPremium] = useState(btcx(0.0195));
   const [daysToExpiry, setDaysToExpiry] = useState('30');
   const [shares, setShares] = useState('1');
 
@@ -97,8 +98,8 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
   }, [spot, costBasis, strike, premium, daysToExpiry, shares]);
 
   const reset = () => {
-    setSpot('77000'); setCostBasis('60000'); setStrike('81000');
-    setPremium('1500'); setDaysToExpiry('30'); setShares('1');
+    setSpot(btcx(1)); setCostBasis(btcx(0.78)); setStrike(btcx(1.05));
+    setPremium(btcx(0.0195)); setDaysToExpiry('30'); setShares('1');
   };
 
   const formatUSD = (v: number) =>

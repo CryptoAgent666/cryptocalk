@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { ethx } from '../data/market-snapshot';
 
 // Marketplace fees updated 2026-04-18.
 const MARKETPLACES = [
@@ -47,7 +48,7 @@ const NFT_SCENARIOS = [
         royalty: '5',
         gasBuy: '0.05',
         gasSell: '0.05',
-        ethPrice: '1500',
+        ethPrice: ethx(1),
     },
     {
         label: 'Low Fee',
@@ -58,7 +59,7 @@ const NFT_SCENARIOS = [
         royalty: '2.5',
         gasBuy: '0.05',
         gasSell: '0.05',
-        ethPrice: '1500',
+        ethPrice: ethx(1),
     },
     {
         label: 'High Gas',
@@ -69,7 +70,7 @@ const NFT_SCENARIOS = [
         royalty: '5',
         gasBuy: '10',
         gasSell: '10',
-        ethPrice: '1500',
+        ethPrice: ethx(1),
     },
 ] as const;
 
@@ -81,7 +82,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
     const [royalty, setRoyalty] = useState('5');
     const [gasBuy, setGasBuy] = useState('0.05');
     const [gasSell, setGasSell] = useState('0.05');
-    const [ethPrice, setEthPrice] = useState('1500');
+    const [ethPrice, setEthPrice] = useState(ethx(1));
 
     // Auto-fetch ETH price on mount
     useEffect(() => {
@@ -151,7 +152,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
     const reset = () => {
         setBuyPrice(''); setSellPrice(''); setMarketplace('opensea');
         setMarketplaceFee('1'); setRoyalty('5'); setGasBuy('0.05');
-        setGasSell('0.05'); setEthPrice('1500');
+        setGasSell('0.05'); setEthPrice(ethx(1));
     };
 
     const formatETH = (n: number) => {

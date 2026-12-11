@@ -3,16 +3,19 @@ import { useMemo, useState } from 'react';
 import { Activity, BarChart3, DollarSign, Info, Percent, RotateCcw } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { MARKET_SNAPSHOT } from '../data/market-snapshot';
 
 // Difficulty pills (T) updated 2026-10-13: ~145T at the mid-2026 peak, 132.7T on 13 Oct 2026 (mempool.space).
+// Default = the dated market snapshot (src/data/market-snapshot.ts), rounded to whole T (was a hard-coded 133, October 2026).
+const DEFAULT_DIFFICULTY = String(Math.round(MARKET_SNAPSHOT.btcDifficultyT));
 const DIFFICULTY_PILLS = ['100', '120', '133', '145', '170'];
 const CHANGE_PILLS = ['-10', '-5', '5', '8', '15'];
 const REVENUE_PILLS = ['50', '120', '250', '500'];
 const SHARE_PILLS = ['0.001', '0.0025', '0.005', '0.01'];
 const DIFFICULTY_SCENARIOS = [
-  { label: 'Base Case', currentDifficulty: '133', expectedChange: '8', dailyRevenue: '120', hashrateShare: '0.0025' },
-  { label: 'Difficulty Drop', currentDifficulty: '133', expectedChange: '-5', dailyRevenue: '120', hashrateShare: '0.0025' },
-  { label: 'Hashrate Surge', currentDifficulty: '133', expectedChange: '15', dailyRevenue: '250', hashrateShare: '0.005' },
+  { label: 'Base Case', currentDifficulty: DEFAULT_DIFFICULTY, expectedChange: '8', dailyRevenue: '120', hashrateShare: '0.0025' },
+  { label: 'Difficulty Drop', currentDifficulty: DEFAULT_DIFFICULTY, expectedChange: '-5', dailyRevenue: '120', hashrateShare: '0.0025' },
+  { label: 'Hashrate Surge', currentDifficulty: DEFAULT_DIFFICULTY, expectedChange: '15', dailyRevenue: '250', hashrateShare: '0.005' },
 ] as const;
 
 // formatUSD is defined inside the component to access `lang` prop
@@ -27,7 +30,7 @@ function DifficultyEstimatorCalculator({ lang = 'en' }: { lang?: string }) {
     }).format(value);
   };
 
-  const [currentDifficulty, setCurrentDifficulty] = useState('133');
+  const [currentDifficulty, setCurrentDifficulty] = useState(DEFAULT_DIFFICULTY);
   const [expectedChange, setExpectedChange] = useState('8');
   const [dailyRevenue, setDailyRevenue] = useState('120');
   const [hashrateShare, setHashrateShare] = useState('0.0025');
@@ -69,7 +72,7 @@ function DifficultyEstimatorCalculator({ lang = 'en' }: { lang?: string }) {
   }, [currentDifficulty, expectedChange, dailyRevenue, hashrateShare]);
 
   const reset = () => {
-    setCurrentDifficulty('133');
+    setCurrentDifficulty(DEFAULT_DIFFICULTY);
     setExpectedChange('8');
     setDailyRevenue('120');
     setHashrateShare('0.0025');

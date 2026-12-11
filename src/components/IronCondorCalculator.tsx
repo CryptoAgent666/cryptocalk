@@ -3,26 +3,27 @@ import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, BarChart3 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { btcx } from '../data/market-snapshot';
 
 const IC_SCENARIOS = [
-  { label: 'Tight Wings', spot: '50000', shortPut: '45000', longPut: '42000', shortCall: '55000', longCall: '58000',
-    putPremiumShort: '950', putPremiumLong: '450', callPremiumShort: '900', callPremiumLong: '440', contracts: '1' },
-  { label: 'Wide Wings', spot: '50000', shortPut: '40000', longPut: '34000', shortCall: '60000', longCall: '66000',
-    putPremiumShort: '450', putPremiumLong: '200', callPremiumShort: '420', callPremiumLong: '190', contracts: '1' },
-  { label: 'High IV Crush', spot: '50000', shortPut: '43500', longPut: '39000', shortCall: '57000', longCall: '61500',
-    putPremiumShort: '1600', putPremiumLong: '700', callPremiumShort: '1500', callPremiumLong: '650', contracts: '1' },
+  { label: 'Tight Wings', spot: btcx(1), shortPut: btcx(0.9), longPut: btcx(0.84), shortCall: btcx(1.1), longCall: btcx(1.16),
+    putPremiumShort: btcx(0.019), putPremiumLong: btcx(0.009), callPremiumShort: btcx(0.018), callPremiumLong: btcx(0.0088), contracts: '1' },
+  { label: 'Wide Wings', spot: btcx(1), shortPut: btcx(0.8), longPut: btcx(0.68), shortCall: btcx(1.2), longCall: btcx(1.32),
+    putPremiumShort: btcx(0.009), putPremiumLong: btcx(0.004), callPremiumShort: btcx(0.0084), callPremiumLong: btcx(0.0038), contracts: '1' },
+  { label: 'High IV Crush', spot: btcx(1), shortPut: btcx(0.87), longPut: btcx(0.78), shortCall: btcx(1.14), longCall: btcx(1.23),
+    putPremiumShort: btcx(0.032), putPremiumLong: btcx(0.014), callPremiumShort: btcx(0.03), callPremiumLong: btcx(0.013), contracts: '1' },
 ] as const;
 
 function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
-  const [spot, setSpot] = useState('50000');
-  const [shortPut, setShortPut] = useState('45000');
-  const [longPut, setLongPut] = useState('42000');
-  const [shortCall, setShortCall] = useState('55000');
-  const [longCall, setLongCall] = useState('58000');
-  const [putPremiumShort, setPutPremiumShort] = useState('950');
-  const [putPremiumLong, setPutPremiumLong] = useState('450');
-  const [callPremiumShort, setCallPremiumShort] = useState('900');
-  const [callPremiumLong, setCallPremiumLong] = useState('440');
+  const [spot, setSpot] = useState(btcx(1));
+  const [shortPut, setShortPut] = useState(btcx(0.9));
+  const [longPut, setLongPut] = useState(btcx(0.84));
+  const [shortCall, setShortCall] = useState(btcx(1.1));
+  const [longCall, setLongCall] = useState(btcx(1.16));
+  const [putPremiumShort, setPutPremiumShort] = useState(btcx(0.019));
+  const [putPremiumLong, setPutPremiumLong] = useState(btcx(0.009));
+  const [callPremiumShort, setCallPremiumShort] = useState(btcx(0.018));
+  const [callPremiumLong, setCallPremiumLong] = useState(btcx(0.0088));
   const [contracts, setContracts] = useState('1');
 
   const applyScenario = (s: (typeof IC_SCENARIOS)[number]) => {
@@ -115,10 +116,10 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
   }, [spot, shortPut, longPut, shortCall, longCall, putPremiumShort, putPremiumLong, callPremiumShort, callPremiumLong, contracts]);
 
   const reset = () => {
-    setSpot('50000'); setShortPut('45000'); setLongPut('42000');
-    setShortCall('55000'); setLongCall('58000');
-    setPutPremiumShort('950'); setPutPremiumLong('450');
-    setCallPremiumShort('900'); setCallPremiumLong('440');
+    setSpot(btcx(1)); setShortPut(btcx(0.9)); setLongPut(btcx(0.84));
+    setShortCall(btcx(1.1)); setLongCall(btcx(1.16));
+    setPutPremiumShort(btcx(0.019)); setPutPremiumLong(btcx(0.009));
+    setCallPremiumShort(btcx(0.018)); setCallPremiumLong(btcx(0.0088));
     setContracts('1');
   };
 
