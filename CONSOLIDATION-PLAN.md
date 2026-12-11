@@ -51,6 +51,15 @@ footprint in a YMYL niche. The plan shrinks it to a site that is small, deep and
 - **Decision for you:** ES is the one borderline case (24 engaged visits in 2026, but a big market). Default: retire.
 
 ## Phase 3 — content: depth instead of volume (1–2 sessions)
+> **Part 1 done 2026-12-11** (commits `763f0936d`…`16389e3ca`): scenarios, checklist, execution, hygiene and
+> validation retired on every template page (31 EN + 55 RU), FAQ capped at 5 (schema = visible), HowTo built only
+> from visible sections. Template prose EN ~1,760 → ~950 words, RU ~925 → ~655. Dead prose deleted from data
+> (incl. EN blocks of the 24 hand-written EN pages, never rendered). 49 noindexed `/ru/<en-slug>/` copies → 301.
+> 892 dead RU UI strings removed (`ru.js` 278 → 190 KB); 63 missing RU strings added (tax/inheritance notes had
+> been English on RU pages since June). Build 145 HTML, sitemap 124.
+> **Part 2 (not started):** the 24 hand-written EN pages (profit, tax, dca, mining, what-if, converter… still
+> 1,200–2,900 words, own FAQs of 6–9); `src/data/market-snapshot.ts` for worked-example prices; one unique
+> data block per page (fee table, live rate, sourced comparison).
 - For each of the 55 × EN+RU pages: a short, unique explanation of what the calculator does, one worked example
   produced by the calculator itself, 3–5 FAQ — target **600–900 words instead of ~2,000**. The long programmatic
   seo-ext sections go. Each page gets something no template can produce: live data (exchange fee tables, funding

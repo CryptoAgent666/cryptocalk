@@ -2,7 +2,8 @@
 
 Crypto calculator site. **Astro 5 + React 19**, **EN + RU only since 2026-12-11** (`src/pages/[lang]` = ru, `src/i18n/ui-strings/ru.ts`;
 ES/PT/TR/HI retired and 301 to English — see «Консолидация, фаза 2»).
-55 calculator pages since 2026-12-11 (was 128; 30 more tools live as tabs — see «Консолидация» below). Hosting: static (Astro build). 9th fleet site on the constants pipeline.
+55 calculator pages since 2026-12-11 (was 128; 30 more tools live as tabs — see «Консолидация» below); since phase 3
+(same day) template pages carry only how / inputs / interpret / mistakes / benchmarks + ≤5 FAQ. Hosting: static (Astro build). 9th fleet site on the constants pipeline.
 
 ## Changelog / updates page (ALWAYS keep current)
 - **After every user-facing data fix or new feature on the site, add a short changelog entry** (if
@@ -33,6 +34,33 @@ ES/PT/TR/HI retired and 301 to English — see «Консолидация, фа�
   2. **BTC/ETH/altcoin PROTOCOL facts**: `MiningCalculator`, `HalvingCalculator`, `Asic/GpuMiningCalculator`,
      `MiningRoiCalculator`, `ValidatorCalculator`, `StockToFlowCalculator`, `DustAttackCalculator`,
      `StakingRewardsCalculator` (block reward, halving schedule, 21M supply, 32-ETH validator, dust 546).
+
+### Консолидация, фаза 3 (часть 1) — 11.12.2026: проза короче, RU-хвосты, ЗАДЕПЛОЕНО + OTA 1.7.22, запушено
+- Коммиты `763f0936d` (секции + FAQ ≤5 + HowTo), `3ac4b17de` (49 RU-алиасов → 301), `6e3e82d6a` (892 мёртвых RU-строки),
+  `7e2760d62` (журнал, даты), `16389e3ca` (63 недостающих RU-строки, шкалы налогов, Франция €305). Сборка **145 HTML**, sitemap 124.
+- **Секции:** scenarios / checklist / execution / hygiene / validation сняты со ВСЕХ шаблонных страниц (31 EN + 55 RU) —
+  `calculator-sections.ts`; их текст удалён из `calculator-seo-ext.ts` / `seo-body-text.ts`. Остались how, inputs,
+  interpret, mistakes, benchmarks + quickAnswer + FAQ (≤5, `FAQ_LIMIT` в шаблоне; схема = видимому) + источники.
+  HowTo больше не берёт шаг из невидимой секции. Проза шаблонных страниц EN ~1 760 → ~950 слов, RU ~925 → ~655.
+- 🔑 **24 EN-страницы РУКОПИСНЫЕ** (profit, tax, dca, mining, what-if, converter, halving… — без `<LocalizedCalculatorPage>`):
+  шаблонные данные (`calculator-seo-*`, `calculator-faq` для `en`) они НЕ читают — эти `en`-блоки были мёртвыми, удалены.
+  Правки прозы таких страниц — только в их `.astro`. Их проза (1 200–2 900 слов, свои FAQ по 6–9) — часть 2 фазы 3.
+- **RU-алиасы:** 49 файлов `src/pages/[lang]/<en-slug>.astro` (noindex-копии) удалены, `/ru/<en-slug>/` → 301 на RU-слаг;
+  тест `FROZEN_LEGACY_ALIAS_PAGES` теперь пуст (новые EN-слаги под `[lang]/` запрещены).
+- 🔴 **Класс багов «RU-перевод отвалился после правки EN-текста»:** ui-strings ключуются АНГЛИЙСКИМ текстом, поэтому любая
+  правка английской строки (налоговые примечания июня–июля, подсказки, ошибки) молча возвращала на RU-страницу английский.
+  Так с лета на RU-налоговом калькуляторе по-английски шли примечания 9 стран + шкалы, на наследстве — США/Япония.
+  Детекторы (переиспользовать после любой правки строк в компонентах): AST-проход по `getUiString(lang, '<литерал>')`
+  без ключа в `ru.ts` + значения полей, передаваемых переменной (`scenario.label`, `config.notes`, `result.rating`).
+  Мёртвые ключи — тоже только по AST (регулярка по кавычкам сбивается на апострофах в JSX и «убивает» живые ключи —
+  так ушли «TPs», «Years», «(selected)»; поймано сравнением RU-HTML). Подписи шкал (`b.label`, `result.bracketLabel`)
+  выводились БЕЗ `getUiString` вообще — обёрнуты. «If X had Y's market cap» — теперь один ключ с плейсхолдерами.
+- Франция: примечание «Gains under €305/year exempt» → порог про СУММУ ПРОДАЖ за год (BOFiP); калькулятор его не применял.
+- Деплой `--no-build` (CF purge, прогрето 124, IndexNow 113) + в IndexNow отправлены 49 RU-алиасов (200). Вживую: **1 331 старый
+  адрес = 301** на ожидаемую цель, sitemap 124/124 = 200. **OTA 1.7.22** (sha256 `f5717e10…5d63f4b`, 4,0 МБ, 145 html, ключ в
+  25 чанках; `updates.php`: 1.7.21 → 1.7.22, 1.7.22 → `{}`). **Следующая OTA — 1.7.23+.**
+- ⏸ Часть 2: 24 рукописные EN-страницы, `src/data/market-snapshot.ts` (цены примеров в одном модуле), уникальный блок данных
+  на страницу. Скрипты прохода (`strip_phase3.cjs`, `dead_ui.cjs`, `missing_ui.cjs`, `missing_var.cjs`) — в скретчпаде сессии.
 
 ### Консолидация, фаза 2 — 11.12.2026: ES/PT/TR/HI сняты, остались EN + RU, ЗАДЕПЛОЕНО + OTA 1.7.21, запушено
 - Коммиты `4fa3b999a` (маршруты, hreflang, sitemap, 301), `51bb6579d` (переводы вычищены), `14d88792b` (тексты «6 языков»,
