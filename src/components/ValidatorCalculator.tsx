@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { ChevronDown, Info, RotateCcw, Server, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
-import { MARKET_SNAPSHOT, ethx } from '../data/market-snapshot';
+import { MARKET_SNAPSHOT, ethx, solx } from '../data/market-snapshot';
 
 interface NetworkConfig {
   name: string;
@@ -18,11 +18,13 @@ interface NetworkConfig {
 // Yields updated 2026-05-03 (post-cycle staking yields normalized).
 const NETWORKS: Record<string, NetworkConfig> = {
   // Prices refreshed 2026-12-10 (CoinGecko/CoinPaprika): ETH ~1,497, SOL 61.1, DOT 0.54, ATOM 1.02, AVAX 5.74.
+  // Gross APYs re-read 2026-12-12 (before commission): SOL 5.8 (3.52% inflation / 64.5% staked + fees/tips), DOT 2.8
+  // (after the 14 Mar 2026 issuance cut), ATOM 15.4 (10% x 0.98 / 63.5% bonded), AVAX 6.0 (1-year stake, supply 477.2M).
   ethereum: { name: 'Ethereum', ticker: 'ETH', defaultApy: 2.8, defaultPrice: MARKET_SNAPSHOT.eth, minStake: 32, defaultHardware: 50, slashRisk: 'Medium' },
-  solana: { name: 'Solana', ticker: 'SOL', defaultApy: 6.8, defaultPrice: MARKET_SNAPSHOT.sol, minStake: 1, defaultHardware: 300, slashRisk: 'Low' },
-  polkadot: { name: 'Polkadot', ticker: 'DOT', defaultApy: 13.0, defaultPrice: 0.54, minStake: 250, defaultHardware: 30, slashRisk: 'Medium' },
-  cosmos: { name: 'Cosmos', ticker: 'ATOM', defaultApy: 17.0, defaultPrice: 1.02, minStake: 1, defaultHardware: 20, slashRisk: 'Low' },
-  avalanche: { name: 'Avalanche', ticker: 'AVAX', defaultApy: 6.5, defaultPrice: 5.7, minStake: 2000, defaultHardware: 100, slashRisk: 'Low' },
+  solana: { name: 'Solana', ticker: 'SOL', defaultApy: 5.8, defaultPrice: MARKET_SNAPSHOT.sol, minStake: 1, defaultHardware: 300, slashRisk: 'Low' },
+  polkadot: { name: 'Polkadot', ticker: 'DOT', defaultApy: 2.8, defaultPrice: 0.54, minStake: 250, defaultHardware: 30, slashRisk: 'Medium' },
+  cosmos: { name: 'Cosmos', ticker: 'ATOM', defaultApy: 15.4, defaultPrice: 1.02, minStake: 1, defaultHardware: 20, slashRisk: 'Low' },
+  avalanche: { name: 'Avalanche', ticker: 'AVAX', defaultApy: 6.0, defaultPrice: 5.7, minStake: 2000, defaultHardware: 100, slashRisk: 'Low' },
 };
 
 const SCENARIOS = [
@@ -40,8 +42,8 @@ const SCENARIOS = [
     label: 'SOL Validator',
     network: 'solana',
     stakeAmount: '50000',
-    tokenPrice: '61',
-    apy: '7',
+    tokenPrice: solx(1),
+    apy: '5.8',
     hardwareCost: '300',
     commission: '8',
     uptime: '99',
@@ -51,7 +53,7 @@ const SCENARIOS = [
     network: 'polkadot',
     stakeAmount: '5000',
     tokenPrice: '0.54',
-    apy: '14',
+    apy: '2.8',
     hardwareCost: '0',
     commission: '10',
     uptime: '100',

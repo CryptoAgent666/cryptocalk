@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { ethx, solx } from '../data/market-snapshot';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import {
     DollarSign,
@@ -23,14 +24,18 @@ interface CoinSuggestion {
     thumb?: string;
 }
 
-// APY & price defaults updated 2026-05-03 (post-cycle staking yields normalized); ETH/SOL preset prices 2026-12-10.
+// APYs re-read 2026-12-12 from first-party data: ETH ~2.8% gross (Lido API net ~2.3% on ordinary days); SOL 5.2%
+// (RPC inflation 3.52% / 64.5% staked, after ~5% commission; Marinade 30d 5.19%, Jito 5.02%); ADA 2.1% (Koios epochs
+// 670-671); DOT 2.8% (Staking Rewards 2.77%, Bifrost ~2.8% after the 14 Mar 2026 issuance cut); ATOM 14.5% (10%
+// inflation x 0.98 / 63.5% bonded = 15.4% before ~5% commission); AVAX 5.5% (supply 477.2M -> 5.1-6.1% by duration).
+// Scenario prices follow src/data/market-snapshot.ts.
 const POPULAR_STAKES = [
     { name: 'Ethereum', symbol: 'ETH', apy: 2.8, id: 'ethereum' },
-    { name: 'Solana', symbol: 'SOL', apy: 6.8, id: 'solana' },
-    { name: 'Cardano', symbol: 'ADA', apy: 3.0, id: 'cardano' },
-    { name: 'Polkadot', symbol: 'DOT', apy: 10.5, id: 'polkadot' },
-    { name: 'Cosmos', symbol: 'ATOM', apy: 13.0, id: 'cosmos' },
-    { name: 'Avalanche', symbol: 'AVAX', apy: 6.5, id: 'avalanche-2' },
+    { name: 'Solana', symbol: 'SOL', apy: 5.2, id: 'solana' },
+    { name: 'Cardano', symbol: 'ADA', apy: 2.1, id: 'cardano' },
+    { name: 'Polkadot', symbol: 'DOT', apy: 2.8, id: 'polkadot' },
+    { name: 'Cosmos', symbol: 'ATOM', apy: 14.5, id: 'cosmos' },
+    { name: 'Avalanche', symbol: 'AVAX', apy: 5.5, id: 'avalanche-2' },
 ];
 
 const PERIOD_PRESETS = [30, 90, 180, 365, 730, 1095];
@@ -39,8 +44,8 @@ const STAKING_SCENARIOS = [
     {
         label: 'ETH Conservative',
         stakingAmount: '1000',
-        tokenPrice: '1500',
-        stakingApy: '3.2',
+        tokenPrice: ethx(1),
+        stakingApy: '2.8',
         validatorFee: '5',
         stakingDays: '365',
         autoCompound: true,
@@ -48,8 +53,8 @@ const STAKING_SCENARIOS = [
     {
         label: 'SOL Growth',
         stakingAmount: '2500',
-        tokenPrice: '61',
-        stakingApy: '7',
+        tokenPrice: solx(1),
+        stakingApy: '5.2',
         validatorFee: '5',
         stakingDays: '365',
         autoCompound: true,

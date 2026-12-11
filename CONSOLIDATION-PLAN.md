@@ -60,7 +60,10 @@ footprint in a YMYL niche. The plan shrinks it to a site that is small, deep and
 > **Part 2 done 2026-12-11** (commit `15f5f01f4`): 30 generic advice sections removed from the 24 hand-written EN
 > pages (median 2,008 → 1,639 words); FAQ ≤5 from one list that feeds both the visible FAQ and the schema (141 of
 > 147 schema answers had drifted); page dates from `calculator-updated.ts`.
-> **Still open:** `src/data/market-snapshot.ts` for worked-example prices; one unique data block per page.
+> **Market snapshot done 2026-12-11** (commits `22a256591`, `1f9fcf191`; live + OTA 1.7.24 on 12.12): worked examples
+> and 20 calculator defaults read `src/data/market-snapshot.ts`; 135 prose figures are `{{expr|fmt}}` templates, a `!`
+> guard fails the build when an example stops making sense at a new snapshot. 39 stale figures fixed on the way.
+> **Still open:** one unique data block per page.
 - For each of the 55 × EN+RU pages: a short, unique explanation of what the calculator does, one worked example
   produced by the calculator itself, 3–5 FAQ — target **600–900 words instead of ~2,000**. The long programmatic
   seo-ext sections go. Each page gets something no template can produce: live data (exchange fee tables, funding

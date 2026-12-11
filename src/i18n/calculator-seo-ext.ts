@@ -292,7 +292,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Ignoring inflation dilution: some protocols have high nominal APY (20–30%) because they mint new tokens to pay rewards. This inflates the total supply and dilutes existing holders unless the protocol generates enough real revenue to absorb the inflation. A 20% APY on a protocol with 25% token inflation is a net negative real yield."
       ],
       benchmarks: [
-      "Reference yields by asset class: proof-of-stake layer-1 chains (ETH, SOL, DOT, ATOM) typically offer 3–12% APY. DeFi lending protocols offer 2–8% APY on stablecoins with lower risk. Newer protocols or liquidity mining programs offer 20–100%+ APY with high inflation risk, smart contract risk, and potential <a href=\"/impermanent-loss-calculator/\">impermanent loss</a>. Use this calculator to normalize these across your holding period.",
+      "Reference yields by asset class: proof-of-stake layer-1 chains offered about 2–15% APY in December 2026 (ETH ~2.8%, DOT ~3%, SOL ~5%, ATOM ~14%). DeFi lending protocols offer 2–8% APY on stablecoins with lower risk. Newer protocols or liquidity mining programs offer 20–100%+ APY with high inflation risk, smart contract risk, and potential <a href=\"/impermanent-loss-calculator/\">impermanent loss</a>. Use this calculator to normalize these across your holding period.",
       "Compare staking APY to the risk-free rate in your currency (e.g., US treasury yield of 4–5%). Staking yield above the risk-free rate must be justified by the expected price appreciation of the underlying asset plus the inherent volatility and smart contract risk. A 6% staking yield on an asset with 50% drawdown risk is not \"safe yield.\""
       ],
     },
@@ -306,7 +306,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Игнорирование инфляционного размывания: некоторые протоколы имеют высокий номинальный APY (20–30%), поскольку чеканят новые токены для выплаты вознаграждений, раздувая предложение."
       ],
       benchmarks: [
-      "Референсная доходность по классам активов: PoS-блокчейны первого уровня (ETH, SOL, DOT, ATOM) обычно предлагают 3–12% APY. DeFi-протоколы кредитования — 2–8% APY по стейблкоинам.",
+      "Референсная доходность по классам активов: PoS-блокчейны первого уровня в декабре 2026 давали около 2–15% APY (ETH ~2,8%, DOT ~3%, SOL ~5%, ATOM ~14%). DeFi-протоколы кредитования — 2–8% APY по стейблкоинам.",
       "Сравните APY стейкинга с безрисковой ставкой в вашей валюте (например, доходность казначейских облигаций США 4–5%). Доходность стейкинга выше безрисковой ставки должна быть обоснована ожидаемым ростом цены актива."
       ],
     },
@@ -353,7 +353,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
       mistakes: [
       "Погоня за фармами с наивысшим APY без понимания источника. Неустойчивые высокие APY (500%+) почти всегда опираются на агрессивную эмиссию токенов.",
-      "Игнорирование стоимости газа и момента транзакции. В обычный день декабря 2026 (0,05–0,2 gwei, ETH $1 500) клейм и реинвест на основном Ethereum стоят около $0,01–0,10, но во всплеске на распродаже (100+ gwei) — $20–45 за транзакцию: в такие часы сбор лучше пропустить."
+      "Игнорирование стоимости газа и момента транзакции. В обычный день декабря 2026 (0,05–0,2 gwei, ETH $1 500) клейм и реинвест на основном Ethereum стоят около {{133000*0.05e-9*eth|rusd:2}}–{{300000*0.2e-9*eth|rnum:2}}, но во всплеске на распродаже (100+ gwei) — {{133000*100e-9*eth|rusd}}–{{300000*100e-9*eth|rnum}} за транзакцию: в такие часы сбор лучше пропустить."
       ],
       benchmarks: [
       "Устойчивые ориентиры yield farming: пулы без эмиссий на крупных DEX генерируют 5–30% APY для волатильных пар и 1–5% для стейблкоин-пар.",
@@ -387,7 +387,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
       benchmarks: [
       "Ориентиры по газу Ethereum: простой перевод ETH = 21 000 газа; перевод ERC-20 = 45 000–65 000 газа; своп Uniswap = 120 000–200 000 газа; сложная DeFi-операция = 300 000–500 000+ газа.",
-      "Ориентиры для L2: в декабре 2026 простые переводы в Arbitrum и Optimism стоят меньше цента (Arbitrum ~$0.001–0.002, Optimism ещё меньше); при обычной базовой плате ~0,15 Gwei перевод в основном Ethereum (~{{21000*0.15/1e9*eth|usd:3}}) дороже лишь в разы, а во время всплесков до десятков и сотен Gwei — в сотни и тысячи раз."
+      "Ориентиры для L2: в декабре 2026 простые переводы в Arbitrum и Optimism стоят меньше цента (Arbitrum ~$0.001–0.002, Optimism ещё меньше); при обычной базовой плате ~0,15 Gwei перевод в основном Ethereum (~{{21000*0.15/1e9*eth|rusd:3}}) дороже лишь в разы, а во время всплесков до десятков и сотен Gwei — в сотни и тысячи раз."
       ],
     },
   },
@@ -403,7 +403,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
       benchmarks: [
       "Realistic fee APY for Uniswap v3 by pair type: ETH/USDC 0.05% tier, ±10% range: 8–25% APY historically. ETH/BTC 0.3% tier, ±15% range: 5–15% APY. Long-tail altcoin/ETH 1% tier, ±30% range: 20–60% APY but high IL risk. Actual returns vary significantly with volume and position management frequency.",
-      "Compare fee income to the cost of managing the position: on an ordinary December 2026 day (0.05–0.2 gwei, ETH $1,500) a full range rebalance on Ethereum mainnet costs about $0.05–0.30 in gas, so a position earning $50/month in fees with one rebalance a month keeps almost all of it. The same rebalance during a 100-gwei sell-off spike costs $100 or more, i.e. two months of those fees. Calculate how many rebalances your projected fee income can absorb, and schedule them outside fee spikes."
+      "Compare fee income to the cost of managing the position: on an ordinary December 2026 day (0.05–0.2 gwei, ETH $1,500) a full range rebalance on Ethereum mainnet (remove, swap and re-add: roughly 700,000–900,000 gas) costs about {{700000*0.05e-9*eth|usd:2}}–{{900000*0.2e-9*eth|num:2}}, so a position earning $50/month in fees with one rebalance a month keeps almost all of it. The same rebalance during a 100-gwei sell-off spike costs {{700000*100e-9*eth|usd}}–{{900000*100e-9*eth|num}}, against those $50 a month in fees. Calculate how many rebalances your projected fee income can absorb, and schedule them outside fee spikes."
       ],
     },
     ru: {
@@ -417,7 +417,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
       benchmarks: [
       "Реалистичный APY от комиссий на Uniswap v3 по типу пары: ETH/USDC, уровень 0.05%, диапазон ±10%: исторически 8–25% APY. ETH/BTC, 0.3%, ±15%: 5–15% APY.",
-      "Сравните доход от комиссий с затратами на управление позицией: в обычный день декабря 2026 (0,05–0,2 gwei, ETH $1 500) каждая ребалансировка диапазона на основном Ethereum стоит около $0,05–0,30 газа, но $100 и больше во всплеске до 100 gwei на распродаже — планируйте ребалансировки вне таких всплесков."
+      "Сравните доход от комиссий с затратами на управление позицией: в обычный день декабря 2026 (0,05–0,2 gwei, ETH $1 500) каждая ребалансировка диапазона на основном Ethereum (вывод, своп и новый вклад — примерно 700–900 тыс. газа) стоит около {{700000*0.05e-9*eth|rusd:2}}–{{900000*0.2e-9*eth|rnum:2}}, но {{700000*100e-9*eth|rusd}}–{{900000*100e-9*eth|rnum}} во всплеске до 100 gwei на распродаже — планируйте ребалансировки вне таких всплесков."
       ],
     },
   },
@@ -860,7 +860,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
         "The calculator's Min Profitable Spread output tells you the minimum price difference between venues needed for the flash loan to break even at the gas cost per hop you entered (gas is typed in dollars, not fetched live). If the minimum spread is 0.8% but the current arbitrage opportunity is only 0.5%, the trade loses money. This metric is your go/no-go signal. For <a href=\"/gas-calculator/\">gas cost</a> optimization, consider executing during low-gas periods (weekends, early UTC morning) when the minimum spread requirement drops."
       ],
       mistakes: [
-        "The biggest mistake for beginners is attempting flash loan arbitrage without understanding atomic execution. A flash loan must borrow, trade, and repay within a single transaction. If any step fails, the entire transaction reverts, you lose gas but not the borrowed funds. However, failed transactions still cost gas: only about $0.05–$0.30 per attempt on an ordinary December 2026 day, but $75–$150 or more in a 100-gwei sell-off spike, so a bot that keeps firing at stale opportunities during spikes can drain hundreds of dollars in wasted gas within hours.",
+        "The biggest mistake for beginners is attempting flash loan arbitrage without understanding atomic execution. A flash loan must borrow, trade, and repay within a single transaction. If any step fails, the entire transaction reverts, you lose gas but not the borrowed funds. However, failed transactions still cost gas: only about {{500000*0.05e-9*eth|usd:2}}–{{1000000*0.2e-9*eth|usd:2}} per attempt on an ordinary December 2026 day, but {{500000*100e-9*eth|usd}}–{{1000000*100e-9*eth|usd}} or more in a 100-gwei sell-off spike, so a bot that keeps firing at stale opportunities during spikes can drain hundreds of dollars in wasted gas within hours.",
         "Another critical error is ignoring MEV (Maximum Extractable Value) competition. Professional MEV bots with direct relationships to block builders will outcompete your flash loan transaction by paying higher priority fees. Unless you use private transaction submission (Flashbots Protect, MEV Blocker) or have a custom MEV strategy, most obvious arbitrage opportunities will be captured before your transaction is included. Use our <a href=\"/slippage-calculator/\">MEV calculator</a> to assess competition."
       ],
       benchmarks: [
@@ -874,7 +874,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
         "Выход «Минимальный прибыльный спред» показывает минимальную ценовую разницу для выхода в ноль при введённой вами стоимости газа за хоп (газ вводится в долларах, а не подтягивается в реальном времени)."
       ],
       mistakes: [
-        "Главная ошибка — попытка арбитража без понимания атомарного исполнения. Неудачные транзакции тратят газ (около $0,05–$0,30 за попытку в обычный день декабря 2026, но $75–$150 во всплеске до 100 gwei), повторные неудачи во время всплесков — сотни долларов.",
+        "Главная ошибка — попытка арбитража без понимания атомарного исполнения. Неудачные транзакции тратят газ (около {{500000*0.05e-9*eth|rusd:2}}–{{1000000*0.2e-9*eth|rusd:2}} за попытку в обычный день декабря 2026, но {{500000*100e-9*eth|rusd}}–{{1000000*100e-9*eth|rusd}} во всплеске до 100 gwei), повторные неудачи во время всплесков — сотни долларов.",
         "Другая ошибка — игнорирование MEV-конкуренции. Профессиональные боты опередят вашу транзакцию, заплатив более высокие приоритетные комиссии."
       ],
       benchmarks: [
@@ -1183,11 +1183,11 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
           `Below the hero, Gross Rewards is stake × APY × uptime in tokens, and Net Rewards (after commission) strips the commission slice. Watch the Slashing Probability (1 yr) and Expected slash loss rows, these are tail risks the profit number ignores. The Self-Stake vs Delegate block compares your solo Net Profit to Delegate Rewards at a flat 10% fee, telling you whether running infrastructure beats simply delegating your <a href="/staking-calculator/">staked tokens</a>.`
         ],
         mistakes: [
-          `The biggest mistake is plugging in a too-high APY. Staking rewards dilute as total staked supply grows, so last year's rate overstates forward yield, the defaults here (ETH 2.8%, SOL 6.8%, ATOM 17%) are deliberately conservative. The second is forgetting that hardware cost is entered per month but charged annually inside the model: a $300/month box is $3,600 in Operating Costs, which can quietly turn a positive gross yield into a negative Net Profit on a small stake.`,
+          `The biggest mistake is plugging in a too-high APY. Staking rewards dilute as total staked supply grows, so last year's rate overstates forward yield, the defaults here (ETH 2.8%, SOL 5.8%, ATOM 15.4%) are network rates from December 2026, so re-check them before you rely on the result. The second is forgetting that hardware cost is entered per month but charged annually inside the model: a $300/month box is $3,600 in Operating Costs, which can quietly turn a positive gross yield into a negative Net Profit on a small stake.`,
           `Another error is ignoring the slashing rows. The profit figure assumes nothing goes wrong, but the Expected slash loss line prices a small annual chance of penalty, far higher on Cosmos and Polkadot (~1.5–2%/yr) than Ethereum. Finally, don't confuse commission direction: it's the cut you take from delegators' rewards, so a solo staker keeps 100% and must set it to 0%, while an operator's commission raises their take but doesn't change a delegator's own yield.`
         ],
         benchmarks: [
-          `Realistic post-cycle staking yields cluster by chain: Ethereum ~2.5–4%, Solana ~6–8%, Avalanche ~6–7%, Polkadot ~12–15%, and Cosmos ~15–18%. Higher nominal APYs on inflationary chains partly compensate for token dilution, so a 17% ATOM yield is not three times richer than 6% ETH in real terms. Solo validator hardware runs roughly $20–100/month on a reliable VPS; a high-throughput Solana node needs $200–400/month of dedicated bandwidth and NVMe.`,
+          `In December 2026 staking yields by chain were roughly: Ethereum ~2.5–3%, Solana ~5–6%, Avalanche ~5–6%, Polkadot ~3% (its March 2026 economic model cut issuance by more than half) and Cosmos ~14–15%. Higher nominal APYs on inflationary chains partly compensate for token dilution: Cosmos Hub inflation is 10% a year, so a 15% ATOM yield is not five times richer than 3% ETH in real terms. Solo validator hardware runs roughly $20–100/month on a reliable VPS; a high-throughput Solana node needs $200–400/month of dedicated bandwidth and NVMe.`,
           `Validator commission typically sits between 5% and 10% on most networks, which is why the Delegate Rewards row models a flat 10% fee. Slashing is rare but real: Ethereum solo penalties are tiny (well under 0.1%/yr probability here), while Cosmos and Polkadot carry materially higher rates and steeper loss fractions. For bare-metal setups, fold your power draw into the cost using the <a href="/mining-calculator/">electricity cost calculator</a> before trusting the Net Profit figure.`
         ],
       },
@@ -1197,11 +1197,11 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
           `Под главным блоком Валовые вознаграждения — это стейк × APY × аптайм в токенах, а Чистые вознаграждения (после комиссии) убирают долю комиссии. Следите за строками Вероятность слэшинга (1 год) и Ожидаемый убыток от слэшинга — это хвостовые риски, которые цифра прибыли игнорирует. Блок Соло-стейк vs Делегирование сравнивает вашу соло-Чистую прибыль с Вознаграждениями делегирования при фиксированной комиссии 10%, показывая, выгоднее ли держать инфраструктуру, чем просто делегировать свои <a href="/staking-calculator/">застейканные токены</a>.`
         ],
         mistakes: [
-          `Главная ошибка — ввести слишком высокий APY. Стейкинговые вознаграждения размываются по мере роста общего застейканного предложения, поэтому прошлогодняя ставка завышает будущую доходность — значения по умолчанию здесь (ETH 2,8%, SOL 6,8%, ATOM 17%) намеренно консервативны. Вторая — забыть, что стоимость оборудования вводится за месяц, но берётся в модели за год: машина за $300/мес — это $3 600 в Операционных расходах, что может тихо превратить положительную валовую доходность в отрицательную Чистую прибыль на малом стейке.`,
+          `Главная ошибка — ввести слишком высокий APY. Стейкинговые вознаграждения размываются по мере роста общего застейканного предложения, поэтому прошлогодняя ставка завышает будущую доходность — значения по умолчанию здесь (ETH 2,8%, SOL 5,8%, ATOM 15,4%) — ставки сетей на декабрь 2026, перепроверяйте их перед расчётом. Вторая — забыть, что стоимость оборудования вводится за месяц, но берётся в модели за год: машина за $300/мес — это $3 600 в Операционных расходах, что может тихо превратить положительную валовую доходность в отрицательную Чистую прибыль на малом стейке.`,
           `Ещё одна ошибка — игнорировать строки слэшинга. Цифра прибыли предполагает, что всё идёт гладко, но строка Ожидаемый убыток от слэшинга оценивает небольшой годовой шанс штрафа — гораздо выше на Cosmos и Polkadot (~1,5–2%/год), чем на Ethereum. Наконец, не путайте направление комиссии: это доля, которую вы берёте из вознаграждений делегаторов, поэтому соло-стейкер оставляет 100% и должен поставить 0%, тогда как комиссия оператора повышает его долю, но не меняет собственную доходность делегатора.`
         ],
         benchmarks: [
-          `Реалистичная доходность стейкинга группируется по цепочкам: Ethereum ~2,5–4%, Solana ~6–8%, Avalanche ~6–7%, Polkadot ~12–15% и Cosmos ~15–18%. Более высокие номинальные APY на инфляционных цепочках частично компенсируют размытие токена, поэтому 17% ATOM не в три раза богаче 6% ETH в реальном выражении. Оборудование соло-валидатора стоит примерно $20–100/мес на надёжном VPS; высокопроизводительной ноде Solana нужно $200–400/мес выделенного канала и NVMe.`,
+          `В декабре 2026 доходность стейкинга по сетям была примерно такой: Ethereum ~2,5–3%, Solana ~5–6%, Avalanche ~5–6%, Polkadot ~3% (новая экономическая модель марта 2026 сократила эмиссию больше чем вдвое) и Cosmos ~14–15%. Более высокие номинальные APY на инфляционных цепочках частично компенсируют размытие токена: инфляция Cosmos Hub — 10% в год, поэтому 15% ATOM не в пять раз богаче 3% ETH в реальном выражении. Оборудование соло-валидатора стоит примерно $20–100/мес на надёжном VPS; высокопроизводительной ноде Solana нужно $200–400/мес выделенного канала и NVMe.`,
           `Комиссия валидатора обычно лежит между 5% и 10% в большинстве сетей, поэтому строка Вознаграждения делегирования моделирует фиксированную комиссию 10%. Слэшинг редок, но реален: соло-штрафы Ethereum крошечные (здесь сильно ниже 0,1%/год), тогда как Cosmos и Polkadot несут заметно более высокие ставки и более крутые доли потерь. Для bare-metal-сборок включите своё энергопотребление в стоимость через <a href="/mining-calculator/">калькулятор стоимости электроэнергии</a>, прежде чем доверять цифре Чистой прибыли.`
         ],
       },

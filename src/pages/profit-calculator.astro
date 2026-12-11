@@ -24,7 +24,7 @@ const FAQ: FaqItem[] = withMarket([
   { q: "How do I calculate my crypto profit and loss?", a: "Multiply your number of coins by the difference between your sell price and buy price, then subtract trading fees. For example, if you bought 0.5 ETH at $2,000 and sold at $2,500, your gross profit is $250 minus fees on both trades. Our calculator handles this automatically, including separate entry and exit fee inputs." },
   { q: "What is a good ROI on crypto?", a: "ROI benchmarks vary by strategy and timeframe. Day traders typically target 1-5% per trade, while swing traders aim for 10-30% over days or weeks. Long-term holders have historically earned 50-200%+ annually on Bitcoin during bull cycles, though past performance does not guarantee future results. An ROI above 100% in a single year is considered exceptional." },
   { q: "Should I calculate profit before or after taxes?", a: "This calculator shows pre-tax profit. Your actual take-home profit depends on your country's capital gains tax rate, which ranges from 0% (Germany for holdings over 1 year) to 37% (US short-term). For after-tax estimates, use our <a href=\"/tax-calculator/\">Crypto Tax Calculator</a> alongside this tool to see what you actually keep." },
-  { q: "How do exchange fees affect my crypto profit?", a: "Exchange fees reduce your profit on every trade. With 0.1% maker fees on Binance, a $10,000 round-trip trade costs $20 in fees. On Coinbase at 0.6%, that same trade costs $120 in fees. Over 50 trades per month, the difference adds up to $5,000 annually. Always factor in both entry and exit fees when calculating true net profit." },
+  { q: "How do exchange fees affect my crypto profit?", a: "Exchange fees reduce your profit on every trade. With 0.1% maker fees on Binance, a $10,000 round-trip trade costs $20 in fees. On Coinbase Advanced at its 0.90% US entry taker fee, that same trade costs $180. Over 50 round trips a month, the gap is $8,000. Always factor in both entry and exit fees when calculating true net profit." },
 ]);
 
 const LD_0 = {
@@ -285,7 +285,7 @@ const LD_1 = faqPageSchema(FAQ);
         <p><strong>Tips to minimize trading fees:</strong></p>
         <ul>
           <li><strong>Use limit orders instead of market orders</strong>: Many exchanges offer lower "maker" fees for limit orders compared to "taker" fees for market orders.</li>
-          <li><strong>Check maker vs taker fees</strong>: Binance, for example, charges 0.1% for makers and 0.1% for takers, but Coinbase Pro offers 0.5% taker and 0.5% maker fees.</li>
+          <li><strong>Check maker vs taker fees</strong>: at the entry tier Kraken Pro charges 0.40% for maker (limit) orders and 0.80% for taker orders, and Coinbase Advanced 0.50% and 0.90% (US, checked October 2026), so a resting limit order costs about half as much. Binance charges 0.10% either way.</li>
           <li><strong>Consider VIP or volume tiers</strong>: High-volume traders can access discounted fee rates by holding exchange tokens (e.g., BNB on Binance) or reaching higher trading volume tiers.</li>
           <li><strong>Compare exchanges</strong>: Fees vary widely. Kraken, Binance, and Bybit often have lower fees than Coinbase or Gemini.</li>
         </ul>

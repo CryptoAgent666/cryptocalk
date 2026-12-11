@@ -1,6 +1,7 @@
 ---
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
+import { market } from '../utils/market-template';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -107,7 +108,7 @@ const LD_1 = faqPageSchema(FAQ);
     <section class="seo-content">
       <div class="section-container">
         <div class="quick-answer">
-          <strong>Quick answer:</strong> Airdrop value = Token Allocation &times; Current Price &minus; Gas Fees. For example, a 500-token airdrop at $2.40 per token with ~$0.05 of claim gas (an ordinary December 2026 day on Ethereum) = ~$1,200 net value; claim during a 100-gwei gas spike and the same transaction can cost ~$15, leaving $1,185. Use this calculator to estimate your airdrop's real worth after claiming costs.
+          <strong>Quick answer:</strong> Airdrop value = Token Allocation &times; Current Price &minus; Gas Fees. For example, a 500-token airdrop at $2.40 per token with ~{market('100000*0.15e-9*eth','usd:2')} of claim gas (about 100,000 gas at 0.15 gwei, an ordinary December 2026 day on Ethereum) = ~$1,200 net value; claim during a 100-gwei gas spike and the same transaction can cost ~{market('100000*100e-9*eth','usd')}, leaving {market('1200-100000*100e-9*eth','usd')}. Use this calculator to estimate your airdrop's real worth after claiming costs.
         </div>
         <h2>How to Use the Airdrop Calculator</h2>
         <ol>

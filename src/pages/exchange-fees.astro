@@ -109,7 +109,7 @@ const LD_0 = [
     <section class="seo-content">
       <div class="section-container">
         <div class="quick-answer">
-          <strong>Quick answer:</strong> Compare trading fees across major exchanges for your trade size. A 0.1% fee difference on a $100,000 trade saves $100. Binance charges 0.1% base; Coinbase 0.4&ndash;0.6% for instant trades.
+          <strong>Quick answer:</strong> Compare trading fees across major exchanges for your trade size. A 0.1% fee difference on a $100,000 trade saves $100. Binance charges 0.1% base; at entry tiers Kraken Pro charges 0.40% maker / 0.80% taker and Coinbase Advanced 0.50% / 0.90% (US), while Coinbase&rsquo;s simple buy screen costs up to 1.49%.
         </div>
         <h2>How to Use the Fee Comparator</h2>
         <ol>
@@ -123,12 +123,12 @@ const LD_0 = [
         <h2>Understanding Crypto Exchange Fees</h2>
         <p>Cryptocurrency exchanges charge fees to generate revenue and maintain their platforms. Understanding the different fee types is essential for minimizing your trading costs and maximizing profitability.</p>
         <p><strong>Maker fees</strong> are charged when you place an order that adds liquidity to the order book, typically a limit order that is not immediately filled. Because makers provide liquidity (which helps the exchange), maker fees are lower than taker fees. On many exchanges, maker fees range from 0.00% to 0.10% depending on the platform and your volume tier.</p>
-        <p><strong>Taker fees</strong> are charged when you place an order that removes liquidity from the order book, typically a market order or a limit order that fills immediately against an existing order. Takers consume liquidity, so they pay higher fees. Taker fees typically range from 0.04% to 0.60% depending on the exchange and market type.</p>
+        <p><strong>Taker fees</strong> are charged when you place an order that removes liquidity from the order book, typically a market order or a limit order that fills immediately against an existing order. Takers consume liquidity, so they pay higher fees. Taker fees typically range from 0.04% to 0.90% depending on the exchange, your volume tier and market type.</p>
         <p><strong>Spot fees vs futures fees:</strong> Spot trading (buying and selling actual crypto) generally has higher base fees than futures trading. This is because futures exchanges compete aggressively on fees to attract high-volume derivatives traders. A spot taker fee might be 0.10% while the same exchange charges only 0.04-0.06% for futures takers. However, futures traders also pay funding rates (periodic payments between longs and shorts), which are a separate and often overlooked cost.</p>
         <p><strong>Withdrawal fees</strong> are fixed or variable charges applied when you transfer crypto off the exchange to an external wallet. These vary significantly by asset and network. Withdrawing Bitcoin costs a flat 0.000015–0.00008 BTC at major exchanges in December 2026 (about ${market('0.000015*btc','num:2')}–${market('0.00008*btc')} at ${market('btc')}), while withdrawing USDT on the Tron network costs $1–2. Always check withdrawal fees before choosing an exchange if you plan to move assets off-platform frequently.</p>
 
         <h2>Complete Fee Comparison Table</h2>
-        <p>Below is a comparison of base-tier fees across major cryptocurrency exchanges for both spot and futures markets. These are the standard rates for new users with no volume discounts or token holdings.</p>
+        <p>Below is a comparison of base-tier fees across major cryptocurrency exchanges for both spot and futures markets. These are the standard rates for new users with no volume discounts or token holdings. Coinbase Advanced is shown at its US entry tier (0.25% / 0.50% in the EU and UK) and Kraken at its $0+ tier; rates checked 13 October 2026.</p>
         <div class="table-responsive">
           <table>
             <thead>
@@ -164,15 +164,15 @@ const LD_0 = [
               </tr>
               <tr>
                 <td>Coinbase Advanced</td>
-                <td>0.40%</td>
-                <td>0.60%</td>
+                <td>0.50%</td>
+                <td>0.90%</td>
                 <td>0.02%</td>
                 <td>0.05%</td>
               </tr>
               <tr>
                 <td>Kraken</td>
-                <td>0.25%</td>
                 <td>0.40%</td>
+                <td>0.80%</td>
                 <td>0.02%</td>
                 <td>0.05%</td>
               </tr>

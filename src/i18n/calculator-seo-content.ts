@@ -124,7 +124,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'staking-calculator': {
     en: {
-      quickAnswer: 'Estimate your staking rewards based on APY, duration, and validator fees. ETH staking currently yields ~3.2% APY; SOL ~7%; ATOM ~13%. Auto-compounding can boost effective returns by 5–15%.',
+      quickAnswer: 'Estimate your staking rewards based on APY, duration, and validator fees. In December 2026 ETH staking yields about 2.8% APY (about 2.3% through Lido after its fee), SOL about 5% and ATOM about 14–15%. At these rates compounding adds little: 2.8% APR compounded daily is 2.84% APY.',
       how: [
       `The Staking Rewards Calculator shows how much passive income your staked cryptocurrency will generate over time based on the current annual percentage yield (APY). Enter your staking amount, the APY offered by your validator or staking pool, and your intended staking duration to see projected rewards in both coin quantity and USD value.`,
       `Use it to compare different staking options: enter the same amount with different APY rates from various validators or platforms to find the most rewarding option. Run scenarios with a higher APY that compounds daily versus a simpler annual reward structure to understand how compounding frequency affects your final return.`
@@ -135,7 +135,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Рассчитайте награды за стейкинг по APY, сроку и комиссии валидатора. ETH даёт ~3,2% APY; SOL ~7%; ATOM ~13%. Автокомпаундинг может повысить эффективную доходность на 5–15%.',
+      quickAnswer: 'Рассчитайте награды за стейкинг по APY, сроку и комиссии валидатора. В декабре 2026 ETH даёт около 2,8% APY (около 2,3% через Lido после комиссии), SOL — около 5%, ATOM — около 14–15%. При таких ставках реинвестирование добавляет немного: 2,8% APR с ежедневной капитализацией — это 2,84% APY.',
       how: [
       `Калькулятор вознаграждений за стейкинг показывает, сколько пассивного дохода принесут ваши застейканные токены на основе текущей годовой доходности (APY). Введите сумму стейкинга, APY вашего валидатора или пула и планируемый срок.`,
       `Используйте для сравнения различных вариантов стейкинга: введите одинаковую сумму с разными APY от различных валидаторов, чтобы найти наиболее выгодный вариант.`
