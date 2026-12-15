@@ -70,6 +70,20 @@ ES/PT/TR/HI retired and 301 to English — see «Консолидация, фа�
   +20% текст ДОЛЖЕН измениться, без пересечений) + 31 + 8 ручных исправлений устаревших цифр. HTML всех 145 страниц до исправлений
   был побайтно равен прежнему. Тест `src/test/market-template.test.ts`.
 
+### Монитор 15.12.2026 — PT, окно OE2027: обе константы ВЕРНЫ, 0 правок кода, БЕЗ деплоя (tier2)
+- OE2027 = Proposta de Lei 110/XVII/2.ª, votação final global 24.11.2026, Decreto da AR 124/XVII (redação final 10.12.2026,
+  ждёт промульгации). Первоисточник — «Sugestão de Redação Final» (.docx) со страницы инициативы
+  `parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377352`. CIRS art. 10.º в нём меняется ТОЛЬКО по
+  недвижимости (n.º 6, n.º 27, новые n.os 32–38), n.os 1–31 — «[…]», значит n.º 22 (криптоактивы ≥365 дней) не сдвинут;
+  art. 72.º в списке нет; слова «cripto» в тексте нет. PJL 267/XVII (BE) и PJL 275/XVII (Livre) — «baixa comissão distribuição
+  inicial generalidade» с 14.10.2025, голосования не было (живой список COFAP). Сводный CIRS (последняя правка DL 212/2026 от
+  04.11) перечитан: art. 72.º n.º 1 c) 28%, art. 10.º n.º 22 и n.º 23 (обмен крипта→крипта не облагается).
+- Реестр: `verified_date`/`last_updated_hint` 2026-12-15 у `pt.short_term_rate` и `pt.longTermThreshold` (на сайте блок
+  «Where these numbers come from» сдвинет дату с 19.08 — уедет со следующим деплоем). Монитор (бэкап
+  `.bak-20261215-pt-oe2027`): пункт OE2027 закрыт `done` + `resolved`, добавлен OE2028 (effective 2028-01-01, lead 80 дн. ≈
+  13.10.2027), `--verify` 2026-12-15, dry-run due 0. ⚠️ Самозакрытие watch-пункта требует `last_verified` ≥ даты `effective`,
+  поэтому сверку ДО даты закрывать только `done`.
+
 ### Стейкинг + хвосты рыночного прохода — 12.12.2026, ЗАДЕПЛОЕНО + OTA 1.7.25, запушено
 - Коммит `de6ff942d` (скрипт правок — `market/fixes3.py` в скретчпаде сессии, 59 правок + 2 компонента). Вживую: 1 331 редирект =
   301, sitemap 124/124, чанки 162/162, 119/124 страниц = `dist` (5 — CF email/Worker, как 12.12). **OTA 1.7.25** (sha256

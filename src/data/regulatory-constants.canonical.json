@@ -1558,11 +1558,12 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:185-189"
       ],
-      "last_updated_hint": "2026-08-19",
+      "last_updated_hint": "2026-12-15",
       "source_hint": "Autoridade Tributária Portugal",
       "conflict": false,
       "status": "current",
-      "notes": "First PRIMARY-source verification 2026-08-02: holdings of 365 days or more are EXCLUDED from taxation (gains AND losses) — Art. 10.º n.º 22 CIRS. Unchanged by OE2026; next legislative window is OE2027. RE-VERIFIED 2026-08-19 against the consolidated Código do IRS PDF (info.portaldasfinancas.gov.pt .../Cod_download/Documents/CIRS.pdf, \"Última atualização: Lei n.º 26/2026, de 3 de junho\"). ⚠ Paragraph renumbering by Decreto-Lei n.º 97/2026 de 20 de maio: the crypto exclusion is now art. 10.º n.º 22 (ex-n.º 19). WATCH (not law): Bloco de Esquerda / Livre have tabled proposals to tax >365-day crypto gains at 28% — proposals only, nothing enacted; next real window is OE2027.",
+      "verified_date": "2026-12-15",
+      "notes": "First PRIMARY-source verification 2026-08-02: holdings of 365 days or more are EXCLUDED from taxation (gains AND losses) — Art. 10.º n.º 22 CIRS. Unchanged by OE2026; next legislative window is OE2027. RE-VERIFIED 2026-08-19 against the consolidated Código do IRS PDF (info.portaldasfinancas.gov.pt .../Cod_download/Documents/CIRS.pdf, \"Última atualização: Lei n.º 26/2026, de 3 de junho\"). ⚠ Paragraph renumbering by Decreto-Lei n.º 97/2026 de 20 de maio: the crypto exclusion is now art. 10.º n.º 22 (ex-n.º 19). WATCH (not law): Bloco de Esquerda / Livre have tabled proposals to tax >365-day crypto gains at 28% — proposals only, nothing enacted; next real window is OE2027. RE-VERIFIED 2026-12-15 (OE2027 window): OE2027 = Proposta de Lei 110/XVII, final global vote 24.11.2026, Decreto da AR 124/XVII (final wording fixed 10.12.2026, awaiting promulgation). It amends CIRS art. 10.\u00ba only for real estate (n.\u00ba 6, n.\u00ba 27, new n.os 32-38): n.os 1-31 untouched, so the crypto exclusion stays art. 10.\u00ba n.\u00ba 22; art. 72.\u00ba is not amended; the text never mentions crypto-assets. PJL 267/XVII (BE) and PJL 275/XVII (Livre) are still at initial committee distribution (since 14.10.2025), no vote. Consolidated CIRS re-read (latest update Decreto-Lei n.\u00ba 212/2026 de 4 de novembro): art. 72.\u00ba n.\u00ba 1 al. c) 28%, art. 10.\u00ba n.\u00ba 22 (>=365 days excluded, gains and losses) and n.\u00ba 23 (crypto-to-crypto not taxed). Next window: OE2028 (proposal due by 10.10.2027).",
       "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIRS.pdf"
     },
     {
@@ -1578,11 +1579,12 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:188-189"
       ],
-      "last_updated_hint": "2026-08-19",
+      "last_updated_hint": "2026-12-15",
       "source_hint": "Autoridade Tributária Portugal",
       "conflict": false,
       "status": "current",
-      "notes": "First PRIMARY-source verification 2026-08-02 (CIRS): 28% autonomous rate on the positive mais-valias balance for crypto that are not securities — Art. 72.º n.º 1 al. c) CIRS, cross-referencing Art. 10.º n.º 1 al. k). Unchanged by OE2026. Englobamento option exists; professional/mining income is Categoria B. Previously only koinly-sourced. RE-VERIFIED 2026-08-19 against the consolidated Código do IRS PDF (info.portaldasfinancas.gov.pt .../Cod_download/Documents/CIRS.pdf, \"Última atualização: Lei n.º 26/2026, de 3 de junho\"). ⚠ Paragraph renumbering by Decreto-Lei n.º 97/2026 de 20 de maio: the crypto exclusion is now art. 10.º n.º 22 (ex-n.º 19). WATCH (not law): Bloco de Esquerda / Livre have tabled proposals to tax >365-day crypto gains at 28% — proposals only, nothing enacted; next real window is OE2027.",
+      "verified_date": "2026-12-15",
+      "notes": "First PRIMARY-source verification 2026-08-02 (CIRS): 28% autonomous rate on the positive mais-valias balance for crypto that are not securities — Art. 72.º n.º 1 al. c) CIRS, cross-referencing Art. 10.º n.º 1 al. k). Unchanged by OE2026. Englobamento option exists; professional/mining income is Categoria B. Previously only koinly-sourced. RE-VERIFIED 2026-08-19 against the consolidated Código do IRS PDF (info.portaldasfinancas.gov.pt .../Cod_download/Documents/CIRS.pdf, \"Última atualização: Lei n.º 26/2026, de 3 de junho\"). ⚠ Paragraph renumbering by Decreto-Lei n.º 97/2026 de 20 de maio: the crypto exclusion is now art. 10.º n.º 22 (ex-n.º 19). WATCH (not law): Bloco de Esquerda / Livre have tabled proposals to tax >365-day crypto gains at 28% — proposals only, nothing enacted; next real window is OE2027. RE-VERIFIED 2026-12-15 (OE2027 window): OE2027 = Proposta de Lei 110/XVII, final global vote 24.11.2026, Decreto da AR 124/XVII (final wording fixed 10.12.2026, awaiting promulgation). It amends CIRS art. 10.\u00ba only for real estate (n.\u00ba 6, n.\u00ba 27, new n.os 32-38): n.os 1-31 untouched, so the crypto exclusion stays art. 10.\u00ba n.\u00ba 22; art. 72.\u00ba is not amended; the text never mentions crypto-assets. PJL 267/XVII (BE) and PJL 275/XVII (Livre) are still at initial committee distribution (since 14.10.2025), no vote. Consolidated CIRS re-read (latest update Decreto-Lei n.\u00ba 212/2026 de 4 de novembro): art. 72.\u00ba n.\u00ba 1 al. c) 28%, art. 10.\u00ba n.\u00ba 22 (>=365 days excluded, gains and losses) and n.\u00ba 23 (crypto-to-crypto not taxed). Next window: OE2028 (proposal due by 10.10.2027).",
       "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIRS.pdf"
     },
     {
