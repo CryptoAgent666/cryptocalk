@@ -44,6 +44,9 @@ const GOV_HOSTS = [
   // Brazilian source on 2026-11-17, when every planalto.gov.br law URL started redirecting to the
   // gov.br home page after the Novo Portal da Legislacao launch; '.leg.br' does not contain '.gov'.
   'camara.leg.br',
+  // Swiss federal statutes (fedlex.admin.ch) and the federal tax administration (estv.admin.ch): '.admin.ch'
+  // contains no '.gov'. The Swiss source became fedlex on 2026-12-22.
+  '.admin.ch',
 ];
 const PROTOCOL_HOSTS = [
   'github.com/bitcoin', 'zips.z.cash', 'ecips.ethereumclassic.org', 'docs.dash.org',

@@ -1190,12 +1190,13 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:204-213"
       ],
-      "last_updated_hint": null,
+      "last_updated_hint": "2026-12-22",
       "source_hint": "ESTV / Swiss Federal Tax Administration",
       "conflict": false,
       "status": "current",
-      "notes": "0% CGT for private investors. Annual wealth tax ~0.15-1% applies (not modeled). Professional traders taxed as income.",
-      "source_url": "https://koinly.io/guides/switzerland-crypto-tax-guide/"
+      "verified_date": "2026-12-22",
+      "notes": "0% CGT for private investors. Annual wealth tax ~0.15-1% applies (not modeled). Professional traders taxed as income. RE-VERIFIED 2026-12-22 against DBG Art. 16 Abs. 3 (fedlex): 'Die Kapitalgewinne aus der Veräusserung von Privatvermögen sind steuerfrei.' Source repointed koinly -> fedlex.",
+      "source_url": "https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_16"
     },
     {
       "id": "TaxCalculator__ch.wealth_tax_range",
@@ -1214,7 +1215,7 @@
       "source_hint": "Cantonal tax authorities Switzerland",
       "conflict": false,
       "status": "current",
-      "notes": "Annual wealth tax ~0.15-1% mentioned in notes string only; not applied in calc.",
+      "notes": "Annual wealth tax ~0.15-1% mentioned in notes string only; not applied in calc. 2026-12-22: koinly now says 'most cantons 0.3%–1%'; ESTV primary not read this pass, value unchanged (note string only).",
       "source_url": "https://koinly.io/guides/switzerland-crypto-tax-guide/"
     },
     {
@@ -1251,12 +1252,13 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:65-67"
       ],
-      "last_updated_hint": "2026",
+      "last_updated_hint": "2026-12-22",
       "source_hint": "Bundesfinanzministerium",
       "conflict": false,
       "status": "current",
-      "notes": "Germany: crypto held > 1 year is TAX FREE (all longTermRate = 0). Short-term (<1yr) taxed at personal income rates.",
-      "source_url": "https://koinly.io/guides/crypto-tax-germany/"
+      "verified_date": "2026-12-22",
+      "notes": "Germany: crypto held > 1 year is TAX FREE (all longTermRate = 0). Short-term (<1yr) taxed at personal income rates. RE-VERIFIED 2026-12-22 against § 23 EStG (gesetze-im-internet.de): Abs. 1 Satz 1 Nr. 2 'nicht mehr als ein Jahr'; Abs. 3 Satz 5 Gesamtgewinn 'weniger als 1 000 Euro' im Kalenderjahr (Freigrenze). Source repointed koinly -> § 23 EStG. PENDING, NOT LAW: BMF-Referentenentwurf 'Gesetz zur Reform der Besteuerung bestimmter Kryptowerte im Privatvermögen' (30.09.2026): crypto acquired from 01.01.2027 taxed as Kapitalerträge at 25% + Soli regardless of holding period, Sparer-Pauschbetrag instead of the Freigrenze; holdings acquired by 31.12.2026 keep the one-year rule. Cabinet did not adopt it on 14.10, in November, 09.12 or 16.12.2026 (69. Sitzung, bundesregierung.de results). Monitor watch item set.",
+      "source_url": "https://www.gesetze-im-internet.de/estg/__23.html"
     },
     {
       "id": "TaxCalculator__de.short_term_exemption_freigrenze",
@@ -1271,12 +1273,13 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:74"
       ],
-      "last_updated_hint": "raised from €600 in 2024",
+      "last_updated_hint": "2026-12-22",
       "source_hint": "Bundesfinanzministerium",
       "conflict": false,
       "status": "current",
-      "notes": "Short-term gains under €1,000/year are exempt (Freigrenze, raised from €600 in 2024). Stated in notes string; not applied in calc math.",
-      "source_url": "https://koinly.io/guides/crypto-tax-germany/"
+      "verified_date": "2026-12-22",
+      "notes": "Short-term gains under €1,000/year are exempt (Freigrenze, raised from €600 in 2024). Stated in notes string; not applied in calc math. RE-VERIFIED 2026-12-22 against § 23 EStG (gesetze-im-internet.de): Abs. 1 Satz 1 Nr. 2 'nicht mehr als ein Jahr'; Abs. 3 Satz 5 Gesamtgewinn 'weniger als 1 000 Euro' im Kalenderjahr (Freigrenze). Source repointed koinly -> § 23 EStG. PENDING, NOT LAW: BMF-Referentenentwurf 'Gesetz zur Reform der Besteuerung bestimmter Kryptowerte im Privatvermögen' (30.09.2026): crypto acquired from 01.01.2027 taxed as Kapitalerträge at 25% + Soli regardless of holding period, Sparer-Pauschbetrag instead of the Freigrenze; holdings acquired by 31.12.2026 keep the one-year rule. Cabinet did not adopt it on 14.10, in November, 09.12 or 16.12.2026 (69. Sitzung, bundesregierung.de results). Monitor watch item set.",
+      "source_url": "https://www.gesetze-im-internet.de/estg/__23.html"
     },
     {
       "id": "TaxCalculator__es.brackets",
@@ -1327,19 +1330,20 @@
       "value": 31.4,
       "unit": "percent",
       "jurisdiction": "FR",
-      "law": "Prélèvement Forfaitaire Unique (PFU / flat tax) — 12.8% IR + 17.2% social",
+      "law": "Prélèvement Forfaitaire Unique (PFU / flat tax) — 12.8% IR + 18.6% social",
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
         "src/components/TaxCalculator.tsx:145-154"
       ],
-      "last_updated_hint": "2026-06-23",
+      "last_updated_hint": "2026-12-22",
       "source_hint": "DGFiP France",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4).",
+      "verified_date": "2026-12-22",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). RE-VERIFIED 2026-12-22: service-public.gouv.fr F21618 (vérifié le 15 avril 2026) — PFU 31,4 % = 12,8 % IR + 18,6 % prélèvements sociaux (LFSS 2026 CSG increase); crypto disposals by occasional investors fall under the same PFU (CGI art. 150 VH bis / 200 C). PLF 2027 rejected by the Assemblée in first reading (04.11.2026); no rate change in force. Source repointed koinly -> service-public.",
       "official_value": "31.4",
-      "source_url": "https://koinly.io/guides/crypto-tax-france/"
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21618"
     },
     {
       "id": "TaxCalculator__in.flat_rate",
@@ -1398,7 +1402,7 @@
       "source_hint": "Agenzia delle Entrate Italy",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4).",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). 2026-12-22: checked against secondary sources only (Il Sole 24 Ore NT+Fisco 02.12.2026, Eutekne; Normattiva and Gazzetta Ufficiale texts not machine-readable): 33% since 01.01.2026 (L. 207/2024), euro-denominated e-money tokens stay at 26%; the 2027 budget committee rejected a return to 26% and to the EUR 2,000 threshold. Not primary-verified.",
       "official_value": "33",
       "source_url": "https://koinly.io/guides/crypto-tax-italy/"
     },
