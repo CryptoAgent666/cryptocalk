@@ -11,6 +11,8 @@
 // changed the KAS fallback block reward (2.3125 -> 2.18267645), which is rendered on the GPU mining
 // page both in the calculator and in its "Where these numbers come from" block; /updates/ gained a
 // new entry. Both are real rendered-content changes, not a build stamp.
+// 2026-12-22: tax-calculator (Germany draft note; sources block now cites statutes for DE/FR/CH, PT re-checked for
+// OE2027), methodology (same ledger table), updates.
 // 2026-12-12: staking yields re-read from network data (staking, validator, apy-apr), Solana validator costs after
 // Alpenglow, exchange entry-tier fees (exchange-fees, profit, break-even), December gas on yield-farming / uniswap /
 // flash-loan / bridge / airdrop, RTX 4090 hashrates (gpu-mining), what-if ATHs, lightning limit, RU number formats.
@@ -146,7 +148,7 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "looping-yield-calculator": "2026-12-11",
   "margin-calculator": "2026-12-11",
   "market-cap-calculator": "2026-12-12",
-  "methodology": "2026-12-10",
+  "methodology": "2026-12-22",
   "mining-calculator": "2026-12-12",
   "nft-profit-calculator": "2026-12-11",
   "nft-rarity-calculator": "2026-12-11",
@@ -164,13 +166,13 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "slippage-calculator": "2026-12-11",
   "staking-calculator": "2026-12-12",
   "stock-to-flow-calculator": "2026-12-11",
-  "tax-calculator": "2026-12-11",
+  "tax-calculator": "2026-12-22",
   "tax-loss-harvesting-calculator": "2026-12-11",
   "terms": "2026-05-17",
   "tp-sl-calculator": "2026-12-11",
   "trade-expectancy-calculator": "2026-12-11",
   "uniswap-calculator": "2026-12-12",
-  "updates": "2026-12-12",
+  "updates": "2026-12-22",
   "validator-calculator": "2026-12-12",
   "var-calculator": "2026-12-11",
   "vesting-calculator": "2026-12-11",

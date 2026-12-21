@@ -71,7 +71,7 @@ const COUNTRIES: Record<string, CountryConfig> = {
             { label: '€69,879 – €277,825', shortTermRate: 42, longTermRate: 0 },
             { label: '€277,826+', shortTermRate: 45, longTermRate: 0 },
         ],
-        notes: 'Germany: crypto held over 1 year is TAX FREE. Short-term gains under €1,000/year are exempt (raised from €600 in 2024). One of the most crypto-friendly tax regimes. Brackets updated for 2026.',
+        notes: 'Germany: crypto held over 1 year is TAX FREE. Short-term gains under €1,000/year are exempt (raised from €600 in 2024). One of the most crypto-friendly tax regimes. Brackets updated for 2026. Pending, not law (as of 22 Dec 2026): a Finance Ministry draft would tax crypto bought from 1 Jan 2027 at 25% plus the solidarity surcharge however long it is held, while coins bought by 31 Dec 2026 would keep the one-year rule. The cabinet has not adopted it; until a law passes, the one-year rule applies to all purchases.',
     },
     au: {
         name: 'Australia',
