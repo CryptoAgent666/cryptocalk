@@ -70,7 +70,7 @@ ES/PT/TR/HI retired and 301 to English — see «Консолидация, фа�
   +20% текст ДОЛЖЕН измениться, без пересечений) + 31 + 8 ручных исправлений устаревших цифр. HTML всех 145 страниц до исправлений
   был побайтно равен прежнему. Тест `src/test/market-template.test.ts`.
 
-### Монитор 22.12.2026 — 4 гайда koinly (CH/DE/FR/IT) обновились до 2026: код ВЕРЕН, 0 правок значений, БЕЗ деплоя (tier2)
+### Монитор 22.12.2026 — 4 гайда koinly (CH/DE/FR/IT) обновились до 2026: значения ВЕРНЫ; пометка о DE-проекте ЗАДЕПЛОЕНА + OTA 1.7.26
 - Koinly лишь догнал наши цифры 2026 (DE €12 348 / €69 879, FR 18,6% + 12,8% = 31,4%, IT 33%; CH «0,3–1%» налог на имущество).
   Перечитано по первоисточникам: **§ 23 EStG** (1 год; Freigrenze «weniger als 1 000 Euro»), **service-public F21618** (PFU 31,4% =
   12,8 + 18,6), **DBG Art. 16 Abs. 3** (fedlex, прирост частного имущества не облагается). **IT 33%** — только вторичка (Il Sole 24
@@ -78,13 +78,19 @@ ES/PT/TR/HI retired and 301 to English — see «Консолидация, фа�
 - 🔴 **DE, НЕ ЗАКОН:** BMF-Referentenentwurf «Gesetz zur Reform der Besteuerung bestimmter Kryptowerte im Privatvermögen» (30.09.2026):
   купленное с 01.01.2027 → Kapitalerträge 25% + Soli без Haltefrist, Sparer-Pauschbetrag вместо Freigrenze; купленное до
   31.12.2026 — старая годовая Haltefrist. Кабинет не принял 14.10, в ноябре, 09.12 и 16.12 (69. Sitzung, первоисточник —
-  bundesregierung.de «Bundeskabinett – Ergebnisse»). На сайте об этом НЕТ ни слова — решение за владельцем.
+  bundesregierung.de «Bundeskabinett – Ergebnisse»). ✅ По решению владельца 22.12 в `TaxCalculator.tsx` (DE `notes`) добавлена
+  датированная пометка «Pending, not law (as of 22 Dec 2026)…» + ключ в `ru.ts` (RU-словарь отдаётся как `/i18n/ru.js?v=<хеш>`,
+  НЕ в JS-чанке — проверять там), журнал EN+RU. Коммит `ddbf56ae9`, `deploy.sh --no-build` (IndexNow 8). Вживую: 1 336 правил
+  301 = 0 ошибок (скрипт `live_check.py` пересобран из `dist/.htaccess` — прежний пропал из скретчпада), sitemap 124/124,
+  чанки 162/162, 119/124 = `dist`, пометка в живом чанке и в живом `/i18n/ru.js`. **OTA 1.7.26** (sha256 `f4b9fda5…48c5a78`,
+  145 html, ключ в 25 чанках; `updates.php`: 1.0/1.7.25 → 1.7.26, 1.7.26 → `{}`). **Следующая OTA — 1.7.27+.** Когда закон
+  примут или проект снимут — пометку переписать/убрать (watch-пункт монитора ≈06.01.2027).
 - Монитор (бэкап `.bak-20261222-koinly-de-fr`): `de.*` → gesetze-im-internet `estg/__23.html`, `fr.flat_tax_pfu` → service-public
   F21618 (оба 200 с сервера через `pfetch.sh`), koinly DE/FR из `sources{}` убраны; watch-пункт DE-реформы (effective 2027-01-31,
   lead 25); `--verify` 2026-12-22 для de×2, fr, ch.private_investor_rate. Реестр: те же 4 — `verified_date`/hint 2026-12-22 и
   источники на закон; подпись FR «12.8% IR + 17.2% social» → 18,6% (17,2 — до LFSS 2026, сумма не сходилась с 31,4).
   `'.admin.ch'` добавлен в `GOV_HOSTS` (`source-ledger.ts`), иначе fedlex рендерился бы «secondary». Блок источников на
-  /tax-calculator/ проверен в сборке: CH/DE/FR — statute, 2026-12-22. Уедет со следующим деплоем.
+  /tax-calculator/ проверен в сборке: CH/DE/FR — statute, 2026-12-22. Задеплоено 22.12 (вместе с PT от 15.12).
 - ⚠️ Поиск: локальный SearXNG за сессию упёрся в лимиты (Google CSE «слишком много запросов», DDG капча, Bing пусто) — первоисточники
   брать прямыми URL.
 
