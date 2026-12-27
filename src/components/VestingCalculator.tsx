@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput, MAX_MONTHS } from '../utils/input-limits';
 import { useState, useMemo } from 'react';
 import {
     DollarSign,
@@ -412,7 +413,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                             <input
                                 type="number" inputMode="decimal"
                                 value={cliffMonths}
-                                onChange={(e) => setCliffMonths(e.target.value)}
+                                onChange={(e) => setCliffMonths(capInput(e.target.value, MAX_MONTHS))}
                                 placeholder=""
                                 id="vest-cliff"
                                 step="1"
@@ -443,7 +444,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                             <input
                                 type="number" inputMode="decimal"
                                 value={vestingMonths}
-                                onChange={(e) => setVestingMonths(e.target.value)}
+                                onChange={(e) => setVestingMonths(capInput(e.target.value, MAX_MONTHS))}
                                 placeholder=""
                                 id="vest-duration"
                                 step="1"

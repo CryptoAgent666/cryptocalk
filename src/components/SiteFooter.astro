@@ -26,7 +26,9 @@ const exploreLinks = [
     { name: t.portfolioCalculator, href: localPath('/portfolio-calculator') },
     { name: t.whatIfCalculator, href: localPath('/what-if') },
     { name: t.breakEvenCalculator, href: localPath('/break-even-calculator') },
-    { name: t.allCalculators.replace('← ', ''), href: homeHref },
+    // The page exists in English only.
+    ...(lang === 'en' ? [{ name: 'Which calculator to use', href: '/compare/' }] : []),
+    { name: t.allToolsTitle, href: `${homeHref}#categories` },
 ];
 ---
 

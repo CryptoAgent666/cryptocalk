@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
@@ -195,7 +196,7 @@ function SharpeCalculator({ lang = 'en' }: { lang?: string }) {
                 </button>
               ))}
             </div>
-            <input type="number" inputMode="decimal" value={horizonYears} onChange={(e) => setHorizonYears(e.target.value)} min="0.1" step="any" id="sharpe-years" onFocus={(e) => e.target.select()} />
+            <input type="number" inputMode="decimal" value={horizonYears} onChange={(e) => setHorizonYears(capInput(e.target.value, MAX_YEARS))} min="0.1" step="any" id="sharpe-years" onFocus={(e) => e.target.select()} />
           </div>
 
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>

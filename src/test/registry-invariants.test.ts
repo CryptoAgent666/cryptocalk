@@ -150,3 +150,63 @@ describe('calculator suites', () => {
     }
   });
 });
+
+/**
+ * One list of tools (src/data/tool-index.ts) feeds the home page, its search, the category pages and the "related"
+ * blocks. A calculator that is missing here is a calculator nobody can find.
+ */
+describe('tool index, category pages and related calculators', () => {
+  it('has a complete entry for every page and every tab, and nothing else', async () => {
+    const { TOOL_INDEX } = await import('../data/tool-index');
+    const { CALCULATOR_SUITES } = await import('../data/calculator-suites');
+    const expected = new Set<string>([...SPEC_CALCULATOR_SLUGS, ...Object.values(CALCULATOR_SUITES).flat()]);
+    expect(diff(expected, new Set(Object.keys(TOOL_INDEX))), 'tools missing from TOOL_INDEX').toEqual([]);
+    expect(diff(Object.keys(TOOL_INDEX), expected), 'stale tools in TOOL_INDEX').toEqual([]);
+    for (const lang of ['en', 'ru'] as const) {
+      const names = Object.values(TOOL_INDEX).map((entry) => entry.name[lang]);
+      expect(new Set(names).size, `two tools share a name (${lang})`).toBe(names.length);
+      for (const [slug, entry] of Object.entries(TOOL_INDEX)) {
+        expect(entry.name[lang].trim(), `${slug}: no name (${lang})`).not.toBe('');
+        expect(entry.about[lang], `${slug}: description (${lang})`).toMatch(/\S.{20,}\.$/);
+      }
+    }
+  });
+
+  it('lists every calculator on the category page its breadcrumbs lead to', async () => {
+    const { getCategoryHubs } = await import('../data/category-hubs');
+    const { CALCULATOR_CATEGORY } = await import('../data/calculator-category-map');
+    const { CALCULATOR_UPDATED } = await import('../data/calculator-updated');
+    const listed: Record<string, string[]> = {};
+    for (const hub of getCategoryHubs('en')) {
+      expect(CALCULATOR_UPDATED[`calculators/${hub.slug}`], `no date for ${hub.slug}`).toBeTruthy();
+      listed[hub.slug] = hub.tools.map((tool) => tool.slug);
+      expect(new Set(listed[hub.slug]).size, `${hub.slug} lists a calculator twice`).toBe(listed[hub.slug].length);
+      expect(diff(listed[hub.slug], SPEC_SET), `${hub.slug} lists something that is not a page`).toEqual([]);
+    }
+    // A calculator may be on a second page too (the hashrate converter is in Converters and Mining).
+    expect(SPEC_CALCULATOR_SLUGS.filter((slug) => !listed[CALCULATOR_CATEGORY[slug]]?.includes(slug))).toEqual([]);
+  });
+
+  it('gives every calculator four related ones and links it from at least two others', async () => {
+    const { RELATED_CALCULATORS } = await import('../data/related-calculators');
+    const incoming = new Map<string, number>();
+    for (const slug of SPEC_CALCULATOR_SLUGS) {
+      const related = RELATED_CALCULATORS[slug];
+      expect(new Set(related).size, `${slug}: four different calculators`).toBe(4);
+      expect(related, `${slug} links to itself`).not.toContain(slug);
+      for (const other of related) incoming.set(other, (incoming.get(other) ?? 0) + 1);
+    }
+    expect(SPEC_CALCULATOR_SLUGS.filter((slug) => (incoming.get(slug) ?? 0) < 2)).toEqual([]);
+  });
+
+  it('keeps titles and descriptions whole and within the length search engines show', async () => {
+    const { CALCULATOR_META } = await import('../i18n/calculator-meta');
+    for (const lang of ['en', 'ru'] as const) {
+      for (const slug of SPEC_CALCULATOR_SLUGS) {
+        const { description } = CALCULATOR_META[lang][slug];
+        expect(description.length, `${lang}/${slug}: ${description.length} characters`).toBeLessThanOrEqual(160);
+        expect(description, `${lang}/${slug}`).toMatch(/[.!?]$/);
+      }
+    }
+  });
+});

@@ -106,7 +106,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
     const currentUnit = UNITS.find(u => u.id === selectedUnit)!;
     const inputAmount = amount.trim();
     const hasInput = inputAmount !== '' && inputAmount !== '0' && parseFloat(inputAmount) > 0;
-    const nativePrice = parseFloat(ethPrice) || 0;
+    const nativePrice = Math.max(0, parseFloat(ethPrice) || 0);
 
     // Fetch ETH price from CoinGecko
     const fetchEthPrice = useCallback(async () => {

@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
@@ -39,12 +40,12 @@ const SORTINO_SCENARIOS = [
 
 function SortinoCalculator({ lang = 'en' }: { lang?: string }) {
   function formatUSD(value: number): string {
-    return new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, {
+    return finiteOr(value, (v) => new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
-    }).format(value);
+    }).format(v));
   }
   const [portfolioValue, setPortfolioValue] = useState('25000');
   const [expectedReturn, setExpectedReturn] = useState('24');
@@ -197,7 +198,7 @@ function SortinoCalculator({ lang = 'en' }: { lang?: string }) {
                 </button>
               ))}
             </div>
-            <input type="number" inputMode="decimal" value={years} onChange={(e) => setYears(e.target.value)} min="0.1" step="any" id="sortino-years" onFocus={(e) => e.target.select()} />
+            <input type="number" inputMode="decimal" value={years} onChange={(e) => setYears(capInput(e.target.value, MAX_YEARS))} min="0.1" step="any" id="sortino-years" onFocus={(e) => e.target.select()} />
           </div>
 
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>

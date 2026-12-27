@@ -2,6 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, Layers } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { finiteOr } from '../utils/input-limits';
 import { loc, fmtPctValue } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
@@ -35,7 +36,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
     const prem = Number(premium);
     const dte = Number(daysToExpiry);
     const sh = Number(shares);
-    if (![sp, cb, k, prem, dte, sh].every(Number.isFinite) || sp <= 0 || k <= 0 || prem <= 0 || dte <= 0 || sh <= 0) return null;
+    if (![sp, cb, k, prem, dte, sh].every(Number.isFinite) || sp <= 0 || cb < 0 || k <= 0 || prem <= 0 || dte <= 0 || sh <= 0) return null;
 
     const totalPremium = prem * sh;
     const sharePosition = sp * sh;
@@ -186,7 +187,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
             <>
               <div className="result-hero profit">
                 <span className="result-hero-label">{getUiString(lang, 'Annualized Yield')}</span>
-                <span className="result-hero-value"><Layers size={28} />{result.annualizedYield.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
+                <span className="result-hero-value"><Layers size={28} />{finiteOr(result.annualizedYield, (n) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`)}</span>
                 <span className="result-hero-roi profit">
                   {getUiString(lang, result.moneyness)} · {getUiString(lang, result.assignmentRisk)} {getUiString(lang, 'assignment risk')}
                 </span>
@@ -199,7 +200,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Premium yield (on cost)')}</span>
-                  <span className="result-value">{result.premiumYieldPct.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
+                  <span className="result-value">{finiteOr(result.premiumYieldPct, (n) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`)}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Premium yield (on spot)')}</span>
@@ -216,7 +217,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Effective sale ROI')}</span>
-                  <span className="result-value profit">{result.effectiveSaleROI.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
+                  <span className="result-value profit">{finiteOr(result.effectiveSaleROI, (n) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`)}</span>
                 </div>
                 <div className="result-divider" />
                 <div className="result-row">

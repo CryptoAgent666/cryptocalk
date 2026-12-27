@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import { market, marketText } from '../utils/market-template';
@@ -188,14 +189,7 @@ const LD_0 = [
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/converter/">Crypto Converter</a> — convert between 500+ cryptocurrencies and 10+ fiat currencies in real time.</li>
-          <li><a href="/profit-calculator/">Crypto Profit Calculator</a> — calculate your profit or loss on any Bitcoin trade including fees.</li>
-          <li><a href="/dca-calculator/">DCA Calculator</a> — simulate dollar-cost averaging into Bitcoin with historical price data.</li>
-          <li><a href="/mining-calculator/">Mining Calculator</a> — estimate Bitcoin mining profitability based on hash rate and electricity costs.</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/converters/">← All Converters calculators</a></p>
+        <RelatedCalculators slug="satoshi-converter" lang="en" />
       </div>
     </section>
   </main>

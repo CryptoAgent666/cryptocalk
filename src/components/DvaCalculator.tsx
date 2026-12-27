@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput, MAX_MONTHS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
@@ -155,7 +156,7 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
                 <button key={p} className={`pill-btn ${period === String(p) ? 'active' : ''}`} onClick={() => setPeriod(String(p))}>{p}mo</button>
               ))}
             </div>
-            <input type="number" inputMode="decimal" value={period} onChange={(e) => setPeriod(e.target.value)} min="1" step="1" id="dva-period" onFocus={(e) => e.target.select()} />
+            <input type="number" inputMode="decimal" value={period} onChange={(e) => setPeriod(capInput(e.target.value, MAX_MONTHS))} min="1" step="1" id="dva-period" onFocus={(e) => e.target.select()} />
           </div>
 
           <div className="input-group">

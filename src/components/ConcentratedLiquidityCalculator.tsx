@@ -4,14 +4,18 @@ import { TrendingUp, Info, RotateCcw, Layers } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
 import { ethx } from '../data/market-snapshot';
+import { impermanentLoss, rangeEfficiency, rangeForecast } from '../utils/concentrated-liquidity';
+import { activeShare, uniswapProtocolShare } from '../utils/uniswap-fee';
 
 const FEE_TIERS = ['0.01', '0.05', '0.30', '1.00'] as const;
 
+// ETH/USDC 0.05% and USDC/USDT 0.01% on Ethereum, 28 December 2026: pool size, average daily volume over 30 days, and
+// how concentrated the other providers are (see activeShare). Volatility: daily closes on Kraken over a year.
 const CL_SCENARIOS = [
-  { label: 'Tight ±5%', deposit: '10000', currentPrice: ethx(1), priceLower: ethx(0.95), priceUpper: ethx(1.05), feeTier: '0.05', dailyVolume: '500000000' },
-  { label: 'Medium ±20%', deposit: '10000', currentPrice: ethx(1), priceLower: ethx(0.8), priceUpper: ethx(1.2), feeTier: '0.05', dailyVolume: '500000000' },
-  { label: 'Wide ±50%', deposit: '10000', currentPrice: ethx(1), priceLower: ethx(0.5), priceUpper: ethx(1.5), feeTier: '0.05', dailyVolume: '500000000' },
-  { label: 'Stable Pair (USDC/USDT)', deposit: '10000', currentPrice: '1', priceLower: '0.999', priceUpper: '1.001', feeTier: '0.01', dailyVolume: '100000000' },
+  { label: 'Tight ±5%', deposit: '10000', currentPrice: ethx(1), priceLower: ethx(0.95), priceUpper: ethx(1.05), feeTier: '0.05', dailyVolume: '50000000', poolTvl: '60000000', others: '5', volatility: '62' },
+  { label: 'Medium ±20%', deposit: '10000', currentPrice: ethx(1), priceLower: ethx(0.8), priceUpper: ethx(1.2), feeTier: '0.05', dailyVolume: '50000000', poolTvl: '60000000', others: '5', volatility: '62' },
+  { label: 'Wide ±50%', deposit: '10000', currentPrice: ethx(1), priceLower: ethx(0.5), priceUpper: ethx(1.5), feeTier: '0.05', dailyVolume: '50000000', poolTvl: '60000000', others: '5', volatility: '62' },
+  { label: 'Stable Pair (USDC/USDT)', deposit: '10000', currentPrice: '1', priceLower: '0.999', priceUpper: '1.001', feeTier: '0.01', dailyVolume: '17000000', poolTvl: '32000000', others: '3300', volatility: '0.5' },
 ] as const;
 
 function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
@@ -20,19 +24,23 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
   const [priceLower, setPriceLower] = useState(ethx(0.8));
   const [priceUpper, setPriceUpper] = useState(ethx(1.2));
   const [feeTier, setFeeTier] = useState('0.05');
-  const [dailyVolume, setDailyVolume] = useState('500000000');
-  const [poolTvl, setPoolTvl] = useState('100000000');
+  const [dailyVolume, setDailyVolume] = useState('50000000');
+  const [poolTvl, setPoolTvl] = useState('60000000');
+  const [others, setOthers] = useState('5');
+  const [volatility, setVolatility] = useState('62');
   const [daysHeld, setDaysHeld] = useState('30');
+  const [takeProtocolFee, setTakeProtocolFee] = useState(true);
 
   const applyScenario = (s: (typeof CL_SCENARIOS)[number]) => {
     setDeposit(s.deposit); setCurrentPrice(s.currentPrice);
     setPriceLower(s.priceLower); setPriceUpper(s.priceUpper);
     setFeeTier(s.feeTier); setDailyVolume(s.dailyVolume);
+    setPoolTvl(s.poolTvl); setOthers(s.others); setVolatility(s.volatility);
   };
   const isScenarioActive = (s: (typeof CL_SCENARIOS)[number]) =>
     deposit === s.deposit && currentPrice === s.currentPrice &&
     priceLower === s.priceLower && priceUpper === s.priceUpper &&
-    feeTier === s.feeTier && dailyVolume === s.dailyVolume;
+    feeTier === s.feeTier && dailyVolume === s.dailyVolume && poolTvl === s.poolTvl && others === s.others && volatility === s.volatility;
 
   const result = useMemo(() => {
     const dep = Number(deposit);
@@ -42,98 +50,40 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
     const fee = Number(feeTier);
     const vol = Number(dailyVolume);
     const tvl = Number(poolTvl);
+    const othersEfficiency = Number(others);
+    const yearlyVolatility = Number(volatility);
     const days = Number(daysHeld);
 
-    if (![dep, p, pa, pb, fee, vol, tvl, days].every(Number.isFinite)) return null;
-    if (dep <= 0 || p <= 0 || days <= 0 || tvl <= 0) return null;
-    if (!(pa < pb)) return null;
+    if (![dep, p, pa, pb, fee, vol, tvl, days, yearlyVolatility].every(Number.isFinite)) return null;
+    if (dep <= 0 || p <= 0 || days <= 0 || tvl <= 0 || !(othersEfficiency > 0) || yearlyVolatility < 0) return null;
+    if (pa < 0 || !(pa < pb)) return null;
 
-    // Capital efficiency vs full range V2
-    // For a range [pa, pb] around current price p:
-    // Efficiency = sqrt(p) / (sqrt(p) - sqrt(pa)) when at center
-    // Simplified using Uniswap V3 math:
-    const sqrtP = Math.sqrt(p);
-    const sqrtPa = Math.sqrt(pa);
-    const sqrtPb = Math.sqrt(pb);
+    const range = { p, pa, pb };
+    const efficiencyMultiplier = rangeEfficiency(range);
 
-    // Liquidity calculation depends on price position
-    // L (token0 part) = amount0 * sqrt(p) * sqrt(pb) / (sqrt(pb) - sqrt(p))
-    // For balanced split assumption (50/50 in USD value):
-    const halfDepositUsd = dep / 2;
-    const amount0 = halfDepositUsd / p; // token0 (e.g., ETH at price p)
-    const amount1 = halfDepositUsd; // token1 (USD)
+    // In-range fee revenue: the position's share of active liquidity × volume × fee
+    const positionShare = activeShare(dep, efficiencyMultiplier, tvl, othersEfficiency);
+    const protocolShare = takeProtocolFee ? uniswapProtocolShare(fee).share : 0;
+    const dailyFeeIncome = vol * (fee / 100) * positionShare * (1 - protocolShare);
 
-    let liquidity = 0;
-    if (p < pa) {
-      // All in token0
-      liquidity = (dep / p) * (sqrtPa * sqrtPb) / (sqrtPb - sqrtPa);
-    } else if (p > pb) {
-      // All in token1
-      liquidity = dep / (sqrtPb - sqrtPa);
-    } else {
-      // In range — split
-      const l0 = amount0 * (sqrtP * sqrtPb) / (sqrtPb - sqrtP);
-      const l1 = amount1 / (sqrtP - sqrtPa);
-      liquidity = Math.min(l0, l1);
-    }
-
-    // Capital efficiency multiplier vs V2 (full range 0-Inf)
-    // Efficiency = (sqrt(pb) / (sqrt(pb) - sqrt(pa))) − (sqrt(pa) / sqrt(p))
-    // Simplified: ratio of how much V2 capital would be needed for same liquidity
-    const v2EquivalentCapital = liquidity * 2 * sqrtP; // rough estimate
-    const efficiencyMultiplier = v2EquivalentCapital > 0 ? v2EquivalentCapital / dep : 0;
-
-    // In-range fee revenue (simplified: position's share of liquidity × volume × fee)
-    // Position's share of in-range liquidity ≈ deposit / (TVL × concentration_factor)
-    // For approximation, share = deposit / (tvl / efficiency)
-    const concentratedTvl = tvl > 0 ? tvl / Math.max(1, efficiencyMultiplier) : tvl;
-    const positionShare = concentratedTvl > 0 ? dep / (concentratedTvl + dep) : 0;
-    const dailyFeeIncome = vol * (fee / 100) * positionShare;
-
-    // Probability of being in range (rough): based on range width vs current price
-    const rangeWidthPct = ((pb - pa) / p) * 100;
-    const inRangeProbability = Math.min(1, rangeWidthPct / 50); // very rough heuristic
-    const expectedDailyFees = dailyFeeIncome * inRangeProbability;
+    const { timeInRange, expectedLoss } = rangeForecast(range, yearlyVolatility, days);
+    const expectedDailyFees = dailyFeeIncome * timeInRange;
     const totalFees = expectedDailyFees * days;
-
-    // Impermanent Loss at range edges
-    // At lower edge: price moved down by (p/pa - 1)
-    // V3 IL is amplified vs V2 because all assets concentrate
-    const downsideMove = (pa / p - 1) * 100;
-    const upsideMove = (pb / p - 1) * 100;
-
-    // V2 IL formula: 2 * sqrt(r) / (1+r) - 1
-    // For range edge (price moves to pa): r = pa/p
-    const rDown = pa / p;
-    const ilAtLower = (2 * Math.sqrt(rDown) / (1 + rDown) - 1) * 100;
-    const rUp = pb / p;
-    const ilAtUpper = (2 * Math.sqrt(rUp) / (1 + rUp) - 1) * 100;
-
-    // V3 IL is larger because at edge you're 100% in one asset (vs V2 where you have both)
-    // Approximation: v3_il ≈ v2_il * leverage_factor
-    const v3IlAtLower = ilAtLower * efficiencyMultiplier;
-    const v3IlAtUpper = ilAtUpper * efficiencyMultiplier;
-
-    // Net P&L estimate
-    const netPnl = totalFees - dep * Math.abs(Math.min(v3IlAtLower, v3IlAtUpper)) / 100 / 2; // expected IL ~ half max
-
-    let zone: 'profit' | 'neutral' | 'loss' = 'neutral';
-    if (totalFees > dep * 0.05) zone = 'profit';
-    else if (totalFees < dep * 0.005) zone = 'loss';
+    const expectedLossUsd = dep * expectedLoss;
 
     return {
-      liquidity, efficiencyMultiplier, positionShare,
-      dailyFeeIncome, expectedDailyFees, totalFees, inRangeProbability,
-      rangeWidthPct, downsideMove, upsideMove,
-      ilAtLower, ilAtUpper, v3IlAtLower, v3IlAtUpper, netPnl, zone,
+      efficiencyMultiplier, rangeWidthPct: ((pb - pa) / p) * 100,
+      dailyFeeIncome, expectedDailyFees, totalFees, timeInRange,
+      ilAtLower: impermanentLoss(range, pa) * 100, ilAtUpper: impermanentLoss(range, pb) * 100,
+      expectedLossUsd, netPnl: totalFees - expectedLossUsd,
     };
-  }, [deposit, currentPrice, priceLower, priceUpper, feeTier, dailyVolume, poolTvl, daysHeld]);
+  }, [deposit, currentPrice, priceLower, priceUpper, feeTier, dailyVolume, poolTvl, others, volatility, daysHeld, takeProtocolFee]);
 
   const reset = () => {
     setDeposit('10000'); setCurrentPrice(ethx(1));
     setPriceLower(ethx(0.8)); setPriceUpper(ethx(1.2));
-    setFeeTier('0.05'); setDailyVolume('500000000');
-    setPoolTvl('100000000'); setDaysHeld('30');
+    setFeeTier('0.05'); setDailyVolume('50000000'); setTakeProtocolFee(true);
+    setPoolTvl('60000000'); setOthers('5'); setVolatility('62'); setDaysHeld('30');
   };
 
   const formatUSD = (v: number) =>
@@ -204,6 +154,14 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
             <input type="number" inputMode="decimal" id="cl-fee" value={feeTier}
               onChange={(e) => setFeeTier(e.target.value)} min="0" step="any"
               onFocus={(e) => e.target.select()} />
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: '44px', cursor: 'pointer' }}>
+              <input type="checkbox" id="cl-protocol-fee" checked={takeProtocolFee} onChange={(e) => setTakeProtocolFee(e.target.checked)}
+                style={{ width: '18px', height: '18px', flexShrink: 0 }} />
+              {getUiString(lang, "Subtract Uniswap's protocol fee")}
+            </label>
+            <span className="input-hint">
+              {getUiString(lang, 'Uniswap keeps 1/4 of the fee in 0.01% and 0.05% pools and 1/6 in 0.3% and 1% pools (checked on 28 December 2026). Turn this off for a DEX without such a fee.')}
+            </span>
           </div>
 
           <div className="input-group">
@@ -218,6 +176,26 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
             <input type="number" inputMode="decimal" id="cl-tvl" value={poolTvl}
               onChange={(e) => setPoolTvl(e.target.value)} min="0" step="any"
               onFocus={(e) => e.target.select()} />
+          </div>
+
+          <div className="input-group">
+            <label htmlFor="cl-others">{getUiString(lang, 'Concentration of the other providers')} (×)</label>
+            <input type="number" inputMode="decimal" id="cl-others" value={others}
+              onChange={(e) => setOthers(e.target.value)} min="1" step="any"
+              onFocus={(e) => e.target.select()} />
+            <span className="input-hint">
+              {getUiString(lang, 'You share the fees with providers who use narrow ranges too. 1 means the whole price range. On 28 December 2026 we measured 2 to 19 in large ETH and BTC pools (about 5 in the middle) and about 3,300 in USDC/USDT.')}
+            </span>
+          </div>
+
+          <div className="input-group">
+            <label htmlFor="cl-volatility">{getUiString(lang, 'Price volatility, % a year')}</label>
+            <input type="number" inputMode="decimal" id="cl-volatility" value={volatility}
+              onChange={(e) => setVolatility(e.target.value)} min="0" step="any"
+              onFocus={(e) => e.target.select()} />
+            <span className="input-hint">
+              {getUiString(lang, 'Decides how long the price stays in your range. Over the last year, from daily prices on Kraken: ETH 62%, BTC 50%, USDC/USDT 0.5% (28 December 2026).')}
+            </span>
           </div>
 
           <div className="input-group">
@@ -245,10 +223,10 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
         <div className="calc-results-panel">
           {result ? (
             <>
-              <div className={`result-hero ${result.zone}`}>
+              <div className="result-hero neutral">
                 <span className="result-hero-label">{getUiString(lang, 'Capital Efficiency')}</span>
                 <span className="result-hero-value"><Layers size={28} />{result.efficiencyMultiplier.toFixed(1)}×</span>
-                <span className={`result-hero-roi ${result.zone}`}>
+                <span className="result-hero-roi neutral">
                   {getUiString(lang, 'vs full range V2')}
                 </span>
               </div>
@@ -259,8 +237,8 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
                   <span className="result-value">±{(result.rangeWidthPct / 2).toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
                 </div>
                 <div className="result-row">
-                  <span className="result-label">{getUiString(lang, 'In-range probability (rough)')}</span>
-                  <span className="result-value">{(result.inRangeProbability * 100).toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
+                  <span className="result-label">{getUiString(lang, 'Share of time in range')}</span>
+                  <span className="result-value">{(result.timeInRange * 100).toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
                 </div>
                 <div className="result-divider" />
                 <div className="result-row">
@@ -268,7 +246,7 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
                   <span className="result-value profit">{formatUSD(result.dailyFeeIncome)}</span>
                 </div>
                 <div className="result-row">
-                  <span className="result-label">{getUiString(lang, 'Expected daily (with downtime)')}</span>
+                  <span className="result-label">{getUiString(lang, 'Average per day, including time out of range')}</span>
                   <span className="result-value">{formatUSD(result.expectedDailyFees)}</span>
                 </div>
                 <div className="result-row">
@@ -278,11 +256,15 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="result-divider" />
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'IL at lower bound')}</span>
-                  <span className="result-value fee">{result.v3IlAtLower.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
+                  <span className="result-value fee">{result.ilAtLower.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'IL at upper bound')}</span>
-                  <span className="result-value fee">{result.v3IlAtUpper.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
+                  <span className="result-value fee">{result.ilAtUpper.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
+                </div>
+                <div className="result-row">
+                  <span className="result-label">{getUiString(lang, 'Average impermanent loss on the last day')}</span>
+                  <span className="result-value fee">-{formatUSD(result.expectedLossUsd)}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Net P&L estimate')}</span>
@@ -293,7 +275,7 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
               </div>
 
               <p className="calc-disclaimer"><Info size={14} />
-                {getUiString(lang, 'Estimates are approximate. Actual fees depend on swap volume distribution, MEV, and competing LPs. Tight ranges concentrate IL — out-of-range = no fees + max IL.')}
+                {getUiString(lang, 'The forecast assumes that the price wanders without a trend and that volume stays the same. Outside your range you earn no fees, and the gap to simply holding the tokens keeps growing. Gas and moving the range are not included.')}
               </p>
             </>
           ) : (

@@ -948,6 +948,8 @@
   border-radius: 4px;
   padding: 4px;
   display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   line-height: 1;
 }
@@ -1572,10 +1574,6 @@ main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coi
     line-height: 1.45;
     color: var(--color-text-muted);
     margin-top: 4px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   body.calc-mobile-ux .calculator-section .calculate-btn {

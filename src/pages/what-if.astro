@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import { market, marketText } from '../utils/market-template';
@@ -191,13 +192,7 @@ const LD_1 = faqPageSchema(FAQ);
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/dca-calculator/">DCA Calculator</a> — Compare dollar-cost averaging to lump sum investing</li>
-          <li><a href="/profit-calculator/">Profit Calculator</a> — Calculate realized gains and losses from actual trades</li>
-          <li><a href="/compound-calculator/">Compound Interest Calculator</a> — See how staking and yield farming compound over time</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/profit-loss/">← All Profit & Loss calculators</a></p>
+        <RelatedCalculators slug="what-if" lang="en" />
       </div>
     </section>
   </main>

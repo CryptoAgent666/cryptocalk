@@ -54,10 +54,10 @@ function LiquidStakingCalculator({ lang = 'en' }: { lang?: string }) {
   const result = useMemo(() => {
     const eth = parseFloat(ethAmount) || 0;
     const days = parseFloat(duration) || 0;
-    const apy = parseFloat(nativeApy) || 0;
-    const fee = parseFloat(protocolFee) || 0;
+    const apy = Math.max(0, parseFloat(nativeApy) || 0);
+    const fee = Math.min(100, Math.max(0, parseFloat(protocolFee) || 0));
     const prem = parseFloat(lstPremium) || 0;
-    const defi = parseFloat(defiApy) || 0;
+    const defi = Math.max(0, parseFloat(defiApy) || 0);
     if (eth <= 0 || days <= 0) return null;
 
     const yearFrac = days / 365;

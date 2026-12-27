@@ -394,12 +394,12 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
   'uniswap-calculator': {
     en: {
       interpret: [
-      "The Uniswap fee calculator projects the fee income of your liquidity position per day and over the farming period you set, from your deposit, the pool's TVL and daily volume, and the fee tier; it treats the position as full-range and has no price-range input. The fee income per day is calculated as: (your liquidity share × pool daily volume × fee rate). In concentrated liquidity (v3), your effective fee share within your active range is higher than your nominal pool share, this is the leverage of concentrated liquidity.",
-      "For v3 positions the most actionable question is whether price stays in your range, and this calculator does not track it: it has no range input, so estimate your in-range time separately. When price exits your range, you earn zero fees. Your fee APY is thus an average of the high rate (when in range) and zero (when out of range). For volatile pairs, price exits a ±20% range approximately 30–40% of the time based on historical data, meaning a wide range is often more capital-efficient than a very narrow range for volatile assets."
+      "The Uniswap fee calculator projects the fee income of your liquidity position per day and over the farming period you set, from your deposit, the pool's TVL and daily volume, and the fee tier; it treats the position as full-range and has no price-range input. The fee income per day is calculated as: (your liquidity share × pool daily volume × fee rate), minus the part Uniswap itself has kept since December 2025: 1/4 of the fee in 0.01% and 0.05% pools and 1/6 in 0.3% and 1% pools. In concentrated liquidity (v3), your effective fee share within your active range is higher than your nominal pool share, this is the leverage of concentrated liquidity.",
+      "For a v3 position the main question is how long the price stays in your range, because outside it you earn nothing. The Concentrated liquidity tab estimates this from the range, the term and the volatility. At ETH's volatility over the last year (62%, December 2026) the price spends about 89% of a month and 42% of a year inside ±20%, but only 38% of a month inside ±5%."
       ],
       mistakes: [
-      "Setting ranges too narrow on volatile pairs (±5% for ETH/BTC) leads to constant out-of-range time and frequent rebalancing gas costs that exceed the fee income. For assets with 5–10% daily volatility, a ±5% range will be out of range 50%+ of the time, halving your effective APY.",
-      "Not accounting for IL when comparing v3 fee income to v2. In a narrow v3 range, IL is amplified proportionally to the concentration factor. A ±10% range with 5× concentration earns 5× more fees but also experiences 5× more IL for the same price movement within the range."
+      "Setting ranges too narrow on volatile pairs. At a yearly volatility of 62%, ETH spends about 62% of a month outside a ±5% range, and every move of the range costs gas and locks in the loss made so far.",
+      "Not accounting for IL when comparing v3 fee income to v2. A narrow range multiplies both: a ±10% range uses capital about 20 times as efficiently as the full range, so for the same move inside the range it earns about 20 times the fees and also loses about 20 times as much against holding."
       ],
       benchmarks: [
       "Realistic fee APY for Uniswap v3 by pair type: ETH/USDC 0.05% tier, ±10% range: 8–25% APY historically. ETH/BTC 0.3% tier, ±15% range: 5–15% APY. Long-tail altcoin/ETH 1% tier, ±30% range: 20–60% APY but high IL risk. Actual returns vary significantly with volume and position management frequency.",
@@ -408,12 +408,12 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
     },
     ru: {
       interpret: [
-      "Калькулятор комиссий Uniswap прогнозирует доход от комиссий вашей позиции ликвидности за сутки и за выбранный период фарминга на основе суммы депозита, TVL и дневного объёма пула и уровня комиссии; позиция считается полнодиапазонной, поля для ценового диапазона нет. Доход от комиссий в сутки рассчитывается как: (ваша доля ликвидности × суточный объём пула × ставка комиссий).",
-      "Для позиций v3 самый практически значимый вопрос — остаётся ли цена в вашем диапазоне, и этот калькулятор его не отслеживает: поля диапазона в нём нет, поэтому долю времени в диапазоне оценивайте отдельно. Когда цена выходит за пределы вашего диапазона, вы не зарабатываете комиссии."
+      "Калькулятор комиссий Uniswap прогнозирует доход от комиссий вашей позиции ликвидности за сутки и за выбранный период фарминга на основе суммы депозита, TVL и дневного объёма пула и уровня комиссии; позиция считается полнодиапазонной, поля для ценового диапазона нет. Доход от комиссий в сутки рассчитывается как: (ваша доля ликвидности × суточный объём пула × ставка комиссий) за вычетом части, которую с декабря 2025 года оставляет себе сам Uniswap: 1/4 комиссии в пулах 0,01% и 0,05% и 1/6 в пулах 0,3% и 1%.",
+      "Для позиции v3 главный вопрос — сколько времени цена проведёт в вашем диапазоне: вне его комиссий нет. Вкладка «Концентрированная ликвидность» оценивает это по диапазону, сроку и волатильности. При волатильности ETH за последний год (62%, декабрь 2026) цена проводит внутри ±20% около 89% месяца и 42% года, а внутри ±5% — только 38% месяца."
       ],
       mistakes: [
-      "Установка слишком узких диапазонов для волатильных пар (±5% для ETH/BTC) приводит к постоянному выходу цены за диапазон и частым расходам на газ при ребалансировке.",
-      "Игнорирование IL при сравнении дохода от комиссий v3 и v2. В узком диапазоне v3 IL усиливается пропорционально коэффициенту концентрации."
+      "Слишком узкий диапазон для волатильной пары. При волатильности 62% в год ETH проводит вне диапазона ±5% около 62% месяца, а каждая перестановка диапазона стоит газа и фиксирует уже полученный убыток.",
+      "Игнорирование IL при сравнении дохода от комиссий v3 и v2. Узкий диапазон умножает и то и другое: при ±10% капитал работает примерно в 20 раз эффективнее, чем на всём диапазоне, поэтому при том же движении цены внутри диапазона комиссий примерно в 20 раз больше, но и отставание от простого хранения больше в 20 раз."
       ],
       benchmarks: [
       "Реалистичный APY от комиссий на Uniswap v3 по типу пары: ETH/USDC, уровень 0.05%, диапазон ±10%: исторически 8–25% APY. ETH/BTC, 0.3%, ±15%: 5–15% APY.",

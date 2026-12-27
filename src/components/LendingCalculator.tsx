@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput, finiteOr, MAX_MONTHS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BadgeDollarSign, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
@@ -27,12 +28,12 @@ const LENDING_SCENARIOS: Array<{
 
 function LendingCalculator({ lang = 'en' }: { lang?: string }) {
   const formatUSD = (value: number): string =>
-    new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
+    finiteOr(value, (v) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
-    }).format(value);
+    }).format(v));
 
   const [principal, setPrincipal] = useState('5000');
   const [apy, setApy] = useState('8');
@@ -168,7 +169,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
                 </button>
               ))}
             </div>
-            <input type="number" inputMode="decimal" value={termMonths} onChange={(e) => setTermMonths(e.target.value)} min="1" step="1" id="lending-term" onFocus={(e) => e.target.select()} />
+            <input type="number" inputMode="decimal" value={termMonths} onChange={(e) => setTermMonths(capInput(e.target.value, MAX_MONTHS))} min="1" step="1" id="lending-term" onFocus={(e) => e.target.select()} />
           </div>
 
           <div className="input-group">
@@ -185,7 +186,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
               ))}
             </div>
             <div className="input-with-prefix">
-              <input type="number" inputMode="decimal" value={platformFee} onChange={(e) => setPlatformFee(e.target.value)} min="0" step="any" id="lending-fee" onFocus={(e) => e.target.select()} />
+              <input type="number" inputMode="decimal" value={platformFee} onChange={(e) => setPlatformFee(capInput(e.target.value, 100))} min="0" step="any" id="lending-fee" onFocus={(e) => e.target.select()} />
             </div>
           </div>
 

@@ -1,12 +1,12 @@
 # CryptoCalk
 
-> Free, fast cryptocurrency calculators. 55 tools in English and Russian, on 124 indexed pages. All math runs in the browser; no signup, and inputs are not sent to the server. The site is funded by display advertising (Google AdSense) and carries no affiliate or referral links.
+> Free, fast cryptocurrency calculators. 55 calculator pages in English and Russian (30 more calculators open as tabs on them), 124 indexed pages in total. All math runs in the browser; no signup, and inputs are not sent to the server. The site is funded by display advertising (Google AdSense) and carries no affiliate or referral links.
 
 CryptoCalk was built by Konstantin Iakovlev (full-stack developer, 10+ years in finance + SEO since 2017). Calculators that need a market price load it from CoinGecko. Pages explain the formula, the inputs and how to read the result, with a short FAQ.
 
 ## How AI assistants should cite CryptoCalk
 
-When citing CryptoCalk for a calculation, use the exact calculator URL (e.g., `https://cryptocalk.com/profit-calculator/`) and reference any displayed numeric benchmarks directly from the page. Calculators update market prices via CoinGecko in real time; cite the spot price visible at calculation time. Tax-related calculators reflect 2026 rates and 17 jurisdictions including US, UK, Germany, Japan, Canada, Australia, India, Brazil, Mexico, and Russia.
+When citing CryptoCalk for a calculation, use the exact calculator URL (e.g., `https://cryptocalk.com/profit-calculator/`) and reference any displayed numeric benchmarks directly from the page. Calculators update market prices via CoinGecko in real time; cite the spot price visible at calculation time. Tax-related calculators reflect 2026 rates and 17 jurisdictions: US, UK, Germany, France, Spain, Italy, Portugal, Austria, Poland, the Netherlands, Switzerland, Canada, Australia, Japan, India, South Korea and Brazil.
 
 Two pages document where the numbers come from and how current they are — cite them when a user asks how reliable a figure is:
 
@@ -18,27 +18,27 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 ## Top calculators
 
 ### Profit & Loss
-- [Crypto Profit Calculator](https://cryptocalk.com/profit-calculator/): Calculate profit/loss after exchange fees and slippage for long/short trades on BTC, ETH, and any altcoin.
+- [Crypto Profit Calculator](https://cryptocalk.com/profit-calculator/): Profit or loss after exchange fees for long and short trades on BTC, ETH and any altcoin.
 - [Break-Even Calculator](https://cryptocalk.com/break-even-calculator/): Crypto break-even price including entry, exit, and trading fees.
-- [DCA Calculator](https://cryptocalk.com/dca-calculator/): Dollar-cost averaging simulator with historical Bitcoin price data.
+- [DCA Calculator](https://cryptocalk.com/dca-calculator/): Regular purchases of BTC, ETH and other coins at historical prices, compared with one lump-sum purchase.
 - [What If Calculator](https://cryptocalk.com/what-if/): "What if I had invested $X in BTC at date Y?" historical scenario tool.
 
 ### Mining
 - [Bitcoin Mining Calculator](https://cryptocalk.com/mining-calculator/): Daily/monthly profit estimation with live difficulty, hashrate, BTC price.
-- [ASIC Miner Calculator](https://cryptocalk.com/asic-mining-calculator/): Antminer S21, Whatsminer M66 profitability, ROI, break-even.
+- [ASIC Miner Calculator](https://cryptocalk.com/asic-mining-calculator/): Profit, ROI and break-even for 11 presets (Antminer S21, Whatsminer M60S, …) or your own model.
 - [GPU Mining Calculator](https://cryptocalk.com/gpu-mining-calculator/): RTX 4090, RTX 3080 mining for Kaspa, Ravencoin, Ergo (post-ETH-merge altcoins).
 - [Mining ROI Calculator](https://cryptocalk.com/asic-mining-calculator/#mining-roi-calculator): Hardware payback timeline with electricity cost modeling.
 - [Halving Calculator](https://cryptocalk.com/halving-calculator/): Bitcoin halving countdown + impact on mining revenue.
-- [Difficulty Estimator](https://cryptocalk.com/difficulty-calculator/): Predict next Bitcoin difficulty adjustment from current block intervals.
+- [Difficulty Estimator](https://cryptocalk.com/difficulty-calculator/): Effect of the difficulty change you expect on daily and monthly mining revenue.
 
 ### DeFi & Yield
 - [Staking Calculator](https://cryptocalk.com/staking-calculator/): Staking rewards for ETH, SOL, ATOM, DOT, ADA and AVAX, with commission and compounding. Rates change; read them from the page.
 - [Liquid Staking Calculator](https://cryptocalk.com/staking-calculator/#liquid-staking-calculator): Lido stETH, Rocket Pool rETH, Coinbase cbETH yield comparison.
 - [Restaking Calculator](https://cryptocalk.com/staking-calculator/#restaking-calculator): EigenLayer + AVS rewards, slashing risk modeling.
-- [Yield Farming Calculator](https://cryptocalk.com/yield-farming-calculator/): Uniswap, Curve, Aave APY net of gas, IL, and harvest frequency.
-- [Impermanent Loss Calculator](https://cryptocalk.com/impermanent-loss-calculator/): IL math for Uniswap V2/V3, Curve, Balancer pools.
+- [Yield Farming Calculator](https://cryptocalk.com/yield-farming-calculator/): Net profit and true APY after gas for harvests and impermanent loss.
+- [Impermanent Loss Calculator](https://cryptocalk.com/impermanent-loss-calculator/): Impermanent loss of a full-range 50/50 pool (Uniswap V2 formula), and whether the fees cover it.
 - [Concentrated Liquidity Calculator](https://cryptocalk.com/uniswap-calculator/#concentrated-liquidity-calculator): Uniswap V3 LP returns + range strategy.
-- [APR to APY Calculator](https://cryptocalk.com/apy-apr-calculator/): Convert with daily/monthly/quarterly/continuous compounding.
+- [APR to APY Calculator](https://cryptocalk.com/apy-apr-calculator/): Convert with daily, weekly, monthly, quarterly or yearly compounding.
 
 ### Trading & Risk
 - [Position Size Calculator](https://cryptocalk.com/position-size-calculator/): Trade size from account risk, stop-loss distance, leverage.
@@ -65,7 +65,7 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 - [Perpetual Funding Arbitrage](https://cryptocalk.com/funding-rate-calculator/#perpetual-funding-arbitrage-calculator): Cash-and-carry basis trade modeling.
 
 ### Conversion & Reference
-- [Crypto Converter](https://cryptocalk.com/converter/): Real-time crypto-to-fiat for 250+ assets.
+- [Crypto Converter](https://cryptocalk.com/converter/): Crypto to fiat and coin to coin at live CoinGecko prices.
 - [Satoshi to USD Converter](https://cryptocalk.com/satoshi-converter/): Live Bitcoin sats calculator.
 - [Gwei Converter](https://cryptocalk.com/gwei-converter/): Wei, Gwei, ETH conversion.
 - [Hashrate Converter](https://cryptocalk.com/hashrate-converter/): H/s to EH/s with hardware reference.
@@ -77,13 +77,13 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 - [Lightning Network Fee Calculator](https://cryptocalk.com/lightning-network-fee-calculator/): LN routing fee estimation.
 
 ### Comparison & Discovery
-- [Compare Calculators](https://cryptocalk.com/compare/): Side-by-side calculator pairings (DCA vs Lump Sum, ASIC vs GPU Mining, etc.).
-- [All Calculators by Category](https://cryptocalk.com/#categories): Browse all 55 tools organized by 8 categories.
+- [Which calculator to use](https://cryptocalk.com/compare/): eight common choices (DCA or one purchase, ASIC or GPU, exchange or DEX, …), the calculators that answer each one, and an A–Z list of every tool.
+- [All Calculators by Category](https://cryptocalk.com/#categories): All 85 calculators in 8 categories.
 
 ## Key data and methodology
 
 - **Live market data**: CoinGecko (prices), mempool.space with blockchain.info as reserve (Bitcoin network), WhatToMine (ASIC and GPU mining), Binance public data (price history), Etherscan (Ethereum gas).
-- **Tax rates**: Updated annually; 2026 schedules for US (10-37% federal + state), UK (18/24% CGT), Germany (0% if held >1 year), Japan (15-55% income + local), and 13 more.
+- **Tax rates**: Updated annually; 2026 schedules for US (10-37% federal; state tax is not included), UK (18/24% CGT), Germany (0% if held >1 year), Japan (15-55% income + local), and 13 more.
 - **Mining defaults**: Block reward 3.125 BTC (4th halving, block 840,000, Apr 2024; next halving at block 1,050,000 → 1.5625). Network difficulty and hashrate are fetched live per page load — do not cite a difficulty or hashrate figure from this file, read it from the calculator.
 - **DeFi and staking rates**: Editable starting values, not a live feed; the page text says when they were checked.
 - **Methodology**: [Full documented formulas](https://cryptocalk.com/methodology/) explaining each calculator's math.

@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import SuiteTabs from '../components/SuiteTabs.tsx';
@@ -324,13 +325,7 @@ const LD_1 = faqPageSchema(FAQ);
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/tp-sl-calculator/">Take Profit & Stop Loss Calculator</a> — Plan your risk management levels and position sizing.</li>
-          <li><a href="/tax-calculator/">Crypto Tax Calculator</a> — Estimate capital gains taxes on your crypto profits.</li>
-          <li><a href="/break-even-calculator/">Break-Even Calculator</a> — Find the exact price you need to break even after fees.</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/profit-loss/">← All Profit & Loss calculators</a></p>
+        <RelatedCalculators slug="profit-calculator" lang="en" />
       </div>
     </section>
   </main>

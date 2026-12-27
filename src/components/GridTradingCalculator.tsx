@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { Grid3x3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
@@ -154,7 +155,7 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
                 </button>
               ))}
             </div>
-            <input type="number" inputMode="decimal" id="grid-count" value={gridCount} onChange={(e) => setGridCount(e.target.value)} min="2" max="200" step="1" onFocus={(e) => e.target.select()} />
+            <input type="number" inputMode="decimal" id="grid-count" value={gridCount} onChange={(e) => setGridCount(capInput(e.target.value, 1000))} min="2" max="1000" step="1" onFocus={(e) => e.target.select()} />
           </div>
 
           <div className="input-group">

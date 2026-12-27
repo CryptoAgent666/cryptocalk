@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { useState, useCallback } from 'react';
 import {
     Percent,
@@ -147,9 +148,9 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
         setYears('1');
     };
 
-    const formatUSD = (n: number) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
+    const formatUSD = (value: number) => finiteOr(value, (n) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
         style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
-    }).format(n);
+    }).format(n));
 
     const formatPercent = (n: number) => fmtPercent(n, lang, { decimals: 4 });
 
@@ -254,7 +255,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                             ))}
                         </div>
                         <div className="input-with-prefix" style={{ marginTop: '8px' }}>
-                            <input type="number" inputMode="decimal" value={years} onChange={(e) => setYears(e.target.value)}
+                            <input type="number" inputMode="decimal" value={years} onChange={(e) => setYears(capInput(e.target.value, MAX_YEARS))}
                                 placeholder="" id="apy-years" step="1" min="1" max="30" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>

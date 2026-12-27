@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { ethx, solx } from '../data/market-snapshot';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import {
@@ -220,9 +221,9 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
         setValidatorFee('5'); setStakingDays('365'); setAutoCompound(true); clearCoin();
     };
 
-    const formatUSD = (n: number) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
+    const formatUSD = (value: number) => finiteOr(value, (n) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
         style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
-    }).format(n);
+    }).format(n));
 
     const formatTokens = (n: number) => {
         if (n >= 1000) return n.toFixed(2);
@@ -354,7 +355,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                             ))}
                         </div>
                         <div className="input-with-prefix" style={{ marginTop: '8px' }}>
-                            <input type="number" inputMode="decimal" value={validatorFee} onChange={(e) => setValidatorFee(e.target.value)}
+                            <input type="number" inputMode="decimal" value={validatorFee} onChange={(e) => setValidatorFee(capInput(e.target.value, 100))}
                                 placeholder="" id="stk-fee" step="1" min="0" max="100" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>
@@ -371,7 +372,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                             ))}
                         </div>
                         <div className="input-with-prefix" style={{ marginTop: '8px' }}>
-                            <input type="number" inputMode="decimal" value={stakingDays} onChange={(e) => setStakingDays(e.target.value)}
+                            <input type="number" inputMode="decimal" value={stakingDays} onChange={(e) => setStakingDays(capInput(e.target.value, MAX_YEARS * 365))}
                                 placeholder="" id="stk-days" step="1" min="1" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>
@@ -409,7 +410,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                                     {formatUSD(finalValueCompound)}
                                 </span>
                                 <span className="result-hero-roi" style={{ color: 'var(--color-accent-green)' }}>
-                                    +{formatUSD(rewardsEarned)} {getUiString(lang, 'rewards')} ({effectiveROI.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%)
+                                    +{formatUSD(rewardsEarned)} {getUiString(lang, 'rewards')} ({finiteOr(effectiveROI, (n) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`)})
                                     {tokensEarned > 0 && ` ≈ ${formatTokens(tokensEarned)} ${sym}`}
                                 </span>
                             </div>

@@ -458,7 +458,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     },
   },
   'leverage-calculator': {
-    ru: { quickAnswer: 'P&amp;L с плечом = Изменение цены % × Плечо × Размер позиции. Рост цены на 5% при плече 10x даёт 50% доход на залог — но падение на 10% запускает ликвидацию.', how: [`Калькулятор кредитного плеча показывает увеличенную прибыль, убыток и расстояние до ликвидации для маржинальной криптосделки. Введите полный размер позиции в USD, плечо (в пресетах от 1x до 125x), цену входа, направление и изменение цены в процентах, чтобы увидеть усиленный результат рядом с тем же движением без плеча.`, `Используйте перед открытием любой позиции с плечом на Binance, Bybit или dYdX. Лонг 10x при движении на 5% против вас теряет 50% залога, а 10% запускает ликвидацию.`], inputs: [`Размер позиции — полная долларовая стоимость сделки, а не ваш депозит; калькулятор делит его на плечо и получает начальную маржу (залог), которая и есть ваш максимально возможный убыток. Мультипликатор определяет, насколько больше ваша эффективная позиция по сравнению с залогом.`, `Расстояние до ликвидации показывает, на сколько процентов цена может пойти против вас, прежде чем маржа закончится (100%, делённые на плечо); цену ликвидации инструмент не показывает. Ставка поддерживающей маржи варьируется — обычно 0,4–1% на крупных площадках. Поддерживающую маржу и комиссии калькулятор не учитывает, поэтому реальная биржа ликвидирует позицию чуть раньше.`] },
+    ru: { quickAnswer: 'P&amp;L с плечом = Изменение цены % × Плечо × Залог. Рост цены на 5% при плече 10x даёт 50% доход на залог — но падение на 10% запускает ликвидацию.', how: [`Калькулятор кредитного плеча показывает увеличенную прибыль, убыток и расстояние до ликвидации для маржинальной криптосделки. Введите полный размер позиции в USD, плечо (в пресетах от 1x до 125x), цену входа, направление и изменение цены в процентах, чтобы увидеть усиленный результат рядом с тем же движением без плеча.`, `Используйте перед открытием любой позиции с плечом на Binance, Bybit или dYdX. Лонг 10x при движении на 5% против вас теряет 50% залога, а 10% запускает ликвидацию.`], inputs: [`Размер позиции — полная долларовая стоимость сделки, а не ваш депозит; калькулятор делит его на плечо и получает начальную маржу (залог), которая и есть ваш максимально возможный убыток. Мультипликатор определяет, насколько больше ваша эффективная позиция по сравнению с залогом.`, `Расстояние до ликвидации показывает, на сколько процентов цена может пойти против вас, прежде чем маржа закончится (100%, делённые на плечо); цену ликвидации инструмент не показывает. Ставка поддерживающей маржи варьируется — обычно 0,4–1% на крупных площадках. Поддерживающую маржу и комиссии калькулятор не учитывает, поэтому реальная биржа ликвидирует позицию чуть раньше.`] },
   },
   'yield-farming-calculator': {
     ru: {
@@ -566,25 +566,25 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'uniswap-calculator': {
     en: {
-      quickAnswer: 'Estimate Uniswap LP returns including fees and impermanent loss. Providing $10,000 to a 50/50 ETH/USDC pool earning 20% APR in fees might net 12–15% after impermanent loss.',
+      quickAnswer: 'Fee income = your share of the pool × daily volume × fee tier, minus the part Uniswap keeps. $10,000 in a $5M pool with $2M of daily volume and a 0.3% fee earns $10 a day, or $300 in 30 days. If one token gains 20% against the other meanwhile, impermanent loss takes about $41 and leaves about $259.',
       how: [
       `The Uniswap Calculator estimates what a liquidity position in a Uniswap pool earns in trading fees and loses to impermanent loss over a chosen period. Enter your deposit, the pool's TVL and daily volume, the fee tier (0.01%, 0.05%, 0.3%, or 1%), an expected price move and the farming period in days to see your share of the pool, daily and total fee income, the estimated impermanent loss, the net result and the break-even time.`,
       `Use it to compare different fee tiers for the same pair, a 0.05% fee tier may have deeper liquidity and lower slippage for stablecoin pairs, while a 1% tier may be the only pool available for exotic pairs. Then vary the price move to see how much of it the fees earned over the period can absorb: the Break-even time row shows how many days of fees it takes to cover the impermanent loss.`
       ],
       inputs: [
-      `Deposit Amount (USD) is the value you add to the pool. Pool TVL (USD) is the pool's total value locked and Pool Daily Volume (USD) its trading volume per day; you type both in or pick a preset, and your deposit divided by the TVL is your LP share of the pool. Fee Tier is the fee charged on that volume: 0.05% for stable pairs, 0.3% for standard pairs, and 1% for illiquid or exotic pairs, with 0.01% also available.`,
-      `Price Move (%) is how far one token's price moves against the other by the end of the period (presets from -30% to +50%); the impermanent loss estimate depends only on this move and your deposit. Daily fee income is multiplied by the Farming Period (days) to give gross fees for the period. The net result is gross fees minus impermanent loss; gas costs and the price path in between are not modelled.`
+      `Deposit Amount (USD) is the value you add to the pool. Pool TVL (USD) is the pool's total value locked and Pool Daily Volume (USD) its trading volume per day; you type both in or pick a preset, and your deposit divided by the TVL is your LP share of the pool. Fee Tier is the fee charged on that volume: 0.05% for stable pairs, 0.3% for standard pairs, and 1% for illiquid or exotic pairs, with 0.01% also available. Part of that fee goes to Uniswap, not to you, and the calculator subtracts it unless you clear the box.`,
+      `Price Move (%) is how far one token's price moves against the other by the end of the period (presets from -30% to +50%); the impermanent loss estimate depends only on this move and your deposit. Daily fee income is multiplied by the Farming Period (days) to give gross fees for the period. The net result is gross fees minus the protocol fee and impermanent loss; gas costs and the price path in between are not modelled.`
       ],
     },
     ru: {
-      quickAnswer: 'Оценивайте доходность LP на Uniswap с учётом комиссий и непостоянных потерь. $10 000 в пуле 50/50 ETH/USDC с 20% APR на комиссиях могут дать 12–15% чистыми после непостоянных потерь.',
+      quickAnswer: 'Доход от комиссий = ваша доля пула × дневной объём × ставка комиссии минус часть, которую оставляет себе Uniswap. $10 000 в пуле на $5 млн с дневным объёмом $2 млн и комиссией 0,3% приносят $10 в день, или $300 за 30 дней. Если за это время один токен подорожает на 20% к другому, непостоянные потери составят около $41 и останется около $259.',
 
       how: [
       `Калькулятор Uniswap оценивает, сколько позиция ликвидности в пуле Uniswap зарабатывает на комиссиях и сколько теряет на непостоянных потерях: вы вводите сумму депозита, TVL и дневной объём пула, уровень комиссии, ожидаемое движение цены и период фарминга, а получаете долю в пуле, доход от комиссий, расчётную непостоянную потерю, чистый результат и срок окупаемости.`,
       `Используйте для сравнения разных уровней комиссии для одной пары — уровень 0,05% может иметь более глубокую ликвидность и меньшее проскальзывание для стейблкоин-пар.`
       ],
       inputs: [
-      `Сумма депозита (USD) — то, что вы вносите в пул; разделив её на TVL пула (USD), калькулятор получает вашу долю. Дневной объём пула (USD) вы вводите сами или выбираете из пресетов, а уровень комиссии (0,01%, 0,05%, 0,3% или 1%) — это комиссия, которая взимается с этого объёма.`,
+      `Сумма депозита (USD) — то, что вы вносите в пул; разделив её на TVL пула (USD), калькулятор получает вашу долю. Дневной объём пула (USD) вы вводите сами или выбираете из пресетов, а уровень комиссии (0,01%, 0,05%, 0,3% или 1%) — это комиссия, которая взимается с этого объёма. Часть её забирает Uniswap, и калькулятор её вычитает, если не снять галочку.`,
       `Движение цены (%) — насколько цена одного токена меняется относительно другого за период, и именно от него зависит расчётная непостоянная потеря; дневной доход от комиссий умножается на период фарминга (дни) — так получаются валовые комиссии за период.`
       ],
     },
@@ -775,7 +775,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'stock-to-flow-calculator': {
     en: {
-      quickAnswer: 'The Stock-to-Flow model divides existing supply (stock) by annual production (flow) to quantify scarcity. Bitcoin\'s S2F ratio after the 2024 halving is ~120, comparable to gold (~62), projecting higher value as new issuance falls.',
+      quickAnswer: 'The Stock-to-Flow model divides existing supply (stock) by annual production (flow) to quantify scarcity. Bitcoin\'s S2F ratio after the 2024 halving is ~120, about twice that of gold (~62). The model reads a higher ratio as a higher price.',
       how: [
         `The Stock-to-Flow Calculator applies PlanB's scarcity model to Bitcoin. Enter the circulating supply and the annual new issuance (flow), the calculator computes the S2F ratio, derives a model price from a power-law fit, and shows the percentage by which the live market price sits above or below that model line. It also projects the next halving's effect by halving the flow and recomputing the ratio and model price.`,
         `S2F quantifies how many years of current production it would take to double the existing supply. Higher ratios mean greater scarcity. After each Bitcoin halving, the flow is cut in half while stock continues to grow, mechanically doubling the ratio. The model has historically tracked BTC's macro price trajectory, though short-term deviations are common and expected.`
@@ -786,7 +786,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Модель Stock-to-Flow делит существующее предложение (запас) на годовое производство (поток) для оценки дефицитности. После халвинга 2024 коэффициент S2F биткоина составляет ~120, сопоставимо с золотом (~62), прогнозируя рост стоимости при снижении эмиссии.',
+      quickAnswer: 'Модель Stock-to-Flow делит существующее предложение (запас) на годовое производство (поток) для оценки дефицитности. После халвинга 2024 коэффициент S2F биткоина составляет ~120, примерно вдвое больше, чем у золота (~62). Чем выше коэффициент, тем выше цена, которую даёт модель.',
       how: [
         `Калькулятор Stock-to-Flow применяет модель дефицитности PlanB к биткоину. Введите циркулирующее предложение и годовую эмиссию (поток) — калькулятор вычисляет коэффициент S2F, выводит модельную цену по степенной аппроксимации и показывает, на сколько процентов текущая рыночная цена выше или ниже этой модельной линии. Он также прогнозирует эффект следующего халвинга, уменьшая поток вдвое и пересчитывая.`,
         `S2F показывает, сколько лет текущего производства потребуется для удвоения существующего предложения. Чем выше коэффициент, тем больше дефицитность. После каждого халвинга поток сокращается вдвое, а запас продолжает расти, механически удваивая коэффициент.`

@@ -1,0 +1,62 @@
+---
+import { CALCULATOR_CATEGORY } from '../data/calculator-category-map';
+import { getCategoryHubBySlug } from '../data/category-hubs';
+import { RELATED_CALCULATORS } from '../data/related-calculators';
+import { toolAbout, toolHref, toolName } from '../data/tool-index';
+import type { Lang, SpecCalculatorSlug } from '../i18n/utils';
+
+/** "Related calculators" at the end of every calculator page. The lists are in src/data/related-calculators.ts. */
+interface Props {
+  slug: string;
+  lang: Lang;
+}
+
+const { slug, lang } = Astro.props as Props;
+const related = RELATED_CALCULATORS[slug as SpecCalculatorSlug];
+const category = getCategoryHubBySlug(CALCULATOR_CATEGORY[slug], lang);
+if (!related || !category) throw new Error(`No related calculators or category for ${slug}`);
+---
+
+<h2 id="related">{lang === 'ru' ? 'Связанные калькуляторы' : 'Related calculators'}</h2>
+<ul class="related">
+  {related.map((item) => (
+    <li>
+      <a href={toolHref(item, lang)}>
+        <span class="name">{toolName(item, lang)}</span>
+        <span class="about">{toolAbout(item, lang)}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<p class="hub-link"><a href={category.href}>{lang === 'ru' ? `${category.heading}: вся категория` : `All ${category.heading}`}</a></p>
+
+<style>
+  .related {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .related li { margin: 0; }
+  .related a {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+  .related a:hover { border-color: var(--color-primary); text-decoration: none; }
+  .name { color: var(--color-primary-text); font-weight: 600; line-height: 1.35; }
+  .about { color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.5; }
+  .hub-link { margin: 0; }
+  .hub-link a { display: inline-block; padding: 8px 0; color: var(--color-primary-text); text-underline-offset: 3px; }
+  @media (max-width: 600px) {
+    .related { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

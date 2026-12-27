@@ -76,12 +76,12 @@ export const CALCULATOR_CATEGORY: Record<string, CategorySlug> = {
 
 /** Human-readable category names per language. */
 export const CATEGORY_NAMES: Record<CategorySlug, Record<Lang, string>> = {
-  'profit-loss':   { en: 'Profit & Loss', ru: 'Прибыль и убыток' },
+  'profit-loss':   { en: 'Profit & Loss', ru: 'Прибыль и убытки' },
   'converters':    { en: 'Converters',    ru: 'Конвертеры' },
-  'mining':        { en: 'Mining',      ru: 'Майнинг' },
-  'defi-yield':    { en: 'DeFi & Yield', ru: 'DeFi и доходность' },
-  'tax-reporting': { en: 'Tax & Reporting',        ru: 'Налоги и отчётность' },
-  'investment':    { en: 'Investment',        ru: 'Инвестиции' },
-  'trading-tools': { en: 'Trading Tools', ru: 'Торговые инструменты' },
-  'gas-fees':      { en: 'Gas & Fees',   ru: 'Газ и комиссии' },
+  'mining':        { en: 'Mining',        ru: 'Майнинг' },
+  'defi-yield':    { en: 'DeFi & Yield',  ru: 'DeFi и доходность' },
+  'tax-reporting': { en: 'Tax',           ru: 'Налоги' },
+  'investment':    { en: 'Investment',    ru: 'Инвестиции' },
+  'trading-tools': { en: 'Trading',       ru: 'Трейдинг' },
+  'gas-fees':      { en: 'Gas & Fees',    ru: 'Газ и комиссии' },
 };

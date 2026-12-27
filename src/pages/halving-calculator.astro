@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
@@ -160,13 +161,7 @@ const LD_1 = faqPageSchema(FAQ);
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/mining-calculator/">Mining Calculator</a> — estimate your daily, monthly, and yearly mining revenue for any cryptocurrency.</li>
-          <li><a href="/profit-calculator/">Mining ROI Calculator</a> — calculate the payback period and return on investment for your mining hardware.</li>
-          <li><a href="/profit-calculator/">Crypto Profit Calculator</a> — compute profit or loss on any crypto trade including fees.</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/mining/">← All Mining calculators</a></p>
+        <RelatedCalculators slug="halving-calculator" lang="en" />
       </div>
     </section>
   </main>

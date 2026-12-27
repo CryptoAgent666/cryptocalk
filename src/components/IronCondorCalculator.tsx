@@ -249,7 +249,7 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Risk:Reward')}</span>
-                  <span className="result-value">{result.riskReward.toFixed(2)}:1</span>
+                  <span className="result-value">{Number.isFinite(result.riskReward) ? `${result.riskReward.toFixed(2)}:1` : '—'}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Return on Capital')}</span>

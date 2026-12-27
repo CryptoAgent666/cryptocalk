@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import SuiteTabs from '../components/SuiteTabs.tsx';
@@ -51,8 +52,8 @@ const LD_0 = [
 ---
 
 <Layout
-  title="Impermanent Loss Calculator — Uniswap, Curve, Balancer"
-  description="Free impermanent loss calculator for DeFi liquidity pools. Compare LP returns vs HODLing for Uniswap V2/V3, Curve, Balancer, and Sushiswap. See exactly if fee earnings cover your IL."
+  title="Impermanent Loss Calculator — LP vs Holding, After Fees"
+  description="Free impermanent loss calculator for 50/50 liquidity pools such as Uniswap V2. Compare the pool with simply holding and see whether the fees cover the loss."
   lang="en"
   pageType="calculator"
   dateModified={`${buildDate}T00:00:00+00:00`}
@@ -191,7 +192,7 @@ const LD_0 = [
         <h2>When Is Providing Liquidity Still Profitable?</h2>
         <p>Despite impermanent loss, liquidity provision can still be highly profitable if trading fee earnings exceed the IL. Every swap that occurs in the pool generates fees (typically 0.05%, 0.3%, or 1% per trade depending on the pool and protocol), and these fees are distributed proportionally to liquidity providers. High-volume pools generate substantial fee income that can easily overcome impermanent loss over time.</p>
 
-        <p>For example, a pool with a 0.3% fee tier and $10 million in daily trading volume generates $30,000 in daily fees. If the total liquidity in that pool is $50 million, and you provide $10,000 of that liquidity (0.02% of the pool), you would earn approximately $6 per day in fees, or about $2,190 annually, a 21.9% APR from fees alone. If your impermanent loss over that year is only 5%, you're still net positive by about 17% compared to your initial deposit.</p>
+        <p>For example, a pool with a 0.3% fee tier and $10 million in daily trading volume generates $30,000 in daily fees. If the total liquidity in that pool is $50 million, and you provide $10,000 of that liquidity (0.02% of the pool), your share is $6 per day. On Uniswap the protocol keeps 1/6 of the fee in a 0.3% pool, which leaves you $5 per day, or about $1,825 a year, an 18.3% APR from fees alone. If your impermanent loss over that year is only 5%, you're still ahead by about 13% of your initial deposit.</p>
 
         <p>The key is to target pools where fee APR significantly exceeds expected IL. Pools with high trading volume relative to their total liquidity (high volume-to-liquidity ratio) tend to generate the best risk-adjusted returns for LPs. Additionally, many DeFi protocols offer liquidity mining rewards, additional token incentives on top of trading fees, which can further offset impermanent loss and boost overall yields.</p>
 
@@ -213,13 +214,7 @@ const LD_0 = [
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <p>Explore other DeFi and crypto tools to maximize your earnings:</p>
-        <ul>
-          <li><a href="/staking-calculator/">Staking Rewards Calculator</a> — Estimate earnings from proof-of-stake staking and validator rewards</li>
-          <li><a href="/compound-calculator/">Compound Interest Calculator</a> — Calculate returns from reinvesting DeFi yields and interest compounding</li>
-          <li><a href="/profit-calculator/">Crypto Profit Calculator</a> — Determine profit/loss and ROI from buying and selling crypto assets</li>
-        </ul>
+        <RelatedCalculators slug="impermanent-loss-calculator" lang="en" />
       </div>
     </section>
   </main>

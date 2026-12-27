@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import { market } from '../utils/market-template';
@@ -200,13 +201,7 @@ const LD_0 = [
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/position-size-calculator/">Position Size Calculator</a> — Calculate exact position sizes based on your account size and risk percentage.</li>
-          <li><a href="/break-even-calculator/">Break-Even Calculator</a> — Determine the price needed to recover from losses or account for trading fees.</li>
-          <li><a href="/pip-calculator/">Pip Calculator</a> — Calculate pip values and profit/loss for forex and crypto CFD trading.</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/trading-tools/">← All Trading Tools calculators</a></p>
+        <RelatedCalculators slug="tp-sl-calculator" lang="en" />
       </div>
     </section>
   </main>

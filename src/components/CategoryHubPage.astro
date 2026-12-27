@@ -1,446 +1,227 @@
 ---
-import { ChevronRight, Home, Layers } from 'lucide-react';
-import type { CategoryHub, CategoryHubUiCopy } from '../data/category-hubs';
+import { ChevronRight } from 'lucide-react';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import Layout from '../layouts/Layout.astro';
+import { CATEGORY_GUIDE } from '../data/category-hub-body';
+import { getCategoryHubBySlug, getCategoryHubs, getCategoryHubUiCopy, type CategorySlug } from '../data/category-hubs';
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { getLocalizedPath, type Lang } from '../i18n/utils';
+import { faqPageSchema } from '../utils/faq-schema';
 
+/** The whole category page, English and Russian: the two routes only choose the slug and the language. */
 interface Props {
-  category: CategoryHub;
-  relatedCategories: CategoryHub[];
-  ui: CategoryHubUiCopy;
-  homeHref: string;
-  categoriesHref: string;
-  lastUpdated: string;
-  bodyCopy?: string[];
+  slug: CategorySlug;
+  lang: Lang;
 }
 
-const { category, relatedCategories, ui, homeHref, categoriesHref, lastUpdated, bodyCopy } = Astro.props as Props;
+const SITE_URL = 'https://cryptocalk.com';
+const { slug, lang } = Astro.props as Props;
+
+const category = getCategoryHubBySlug(slug, lang);
+if (!category) throw new Error(`No category data for ${slug} (${lang})`);
+const others = getCategoryHubs(lang).filter((item) => item.slug !== slug);
+const { guide, faq } = CATEGORY_GUIDE[slug][lang];
+const ui = getCategoryHubUiCopy(lang);
+const homeHref = getLocalizedPath('/', lang);
+const pageUrl = `${SITE_URL}${category.href}`;
+
+const updated = CALCULATOR_UPDATED[`calculators/${slug}`];
+if (!updated) throw new Error(`calculator-updated.ts has no date for calculators/${slug}`);
+const updatedText = new Date(`${updated}T00:00:00Z`).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-US', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+});
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: category.heading,
+    description: category.metaDescription,
+    url: pageUrl,
+    inLanguage: lang,
+    dateModified: `${updated}T00:00:00+00:00`,
+    isPartOf: { '@type': 'WebSite', name: 'CryptoCalk', url: `${SITE_URL}${homeHref}` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: category.tools.length,
+      itemListElement: category.tools.map((tool, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: tool.name,
+        url: `${SITE_URL}${tool.href}`,
+      })),
+    },
+  },
+  faqPageSchema(faq),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: ui.home, item: `${SITE_URL}${homeHref}` },
+      { '@type': 'ListItem', position: 2, name: category.heading, item: pageUrl },
+    ],
+  },
+];
 ---
 
-<main id="main-content" class="category-main">
-  <section class="category-hero">
-    <nav class="hero-breadcrumbs" aria-label="Breadcrumb">
-      <a href={homeHref} class="crumb-link">
-        <Home size={14} />
-        <span>{ui.backToHome}</span>
-      </a>
-      <ChevronRight size={14} />
-      <a href={categoriesHref} class="crumb-link">
-        <Layers size={14} />
-        <span>{ui.backToCategories}</span>
-      </a>
-      <ChevronRight size={14} />
-      <span>{category.title}</span>
-    </nav>
+<Layout title={category.metaTitle} description={category.metaDescription} lang={lang}>
+  <SiteHeader lang={lang} currentPath={category.href} />
+  <main id="main-content" class="hub">
+    <header class="hub-head">
+      <nav class="crumbs" aria-label={lang === 'ru' ? 'Навигация' : 'Breadcrumb'}>
+        <a href={homeHref}>{ui.home}</a>
+        <ChevronRight size={14} aria-hidden="true" />
+        <span aria-current="page">{category.title}</span>
+      </nav>
+      <h1>{category.heading}</h1>
+      <p class="lead">{category.description}</p>
+      <p class="meta">{category.countLabel} · {ui.lastUpdated} <time datetime={updated}>{updatedText}</time></p>
+    </header>
 
-    <span class="hero-badge">{ui.heroBadge}</span>
-    <h1>{category.title} {ui.calculatorCountSuffix.charAt(0).toUpperCase() + ui.calculatorCountSuffix.slice(1)}</h1>
-    <p class="hero-intro">{category.intro}</p>
-
-    <div class="hero-metadata">
-      <span>{category.count} {ui.calculatorCountSuffix}</span>
-      <span>{ui.lastUpdated}: {lastUpdated}</span>
-    </div>
-  </section>
-
-  {bodyCopy && bodyCopy.length > 0 && (
-    <section class="category-body-prose">
-      <div class="prose-inner">
-        {bodyCopy.map((para) => <p>{para}</p>)}
-      </div>
+    <section aria-labelledby="hub-tools">
+      <h2 id="hub-tools" class="sr-only">{ui.toolsTitle}</h2>
+      <ul class="tools">
+        {category.tools.map((tool) => (
+          <li>
+            <h3><a href={tool.href}>{tool.name}</a></h3>
+            <p>{tool.about}</p>
+            {tool.tabs.length > 0 && (
+              <p class="tabs">
+                <span>{ui.alsoInside}:</span>
+                {tool.tabs.map((tab) => <a href={tab.href}>{tab.name}</a>)}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
-  )}
 
-  <section class="category-tools" aria-labelledby="category-tools-title">
-    <div class="section-head">
-      <h2 id="category-tools-title">{ui.toolsTitle}</h2>
-      <p>{ui.toolsSubtitle}</p>
-    </div>
+    <section class="prose" aria-labelledby="hub-guide">
+      <h2 id="hub-guide">{ui.guideTitle}</h2>
+      {guide.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
 
-    <!-- карточки: показываются на мобиле -->
-    <div class="tools-grid tools-mobile">
-      {category.tools.map((tool, index) => (
-        <a href={tool.href} class="tool-card">
-          <div class="tool-header">
-            <span class="tool-index">{String(index + 1).padStart(2, '0')}</span>
-            <ChevronRight size={16} />
-          </div>
-          <h3>{tool.name}</h3>
-          <span class="tool-cta">{ui.openCalculator}</span>
-        </a>
+    <section class="prose" aria-labelledby="hub-faq">
+      <h2 id="hub-faq">{ui.faqTitle}</h2>
+      {faq.map((item) => (
+        <div class="qa">
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </div>
       ))}
-    </div>
+    </section>
 
-    <!-- таблица: показывается на десктопе -->
-    <div class="table-wrapper tools-desktop">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>{ui.toolsTitle}</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {category.tools.map((tool, index) => (
-            <tr>
-              <td class="col-num">{index + 1}</td>
-              <td><strong>{tool.name}</strong></td>
-              <td><a href={tool.href}>{ui.openCalculator} →</a></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="category-faq" aria-labelledby="category-faq-title">
-    <div class="section-head">
-      <h2 id="category-faq-title">{ui.faqTitle}</h2>
-      <p>{ui.faqSubtitle}</p>
-    </div>
-
-    <div class="faq-list">
-      {category.faq.map((item) => (
-        <details class="faq-item">
-          <summary>{item.question}</summary>
-          <p>{item.answer}</p>
-        </details>
-      ))}
-    </div>
-  </section>
-
-  <section class="category-related" aria-labelledby="category-related-title">
-    <div class="section-head">
-      <h2 id="category-related-title">{ui.relatedTitle}</h2>
-      <p>{ui.relatedSubtitle}</p>
-    </div>
-
-    <div class="related-grid">
-      {relatedCategories.map((related) => (
-        <a href={related.href} class="related-card">
-          <h3>{related.title}</h3>
-          <p>{related.description}</p>
-          <span>{related.count} {ui.calculatorCountSuffix}</span>
-        </a>
-      ))}
-    </div>
-  </section>
-</main>
+    <nav class="others" aria-labelledby="hub-others">
+      <h2 id="hub-others">{ui.relatedTitle}</h2>
+      <ul>
+        {others.map((other) => (
+          <li><a href={other.href}>{other.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </main>
+  <SiteFooter lang={lang} />
+  <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+</Layout>
 
 <style>
-  .category-main {
+  .hub {
     max-width: 1100px;
     margin: 0 auto;
     padding: 28px 20px 72px;
     display: grid;
+    /* minmax(0, …): without it a long word widens the page on a phone */
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
   }
 
-  /* На мобиле — карточки, на десктопе — таблица */
-  .tools-mobile { display: grid; }
-  .tools-desktop { display: none; }
-
-  @media (min-width: 860px) {
-    .tools-mobile { display: none; }
-    .tools-desktop { display: block; }
-  }
-
-  .table-wrapper {
-    overflow-x: auto;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md, 8px);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-  }
-
-  thead tr {
-    background: var(--color-bg-card);
-    border-bottom: 2px solid var(--color-border);
-  }
-
-  th {
-    padding: 12px 16px;
-    text-align: left;
-    font-weight: 600;
-    color: var(--color-text-secondary);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  td {
-    padding: 11px 16px;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text);
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  tbody tr:hover {
-    background: var(--color-bg-card);
-  }
-
-  .col-num {
-    color: var(--color-text-muted);
-    font-size: 0.8rem;
-    width: 40px;
-    text-align: center;
-  }
-
-  td a {
-    color: var(--color-primary-text);
-    text-decoration: none;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  td a:hover {
-    text-decoration: underline;
-  }
-
-  .category-body-prose {
-    border-top: 1px solid var(--color-border);
-    padding-top: 8px;
-  }
-
-  .prose-inner {
-    max-width: 760px;
-    display: grid;
-    gap: 16px;
-  }
-
-  .prose-inner p {
-    font-size: 0.97rem;
-    line-height: 1.75;
-    color: var(--color-text-secondary);
-    margin: 0;
-  }
-
-  .category-hero {
-    display: grid;
-    gap: 16px;
-  }
-
-  .hero-breadcrumbs {
+  .crumbs {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.82rem;
-    color: var(--color-text-muted);
-    flex-wrap: wrap;
-  }
-
-  .crumb-link {
-    display: inline-flex;
     align-items: center;
     gap: 6px;
-    text-decoration: none;
-    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
   }
+  .crumbs a { color: var(--color-text-secondary); text-decoration: none; }
+  .crumbs a:hover { color: var(--color-primary-text); text-decoration: underline; }
 
-  .crumb-link:hover {
-    color: var(--color-primary-text);
-  }
-
-  .hero-badge {
-    width: fit-content;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 700;
-    border-radius: 999px;
-    border: 1px solid var(--color-border);
-    background: var(--color-bg-card);
-    padding: 6px 10px;
-  }
-
-  .category-hero h1 {
-    font-size: clamp(1.9rem, 2.9vw, 2.6rem);
+  h1 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.02em;
-    margin: 0;
+    margin: 0 0 12px;
+    text-wrap: balance;
   }
-
-  .hero-intro {
+  .lead {
     color: var(--color-text-secondary);
-    line-height: 1.65;
-    max-width: 78ch;
-    margin: 0;
-  }
-
-  .hero-metadata {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    font-size: 0.82rem;
-    color: var(--color-text-muted);
-  }
-
-  .hero-metadata span {
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    padding: 6px 10px;
-    background-color: var(--color-bg-card);
-  }
-
-  .section-head {
-    display: grid;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-
-  .section-head h2 {
-    font-size: clamp(1.35rem, 2vw, 1.7rem);
-    margin: 0;
-  }
-
-  .section-head p {
-    margin: 0;
-    color: var(--color-text-secondary);
+    font-size: 1.05rem;
     line-height: 1.6;
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .tool-card {
-    display: grid;
-    gap: 10px;
-    padding: 16px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    text-decoration: none;
-    color: var(--color-text);
-    background: var(--color-bg-card);
-    box-shadow: var(--shadow-card);
-    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .tool-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .tool-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--color-text-muted);
-  }
-
-  .tool-index {
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    font-weight: 700;
-  }
-
-  .tool-card h3 {
+    max-width: 65ch;
     margin: 0;
-    font-size: 1rem;
-    line-height: 1.35;
   }
+  .meta { color: var(--color-text-muted); font-size: 0.85rem; margin: 12px 0 0; }
 
-  .tool-cta {
-    font-size: 0.8rem;
+  .tools {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+  .tools li {
+    padding: 18px 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .tools h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+  .tools h3 a {
     color: var(--color-primary-text);
-    font-weight: 600;
-  }
-
-  .faq-list {
-    display: grid;
-    gap: 10px;
-  }
-
-  .faq-item {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background-color: var(--color-bg-card);
-    padding: 12px 14px;
-  }
-
-  .faq-item summary {
-    cursor: pointer;
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  .faq-item p {
-    margin: 10px 0 0;
-    color: var(--color-text-secondary);
-    line-height: 1.65;
-    font-size: 0.92rem;
-  }
-
-  .related-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .related-card {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
     text-decoration: none;
+    /* a comfortable tap target without pushing the rows apart */
+    display: inline-block;
+    padding: 4px 0;
+  }
+  .tools h3 a:hover { text-decoration: underline; }
+  .tools p { margin: 0; color: var(--color-text-secondary); font-size: 0.93rem; line-height: 1.55; }
+  .tools .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+  }
+  .tools .tabs span { color: var(--color-text-muted); padding: 5px 0; }
+  .tools .tabs a { color: var(--color-text-secondary); padding: 5px 0; text-underline-offset: 3px; }
+  .tools .tabs a:hover { color: var(--color-primary-text); }
+
+  .hub h2 { font-size: 1.4rem; font-weight: 700; margin: 0 0 14px; }
+  .prose { max-width: 70ch; }
+  .prose p { margin: 0 0 14px; color: var(--color-text-secondary); line-height: 1.7; }
+  .prose p:last-child { margin-bottom: 0; }
+  .qa + .qa { margin-top: 22px; }
+  .qa h3 { font-size: 1.02rem; font-weight: 600; line-height: 1.4; margin: 0 0 6px; }
+
+  .others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .others a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-card);
     color: var(--color-text);
-    background-color: var(--color-bg-card);
-    padding: 14px;
-    display: grid;
-    gap: 8px;
+    font-size: 0.9rem;
+    text-decoration: none;
   }
-
-  .related-card:hover {
-    border-color: var(--color-primary);
-  }
-
-  .related-card h3 {
-    margin: 0;
-    font-size: 0.95rem;
-  }
-
-  .related-card p {
-    margin: 0;
-    font-size: 0.84rem;
-    line-height: 1.5;
-    color: var(--color-text-secondary);
-  }
-
-  .related-card span {
-    font-size: 0.72rem;
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    font-weight: 600;
-  }
-
-  @media (max-width: 1024px) {
-    .tools-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .related-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
+  .others a:hover { border-color: var(--color-primary); color: var(--color-primary-text); }
 
   @media (max-width: 720px) {
-    .category-main {
-      padding: 20px 14px 40px;
-      gap: 36px;
-    }
-
-    .tools-grid,
-    .related-grid {
-      grid-template-columns: 1fr;
-    }
+    .hub { padding: 20px 16px 48px; gap: 36px; }
+    .tools { grid-template-columns: minmax(0, 1fr); }
+    .tools li { padding: 14px 0; }
   }
 </style>

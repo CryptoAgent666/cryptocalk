@@ -41,6 +41,23 @@ const webPageSchema = {
         <div class="update-date">
           <time datetime="2026-12-28">December 28, 2026</time>
         </div>
+        <h2>Search That Finds Every Calculator, and Uniswap&rsquo;s Own Fee Counted</h2>
+        <ul>
+          <li><strong>Search:</strong> the <a href="/">home page</a> search now covers all 85 calculators, including the 30 that open as tabs on other pages. It understands other names (&ldquo;stop loss&rdquo;, &ldquo;p&amp;l&rdquo;) and forgives a one-letter typo. The home page and the category pages describe every calculator in one line.</li>
+          <li><strong>Uniswap income, corrected:</strong> since December 2025 Uniswap keeps part of each swap fee: a quarter in 0.01% and 0.05% pools and a sixth in 0.3% and 1% pools. Both calculators on the <a href="/uniswap-calculator/">Uniswap page</a> still gave all of it to you, so fee income was a fifth to a third too high. They now subtract it, and you can turn that off for other exchanges.</li>
+          <li><strong>Concentrated liquidity, corrected:</strong> the calculator assumed that everyone else spreads their money over the whole price range, and its example used ten times the real trading volume. A $10,000 position in a &plusmn;20% range seemed to earn about $5,700 in a month. We measured real pools and added two fields: how concentrated the other providers are, and how much the price moves. The same example now shows about $170 in fees and an average impermanent loss of about $360.</li>
+          <li><strong>Compound interest, corrected:</strong> the <a href="/compound-calculator/">calculator</a> stopped adding growth after year 30 and ignored part of a year, such as the half in 2.5 years. It now counts the whole period.</li>
+          <li><strong>Very large numbers:</strong> a mistyped period could freeze the vesting page, and several calculators showed &ldquo;$&infin;&rdquo; or &ldquo;NaN&rdquo;. They now stop at a sensible limit or show a dash.</li>
+          <li><strong>On phones:</strong> the explanations under the fields were cut off after two lines. They are now shown in full.</li>
+          <li><strong>Not sure which one you need?</strong> A rewritten <a href="/compare/">page</a> answers eight common choices, such as an ASIC or a graphics card, and lists every calculator from A to Z.</li>
+          <li><strong>Descriptions:</strong> four calculators promised more than they do. The correlation calculator, for example, does not load prices; it works with the returns you enter. The wording now matches.</li>
+        </ul>
+      </article>
+
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </div>
         <h2>&ldquo;Essential Only&rdquo; Now Means It, IRS Forms Explained, and Steadier Pages on Phones</h2>
         <ul>
           <li><strong>Cookies, a mistake of ours:</strong> the privacy policy said that no analytics or advertising cookies are set if you decline. That was not true. Google Analytics still set its cookies after &ldquo;Essential only&rdquo;, and the advertising script could set its own even before you chose. Both now wait until you press &ldquo;Accept all&rdquo;. If you declined earlier, our analytics cookies are removed on your next visit. You can change your choice on the <a href="/privacy/">privacy page</a>.</li>

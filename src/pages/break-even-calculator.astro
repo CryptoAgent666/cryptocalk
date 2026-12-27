@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import { market } from '../utils/market-template';
@@ -189,14 +190,7 @@ const LD_1 = faqPageSchema(FAQ);
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/profit-calculator/">Crypto Profit Calculator</a> — calculate your actual profit or loss including fees.</li>
-          <li><a href="/position-size-calculator/">Position Size Calculator</a> — determine the right position size to control your risk per trade.</li>
-          <li><a href="/pip-calculator/">Pip / Tick Value Calculator</a> — understand the dollar value of each price movement.</li>
-          <li><a href="/tp-sl-calculator/">Take Profit / Stop Loss Calculator</a> — set optimal exit levels with risk:reward ratios.</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/profit-loss/">← All Profit & Loss calculators</a></p>
+        <RelatedCalculators slug="break-even-calculator" lang="en" />
       </div>
     </section>
   </main>

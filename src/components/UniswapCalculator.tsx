@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRightLeft, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { uniswapProtocolShare } from '../utils/uniswap-fee';
 
 const DEPOSIT_PRESETS = [1000, 5000, 10000, 25000];
 const POOL_TVL_PRESETS = [500000, 1000000, 5000000, 10000000];
@@ -31,6 +32,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
   const [feeTier, setFeeTier] = useState('0.3');
   const [priceMovePct, setPriceMovePct] = useState('20');
   const [days, setDays] = useState('30');
+  const [takeProtocolFee, setTakeProtocolFee] = useState(true);
   const applyScenario = (scenario: (typeof UNISWAP_SCENARIOS)[number]) => {
     setDeposit(scenario.deposit);
     setPoolTvl(scenario.poolTvl);
@@ -61,14 +63,17 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
     }
 
     const share = dep / tvl;
-    const dailyFeeIncome = vol * (fee / 100) * share;
-    const grossFees = dailyFeeIncome * period;
+    const protocol = takeProtocolFee ? uniswapProtocolShare(fee) : null;
+    const dailyGross = vol * (fee / 100) * share;
+    const dailyFeeIncome = dailyGross * (1 - (protocol?.share ?? 0));
+    const grossFees = dailyGross * period;
+    const protocolFee = grossFees * (protocol?.share ?? 0);
 
     const ratio = Math.max(0.01, 1 + move / 100);
     const ilFraction = 2 * Math.sqrt(ratio) / (1 + ratio) - 1;
     const ilLoss = Math.abs(ilFraction) * dep;
 
-    const netPnL = grossFees - ilLoss;
+    const netPnL = grossFees - protocolFee - ilLoss;
     const finalValue = dep + netPnL;
     const breakEvenDays = dailyFeeIncome > 0 ? ilLoss / dailyFeeIncome : null;
 
@@ -76,12 +81,14 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
       share,
       dailyFeeIncome,
       grossFees,
+      protocolFee,
+      protocolLabel: protocol?.label,
       ilLoss,
       netPnL,
       finalValue,
       breakEvenDays,
     };
-  }, [deposit, poolTvl, dailyVolume, feeTier, priceMovePct, days]);
+  }, [deposit, poolTvl, dailyVolume, feeTier, priceMovePct, days, takeProtocolFee]);
 
   const reset = () => {
     setDeposit('10000');
@@ -90,6 +97,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
     setFeeTier('0.3');
     setPriceMovePct('20');
     setDays('30');
+    setTakeProtocolFee(true);
   };
 
   return (
@@ -174,6 +182,14 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
                 </button>
               ))}
             </div>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: '44px', cursor: 'pointer' }}>
+              <input type="checkbox" id="uni-protocol-fee" checked={takeProtocolFee} onChange={(e) => setTakeProtocolFee(e.target.checked)}
+                style={{ width: '18px', height: '18px', flexShrink: 0 }} />
+              {getUiString(lang, "Subtract Uniswap's protocol fee")}
+            </label>
+            <span className="input-hint">
+              {getUiString(lang, 'Uniswap keeps 1/4 of the fee in 0.01% and 0.05% pools and 1/6 in 0.3% and 1% pools (checked on 28 December 2026). Turn this off for a DEX without such a fee.')}
+            </span>
           </div>
 
           <div className="input-group">
@@ -246,6 +262,12 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
                   <span className="result-label">{getUiString(lang, 'Gross fees (period)')}</span>
                   <span className="result-value profit">{formatUSD(result.grossFees)}</span>
                 </div>
+                {result.protocolLabel && (
+                  <div className="result-row">
+                    <span className="result-label">{getUiString(lang, 'Uniswap protocol fee')} ({result.protocolLabel})</span>
+                    <span className="result-value fee">-{formatUSD(result.protocolFee)}</span>
+                  </div>
+                )}
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Estimated impermanent loss')}</span>
                   <span className="result-value fee">-{formatUSD(result.ilLoss)}</span>
@@ -261,7 +283,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
 
               <p className="calc-disclaimer">
                 <Info size={14} />
-                {getUiString(lang, 'This is a simplified model. Actual LP returns depend on pool composition, rebalancing path, gas costs, and live market volatility.')}
+                {getUiString(lang, 'Your share is deposit ÷ pool TVL, as in Uniswap V2. In a V3 pool most providers use narrow ranges, so a full-range position earns several times less: use the Concentrated liquidity tab there. Gas is not included.')}
               </p>
             </>
           ) : (

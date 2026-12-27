@@ -1,108 +1,192 @@
 import type { CategorySlug } from './category-hubs';
+import type { Lang } from '../i18n/utils';
+import type { FaqItem } from '../utils/faq-schema';
 
 /**
- * SEO body copy for each category hub page.
- * Rendered as a prose section between the hero and the tools grid.
- * Each entry: 3–4 paragraphs, ~80–120 words each, ~300–400 words total.
+ * Text of the category pages: which calculator answers which question, and two questions people really ask.
+ * Rewritten on 2026-12-28: the old essays still described calculators retired on 2026-12-11 (HODL vs Trade, Timestamp
+ * Converter, Electricity Cost, Crypto Salary, GameFi ROI, MEV Protection…). Name only tools that exist.
  */
-export const CATEGORY_HUB_BODY: Record<CategorySlug, string[]> = {
-  'profit-loss': [
-    'Every crypto trade generates a cascade of numbers that most investors never reconcile: entry price, exit price, quantity, exchange fees, network fees, and slippage. Without a clear accounting of these variables, you cannot know your true net return. The profit and loss calculators in this category force you to define each assumption explicitly before the market does it for you. Whether you are closing a leveraged perpetual position or selling an NFT after six months, the difference between your perceived gain and your actual gain after fees is often the difference between a profitable quarter and a losing one.',
-    'These tools cover the full spectrum of return analysis. The Profit Calculator and ROI Calculator handle straightforward buy-sell scenarios with fee deductions, while the Reverse ROI Calculator works backwards from a target return to find the exit price you need. The What If Calculator runs historical simulations across real price data, and the HODL vs Trade Calculator benchmarks passive holding against active strategies. Use these tools together as a pre-trade checklist: model your expected entry, estimate realistic exit targets, and calculate whether the projected return justifies the capital at risk compared to a simpler allocation like staking or lending.',
-    'The Break-Even Calculator deserves special attention because it addresses the question most traders forget to ask: at what price do I merely recover my costs? When you factor in maker fees, taker fees, funding rates on perpetuals, and potential withdrawal costs, the break-even threshold can sit meaningfully above your entry price. Knowing this number before you enter a position prevents premature exits during normal volatility and eliminates the emotional guesswork that leads to panic selling. Pair it with the TP/SL Calculator from the Trading Tools category to build a complete, risk-defined trade plan with predetermined exits.',
-    'Developing a habit of running profit-and-loss scenarios before executing trades transforms your decision-making from reactive to analytical. Compare the projected ROI of a new position against your opportunity cost: the same capital deployed in a high-yield savings account, a staking protocol, or even a different token with a more favorable risk profile. If the numbers do not clear your minimum return threshold after all costs, the calculator tells you to pass. Over hundreds of trades, this single discipline preserves more capital than any entry signal or technical pattern.',
-  ],
-  'converters': [
-    'Cryptocurrency operates across a fragmented landscape of units, denominations, and measurement standards that rarely align with one another. Your wallet displays 0.00073819 BTC, a DeFi protocol quotes gas in Gwei, a mining pool reports hashrate in terahashes, and a smart contract stores timestamps in Unix epoch seconds. Manual conversion between these formats introduces rounding errors and unit confusion that cost real money. The converters in this category eliminate that friction by providing instant, accurate translations between every common crypto denomination, ensuring you always know the precise value you are working with.',
-    'The Crypto Converter handles real-time price lookups across hundreds of trading pairs, pulling live market data so you convert at the actual mid-market rate rather than a stale or marked-up figure. The Satoshi Converter drills down to the smallest Bitcoin unit, which matters for Lightning Network fee calculations, microtransaction pricing, and comparing small altcoin values against BTC. On the Ethereum side, the Gwei Converter translates between ETH, Gwei, and Wei, the three unit tiers that every gas fee calculation requires. If you cannot quickly convert between these denominations, you cannot accurately estimate transaction costs.',
-    'The Hashrate Converter resolves the notation chaos in mining: H/s, KH/s, MH/s, GH/s, TH/s, PH/s, and EH/s all represent the same metric at different scales, but spec sheets and pool dashboards use them interchangeably. GPU miners comparing rigs, ASIC buyers evaluating hardware, and pool operators estimating network share all need a reliable reference point. Pair it with the Mining Calculator to translate raw hashrate into projected daily revenue. The Timestamp Converter and Unit Converter round out the category with blockchain-specific utilities: verifying vesting unlock dates from smart contracts, decoding API responses, and handling the measurement conversions that appear constantly in protocol documentation and DEX interfaces.',
-  ],
-  'mining': [
-    'Mining profitability hinges on four variables that shift independently and often unpredictably: network difficulty, coin price, electricity cost, and hardware efficiency. A rig generating healthy margins in January can become a net loss by March if difficulty spikes without a corresponding price increase, or if your utility provider adjusts seasonal rates. The mining calculators in this category model all four variables simultaneously, letting you stress-test scenarios before committing capital to hardware purchases, facility leases, or electricity contracts. Treating mining as a business rather than a hobby starts with building a financial model, and these tools provide the framework.',
-    'Start with the Bitcoin Mining Calculator by entering your hash rate, power consumption, electricity rate, and pool fee to see daily, monthly, and annual revenue projections alongside break-even timelines. It pulls current price and difficulty data automatically, but you can override both for scenario planning, such as testing profitability at half the current price to understand your downside. The GPU Mining Calculator extends this to multi-algorithm rigs with different power profiles, while the ASIC Mining Calculator is optimized for dedicated SHA-256 and Scrypt hardware. Both feed into the Mining ROI Calculator, which amortizes your upfront equipment cost and outputs the exact payback period in days.',
-    'Electricity is the single largest controllable expense in any mining operation. The Electricity Cost Calculator isolates this variable: input your hardware mix, daily hours of operation, and local kilowatt-hour rate to see monthly power bills and determine the minimum coin price at which you break even on energy alone. This threshold, often called the shutdown price, defines the floor below which you should pause operations rather than mine at a loss. Many operators negotiate industrial electricity rates or relocate to regions with cheaper power specifically to lower this number, and the calculator helps you quantify exactly how much each cent per kWh changes your bottom line.',
-    'Network difficulty adjusts every 2,016 Bitcoin blocks, roughly every two weeks, reflecting changes in total global hashrate. The Difficulty Calculator models how these adjustments affect your individual share of block rewards over time. Pair it with the Bitcoin Halving Calculator to understand how the next block reward reduction reshapes your long-term revenue trajectory. Halvings cut miner revenue in half overnight, so any hardware investment with a payback period extending past the next halving date needs to be stress-tested against the post-halving economics. Planning 12 to 18 months ahead with these projections separates sustainable operations from those that fail after the first major difficulty spike.',
-  ],
-  'defi-yield': [
-    'DeFi yield appears in many forms: staking rewards, liquidity pool fees, lending interest, and farming incentive tokens. Each carries a distinct risk profile, and headline APY figures obscure the differences. A 12% staking yield backed by protocol inflation is fundamentally different from a 12% yield generated by real trading fees. Comparing opportunities across protocols requires understanding the source of each yield, the smart contract risk, the lockup terms, and the hidden cost of impermanent loss. The DeFi yield calculators in this category decompose these variables so you can compare opportunities on a risk-adjusted basis rather than chasing the highest number on a leaderboard.',
-    'The Staking Rewards Calculator projects returns for proof-of-stake chains by separating validator commission from gross yield and showing your actual take-home rate at different compounding frequencies. The APY vs APR Calculator converts between these two representations, which matters more than most users realize: at high rates, the compounding difference between APR and APY can exceed several percentage points annually. The Impermanent Loss Calculator quantifies the hidden cost of liquidity provision, showing the exact percentage loss relative to holding when asset prices diverge. Pair it with the Uniswap Fee Calculator to determine whether trading fees earned by your LP position offset the impermanent loss risk at current volume levels.',
-    'The Yield Farming Calculator handles multi-layer strategies where base LP fees are boosted by additional token rewards, computing a blended yield from TVL, daily volume, reward token price, and your pool share. The Compound Interest Calculator then models how reinvesting those rewards at different frequencies (daily, weekly, monthly) affects your final balance over one, two, or three-year horizons. For lower-volatility strategies, the Lending Yield Calculator compares borrow and supply rates across major protocols for a given asset and amount, while the Node Yield Calculator projects returns from running a validator or masternode after accounting for setup costs and uptime requirements.',
-    'Before committing capital to any DeFi position, run the numbers through at least two of these calculators to cross-validate your assumptions. A staking position that looks attractive at current rates may underperform if the reward token depreciates faster than you compound. A liquidity pool with high volume today may dry up next month as incentive programs expire. The Crypto Loan Calculator adds another dimension, letting you model leveraged yield strategies where you borrow against existing holdings to deploy additional capital. In every case, the calculators convert speculation into arithmetic, revealing whether the yield justifies the combination of smart contract, market, and liquidity risk you are accepting.',
-  ],
-  'tax-reporting': [
-    'Cryptocurrency tax obligations surprise many investors because every disposal, whether a sale, a swap, spending tokens, or even receiving an airdrop, can trigger a taxable event regardless of whether proceeds ever touch a bank account. In jurisdictions that apply capital gains tax, the rate depends on both the profit amount and the holding period. Short-term gains in the US (assets held under one year) are taxed as ordinary income at rates up to 37%, while long-term gains receive preferential treatment at 0%, 15%, or 20%. Understanding these distinctions before you trade is not optional; it directly determines how much of your profit you keep.',
-    'The Crypto Tax Calculator estimates your capital gains liability using FIFO, LIFO, or HIFO cost-basis methods. Enter your purchase history, disposal dates, and applicable tax rate to see a breakdown of short-term versus long-term gains, total tax due, and after-tax net profit. This is designed for scenario planning: testing whether selling in December versus January changes your bracket, or comparing cost-basis methods to minimize liability. The Airdrop Calculator handles the two-step tax treatment that airdrop recipients often miss: recording the fair market value at receipt as ordinary income, then tracking the new cost basis for the eventual sale that triggers a separate capital gain or loss event.',
-    'For those receiving crypto compensation, each payment creates an ordinary income event at the spot price on the payment date, followed by a capital event when you later sell. The Crypto Salary Calculator converts periodic crypto payments into fiat equivalents at historical prices, building a record of income received that is essential for quarterly estimated tax payments. This tool is particularly valuable for DAO contributors, protocol developers, and freelancers paid in stablecoins or governance tokens. Meanwhile, the Vesting Calculator models token unlock schedules spread over months or years, helping you estimate the aggregate taxable income per fiscal year based on projected token prices, which is critical for bracket planning six to twelve months in advance.',
-  ],
-  'investment': [
-    'Long-term crypto investment requires more than conviction about price direction. It demands a systematic approach to entry timing, position sizing, portfolio allocation, and periodic rebalancing. Emotional decisions driven by fear of missing out or panic during drawdowns consistently destroy value over multi-year horizons. The investment calculators in this category translate proven portfolio management disciplines into concrete numbers, converting strategy from aspiration into operations. Whether you are deploying a lump sum, building a position gradually through dollar-cost averaging, or allocating across a diversified basket of assets, these tools ensure every decision is backed by quantified assumptions rather than gut feeling.',
-    'The DCA Calculator simulates historical dollar-cost averaging by modeling fixed-amount purchases on a daily, weekly, bi-weekly, or monthly schedule across any time period. It reveals your average entry price, compares DCA performance against lump-sum investing, and shows how the strategy would have navigated past bull and bear cycles. The results often surprise both advocates and critics of DCA because outcomes are highly sensitive to the specific period examined. The Portfolio Allocation Calculator answers the complementary question: how should capital be distributed across multiple assets given your risk tolerance? Enter target allocations and current holdings to see how far you have drifted from plan and what rebalancing trades are required.',
-    'Market cap analysis grounds your expectations in mathematical reality. The Market Cap Calculator and Market Cap Comparator address the common mental exercise of asking what a token price would be if it achieved the market cap of another project. This comparative framework helps calibrate whether a bullish narrative requires plausible assumptions about market size or demands an impossible share of global capital flows. Use these alongside the What If Calculator, which applies the historical price trajectory of one asset to your current holdings in another, to stress-test optimistic targets against real data.',
-    'At the edges of the investment spectrum, specialized calculators address niche but growing asset classes. The GameFi ROI Calculator models token economics beyond simple price appreciation by incorporating play-to-earn rates, emission schedules, and in-game asset depreciation. The Inflation Hedge Calculator sits at the opposite end, modeling how adding a crypto allocation affects the purchasing-power preservation of a traditional portfolio relative to fiat inflation over multi-year horizons. Together, the investment tools in this category create a complete workflow: define your allocation strategy, simulate entry timing, benchmark against alternatives, and rebalance on schedule.',
-  ],
-  'trading-tools': [
-    'Professional trading is not about predicting market direction. It is about surviving long enough for your statistical edge to compound. That means defining maximum acceptable loss before entering any position, sizing trades to withstand losing streaks, and measuring performance in risk-adjusted terms rather than raw returns. The trading tools in this category operationalize each of these disciplines with precise arithmetic. Retail traders who skip position sizing, ignore funding costs, or set stop-losses based on round numbers rather than calculated levels account for the overwhelming majority of blown accounts. These calculators replace guesswork with the quantitative framework that separates consistent traders from gamblers.',
-    'Position sizing is the most critical and most neglected variable in trading. The Position Size Calculator uses your account equity, chosen risk percentage per trade, and the distance to your stop-loss to compute the exact number of units to buy or sell. The Kelly Criterion Calculator extends this with a mathematically optimal sizing formula based on historical win rate and reward-to-risk ratio, though most practitioners apply a fractional Kelly at 25-50% to dampen equity curve volatility. The Liquidation Calculator tells you the precise price at which a leveraged position gets force-closed, while the Margin Calculator shows the collateral required to open that position. Use both before entering any leveraged trade, not during it.',
-    'Exit planning is where discipline separates profitable traders from the majority. The Take Profit and Stop Loss Calculator structures exits before entry, eliminating emotional decision-making under pressure. Input your entry price, position size, and desired risk-reward ratio to get precise price levels for both targets and stops. The Risk/Reward Calculator validates whether a planned trade meets your minimum threshold, which for most systematic traders is at least 2:1. The Trade Expectancy Calculator combines your win rate and average win-loss sizes into a single number representing the expected dollar return per trade, telling you whether a strategy is profitable even if it wins fewer than half its trades.',
-    'Performance analytics reveal whether you are genuinely improving or simply riding a favorable market. The Sharpe, Sortino, Calmar, and Treynor ratio calculators each measure risk-adjusted returns but emphasize different dimensions of risk: total volatility, downside deviation, maximum drawdown, and systematic market exposure respectively. The Portfolio VaR Calculator estimates your maximum expected loss at a given confidence level over a specified period. The Drawdown Calculator tracks peak-to-trough declines and recovery time, while the Risk of Ruin Calculator computes the probability of losing your entire account given your current win rate, risk per trade, and bankroll size. Reviewing these metrics monthly transforms trading from a series of individual bets into a managed business with measurable, improvable processes.',
-  ],
-  'gas-fees': [
-    'Gas fees are the operational cost of using blockchain networks, and during periods of high congestion they can exceed the value of the underlying transaction. A straightforward token swap on a decentralized exchange might cost $5 during off-peak hours but surge to $50 or more when network demand spikes, turning a $200 trade into an exercise in wasted capital. Understanding how gas pricing works, predicting when fees will be lowest, and knowing how to route transactions through cheaper execution paths are essential skills for anyone active in DeFi, NFT markets, or cross-chain asset management. The calculators in this category give you the numbers before you commit.',
-    'The Gas Fee Calculator estimates costs for common transaction types, including swaps, token approvals, transfers, and contract interactions, across Ethereum mainnet, Polygon, Arbitrum, and other EVM-compatible chains. It breaks down the gas limit, base fee, and priority fee components so you understand exactly where your money goes. The DEX Slippage Calculator adds a second cost layer specific to decentralized trading: when you submit a market order on Uniswap or similar protocols, the actual fill price depends on pool depth and your trade size. At 0.3% slippage on a $10,000 swap you lose $30 to price impact alone, on top of gas. At 2% slippage on a thinner pool, that becomes $200. Modeling this before execution lets you set appropriate slippage tolerances and decide whether to split large orders.',
-    'Cross-chain bridging introduces a third cost dimension that catches many users off guard. The Bridge Comparator surfaces fee rates, estimated transfer times, and minimum amounts across popular bridging protocols, helping you find the lowest-cost path for a given asset, amount, and destination chain. On smaller transfers, choosing the wrong bridge can cost five to ten times more than the optimal route. The Exchange Fee Comparator complements this by benchmarking trading fees across centralized exchanges for the same pair, helping you decide whether to execute on-chain through a DEX or off-chain through a CEX based on the total cost of each path, including withdrawal fees and settlement time.',
-    'MEV, or maximal extractable value, is an invisible cost that affects every unprotected trade submitted through public mempools. When arbitrage bots detect a profitable swap in the pending transaction queue, they can insert transactions around yours to extract value, a practice known as sandwich attacking. The MEV Protection Calculator estimates your exposure based on trade size, slippage setting, and current gas conditions, then compares the cost of using a private RPC endpoint or MEV-protected relay against the expected loss from unprotected submission. For active DeFi participants executing multiple swaps per week, routing through MEV protection can save hundreds of dollars monthly while eliminating an entire category of execution risk.',
-  ],
-};
+export interface CategoryGuide {
+  guide: string[];
+  faq: FaqItem[];
+}
 
-/**
- * Localized SEO body copy for category hub pages (non-EN).
- * Each entry: 3 paragraphs, ~60–80 words each, condensed from the 4–5 EN paragraphs.
- */
-export const CATEGORY_HUB_BODY_LOCALIZED: Partial<Record<string, Record<CategorySlug, string[]>>> = {
-
-  /* ------------------------------------------------------------------ */
-  /*  RUSSIAN (ru)                                                       */
-  /* ------------------------------------------------------------------ */
-  ru: {
-    'profit-loss': [
-      'Каждая крипто-сделка порождает каскад цифр, которые большинство инвесторов никогда не сверяет: цена входа, цена выхода, комиссии биржи, сетевые сборы и проскальзывание. Без чёткого учёта этих переменных невозможно знать реальную чистую доходность. Калькуляторы прибыли и убытков в этой категории заставляют вас явно определить каждое допущение до того, как рынок сделает это за вас, устраняя разрыв между воспринимаемым и фактическим чистым результатом.',
-      'Эти инструменты охватывают весь спектр анализа доходности. Калькулятор прибыли и калькулятор ROI решают простые сценарии покупки-продажи с вычетом комиссий, тогда как обратный калькулятор ROI работает от целевой доходности назад, чтобы найти необходимую цену выхода. Калькулятор What If запускает исторические симуляции на реальных ценовых данных, а калькулятор HODL vs Trade сравнивает пассивное удержание с активными стратегиями.',
-      'Калькулятор точки безубыточности заслуживает особого внимания, потому что отвечает на вопрос, который большинство трейдеров забывает задать: при какой цене я лишь покрываю свои расходы? С учётом комиссий мейкера, тейкера, ставок финансирования и стоимости вывода, порог безубыточности может оказаться значительно выше цены входа. Привычка моделировать сценарии до совершения сделок превращает принятие решений из реактивного в аналитическое.',
-    ],
-    'converters': [
-      'Криптовалюта существует в разрозненном пространстве единиц, номиналов и стандартов измерения, которые редко совпадают друг с другом. Ваш кошелёк показывает 0.00073819 BTC, DeFi-протокол указывает газ в Gwei, майнинг-пул отчитывается о хешрейте в терахешах, а смарт-контракт хранит метки времени в секундах Unix epoch. Ручная конвертация между этими форматами приводит к ошибкам округления и путанице единиц, которые стоят реальных денег.',
-      'Крипто-конвертер выполняет поиск цен в реальном времени по сотням торговых пар, используя актуальные рыночные данные для конвертации по реальному среднерыночному курсу. Конвертер сатоши позволяет работать с наименьшей единицей Bitcoin, что важно для расчёта комиссий Lightning Network и ценообразования микротранзакций. Конвертер Gwei переводит между ETH, Gwei и Wei — тремя уровнями единиц, необходимых для каждого расчёта газа.',
-      'Конвертер хешрейта решает хаос обозначений в майнинге: H/s, KH/s, MH/s, GH/s, TH/s, PH/s и EH/s — всё это одна метрика в разных масштабах, но спецификации и панели пулов используют их взаимозаменяемо. Совместите его с калькулятором майнинга для перевода сырого хешрейта в прогнозируемый дневной доход. Конвертер временных меток и конвертер единиц дополняют категорию блокчейн-утилитами.',
-    ],
-    'mining': [
-      'Рентабельность майнинга зависит от четырёх переменных, которые меняются независимо и часто непредсказуемо: сложность сети, цена монеты, стоимость электричества и эффективность оборудования. Ферма с хорошей маржой в январе может стать убыточной к марту, если сложность возрастёт без соответствующего роста цены. Калькуляторы майнинга в этой категории моделируют все четыре переменные одновременно, позволяя провести стресс-тест перед вложением капитала.',
-      'Начните с калькулятора майнинга Bitcoin, введя хешрейт, энергопотребление, тариф на электричество и комиссию пула, чтобы увидеть прогнозы дохода по дням, месяцам и годам, а также сроки окупаемости. Калькулятор GPU-майнинга расширяет это на мульти-алгоритмические фермы с разными профилями потребления, а калькулятор ASIC-майнинга оптимизирован для специализированного оборудования SHA-256 и Scrypt. Оба подключаются к калькулятору ROI майнинга.',
-      'Электричество — крупнейший контролируемый расход в любой майнинговой операции. Калькулятор стоимости электричества изолирует эту переменную, позволяя определить минимальную цену монеты для покрытия только энергозатрат. Этот порог, известный как цена отключения, определяет уровень, ниже которого следует приостановить работу. Совместите его с калькулятором халвинга Bitcoin, чтобы понять, как следующее сокращение награды изменит долгосрочную траекторию дохода.',
-    ],
-    'defi-yield': [
-      'Доходность DeFi проявляется во многих формах: вознаграждения за стейкинг, комиссии пулов ликвидности, проценты по кредитам и токены поощрения фарминга. Каждая несёт свой профиль риска, а заголовочные цифры APY скрывают различия. Доходность стейкинга 12%, обеспеченная инфляцией протокола, принципиально отличается от 12%, генерируемых реальными торговыми комиссиями. Калькуляторы доходности DeFi в этой категории разбивают эти переменные для сравнения возможностей на риск-скорректированной основе.',
-      'Калькулятор наград за стейкинг прогнозирует доходность для цепочек proof-of-stake, отделяя комиссию валидатора от валовой доходности. Калькулятор APY vs APR конвертирует между этими двумя представлениями, что важнее, чем думает большинство пользователей: при высоких ставках разница компаундинга может превышать несколько процентных пунктов в год. Калькулятор непостоянных потерь количественно оценивает скрытую стоимость предоставления ликвидности при расхождении цен активов.',
-      'Прежде чем размещать капитал в любой DeFi-позиции, прогоните цифры через минимум два калькулятора для проверки ваших допущений. Позиция стейкинга, привлекательная по текущим ставкам, может показать низкую доходность, если токен вознаграждения обесценится быстрее, чем вы реинвестируете. Пул ликвидности с высоким объёмом сегодня может иссякнуть в следующем месяце после окончания программ стимулирования. В каждом случае калькуляторы превращают спекуляции в арифметику.',
-    ],
-    'tax-reporting': [
-      'Налоговые обязательства по криптовалюте удивляют многих инвесторов, поскольку каждое отчуждение — продажа, обмен, трата токенов или получение аирдропа — может создать налогооблагаемое событие независимо от того, попадают ли средства на банковский счёт. В юрисдикциях с налогом на прирост капитала ставка зависит и от суммы прибыли, и от срока удержания. Понимание этих различий до совершения сделок напрямую определяет, какую часть прибыли вы сохраните.',
-      'Калькулятор налогов на крипто оценивает обязательства по приросту капитала методами FIFO, LIFO или HIFO. Введите историю покупок, даты отчуждения и применимую налоговую ставку, чтобы увидеть разбивку краткосрочных и долгосрочных приростов, общую сумму налога и чистую прибыль после налогов. Калькулятор аирдропов обрабатывает двухэтапный налоговый режим, который получатели аирдропов часто упускают из виду.',
-      'Для получающих криптовалютную зарплату каждый платёж создаёт событие обычного дохода по спотовой цене на дату выплаты, а последующая продажа порождает отдельное событие прироста капитала. Калькулятор крипто-зарплаты переводит периодические крипто-платежи в фиатные эквиваленты по историческим ценам, формируя записи о доходе для ежеквартальных авансовых платежей. Калькулятор вестинга моделирует графики разблокировки токенов на месяцы или годы.',
-    ],
-    'investment': [
-      'Долгосрочное крипто-инвестирование требует больше, чем убеждённость в направлении цены. Оно требует системного подхода к выбору момента входа, размера позиции, распределения портфеля и периодической ребалансировки. Эмоциональные решения, движимые страхом упустить возможность или паникой во время просадок, стабильно уничтожают стоимость на многолетних горизонтах. Инвестиционные калькуляторы этой категории переводят проверенные дисциплины управления портфелем в конкретные цифры.',
-      'Калькулятор DCA моделирует историческое усреднение стоимости покупками фиксированных сумм по ежедневному, еженедельному или ежемесячному графику. Он показывает среднюю цену входа и сравнивает результат DCA с единовременным вложением. Калькулятор распределения портфеля отвечает на дополнительный вопрос: как капитал должен быть распределён между несколькими активами с учётом вашей толерантности к риску? Введите целевые доли и текущие позиции, чтобы увидеть необходимые сделки ребалансировки.',
-      'Анализ рыночной капитализации привязывает ваши ожидания к математической реальности. Калькулятор рыночной капитализации и компаратор капитализации рассматривают сценарий, при котором токен достигает капитализации другого проекта. Калькулятор GameFi ROI моделирует токеномику помимо простого роста цены, а калькулятор хеджирования от инфляции показывает, как добавление крипто-аллокации влияет на сохранение покупательной способности.',
-    ],
-    'trading-tools': [
-      'Профессиональный трейдинг — это не предсказание направления рынка. Это выживание достаточно долго, чтобы ваше статистическое преимущество начало компаундироваться. Это значит определить максимально допустимый убыток до открытия позиции, рассчитать размер сделки с учётом серий проигрышей и измерять результат в риск-скорректированных показателях. Торговые инструменты этой категории воплощают каждую из этих дисциплин в точную арифметику, заменяя догадки количественным фреймворком.',
-      'Размер позиции — самая важная и наиболее игнорируемая переменная в трейдинге. Калькулятор размера позиции использует капитал вашего счёта, выбранный процент риска на сделку и расстояние до стоп-лосса для расчёта точного количества единиц к покупке или продаже. Калькулятор ликвидации показывает точную цену принудительного закрытия позиции с плечом, а калькулятор маржи — залог, необходимый для её открытия.',
-      'Планирование выходов — это то, что отделяет прибыльных трейдеров от большинства. Калькулятор тейк-профит и стоп-лосс структурирует выходы до входа, исключая эмоциональные решения под давлением. Коэффициенты Шарпа, Сортино, Кальмара и Трейнора измеряют риск-скорректированную доходность, акцентируя разные измерения риска. Калькулятор просадок отслеживает падения от пиков и время восстановления, превращая трейдинг в управляемый бизнес с измеримыми процессами.',
-    ],
-    'gas-fees': [
-      'Комиссии за газ — это операционная стоимость использования блокчейн-сетей, и в периоды высокой нагрузки они могут превышать стоимость самой транзакции. Простой обмен токенов на децентрализованной бирже может стоить $5 в часы низкой активности, но взлететь до $50 и выше при скачке спроса в сети. Понимание механизма ценообразования газа, прогнозирование минимальных тарифов и умение маршрутизировать транзакции через дешёвые каналы — необходимые навыки для участников DeFi.',
-      'Калькулятор комиссий за газ оценивает затраты на типичные транзакции — свопы, одобрения токенов и переводы — в сетях Ethereum mainnet, Polygon, Arbitrum и других EVM-совместимых цепочках. Он разбивает лимит газа, базовую комиссию и комиссию приоритета. Калькулятор проскальзывания DEX добавляет второй уровень затрат: при отправке рыночного ордера на Uniswap фактическая цена исполнения зависит от глубины пула и размера вашей сделки.',
-      'Кросс-чейн бриджинг вводит третье измерение затрат, которое застаёт врасплох многих пользователей. Компаратор мостов показывает ставки комиссий, расчётное время перевода и минимальные суммы по популярным протоколам бриджинга, помогая найти самый экономичный маршрут. Калькулятор защиты от MEV оценивает вашу подверженность максимально извлекаемой стоимости на основе размера сделки и текущих условий газа, сравнивая стоимость приватного RPC с потерями от незащищённой отправки.',
-    ],
+export const CATEGORY_GUIDE: Record<CategorySlug, Record<Lang, CategoryGuide>> = {
+  'profit-loss': {
+    en: {
+      guide: [
+        'Start with the Profit Calculator: enter a buy price, a sell price and an amount to see what is left after fees. Its Reverse ROI tab answers the opposite question, the price a coin has to reach for the profit you want.',
+        'The Break-Even Calculator is for a position that went wrong or barely moved. The What If Calculator looks back at a past purchase. The NFT page counts the costs people forget: marketplace fee, royalty and gas.',
+      ],
+      faq: [
+        { q: 'How much does a coin have to rise to recover a 50% loss?', a: 'By 100%. The gain you need is the loss divided by what is left: 20% down needs 25% up, 50% down needs 100% up, and 80% down needs 400% up.' },
+        { q: 'Do fees matter on a small trade?', a: 'Percentage fees take the same share of any trade. At 0.1% per side, buying and selling costs about 0.2% of the amount; at 0.9% per side it is about 1.8%, so the price has to rise that much before you earn anything.' },
+      ],
+    },
+    ru: {
+      guide: [
+        'Начните с калькулятора прибыли: введите цену покупки, цену продажи и сумму, и он покажет, что останется после комиссий. Вкладка «Обратный ROI» отвечает на встречный вопрос: до какой цены должна дойти монета ради нужной прибыли.',
+        'Калькулятор точки безубыточности пригодится, когда позиция ушла в минус или почти не сдвинулась. «Что если» считает давнюю покупку. Страница NFT учитывает расходы, о которых забывают: комиссию площадки, роялти и газ.',
+      ],
+      faq: [
+        { q: 'На сколько должна вырасти монета, чтобы отыграть падение на 50%?', a: 'На 100%. Нужный рост равен убытку, делённому на остаток: после −20% нужно +25%, после −50% — +100%, после −80% — +400%.' },
+        { q: 'Важны ли комиссии на маленькой сделке?', a: 'Процентная комиссия забирает одну и ту же долю любой сделки. При 0,1% за сторону покупка и продажа обойдутся примерно в 0,2% суммы, при 0,9% — примерно в 1,8%. На столько цена должна вырасти, прежде чем появится прибыль.' },
+      ],
+    },
+  },
+  converters: {
+    en: {
+      guide: [
+        'For the price of a coin in dollars, euros or another coin, use the Crypto Converter. For amounts in satoshis or gwei, the Satoshi and Gwei converters show every unit side by side together with the dollar value.',
+        'The second tab of the Satoshi page covers the units of ETH, SOL and USDT. The Hashrate Converter is for mining: it turns the H/s, TH/s and EH/s of device specifications and network charts into one another.',
+      ],
+      faq: [
+        { q: 'How many satoshis are in one bitcoin?', a: 'One hundred million. A satoshi is 0.00000001 BTC, so at a bitcoin price of $50,000 one dollar buys 2,000 satoshis.' },
+        { q: 'What is a gwei?', a: 'A billionth of an ether. Gas prices on Ethereum are quoted in gwei: a plain transfer uses 21,000 units of gas, so at 1 gwei it costs 21,000 gwei, or 0.000021 ETH.' },
+      ],
+    },
+    ru: {
+      guide: [
+        'Цену монеты в долларах, евро или другой монете покажет криптоконвертер. Для сумм в сатоши и gwei есть отдельные конвертеры: они выводят сразу все единицы и стоимость в долларах.',
+        'На второй вкладке страницы сатоши — единицы ETH, SOL и USDT. Конвертер хешрейта нужен майнерам: он переводит друг в друга H/s, TH/s и EH/s из характеристик устройств и графиков сети.',
+      ],
+      faq: [
+        { q: 'Сколько сатоши в одном биткоине?', a: 'Сто миллионов. Сатоши — это 0,00000001 BTC, поэтому при цене биткоина $50 000 один доллар равен 2 000 сатоши.' },
+        { q: 'Что такое gwei?', a: 'Миллиардная доля эфира. В gwei указывают цену газа в Ethereum: обычный перевод тратит 21 000 единиц газа, значит при 1 gwei он стоит 21 000 gwei, или 0,000021 ETH.' },
+      ],
+    },
+  },
+  mining: {
+    en: {
+      guide: [
+        'Use the Bitcoin Mining Calculator when you already know your miner and electricity price. The ASIC page compares models, including Litecoin, Dash and Zcash machines, and its second tab shows how long the equipment takes to pay for itself. The GPU page does the same for graphics cards and ranks coins for your card.',
+        'Before you buy hardware, check two things that change later: network difficulty and the halving. A payback period that runs past the next halving has to be counted with half the block reward.',
+      ],
+      faq: [
+        { q: 'How often does bitcoin mining difficulty change?', a: 'Every 2,016 blocks, about once in two weeks. If blocks came faster than one in ten minutes, difficulty goes up; if slower, it goes down. Your share of the reward moves the opposite way.' },
+        { q: 'When is the next bitcoin halving?', a: 'At block 1,050,000, expected around April 2028. The block reward drops from 3.125 to 1.5625 BTC.' },
+      ],
+    },
+    ru: {
+      guide: [
+        'Если вы уже знаете своё устройство и цену электричества, берите калькулятор майнинга биткоина. Страница ASIC сравнивает модели, включая машины для Litecoin, Dash и Zcash, а на второй вкладке считает срок окупаемости. Страница GPU делает то же для видеокарт и подсказывает, какую монету выгоднее добывать.',
+        'Перед покупкой оборудования проверьте то, что изменится потом: сложность сети и халвинг. Если срок окупаемости заходит за следующий халвинг, остаток нужно считать с половинной наградой.',
+      ],
+      faq: [
+        { q: 'Как часто меняется сложность майнинга биткоина?', a: 'Каждые 2 016 блоков, примерно раз в две недели. Если блоки находили чаще, чем раз в десять минут, сложность растёт, если реже — падает. Ваша доля награды меняется в обратную сторону.' },
+        { q: 'Когда следующий халвинг биткоина?', a: 'На блоке 1 050 000, ориентировочно в апреле 2028 года. Награда за блок снизится с 3,125 до 1,5625 BTC.' },
+      ],
+    },
+  },
+  'defi-yield': {
+    en: {
+      guide: [
+        'For staking, start with the Staking Rewards Calculator; its tabs cover liquid staking and restaking. For a liquidity pool, take the fees from the Uniswap page and compare them with the Impermanent Loss Calculator at the same price move. Yield Farming adds gas for harvesting to that sum.',
+        'Loans, looping and flash loans add liquidation or execution risk. Look first at how far the price can fall before the position closes, and only then at the yield.',
+      ],
+      faq: [
+        { q: 'What is the difference between APR and APY?', a: 'APR leaves out compounding and APY includes it. A 12% APR compounded daily is a 12.75% APY. When you compare two offers, convert both to the same one.' },
+        { q: 'What is impermanent loss?', a: 'The gap between a pool position and simply holding the two coins. If one coin doubles against the other, a standard 50/50 pool ends up 5.7% behind holding, before fees.' },
+      ],
+    },
+    ru: {
+      guide: [
+        'Для стейкинга начните с калькулятора вознаграждений: на его вкладках есть ликвидный стейкинг и рестейкинг. Для пула ликвидности возьмите комиссии со страницы Uniswap и сравните их с калькулятором непостоянных потерь при том же движении цены. Калькулятор фарминга добавит к этому газ на сбор наград.',
+        'Займы, лупинг и флеш-займы добавляют риск ликвидации или сорванной сделки. Сначала смотрите, какое падение цены выдержит позиция, и только потом — на доходность.',
+      ],
+      faq: [
+        { q: 'Чем APR отличается от APY?', a: 'APR не учитывает реинвестирование, APY учитывает. APR 12% с ежедневным начислением — это APY 12,75%. Сравнивая два предложения, приводите оба к одному виду.' },
+        { q: 'Что такое непостоянные потери?', a: 'Это разница между позицией в пуле и простым хранением двух монет. Если одна монета подорожала к другой вдвое, обычный пул 50/50 отстанет от хранения на 5,7% без учёта комиссий.' },
+      ],
+    },
+  },
+  'tax-reporting': {
+    en: {
+      guide: [
+        'The Crypto Tax Calculator has the rates, allowances and holding periods of 17 countries and four ways to decide which coins were sold first. Its page lists where each rate comes from. Tax Loss Harvesting shows what a loss you realise saves in the United States.',
+        'Tokens you did not buy have their own pages. Airdrop counts the tax on receipt and on sale, Vesting shows how many tokens unlock each month, and Inheritance covers eight countries. All results are estimates, not tax advice.',
+      ],
+      faq: [
+        { q: 'Is swapping one coin for another taxable?', a: 'It depends on the country. In the United States and the United Kingdom a swap counts as a sale of the first coin. In France and Poland tax applies only when you leave crypto for ordinary money, goods or services.' },
+        { q: 'Does the wash-sale rule apply to crypto in the US?', a: 'Not to coins you hold directly, for now. Shares of a crypto ETF are securities, so for them the 30-day rule does apply.' },
+      ],
+    },
+    ru: {
+      guide: [
+        'В налоговом калькуляторе — ставки, льготы и сроки владения 17 стран и четыре способа определить, какие монеты проданы первыми. На странице указано, откуда взята каждая ставка. «Сбор налоговых убытков» показывает, сколько сэкономит зафиксированный убыток в США.',
+        'Для токенов, которые вы не покупали, есть свои страницы. Аирдроп считает налог при получении и при продаже, вестинг — сколько токенов разблокируется каждый месяц, наследство — восемь стран. Все результаты — оценка, а не налоговая консультация.',
+      ],
+      faq: [
+        { q: 'Облагается ли налогом обмен одной монеты на другую?', a: 'Зависит от страны. В США и Великобритании обмен считается продажей первой монеты. Во Франции и Польше налог возникает только при выходе в обычные деньги, товары или услуги.' },
+        { q: 'Действует ли в США правило wash sale для криптовалюты?', a: 'Для монет, которыми вы владеете напрямую, пока нет. Доли крипто-ETF — это ценные бумаги, и на них правило 30 дней распространяется.' },
+      ],
+    },
+  },
+  investment: {
+    en: {
+      guide: [
+        'The DCA Calculator replays regular purchases on real past prices and puts the result next to one purchase on the first day. The What If Calculator does the same for a single purchase.',
+        'For coins you already hold, the Allocation page shows how far each share has moved from its target, and Rebalancing turns that into amounts to buy and sell. Market Cap is a check on price targets. Stock-to-Flow and the Rainbow Chart are models fitted to past prices: context, not a forecast.',
+      ],
+      faq: [
+        { q: 'Is DCA better than buying at once?', a: 'It depends on what the price does next. In a rising market one early purchase usually wins, because all the money works from the first day. In a falling market regular purchases end up with a lower average price.' },
+        { q: 'Why does market cap matter more than the coin price?', a: 'Because the supply differs. A coin at $0.01 with 100 billion tokens and a coin at $100 with 10 million tokens are both worth $1 billion, so the cheap one has no more room to grow than the expensive one.' },
+      ],
+    },
+    ru: {
+      guide: [
+        'DCA-калькулятор повторяет регулярные покупки на реальных прошлых ценах и ставит рядом разовую покупку в первый день. «Что если» делает то же для одной покупки.',
+        'Для монет, которые у вас уже есть, калькулятор портфеля покажет отклонение от целевых долей, а ребалансировка — сколько купить и продать. Капитализация помогает проверить ценовые цели. Stock-to-Flow и радужный график — модели, подогнанные под прошлые цены: это контекст, а не прогноз.',
+      ],
+      faq: [
+        { q: 'Что лучше: DCA или покупка сразу на всю сумму?', a: 'Зависит от того, куда пойдёт цена. На растущем рынке обычно выигрывает одна ранняя покупка: все деньги работают с первого дня. На падающем регулярные покупки дают более низкую среднюю цену.' },
+        { q: 'Почему капитализация важнее цены монеты?', a: 'Потому что у монет разное предложение. Монета по $0,01 при 100 млрд токенов и монета по $100 при 10 млн токенов стоят одинаково — $1 млрд. У дешёвой не больше места для роста, чем у дорогой.' },
+      ],
+    },
+  },
+  'trading-tools': {
+    en: {
+      guide: [
+        'Before a trade: Position Size turns your risk and stop distance into an amount, TP/SL sets the exits, and Liquidation shows where the exchange would close a leveraged position. If the liquidation price is closer than your stop, the stop never gets a chance to work.',
+        'While it is open: Funding Rate counts the cost of holding a perpetual. Afterwards: Trade Expectancy tells whether your win rate and average win are enough to make money, and the Sharpe page compares results by the risk taken. Their tabs cover Kelly sizing, risk of ruin and drawdown recovery.',
+      ],
+      faq: [
+        { q: 'How do I calculate position size?', a: 'Divide the money you are ready to lose by the distance to your stop. With a $10,000 account, 1% risk and a stop 4% below entry, that is $100 ÷ 4% = a $2,500 position.' },
+        { q: 'What is a good Sharpe ratio?', a: 'Above 1 is usually called acceptable and above 2 very good. The number means little on a short record: a few months of a rising market can show 3 for a strategy that later loses money.' },
+      ],
+    },
+    ru: {
+      guide: [
+        'Перед сделкой: калькулятор размера позиции переводит риск и расстояние до стопа в сумму, TP/SL задаёт выходы, калькулятор ликвидации показывает, где биржа закроет позицию с плечом. Если цена ликвидации ближе стопа, стоп не успеет сработать.',
+        'Пока сделка открыта, калькулятор финансирования считает стоимость удержания. После — математическое ожидание покажет, хватает ли доли прибыльных сделок и среднего выигрыша для заработка, а страница Шарпа сравнит результаты с учётом риска. На вкладках — критерий Келли, риск разорения и выход из просадки.',
+      ],
+      faq: [
+        { q: 'Как рассчитать размер позиции?', a: 'Разделите сумму, которую готовы потерять, на расстояние до стопа. При счёте $10 000, риске 1% и стопе на 4% ниже входа получается $100 ÷ 4% = позиция $2 500.' },
+        { q: 'Какой коэффициент Шарпа считается хорошим?', a: 'Выше 1 обычно называют приемлемым, выше 2 — очень хорошим. На короткой истории число мало что значит: за несколько месяцев роста рынка 3 может показать и стратегия, которая потом теряет деньги.' },
+      ],
+    },
+  },
+  'gas-fees': {
+    en: {
+      guide: [
+        'A swap can cost three separate things: network gas, the pool or exchange fee, and price impact. The Gas Fee Calculator covers the first, the Exchange Fee Comparator and the Slippage Calculator the other two. For a move between networks, compare bridges before you send.',
+        'On an ordinary day in December 2026 Ethereum gas was about 0.15 gwei, a few cents for a swap, so the pool fee and price impact mattered more. On 5 December it briefly passed 360 gwei, and then gas was the largest cost by far.',
+      ],
+      faq: [
+        { q: 'Why does gas jump so quickly?', a: 'Ethereum raises the base fee by up to 12.5% with every block that is more than half full and lowers it the same way when blocks are emptier. A new block comes every 12 seconds, so a rush of transactions multiplies the fee within minutes.' },
+        { q: 'What is slippage?', a: 'The difference between the price you were quoted and the price you got. It grows with your share of the pool: in a constant-product pool, an order equal to 1% of the coins on one side gets a price about 1% worse.' },
+      ],
+    },
+    ru: {
+      guide: [
+        'У обмена бывает три отдельных расхода: газ сети, комиссия пула или биржи и влияние на цену. Первый считает калькулятор газа, остальные — сравнение комиссий бирж и калькулятор проскальзывания. Перед переводом между сетями сравните мосты.',
+        'В обычный день декабря 2026 года газ в Ethereum стоил около 0,15 gwei, то есть несколько центов за обмен, и важнее были комиссия пула и влияние на цену. 5 декабря он ненадолго превысил 360 gwei, и тогда главным расходом стал газ.',
+      ],
+      faq: [
+        { q: 'Почему цена газа так быстро растёт?', a: 'Ethereum повышает базовую комиссию до 12,5% с каждым блоком, заполненным больше чем наполовину, и так же снижает её, когда блоки свободнее. Новый блок появляется каждые 12 секунд, поэтому наплыв транзакций умножает комиссию за считаные минуты.' },
+        { q: 'Что такое проскальзывание?', a: 'Разница между обещанной ценой и той, по которой прошла сделка. Она растёт с вашей долей в пуле: в пуле с постоянным произведением обмен на 1% монет одной стороны получит цену примерно на 1% хуже.' },
+      ],
+    },
   },
 };

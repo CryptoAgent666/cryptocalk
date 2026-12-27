@@ -64,18 +64,7 @@ const shouldNoindex = noindex || !isCanonicalPath || isPruned;
 // BreadcrumbList for EN calculator pages — 3-level: Home > Category > Calculator.
 // Localized pages generate their own schemas in LocalizedCalculatorPage.astro.
 // WebApplication schemas live inline in each EN .astro page.
-import { CALCULATOR_CATEGORY } from '../data/calculator-category-map';
-
-const CATEGORY_NAMES: Record<string, string> = {
-  'profit-loss': 'Profit & Loss',
-  'converters': 'Converters',
-  'mining': 'Mining',
-  'defi-yield': 'DeFi & Yield',
-  'tax-reporting': 'Tax & Reporting',
-  'investment': 'Investment',
-  'trading-tools': 'Trading Tools',
-  'gas-fees': 'Gas & Fees',
-};
+import { CALCULATOR_CATEGORY, CATEGORY_NAMES } from '../data/calculator-category-map';
 
 const calcName = title.split(' — ')[0].split(' | ')[0].trim();
 const calcSlug = basePath.replace(/^\//, '').replace(/\/$/, '');
@@ -84,7 +73,7 @@ const categorySlug = CALCULATOR_CATEGORY[calcSlug] ?? null;
 // header by 4px and moved the whole page (CLS 0.15-0.40 on every calculator, Lighthouse 2026-12-27). It is in the HTML now;
 // the script below still re-checks it.
 const isCalculatorPage = calcSlug in CALCULATOR_CATEGORY;
-const categoryName = categorySlug ? CATEGORY_NAMES[categorySlug] : null;
+const categoryName = categorySlug ? CATEGORY_NAMES[categorySlug].en : null;
 
 const webPageSchema = pageType === 'calculator' ? {
   '@context': 'https://schema.org',

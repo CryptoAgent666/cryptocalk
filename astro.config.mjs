@@ -48,24 +48,6 @@ const BASE_SLUG_BY_LOCALIZED = (() => {
   return out;
 })();
 
-/** category slug -> newest CALCULATOR_UPDATED date among the tools that hub lists */
-const HUB_UPDATED = (() => {
-  const src = fs.readFileSync(new URL('./src/data/category-hubs.ts', import.meta.url), 'utf-8');
-  /** @type {Record<string,string>} */
-  const out = {};
-  let slug = null;
-  for (const line of src.split('\n')) {
-    const s = line.match(/^\s{4}slug:\s*'([a-z0-9-]+)'/);
-    if (s) { slug = s[1]; continue; }
-    const h = slug ? line.match(/href:\s*'\/([a-z0-9-]+)\/?'/) : null;
-    if (slug && h) {
-      const d = UPDATED_BY_SLUG[h[1]];
-      if (d && (!out[slug] || d > out[slug])) out[slug] = d;
-    }
-  }
-  return out;
-})();
-
 /**
  * Real last-modified date for a sitemap URL, or null when we have no honest date for it —
  * an omitted lastmod is valid; an invented one is not.
@@ -83,9 +65,8 @@ function lastmodFor(path) {
   let lang = 'en';
   if (parts.length && NON_DEFAULT_LANGS.has(parts[0])) lang = parts.shift() ?? 'en';
   if (parts.length === 0) return UPDATED_BY_SLUG['index'] ?? null;
-  // /calculators/<category>/ (EN and localized): the hub is as fresh as the newest
-  // calculator it lists — the same date its CollectionPage schema reports.
-  if (parts.length === 2 && parts[0] === 'calculators') return HUB_UPDATED[parts[1]] ?? null;
+  // /calculators/<category>/ (EN and localized) has its own entry, the date the page itself shows.
+  if (parts.length === 2 && parts[0] === 'calculators') return UPDATED_BY_SLUG[`calculators/${parts[1]}`] ?? null;
   if (parts.length > 1) return null;
   const slug = parts[0];
   const base = lang === 'en' ? slug : (BASE_SLUG_BY_LOCALIZED[lang]?.[slug] ?? slug);

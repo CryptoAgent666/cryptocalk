@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import { market } from '../utils/market-template';
@@ -172,13 +173,7 @@ const lastReviewedISO = `${lastReviewed}T00:00:00+00:00`;
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/profit-calculator/">Crypto Profit Calculator</a> — calculate profit or loss on any cryptocurrency trade including fees.</li>
-          <li><a href="/gas-calculator/">Gas Fee Calculator</a> — estimate Ethereum and L2 gas costs for any transaction type.</li>
-          <li><a href="/converter/">ETH Converter</a> — convert between ETH, Gwei, and fiat currencies.</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/profit-loss/">← All Profit & Loss calculators</a></p>
+        <RelatedCalculators slug="nft-profit-calculator" lang="en" />
       </div>
     </section>
   </main>

@@ -95,7 +95,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
     const restake = (parseFloat(restakingApy) || 0) / 100;
     const avs = parseFloat(avsCount) || 0;
     const avsRate = (parseFloat(avsRewardRate) || 0) / 100;
-    const fee = (parseFloat(protocolFee) || 0) / 100;
+    const fee = Math.min(100, Math.max(0, parseFloat(protocolFee) || 0)) / 100;
     const price = parseFloat(ethPrice) || 0;
 
     const hasInputs = staked > 0 && base > 0;

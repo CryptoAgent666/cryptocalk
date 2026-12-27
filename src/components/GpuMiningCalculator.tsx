@@ -211,7 +211,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
             // daily_revenue = (totalHashrate / networkHashrate) * blockReward * (86400 / blockTime) * price
             const dailyNetworkReward = coin.blockReward * (86400 / coin.blockTime);
             const dailyRevenue = (totalHashrate / coin.networkHashrate) * dailyNetworkReward * coin.price;
-            const dailyElectricity = ((parseFloat(String(power)) * gpus) / 1000) * 24 * elCost;
+            const dailyElectricity = (((parseFloat(String(power)) || 0) * gpus) / 1000) * 24 * elCost;
             const dailyPoolFee = dailyRevenue * (pFee / 100);
             return dailyRevenue - dailyElectricity - dailyPoolFee;
         },

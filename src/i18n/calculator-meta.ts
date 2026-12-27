@@ -24,7 +24,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'what-if': {
       title: 'What If Calculator',
-      description: 'Free What If Calculator. Backtest hypothetical crypto entries, evaluate opportunity cost, and compare alternative investment outcomes instantly.'
+      description: 'Free What If Calculator. See what a past purchase of Bitcoin, Ethereum or another coin would be worth today, with ROI and a growth chart at historical prices.'
     },
     'position-size-calculator': {
       title: 'Position Size Calculator',
@@ -36,7 +36,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'funding-rate-calculator': {
       title: 'Funding Rate Calculator — Perpetual Futures Cost',
-      description: 'Free funding rate calculator for crypto perpetual futures (Binance, Bybit, OKX). Calculate the overnight, daily, weekly, monthly.'
+      description: 'Free funding rate calculator for perpetual futures. See what funding costs or pays per day, week, month and year on Binance, Bybit or OKX.'
     },
     'tp-sl-calculator': {
       title: 'TP / SL Calculator',
@@ -64,15 +64,15 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'apy-apr-calculator': {
       title: 'APR to APY Calculator — Convert with Compounding',
-      description: 'Free APR to APY converter and reverse APY to APR calculator. Compare daily, monthly, quarterly, and continuous compounding to find real DeFi yields.'
+      description: 'Free APR to APY converter and reverse APY to APR calculator. Compare daily, weekly, monthly, quarterly and yearly compounding on one deposit.'
     },
     'yield-farming-calculator': {
       title: 'Yield Farming Calculator — Farm Profit & True APY',
-      description: 'Free DeFi yield farming and farm profit calculator. Compute net APY after gas costs, impermanent loss, and harvest frequency for Uniswap, Curve, Aave.'
+      description: 'Free yield farming calculator. Net profit and true APY after gas for harvests and impermanent loss, and the harvest frequency that leaves you the most.'
     },
     'gas-calculator': {
       title: 'Gas Fee Calculator — ETH, BSC, Polygon, Arbitrum',
-      description: 'Free gas fee calculator for Ethereum, BSC, Polygon, Arbitrum, Base, and Optimism. Estimate swap, transfer, NFT mint.'
+      description: 'Free gas fee calculator for Ethereum, BNB Chain, Polygon, Arbitrum, Base, Optimism and Avalanche: cost of a transfer, swap, NFT mint or bridge.'
     },
     'uniswap-calculator': {
       title: 'Uniswap V3 Fee Calculator — LP Returns & IL',
@@ -91,8 +91,8 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Free ASIC miner profitability calculator: daily profit, power cost and break-even. 11 presets ranked by profit, incl. Antminer S21, or enter any model.'
     },
     'difficulty-calculator': {
-      title: 'Bitcoin Difficulty Estimator — Next Adjustment',
-      description: 'Free Bitcoin mining difficulty estimator. Predict the next difficulty adjustment from current block intervals and see how it impacts mining revenue.'
+      title: 'Bitcoin Mining Difficulty Calculator',
+      description: 'Free Bitcoin mining difficulty calculator. Enter the change you expect at the next adjustment and see its effect on your daily and monthly revenue.'
     },
     'hashrate-converter': {
       title: 'Hashrate Converter',
@@ -112,7 +112,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'airdrop-calculator': {
       title: 'Airdrop Value Calculator',
-      description: 'Free Airdrop Value Calculator. Calculate the value of received crypto airdrops, estimate tax liability, and track profit or loss after fees.'
+      description: 'Free Airdrop Value Calculator. See what your airdropped tokens are worth, the income tax when you receive them and the capital gains tax when you sell.'
     },
     'satoshi-converter': {
       title: 'Satoshi to USD Converter — Live BTC Sats Calculator',
@@ -152,7 +152,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'sharpe-calculator': {
       title: 'Sharpe Ratio Calculator',
-      description: 'Evaluate risk-adjusted portfolio performance using expected return, volatility, and risk-free rate. Compare your Sharpe ratio to market benchmarks.'
+      description: 'Free Sharpe ratio calculator: return per unit of risk from expected return, volatility and the risk-free rate. Sortino, Calmar and Treynor on the same page.'
     },
     'slippage-calculator': {
       title: 'DEX Slippage Calculator',
@@ -168,15 +168,15 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'crypto-correlation-calculator': {
       title: 'Crypto Correlation Calculator',
-      description: 'Free Crypto Correlation Calculator. Measure price correlation between any two cryptocurrencies and build a diversified portfolio with lower overall risk.'
+      description: 'Free Crypto Correlation Calculator. Enter the returns of two assets to get their Pearson correlation and see how well they diversify a portfolio.'
     },
     'flash-loan-calculator': {
       title: 'Flash Loan Calculator',
-      description: 'Free Flash Loan Calculator. Estimate flash loan profitability including protocol fees, gas costs, and arbitrage spread for Aave, dYdX, and Uniswap.'
+      description: 'Free Flash Loan Calculator. Estimate the profit of a flash-loan arbitrage after the protocol fee and the gas for every hop.'
     },
     'nft-rarity-calculator': {
       title: 'NFT Rarity Calculator',
-      description: 'Free NFT Rarity Calculator. Score trait rarity for any NFT collection using statistical rarity, average trait, and information-content methods.'
+      description: 'Free NFT Rarity Calculator. Enter how many NFTs share each trait to get a rarity score, statistical rarity, tier and estimated rank in the collection.'
     },
     'arbitrage-calculator': {
       title: 'Crypto Arbitrage Calculator',
@@ -188,7 +188,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'options-calculator': {
       title: 'Crypto Options Calculator',
-      description: 'Free Crypto Options Calculator. Calculate options P&L, break-even price, and payoff table for crypto calls and puts.'
+      description: 'Free Crypto Options Calculator. Break-even price, payoff table, Black-Scholes fair value and delta of a call or put, plus covered calls and iron condors.'
     },
     'tax-loss-harvesting-calculator': {
       title: 'Tax Loss Harvesting Calculator',
@@ -238,15 +238,15 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'dca-calculator': {
       title: 'Калькулятор DCA',
-      description: 'Бесплатный DCA-калькулятор для Bitcoin, Ethereum и 500+ криптовалют. Симулируйте стратегии усреднения с историческими данными и сравните DCA.'
+      description: 'Бесплатный DCA-калькулятор для Bitcoin, Ethereum и 500+ криптовалют. Регулярные покупки на исторических ценах и сравнение с разовой покупкой.'
     },
     'tax-calculator': {
       title: 'Калькулятор налогов на криптовалюту',
-      description: 'Бесплатный калькулятор криптоналогов для 17 стран. Оцените налог на прирост капитала, сравните краткосрочные и долгосрочные ставки для США, России и других.'
+      description: 'Бесплатный калькулятор налога на криптовалюту для 17 стран: США, Великобритания, Германия, Польша и другие. Методы FIFO, LIFO, HIFO и средняя цена.'
     },
     'what-if': {
-      title: 'Калькулятор Если бы',
-      description: 'Бесплатный калькулятор «Что если». Симулируйте гипотетические входы в крипто, оцените альтернативную стоимость и сравните результаты альтернативных инвестиций.'
+      title: 'Калькулятор «Что если»',
+      description: 'Бесплатный калькулятор «Что если». Сколько сегодня стоила бы давняя покупка Bitcoin, Ethereum или другой монеты: ROI и график роста по историческим ценам.'
     },
     'position-size-calculator': {
       title: 'Калькулятор размера позиции',
@@ -257,11 +257,11 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Бесплатный калькулятор цены ликвидации для криптофьючерсов. Поддержка Binance, Bybit, OKX с режимами Isolated и Cross маржи.'
     },
     'funding-rate-calculator': {
-      title: 'Калькулятор ставки фондирования',
-      description: 'Бесплатный калькулятор ставки фондирования для бессрочных фьючерсов. Рассчитайте дневную, недельную, месячную и годовую стоимость удержания позиции с плечом.'
+      title: 'Калькулятор ставки финансирования',
+      description: 'Бесплатный калькулятор фандинга для бессрочных фьючерсов. Сколько стоит или приносит удержание позиции за день, неделю, месяц и год.'
     },
     'tp-sl-calculator': {
-      title: 'Калькулятор Тейк-Профит / Стоп-Лосс',
+      title: 'Калькулятор тейк-профита и стоп-лосса',
       description: 'Бесплатный TP/SL-калькулятор. Установите оптимальные уровни тейк-профит и стоп-лосс с соотношением R:R, частичными TP и визуальной шкалой цен.'
     },
     'margin-calculator': {
@@ -269,8 +269,8 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Бесплатный калькулятор маржи для криптофьючерсов. Рассчитайте требуемую маржу, уровень маржи, свободную маржу и цену маржин-колла на Binance, Bybit и OKX.'
     },
     'pip-calculator': {
-      title: 'Калькулятор стоимости пункта (Пип/Тик)',
-      description: 'Бесплатный калькулятор стоимости пипа. Рассчитайте долларовую стоимость движения цены для любого размера позиции по BTC, ETH, SOL и 500+ монетам.'
+      title: 'Калькулятор стоимости пипса и тика',
+      description: 'Бесплатный калькулятор стоимости пипса. Сколько долларов стоит движение цены при вашем размере позиции: BTC, ETH, SOL и 500+ монет.'
     },
     'break-even-calculator': {
       title: 'Калькулятор безубыточности',
@@ -289,19 +289,19 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Бесплатный калькулятор APY vs APR. Конвертируйте между APR и APY, сравните частоту начисления и рассчитайте реальный доход от DeFi-yield и стейкинга.'
     },
     'yield-farming-calculator': {
-      title: 'Калькулятор фарминга доходности',
-      description: 'Бесплатный калькулятор фарминга. Рассчитайте чистую прибыль DeFi-фарминга с учётом газа, непостоянных потерь и частоты сбора для определения реального APY.'
+      title: 'Калькулятор фарминга',
+      description: 'Бесплатный калькулятор фарминга. Чистая прибыль и реальный APY после газа на сбор наград и непостоянных потерь, и как часто выгодно собирать.'
     },
     'gas-calculator': {
       title: 'Калькулятор газа криптовалют',
-      description: 'Бесплатный калькулятор газа. Оцените стоимость газа на основных EVM-сетях для свопов, переводов и DeFi-операций перед подтверждением транзакций.'
+      description: 'Бесплатный калькулятор газа для Ethereum, BNB Chain, Polygon, Arbitrum, Base, Optimism и Avalanche: стоимость перевода, свопа, минта NFT и моста.'
     },
     'uniswap-calculator': {
       title: 'Калькулятор комиссий Uniswap',
       description: 'Бесплатный калькулятор комиссий Uniswap. Оцените доход LP от комиссий, влияние непостоянных потерь, время окупаемости и чистый результат пула.'
     },
     'bridge-comparator': {
-      title: 'Сравнение стоимости мостов (Bridge)',
+      title: 'Сравнение стоимости криптомостов',
       description: 'Бесплатное сравнение стоимости мостов. Сравните маршруты криптомостов по общей комиссии, скорости и оценке безопасности среди L2 и мультичейн-мостов.'
     },
     'gpu-mining-calculator': {
@@ -314,7 +314,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'difficulty-calculator': {
       title: 'Калькулятор сложности майнинга',
-      description: 'Бесплатный калькулятор сложности. Оцените, как следующая корректировка сложности может повлиять на прогнозируемый доход и рентабельность вашего майнинга.'
+      description: 'Бесплатный калькулятор сложности. Введите ожидаемое изменение при следующей корректировке и увидите, как изменится доход от майнинга за день и месяц.'
     },
     'hashrate-converter': {
       title: 'Конвертер хешрейта',
@@ -322,19 +322,19 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'market-cap-calculator': {
       title: 'Калькулятор рыночной капитализации',
-      description: 'Бесплатный калькулятор рыночной капитализации. Рассчитайте цену токена по капитализации и объёму, или капитализацию по цене, с актуальными крипто-данными.'
+      description: 'Бесплатный калькулятор рыночной капитализации. Цена токена по капитализации и числу монет в обращении или капитализация по цене токена.'
     },
     'rebalancing-calculator': {
       title: 'Калькулятор ребалансировки портфеля',
       description: 'Бесплатный калькулятор ребалансировки портфеля. Рассчитайте действия покупки/продажи для ребалансировки вашего криптопортфеля к целевым распределениям.'
     },
     'compound-calculator': {
-      title: 'Калькулятор сложного процента (Крипто)',
+      title: 'Калькулятор сложного процента',
       description: 'Бесплатный калькулятор сложного процента. Спрогнозируйте рост капитала для стейкинга, фарминга и сбережений с регулярными взносами.'
     },
     'airdrop-calculator': {
       title: 'Калькулятор стоимости аирдропа',
-      description: 'Бесплатный калькулятор стоимости аирдропа. Рассчитайте стоимость полученных криптоаирдропов, оцените налоговые обязательства и отслеживайте прибыль или убыток.'
+      description: 'Бесплатный калькулятор аирдропа. Сколько стоят полученные токены, какой налог возникает при получении и какой — при продаже.'
     },
     'satoshi-converter': {
       title: 'Конвертер сатоши',
@@ -349,7 +349,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Бесплатный калькулятор торговых комиссий. Рассчитайте итоговую комиссию для любого объёма ордера с тарифами мейкер/тейкер на Binance, Bybit и OKX.'
     },
     'crypto-loan-calculator': {
-      title: 'Калькулятор крипто-ссуд',
+      title: 'Калькулятор криптозайма',
       description: 'Бесплатный калькулятор криптозаймов. Оцените сумму кредита, процентные расходы, порог маржин-колла и риск ликвидации для DeFi и CeFi кредитов.'
     },
     'vesting-calculator': {
@@ -381,7 +381,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Калькулятор проскальзывания DEX: оцените слиппидж свопа, минимальную получаемую сумму и полную стоимость исполнения на Uniswap.'
     },
     'trade-expectancy-calculator': {
-      title: 'Калькулятор ожидания сделки',
+      title: 'Калькулятор математического ожидания сделки',
       description: 'Бесплатный калькулятор математического ожидания сделки. Оцените преимущество стратегии и спрогнозируйте месячные результаты по винрейту и R-мультипликаторам.'
     },
     'var-calculator': {
@@ -390,15 +390,15 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'crypto-correlation-calculator': {
       title: 'Калькулятор корреляции криптовалют',
-      description: 'Бесплатный калькулятор корреляции криптовалют. Измерьте ценовую корреляцию между любыми двумя криптовалютами и создайте диверсифицированный портфель.'
+      description: 'Бесплатный калькулятор корреляции. Введите доходности двух активов и получите коэффициент Пирсона: насколько они диверсифицируют портфель.'
     },
     'flash-loan-calculator': {
       title: 'Калькулятор флеш-займа',
-      description: 'Бесплатный калькулятор флеш-займа. Оцените прибыльность с учётом комиссий протокола, газа и арбитражного спреда для Aave, dYdX и Uniswap.'
+      description: 'Бесплатный калькулятор флеш-займа. Прибыль арбитража с флеш-займом после комиссии протокола и газа на каждый шаг сделки.'
     },
     'nft-rarity-calculator': {
       title: 'Калькулятор редкости NFT',
-      description: 'Бесплатный калькулятор редкости NFT. Оцените редкость атрибутов методами статистической редкости, среднего признака и информационного содержания.'
+      description: 'Бесплатный калькулятор редкости NFT. Укажите, у скольких NFT есть каждое свойство, и получите оценку редкости, уровень и примерное место в коллекции.'
     },
     'arbitrage-calculator': {
       title: 'Калькулятор арбитража криптовалют',
@@ -409,8 +409,8 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Оцените дефицитность биткоина по модели S2F и сравните реальную цену с прогнозом модели.'
     },
     'options-calculator': {
-      title: 'Калькулятор крипто-опционов',
-      description: 'Рассчитайте P&L опционов, цену безубыточности и таблицу выплат для крипто-колов и путов.'
+      title: 'Калькулятор криптоопционов',
+      description: 'Бесплатный калькулятор опционов: точка безубыточности, таблица выплат, цена по Блэку — Шоулзу и дельта, а также покрытый колл и железный кондор.'
     },
     'tax-loss-harvesting-calculator': {
       title: 'Калькулятор сбора налоговых убытков',
@@ -437,8 +437,8 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Расчёт комиссий маршрутизации Lightning: base + ppm на хоп. Сравнение с on-chain Bitcoin комиссиями.'
     },
     'looping-yield-calculator': {
-      title: 'Калькулятор Looping / рекурсивного кредитования',
-      description: 'DeFi looping: рекурсивное borrow → re-deposit для усиления доходности. Эффективное плечо, чистый APR и расстояние до ликвидации.'
+      title: 'Калькулятор лупинга (рекурсивного займа)',
+      description: 'Калькулятор лупинга в DeFi: повторный заём и депозит ради большей доходности. Эффективное плечо, чистый APR и запас до ликвидации.'
     },
     'polymarket-odds-calculator': {
       title: 'Калькулятор коэффициентов Polymarket — вероятность и выплата',

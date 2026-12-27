@@ -1,24 +1,4 @@
 {
-"_comment": "AUTO-GENERATED Phase-1 prune set (2026-06-01) — pathnames (no trailing slash) to noindex + drop from sitemap. Policy: keep ALL en; keep ru/es/pt with GSC impressions + structural pages; tr winners only; drop hi entirely. Regenerate via DATA_HUB/_cryptocalk_prune_set.py.",
-"paths": [
-"/ru/chto-esli",
-"/ru/kalkulyator-apy-apr",
-"/ru/kalkulyator-khalvinga-bitkoina",
-"/ru/kalkulyator-koefficientov-polymarket",
-"/ru/kalkulyator-komissii-uniswap",
-"/ru/kalkulyator-korrelyacii-kripto",
-"/ru/kalkulyator-kreditnogo-plecha",
-"/ru/kalkulyator-kripto-zayma",
-"/ru/kalkulyator-nepostoyannogo-ubytka",
-"/ru/kalkulyator-ozhidaniya-sdelki",
-"/ru/kalkulyator-razmera-pozicii",
-"/ru/kalkulyator-rebalansirovki-portfelya",
-"/ru/kalkulyator-sbora-nalogovyh-ubytkov",
-"/ru/kalkulyator-slozhnogo-procenta",
-"/ru/kalkulyator-stakinga",
-"/ru/kalkulyator-stoimosti-pipa",
-"/ru/kalkulyator-vestinga-tokenov",
-"/ru/konverter-heshreyta",
-"/ru/kripto-konverter"
-]
+  "_comment": "Pathnames (no trailing slash) to noindex and drop from the sitemap. Empty since 2026-12-28: the owner opened the last 19 Russian calculator pages for search. Do NOT regenerate with DATA_HUB/_cryptocalk_prune_set.py, its June 2026 policy would close them again.",
+  "paths": []
 }

@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput, finiteOr } from '../utils/input-limits';
 import { useState } from 'react';
 import {
     DollarSign,
@@ -191,9 +192,9 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
         setHarvestFreq('weekly'); setIlPercent('2'); setFarmingDays('365');
     };
 
-    const formatUSD = (n: number) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
+    const formatUSD = (value: number) => finiteOr(value, (n) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
         style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
-    }).format(n);
+    }).format(n));
 
     return (
         <div className="calc-wrapper">
@@ -370,7 +371,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                             ))}
                         </div>
                         <div className="input-with-prefix" style={{ marginTop: '8px' }}>
-                            <input type="number" inputMode="decimal" value={farmingDays} onChange={(e) => setFarmingDays(e.target.value)}
+                            <input type="number" inputMode="decimal" value={farmingDays} onChange={(e) => setFarmingDays(capInput(e.target.value, 3650))}
                                 placeholder="" id="yf-days" step="1" min="1" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>

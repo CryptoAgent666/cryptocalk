@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
@@ -191,14 +192,7 @@ const LD_1 = faqPageSchema(FAQ);
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/dca-calculator/">DCA Calculator</a> — simulate dollar-cost averaging strategies with historical data.</li>
-          <li><a href="/profit-calculator/">Crypto Profit Calculator</a> — calculate profit and loss for individual trades.</li>
-          <li><a href="/staking-calculator/">Staking Rewards Calculator</a> — estimate yield from staking your portfolio assets.</li>
-          <li><a href="/compound-calculator/">Compound Interest Calculator</a> — project long-term growth with compounding.</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/investment/">← All Investment calculators</a></p>
+        <RelatedCalculators slug="portfolio-calculator" lang="en" />
       </div>
     </section>
   </main>

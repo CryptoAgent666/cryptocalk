@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import { market } from '../utils/market-template';
@@ -167,14 +168,7 @@ const LD_1 = faqPageSchema(FAQ);
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/profit-calculator/">Crypto Profit Calculator</a> — calculate your profit or loss on any crypto trade including fees.</li>
-          <li><a href="/dca-calculator/">DCA Calculator</a> — simulate dollar-cost averaging with historical price data.</li>
-          <li><a href="/tax-calculator/">Crypto Tax Calculator</a> — estimate capital gains taxes on your conversions.</li>
-          <li><a href="/what-if/">What If Calculator</a> — see what your investment would be worth if you had bought earlier.</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/converters/">← All Converters calculators</a></p>
+        <RelatedCalculators slug="converter" lang="en" />
       </div>
     </section>
   </main>

@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import SuiteTabs from '../components/SuiteTabs.tsx';
@@ -217,13 +218,7 @@ const LD_1 = faqPageSchema(FAQ);
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul class="seo-list">
-          <li><a href="/compound-calculator/"><strong>Compound Interest Calculator</strong></a> — Calculate how crypto holdings grow with reinvested returns</li>
-          <li><a href="/profit-calculator/"><strong>Profit Calculator</strong></a> — Determine profit/loss for any crypto trade or investment</li>
-          <li><a href="/what-if/"><strong>What If Calculator</strong></a> — Explore historical "what if" scenarios for crypto investments</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/investment/">← All Investment calculators</a></p>
+        <RelatedCalculators slug="dca-calculator" lang="en" />
       </div>
     </section>
   </main>

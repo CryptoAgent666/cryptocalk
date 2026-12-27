@@ -1,0 +1,798 @@
+---
+import {
+  ArrowLeftRight, BarChart3, Calculator, ChevronRight, Pickaxe, PiggyBank, Receipt, Search, Sparkles, TrendingUp, Zap,
+} from 'lucide-react';
+import Layout from '../layouts/Layout.astro';
+import LanguageSwitcher from './LanguageSwitcher.tsx';
+import SiteFooter from './SiteFooter.astro';
+import ThemeToggle from './ThemeToggle.tsx';
+import { CALCULATOR_SUITES } from '../data/calculator-suites';
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
+import { getCategoryHubs } from '../data/category-hubs';
+import { CORRECTIONS_POLICY, ORG_SAME_AS, PERSON_SAME_AS, PUBLISHING_PRINCIPLES } from '../data/entity';
+import { toolAbout, toolHref, toolName } from '../data/tool-index';
+import { SPEC_CALCULATOR_SLUGS, getLocalizedPath, type Lang } from '../i18n/utils';
+import { faqPageSchema, type FaqItem } from '../utils/faq-schema';
+
+/** The home page in both languages. Until 2026-12-28 it was two 1,440-line copies that had drifted apart. */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props as Props;
+const path = (route: string) => getLocalizedPath(route, lang);
+
+const PAGES = SPEC_CALCULATOR_SLUGS.length;
+const TABS = Object.values(CALCULATOR_SUITES).flat().length;
+
+const POPULAR = [
+  'profit-calculator', 'converter', 'mining-calculator', 'dca-calculator',
+  'tax-calculator', 'position-size-calculator', 'liquidation-calculator', 'staking-calculator',
+];
+
+const ICONS = { TrendingUp, ArrowLeftRight, Pickaxe, Sparkles, Receipt, PiggyBank, BarChart3, Zap };
+
+interface Copy {
+  title: string;
+  description: string;
+  /** Heading: plain part, accented part, plain part. */
+  h1: [string, string, string];
+  subtitle: string;
+  browse: string;
+  small: string;
+  navLabel: string;
+  allTools: string;
+  search: { label: string; placeholder: string; clear: string; heading: string; emptyTitle: string; emptyHint: string };
+  popular: string;
+  categories: string;
+  categoriesNote: string;
+  facts: { title: string; items: { title: string; text: string }[] };
+  about: { title: string; html: string[] };
+  faqTitle: string;
+  faq: FaqItem[];
+  author: { label: string; name: string; note: string; link: string };
+}
+
+const link = (route: string, text: string) => `<a href="${path(route)}">${text}</a>`;
+
+const COPY: Record<Lang, Copy> = {
+  en: {
+    title: `CryptoCalk — ${PAGES} Free Crypto Calculators`,
+    description: `${PAGES} free crypto calculators: trade profit, position size, mining, staking, DCA, taxes and fees. No signup, and your numbers stay in your browser.`,
+    h1: [`${PAGES} Free `, 'Crypto', ' Calculators'],
+    subtitle: 'Trade profit, position size, mining, staking, taxes and fees. Every calculator opens with an example, so you can see how it works before you enter your own numbers.',
+    browse: 'Browse all calculators',
+    small: 'No signup, no paid tier, open source.',
+    navLabel: 'Main navigation',
+    allTools: 'All calculators',
+    search: {
+      label: 'Search calculators',
+      placeholder: 'Search: tax, gas, BTC…',
+      clear: 'Clear search',
+      heading: 'Search results',
+      emptyTitle: 'Nothing found',
+      emptyHint: 'Try one shorter word, for example tax, mining, staking or liquidation.',
+    },
+    popular: 'Popular calculators',
+    categories: 'All calculators by category',
+    categoriesNote: `${TABS} more open as tabs on these pages, from Kelly criterion to liquid staking. Search finds them too.`,
+    facts: {
+      title: 'How the site works',
+      items: [
+        { title: 'Your numbers stay with you', text: 'Calculations run in your browser. Analytics and ads load only if you accept them.' },
+        { title: 'Sources you can check', text: 'Where a result depends on tax law or network rules, the page lists each value, its source and the date we last read it.' },
+        { title: 'Share a calculation', text: 'The share button copies a link that opens the same calculator with your numbers already filled in.' },
+      ],
+    },
+    about: {
+      title: 'What is CryptoCalk?',
+      html: [
+        `CryptoCalk is a free, open-source set of crypto calculators in English and Russian. Traders use it to size positions and find the ${link('/liquidation-calculator', 'liquidation price')}, miners to check whether ${link('/asic-mining-calculator', 'an ASIC')} or ${link('/gpu-mining-calculator', 'a graphics card')} pays for its electricity, and investors to compare ${link('/dca-calculator', 'regular purchases')}, ${link('/staking-calculator', 'staking')} and ${link('/tax-calculator', 'tax in 17 countries')}.`,
+        `Live prices come from CoinGecko. The formulas are described on the ${link('/methodology', 'methodology page')}, and changes to calculators and rates are listed in ${link('/updates', 'Updates')}.`,
+      ],
+    },
+    faqTitle: 'Common questions',
+    faq: [
+      { q: 'Is CryptoCalk free?', a: `Yes. All ${PAGES} calculators work without signup, payment or a premium tier. The site is funded by display advertising, and its code is open on GitHub.` },
+      { q: 'Who can see the numbers I enter?', a: 'Nobody but you: they are processed in your browser and are not sent to our servers. If you press the share button, the numbers are written into the link you copy, so anyone who gets that link can see them.' },
+      { q: 'How accurate are the results?', a: `The calculators use standard formulas, described on the ${link('/methodology', 'methodology page')}, so a result is as good as the inputs. Prices, fees and gas change all the time: check them with your exchange or wallet before you act.` },
+      { q: 'Which coins are supported?', a: 'The Profit Calculator and the Converter cover more than 500 coins with CoinGecko prices. Mining calculators cover Bitcoin, Litecoin, Dogecoin, Dash, Zcash, Ravencoin, Ergo, Ethereum Classic and Kaspa. Most of the others work for any coin, because you enter the price yourself.' },
+      { q: 'Who made CryptoCalk?', a: `${link('/about', 'Konstantin Iakovlev')}, a developer with more than 10 years in finance and technology who has been active in crypto since 2017.` },
+    ],
+    author: { label: 'Built by', name: 'Konstantin Iakovlev', note: '10+ years in finance and technology', link: 'About the author' },
+  },
+  ru: {
+    title: `CryptoCalk — ${PAGES} бесплатных криптокалькуляторов`,
+    description: `${PAGES} бесплатных калькуляторов криптовалют: прибыль, размер позиции, майнинг, стейкинг, DCA, налоги и комиссии. Без регистрации, числа остаются в браузере.`,
+    h1: [`${PAGES} бесплатных `, 'крипто', 'калькуляторов'],
+    subtitle: 'Прибыль, размер позиции, майнинг, стейкинг, налоги и комиссии. Каждый калькулятор открывается с примером: видно, как он работает, ещё до того, как вы введёте свои числа.',
+    browse: 'Все калькуляторы',
+    small: 'Без регистрации и платных тарифов, открытый код.',
+    navLabel: 'Основная навигация',
+    allTools: 'Все калькуляторы',
+    search: {
+      label: 'Поиск калькуляторов',
+      placeholder: 'Поиск: налог, газ, BTC…',
+      clear: 'Очистить поиск',
+      heading: 'Результаты поиска',
+      emptyTitle: 'Ничего не нашлось',
+      emptyHint: 'Попробуйте одно слово покороче: например, налог, майнинг, стейкинг или ликвидация.',
+    },
+    popular: 'Популярные калькуляторы',
+    categories: 'Все калькуляторы по категориям',
+    categoriesNote: `Ещё ${TABS} открываются вкладками на этих страницах: от критерия Келли до ликвидного стейкинга. Поиск находит и их.`,
+    facts: {
+      title: 'Как устроен сайт',
+      items: [
+        { title: 'Числа остаются у вас', text: 'Расчёты идут в вашем браузере. Аналитика и реклама загружаются только с вашего согласия.' },
+        { title: 'Источники можно проверить', text: 'Если результат зависит от налогового закона или правил сети, на странице указаны каждое значение, его источник и дата последней проверки.' },
+        { title: 'Расчётом можно поделиться', text: 'Кнопка «Поделиться» копирует ссылку, которая открывает тот же калькулятор с вашими числами.' },
+      ],
+    },
+    about: {
+      title: 'Что такое CryptoCalk?',
+      html: [
+        `CryptoCalk — бесплатный набор криптокалькуляторов с открытым кодом на русском и английском. Трейдеры считают размер позиции и ${link('/liquidation-calculator', 'цену ликвидации')}, майнеры проверяют, окупает ли электричество ${link('/asic-mining-calculator', 'ASIC')} или ${link('/gpu-mining-calculator', 'видеокарта')}, инвесторы сравнивают ${link('/dca-calculator', 'регулярные покупки')}, ${link('/staking-calculator', 'стейкинг')} и ${link('/tax-calculator', 'налоги в 17 странах')}.`,
+        `Текущие цены приходят из CoinGecko. Формулы описаны в ${link('/methodology', 'методологии')}, а изменения в калькуляторах и ставках перечислены в ${link('/updates', 'обновлениях')}.`,
+      ],
+    },
+    faqTitle: 'Частые вопросы',
+    faq: [
+      { q: 'CryptoCalk бесплатный?', a: `Да. Все ${PAGES} калькуляторов работают без регистрации, оплаты и премиум-тарифа. Сайт зарабатывает на медийной рекламе, а его код открыт на GitHub.` },
+      { q: 'Кто видит числа, которые я ввожу?', a: 'Только вы: они обрабатываются в вашем браузере и не отправляются на наши серверы. Если нажать «Поделиться», числа запишутся в скопированную ссылку, и их увидит каждый, кто её получит.' },
+      { q: 'Насколько точны результаты?', a: `Калькуляторы считают по стандартным формулам, они описаны в ${link('/methodology', 'методологии')}, поэтому точность зависит от введённых данных. Цены, комиссии и газ постоянно меняются: перед сделкой сверьте их со своей биржей или кошельком.` },
+      { q: 'Какие монеты поддерживаются?', a: 'Калькулятор прибыли и конвертер работают более чем с 500 монетами по ценам CoinGecko. Калькуляторы майнинга — с Bitcoin, Litecoin, Dogecoin, Dash, Zcash, Ravencoin, Ergo, Ethereum Classic и Kaspa. Большинство остальных подходит для любой монеты: цену вы вводите сами.' },
+      { q: 'Кто сделал CryptoCalk?', a: `${link('/about', 'Константин Яковлев')}, разработчик с опытом более 10 лет в финансах и технологиях, в криптовалюте с 2017 года.` },
+    ],
+    author: { label: 'Автор', name: 'Константин Яковлев', note: '10+ лет в финансах и технологиях', link: 'Об авторе' },
+  },
+};
+
+const c = COPY[lang];
+const categories = getCategoryHubs(lang);
+
+const SITE = 'https://cryptocalk.com';
+const homeUrl = `${SITE}${path('/')}`;
+const modified = `${CALCULATOR_UPDATED['index']}T00:00:00+00:00`;
+const founder = {
+  '@type': 'Person',
+  '@id': `${SITE}/about/#founder`,
+  name: 'Konstantin Iakovlev',
+  url: `${SITE}/about/`,
+  sameAs: [...PERSON_SAME_AS],
+};
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    name: 'CryptoCalk',
+    url: homeUrl,
+    description: c.description,
+    inLanguage: lang,
+    publisher: { '@type': 'Organization', '@id': `${SITE}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${homeUrl}?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE}/#organization`,
+    name: 'CryptoCalk',
+    url: SITE,
+    logo: { '@type': 'ImageObject', url: `${SITE}/logo-200x200.png`, width: 200, height: 200 },
+    email: 'support@cryptocalk.com',
+    sameAs: [...ORG_SAME_AS],
+    publishingPrinciples: PUBLISHING_PRINCIPLES,
+    correctionsPolicy: CORRECTIONS_POLICY,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'support@cryptocalk.com',
+      contactType: 'customer support',
+      availableLanguage: ['en', 'ru'],
+    },
+    founder,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${homeUrl}#app`,
+    name: 'CryptoCalk',
+    url: homeUrl,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'All',
+    description: c.description,
+    inLanguage: lang,
+    datePublished: '2025-11-01T00:00:00+00:00',
+    dateModified: modified,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: founder,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: c.title,
+    description: c.description,
+    url: homeUrl,
+    inLanguage: lang,
+    dateModified: modified,
+    isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: c.popular,
+    numberOfItems: POPULAR.length,
+    itemListElement: POPULAR.map((slug, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: toolName(slug, lang),
+      url: `${SITE}${toolHref(slug, lang)}`,
+    })),
+  },
+  faqPageSchema(c.faq),
+];
+---
+
+<Layout title={c.title} description={c.description} lang={lang}>
+  <header class="home-header">
+    <div class="header-inner">
+      <a href={path('/')} class="logo">
+        <Calculator size={24} />
+        <span class="logo-text">Crypto<b>Calk</b></span>
+      </a>
+
+      <div class="header-search" role="search">
+        <label class="sr-only" for="search-input">{c.search.label}</label>
+        <Search size={16} aria-hidden="true" />
+        <input
+          type="search"
+          id="search-input"
+          placeholder={c.search.placeholder}
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          aria-controls="search-results"
+        />
+        <button type="button" id="search-clear" class="search-clear" aria-label={c.search.clear} hidden>×</button>
+      </div>
+
+      <nav class="header-actions" aria-label={c.navLabel}>
+        <a href="#categories" class="header-link">{c.allTools}</a>
+        <LanguageSwitcher client:idle currentLang={lang} currentPath={path('/')} />
+        <ThemeToggle client:idle />
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="home">
+    <section id="search-results" class="results" aria-labelledby="results-title" hidden>
+      <div class="container">
+        <h2 id="results-title" class="sr-only">{c.search.heading}</h2>
+        <p id="results-status" class="results-status" role="status"></p>
+        <ul id="results-list" class="results-list"></ul>
+        <div id="results-none" class="results-none" hidden>
+          <p><strong>{c.search.emptyTitle}</strong></p>
+          <p>{c.search.emptyHint}</p>
+          <button type="button" id="results-reset" class="btn-secondary">{c.search.clear}</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>{c.h1[0]}<span class="accent">{c.h1[1]}</span>{c.h1[2]}</h1>
+        <p class="hero-subtitle">{c.subtitle}</p>
+        <div class="hero-actions">
+          <a href="#categories" class="btn-primary">{c.browse}</a>
+          <a href={toolHref('profit-calculator', lang)} class="btn-secondary">{toolName('profit-calculator', lang)}</a>
+        </div>
+        <p class="hero-small">{c.small}</p>
+      </div>
+    </section>
+
+    <section class="popular" aria-labelledby="popular-title">
+      <div class="container">
+        <h2 id="popular-title">{c.popular}</h2>
+        <ul class="popular-grid">
+          {POPULAR.map((slug) => (
+            <li>
+              <a href={toolHref(slug, lang)} class="popular-card">
+                <span class="popular-name">{toolName(slug, lang)}</span>
+                <span class="popular-about">{toolAbout(slug, lang)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="categories" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <h2 id="categories-title">{c.categories}</h2>
+        <p class="section-note">{c.categoriesNote}</p>
+        <div class="category-grid">
+          {categories.map((cat) => {
+            const Icon = ICONS[cat.icon];
+            return (
+              <article class="category" data-category={cat.slug} style={`--accent: ${cat.color}`}>
+                <h3>
+                  <span class="category-icon"><Icon size={20} aria-hidden="true" /></span>
+                  <a href={cat.href}>{cat.title}<ChevronRight size={18} aria-hidden="true" /></a>
+                </h3>
+                <p class="category-about">{cat.description}</p>
+                <ul>
+                  {cat.tools.map((tool) => <li><a href={tool.href}>{tool.name}</a></li>)}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-labelledby="facts-title">
+      <div class="container">
+        <h2 id="facts-title">{c.facts.title}</h2>
+        <div class="facts-grid">
+          {c.facts.items.map((fact) => (
+            <div>
+              <h3>{fact.title}</h3>
+              <p>{fact.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <div class="container prose">
+        <h2 id="about-title">{c.about.title}</h2>
+        {c.about.html.map((html) => <p set:html={html} />)}
+
+        <h2 class="faq-title">{c.faqTitle}</h2>
+        <div class="faq">
+          {c.faq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p set:html={item.a} />
+            </details>
+          ))}
+        </div>
+
+        <div class="author">
+          <p><span>{c.author.label}</span> <strong>{c.author.name}</strong> <span>{c.author.note}</span></p>
+          <a href={path('/about')}>{c.author.link}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} />
+  <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+</Layout>
+
+<script>
+  import { countCalculators } from '../utils/plural';
+  import { searchTools } from '../utils/tool-search';
+  import type { SearchEntry } from '../data/tool-index';
+  import type { Lang } from '../i18n/utils';
+
+  const lang: Lang = document.documentElement.lang === 'ru' ? 'ru' : 'en';
+  const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const input = byId<HTMLInputElement>('search-input');
+  const main = byId('main-content');
+  const clear = byId('search-clear');
+  const box = byId('search-results');
+  const list = byId('results-list');
+  const status = byId('results-status');
+  const none = byId('results-none');
+
+  // The list of tools is a separate file that only people who search download.
+  let entries: Promise<SearchEntry[]> | undefined;
+  const load = () => (entries ??= import('../data/tool-index').then((m) => m.searchEntries(lang)));
+
+  const line = (className: string, text: string) => {
+    const el = document.createElement('span');
+    el.className = className;
+    el.textContent = text;
+    return el;
+  };
+
+  let searching = false;
+  let scrollBefore = 0;
+  let urlTimer = 0;
+
+  /** Safari allows 100 history changes in 30 seconds, so the address is updated when the typing stops. */
+  const rememberQuery = (query: string) => {
+    clearTimeout(urlTimer);
+    urlTimer = window.setTimeout(() => {
+      const url = new URL(location.href);
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+      history.replaceState(history.state, '', url);
+    }, 300);
+  };
+
+  async function show() {
+    const query = input.value.trim();
+    clear.hidden = !input.value;
+    rememberQuery(query);
+
+    if (!query) {
+      if (!searching) return;
+      searching = false;
+      box.hidden = true;
+      main.classList.remove('is-searching');
+      window.scrollTo(0, scrollBefore);
+      return;
+    }
+
+    const tools = await load();
+    if (query !== input.value.trim()) return; // typed on while the list was loading
+    if (!searching) {
+      searching = true;
+      scrollBefore = window.scrollY;
+      box.hidden = false;
+      main.classList.add('is-searching');
+    }
+    window.scrollTo(0, 0);
+
+    const found = searchTools(tools, query);
+    list.replaceChildren(...found.map((tool) => {
+      const item = document.createElement('li');
+      const anchor = document.createElement('a');
+      anchor.href = tool.href;
+      anchor.append(line('result-name', tool.name), line('result-about', tool.about));
+      if (tool.inside) anchor.append(line('result-inside', lang === 'ru' ? `Вкладка на странице «${tool.inside}»` : `Tab on the ${tool.inside} page`));
+      item.append(anchor);
+      return item;
+    }));
+    none.hidden = found.length > 0;
+    status.textContent = found.length === 0
+      ? (lang === 'ru' ? `По запросу «${query}» ничего нет.` : `No calculators for “${query}”.`)
+      : (lang === 'ru' ? `${countCalculators(found.length, lang)} по запросу «${query}»` : `${countCalculators(found.length, lang)} for “${query}”`);
+  }
+
+  const reset = () => {
+    input.value = '';
+    void show();
+    input.focus();
+  };
+
+  const links = () => [...list.querySelectorAll('a')];
+
+  input.addEventListener('focus', () => void load(), { once: true });
+  input.addEventListener('input', () => void show());
+  input.addEventListener('keydown', async (event) => {
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      reset();
+    } else if (event.key === 'Enter' && input.value.trim()) {
+      await show();
+      links()[0]?.click();
+    } else if (event.key === 'ArrowDown' && links().length > 0 && searching) {
+      event.preventDefault();
+      links()[0].focus();
+    }
+  });
+  list.addEventListener('keydown', (event) => {
+    const all = links();
+    const at = all.indexOf(document.activeElement as HTMLAnchorElement);
+    if (at < 0) return;
+    if (event.key === 'ArrowDown') all[at + 1]?.focus();
+    else if (event.key === 'ArrowUp') (all[at - 1] ?? input).focus();
+    else if (event.key === 'Escape') reset();
+    else return;
+    event.preventDefault();
+  });
+  clear.addEventListener('click', reset);
+  byId('results-reset').addEventListener('click', reset);
+  // Menu links to a section of this page: leave the search first, otherwise the section is hidden.
+  document.addEventListener('click', (event) => {
+    if (searching && (event.target as Element).closest('a[href$="#categories"]')) {
+      input.value = '';
+      scrollBefore = 0;
+      void show();
+    }
+  });
+
+  const asked = new URL(location.href).searchParams.get('q');
+  if (asked && !input.value) input.value = asked;
+  if (input.value) void show();
+</script>
+
+<style>
+  /* ===== Header ===== */
+  .home-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-bg-header);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-header);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-text { font-weight: 400; letter-spacing: -0.02em; }
+  .logo-text b { font-weight: 800; color: var(--color-primary-text); }
+
+  .header-search {
+    flex: 1;
+    max-width: 440px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px 0 14px;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    transition: border-color 0.2s ease;
+  }
+  .header-search:focus-within { border-color: var(--color-primary); }
+  .header-search input {
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+    border: none;
+    background: none;
+    outline: none;
+    color: var(--color-text);
+    /* 16px: iOS Safari zooms the page when a smaller field gets focus */
+    font-size: 1rem;
+  }
+  .header-search input::placeholder { color: var(--color-text-muted); }
+  /* the browser's own cross next to ours */
+  .header-search input::-webkit-search-cancel-button { display: none; }
+  .search-clear {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    font-size: 1.25rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .search-clear:hover { background-color: var(--color-bg-card-hover); }
+  .search-clear[hidden] { display: none; }
+
+  .header-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; margin-left: auto; }
+  .header-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-card);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+  .header-link:hover { color: var(--color-text); border-color: var(--color-border-hover); background-color: var(--color-bg-card-hover); }
+
+  /* ===== Shared ===== */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .home h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .section-note { color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.6; max-width: 80ch; margin: 0; text-wrap: pretty; }
+  .home ul { list-style: none; margin: 0; padding: 0; }
+
+  /* ===== Search results ===== */
+  .is-searching > section:not(.results) { display: none; }
+  .results { padding: 28px 0 64px; min-height: 60vh; }
+  .results[hidden], .results-none[hidden] { display: none; }
+  .results-status { color: var(--color-text-secondary); font-size: 0.95rem; margin: 0 0 14px; overflow-wrap: anywhere; }
+  .results-list { max-width: 760px; }
+  /* :global — the rows are created by the script above and do not carry this component's scope id */
+  .results-list :global(a) {
+    display: grid;
+    gap: 2px;
+    padding: 14px 16px;
+    margin: 0 -16px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .results-list :global(a:hover),
+  .results-list :global(a:focus-visible) { background-color: var(--color-bg-card-hover); }
+  .results-list :global(.result-name) { font-weight: 600; color: var(--color-primary-text); }
+  .results-list :global(.result-about) { color: var(--color-text-secondary); font-size: 0.92rem; line-height: 1.5; }
+  .results-list :global(.result-inside) { color: var(--color-text-muted); font-size: 0.82rem; }
+  .results-none p { margin: 0 0 8px; color: var(--color-text-secondary); }
+  .results-none strong { color: var(--color-text); }
+  .results-none button { margin-top: 8px; }
+
+  /* ===== Hero ===== */
+  .hero { padding: 72px 24px 48px; text-align: center; }
+  .hero-inner { max-width: 760px; margin: 0 auto; }
+  .hero h1 {
+    font-size: clamp(2rem, 5.4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  .accent { color: var(--color-primary-text); }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+    max-width: 58ch;
+    margin: 0 auto 28px;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .hero-small { font-size: 0.9rem; color: var(--color-text-muted); margin: 20px 0 0; }
+
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 24px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary { background-color: var(--color-primary-fill); color: var(--color-on-primary); }
+  .btn-primary:hover { background-color: var(--color-primary-fill-2); color: var(--color-on-primary); }
+  .btn-secondary { background-color: var(--color-bg-card); color: var(--color-text); border: 1px solid var(--color-border); }
+  .btn-secondary:hover { border-color: var(--color-border-hover); background-color: var(--color-bg-card-hover); color: var(--color-text); }
+
+  /* ===== Popular ===== */
+  .popular { padding: 32px 0; }
+  .popular-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px !important; }
+  .popular-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .popular-card:hover { border-color: var(--color-primary); color: var(--color-text); }
+  .popular-name { font-weight: 600; font-size: 0.98rem; line-height: 1.35; }
+  .popular-about { color: var(--color-text-secondary); font-size: 0.87rem; line-height: 1.5; }
+
+  /* ===== Categories ===== */
+  .categories { padding: 40px 0 64px; }
+  .category-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .category {
+    grid-column: span 4;
+    padding: 20px 22px;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .category[data-category='defi-yield'] { grid-column: span 8; }
+  .category[data-category='trading-tools'] { grid-column: span 12; }
+  .category[data-category='investment'], .category[data-category='gas-fees'] { grid-column: span 6; }
+  .category h3 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 700; margin: 0; }
+  .category h3 a {
+    flex: 1;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .category h3 a:hover { color: var(--color-primary-text); }
+  .category h3 a :global(svg) { color: var(--color-text-muted); flex-shrink: 0; }
+  .category-icon {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 13%, transparent);
+  }
+  .category-about { color: var(--color-text-secondary); font-size: 0.88rem; line-height: 1.5; margin: 6px 0 12px; }
+  .category ul { column-gap: 28px; padding-top: 8px; border-top: 1px solid var(--color-border); }
+  .category[data-category='defi-yield'] ul,
+  .category[data-category='investment'] ul,
+  .category[data-category='gas-fees'] ul { columns: 2; }
+  .category[data-category='trading-tools'] ul { columns: 4; }
+  .category li { break-inside: avoid; }
+  .category li a {
+    display: block;
+    padding: 6px 0;
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .category li a:hover { color: var(--color-primary-text); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ===== Facts ===== */
+  .facts { padding: 48px 0; background-color: var(--color-bg-card); border-block: 1px solid var(--color-border); }
+  .facts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 20px; }
+  .facts h3 { font-size: 1.02rem; font-weight: 600; margin: 0 0 6px; }
+  .facts p { color: var(--color-text-secondary); font-size: 0.93rem; line-height: 1.6; margin: 0; }
+
+  /* ===== About and FAQ ===== */
+  .about { padding: 56px 0; }
+  .prose { max-width: 808px; }
+  .prose p { color: var(--color-text-secondary); line-height: 1.7; margin: 0 0 14px; }
+  .prose :global(a) { color: var(--color-primary-text); text-decoration: underline; text-underline-offset: 3px; }
+  .home .faq-title { margin-top: 40px; }
+  .faq { display: grid; gap: 10px; margin-top: 16px; }
+  .faq details { border: 1px solid var(--color-border); border-radius: var(--radius-md); background-color: var(--color-bg-card); padding: 0 18px; }
+  .faq summary { cursor: pointer; font-weight: 600; line-height: 1.5; padding: 14px 0; }
+  .faq p { margin: 0 0 16px; font-size: 0.95rem; }
+  .author { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: 32px; }
+  .author p { margin: 0; font-size: 0.92rem; }
+  .author strong { color: var(--color-text); }
+
+  /* ===== Smaller screens ===== */
+  @media (max-width: 1024px) {
+    .popular-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .category, .category[data-category='investment'], .category[data-category='gas-fees'] { grid-column: span 6; }
+    .category[data-category='defi-yield'] { grid-column: span 12; }
+    .category[data-category='trading-tools'] ul { columns: 3; }
+    .category[data-category='investment'] ul, .category[data-category='gas-fees'] ul { columns: 1; }
+  }
+
+  @media (max-width: 768px) {
+    .header-inner { height: auto; padding: 10px 16px; gap: 10px; flex-wrap: wrap; }
+    .header-actions { gap: 8px; }
+    .header-search { order: 3; flex-basis: 100%; max-width: none; }
+    /* the header is two rows tall here, so anchors need more room than the 88px set for every page */
+    :global(html) { scroll-padding-top: 140px; }
+    .container { padding: 0 16px; }
+    .hero { padding: 40px 16px 28px; }
+    .hero-subtitle { font-size: 1.02rem; }
+    .category-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .category, .category[data-category] { grid-column: auto; padding: 14px 16px; }
+    .category[data-category] ul { columns: 1; }
+    .category li a { padding: 9px 0; }
+    .facts-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  }
+
+  /* On a phone this link pushed the header to three rows; the hero button leads to the same list. */
+  @media (max-width: 480px) {
+    .header-link { display: none; }
+    .popular-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .popular-card { padding: 12px 14px; }
+  }
+</style>

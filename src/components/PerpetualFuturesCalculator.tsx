@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { capInput } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { ArrowUpDown, Info, RotateCcw, TrendingDown, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
@@ -149,7 +150,7 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
                 <button key={h} className={`pill-btn ${hours === String(h) ? 'active' : ''}`} onClick={() => setHours(String(h))}>{h}h</button>
               ))}
             </div>
-            <input type="number" inputMode="decimal" value={hours} onChange={(e) => setHours(e.target.value)} min="1" step="1" id="pf-hours" onFocus={(e) => e.target.select()} />
+            <input type="number" inputMode="decimal" value={hours} onChange={(e) => setHours(capInput(e.target.value, 17520))} min="1" step="1" id="pf-hours" onFocus={(e) => e.target.select()} />
           </div>
 
           <div className="input-group">

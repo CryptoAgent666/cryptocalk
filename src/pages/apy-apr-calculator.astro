@@ -1,4 +1,5 @@
 ---
+import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
@@ -48,7 +49,7 @@ const LD_1 = faqPageSchema(FAQ);
 
 <Layout
   title="APR to APY Calculator — Convert with Compounding"
-  description="Free APR to APY converter and reverse APY to APR calculator. Compare daily, monthly, quarterly, and continuous compounding to find real DeFi yields and staking rewards."
+  description="Free APR to APY converter and reverse APY to APR calculator. Compare daily, weekly, monthly, quarterly and yearly compounding on one deposit."
   lang="en"
   pageType="calculator"
   dateModified={`${buildDate}T00:00:00+00:00`}
@@ -215,14 +216,7 @@ const LD_1 = faqPageSchema(FAQ);
           </details>
         ))}
 
-        <h2>Related Calculators</h2>
-        <ul>
-          <li><a href="/compound-calculator/">Compound Interest Calculator</a> — project long-term growth with regular contributions and compound interest.</li>
-          <li><a href="/staking-calculator/">Staking Rewards Calculator</a> — estimate staking earnings for specific cryptocurrencies with validator fees.</li>
-          <li><a href="/impermanent-loss-calculator/">Impermanent Loss Calculator</a> — calculate potential losses from providing liquidity to DeFi pools.</li>
-          <li><a href="/profit-calculator/">Crypto Profit Calculator</a> — calculate profit and loss on any crypto trade with fees included.</li>
-        </ul>
-        <p class="hub-backlink"><a href="/calculators/defi-yield/">← All DeFi & Yield calculators</a></p>
+        <RelatedCalculators slug="apy-apr-calculator" lang="en" />
       </div>
     </section>
   </main>

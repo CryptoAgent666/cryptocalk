@@ -1,4 +1,6 @@
 import { getUiString } from '../i18n/ui-strings';
+import { growWithContributions } from '../utils/compound-growth';
+import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { useState, useCallback } from 'react';
 import {
     DollarSign,
@@ -82,34 +84,8 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
 
     const hasInputs = principal > 0 && rate > 0 && t > 0;
 
-    // Compound interest on principal: A = P(1 + r/n)^(nt)
-    const compoundedPrincipal = principal * Math.pow(1 + rate / n, n * t);
-
-    const ratePerPeriod = rate / n;
-    const totalDeposited = principal + monthly * Math.floor(t * 12);
-
-    // Year-by-year breakdown (single source of truth)
-    const properBreakdown: { year: number; balance: number; deposited: number; interest: number }[] = [];
-    let bal = principal;
-    for (let y = 1; y <= Math.min(t, 30); y++) {
-        for (let m = 0; m < 12; m++) {
-            // Compound for 1 month
-            const periodsInMonth = n / 12;
-            bal *= Math.pow(1 + ratePerPeriod, periodsInMonth);
-            // Add monthly contribution
-            bal += monthly;
-        }
-        const deposited = principal + monthly * 12 * y;
-        properBreakdown.push({
-            year: y,
-            balance: bal,
-            deposited,
-            interest: bal - deposited,
-        });
-    }
-
-    // Use the final breakdown value as the hero value for consistency
-    const totalValue = properBreakdown.length > 0 ? properBreakdown[properBreakdown.length - 1].balance : compoundedPrincipal;
+    // One simulation gives the balance, the deposits and the yearly rows, so they always cover the same term
+    const { balance: totalValue, deposited: totalDeposited, rows: yearlyRows } = growWithContributions(principal, monthly, rate, n, t);
     const totalInterest = totalValue - totalDeposited;
     const effectiveROI = totalDeposited > 0 ? ((totalValue - totalDeposited) / totalDeposited) * 100 : 0;
 
@@ -126,9 +102,9 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
         setAnnualRate('12'); setYears('5'); setCompoundFreq('daily');
     };
 
-    const formatUSD = (n: number) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
+    const formatUSD = (value: number) => finiteOr(value, (n) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
         style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
-    }).format(n);
+    }).format(n));
 
     const formatPercent = (n: number) => fmtPercent(n, lang, { decimals: 2, signed: true });
 
@@ -217,7 +193,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                             ))}
                         </div>
                         <div className="input-with-prefix" style={{ marginTop: '8px' }}>
-                            <input type="number" inputMode="decimal" value={years} onChange={(e) => setYears(e.target.value)}
+                            <input type="number" inputMode="decimal" value={years} onChange={(e) => setYears(capInput(e.target.value, MAX_YEARS))}
                                 placeholder="" id="ci-years" step="1" min="1" max="30" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>
@@ -254,7 +230,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                                     {formatUSD(totalValue)}
                                 </span>
                                 <span className="result-hero-roi" style={{ color: 'var(--color-accent-green)' }}>
-                                    ROI: {formatPercent(effectiveROI)}
+                                    ROI: {finiteOr(effectiveROI, formatPercent)}
                                 </span>
                             </div>
 
@@ -291,13 +267,13 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                                         background: 'var(--color-primary-fill)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                                         fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-on-primary)', minWidth: '40px',
                                     }}>
-                                        {((totalDeposited / totalValue) * 100).toLocaleString(loc(lang), { minimumFractionDigits: 0, maximumFractionDigits: 0 })}%
+                                        {finiteOr((totalDeposited / totalValue) * 100, (n) => `${n.toLocaleString(loc(lang), { maximumFractionDigits: 0 })}%`)}
                                     </div>
                                     <div style={{
                                         flex: 1, background: 'var(--color-accent-green)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                                         fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-on-accent)', minWidth: '40px',
                                     }}>
-                                        {((totalInterest / totalValue) * 100).toLocaleString(loc(lang), { minimumFractionDigits: 0, maximumFractionDigits: 0 })}%
+                                        {finiteOr((totalInterest / totalValue) * 100, (n) => `${n.toLocaleString(loc(lang), { maximumFractionDigits: 0 })}%`)}
                                     </div>
                                 </div>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--color-text-muted)', marginTop: '4px' }}>
@@ -360,9 +336,9 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {properBreakdown.map((row) => (
+                                            {yearlyRows.map((row) => (
                                                 <tr key={row.year} style={{ borderBottom: '1px solid var(--color-border)' }}>
-                                                    <td style={{ padding: '8px', fontWeight: 500 }}>{getUiString(lang, 'Year')} {row.year}</td>
+                                                    <td style={{ padding: '8px', fontWeight: 500 }}>{getUiString(lang, 'Year')} {row.year.toLocaleString(loc(lang), { maximumFractionDigits: 2 })}</td>
                                                     <td style={{ padding: '8px', textAlign: 'right', fontWeight: 600, color: 'var(--color-text)' }}>
                                                         {formatUSD(row.balance)}
                                                     </td>

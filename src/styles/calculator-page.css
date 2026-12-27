@@ -120,6 +120,8 @@
   margin-top: 10px;
   font-size: 0.8rem;
   color: var(--color-text-muted);
+  flex-wrap: wrap;
+  white-space: nowrap;
 }
 
 .byline-link {
@@ -244,19 +246,6 @@
 .table-responsive th { background: var(--color-bg-card); font-weight: 600; color: var(--color-text); white-space: nowrap; }
 .table-responsive td { color: var(--color-text-secondary); }
 
-/* Hub backlink */
-.hub-backlink {
-  margin-top: 12px;
-  font-size: 0.9rem;
-}
-
-.hub-backlink a {
-  color: var(--color-primary-text);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.hub-backlink a:hover { text-decoration: underline; }
 
 /* Mobile */
 @media (max-width: 640px) {
@@ -309,7 +298,18 @@
   .breadcrumb a {
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     min-height: 44px;
+  }
+
+  /* The page's own name is the one that gives way: cut with an ellipsis instead of running off the screen */
+  .breadcrumb a[aria-current] {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 5em;
+    line-height: 44px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .site-footer a {
     display: inline-flex;

@@ -41,17 +41,12 @@ Publishes over the same `.ftp-credentials` to the OTA host. The manifest is uplo
 bundle so clients never see a manifest pointing at a missing zip. Native releases (versionCode bumps,
 plugin changes) still go through Play Console — see `play-store-listing.md` and `android/`.
 
-## Prune workflow (SEO recovery — cross-repo)
+## Pages closed to search
 
-`src/data/prune-noindex.json` (564 paths: pages noindexed and dropped from the sitemap) is **generated,
-not hand-edited**. Canonical generator: `~/Projects/DATA_HUB/_cryptocalk_prune_set.py`
-- reads GSC for `sc-domain:cryptocalk.com` via the service-account JSON in `DATA_HUB/api/`,
-- applies the keep-policy from `PRUNE-PLAN.md` (keep all `en`; `ru/es/pt/tr` winners only; drop `hi` entirely),
-- writes `prune-noindex.json` directly into this repo.
-
-To regenerate: run the script, review the diff of `prune-noindex.json`, rebuild, deploy. Measurement
-re-runs: `DATA_HUB/_cryptocalk_prune.py`. The build consumes the set in `astro.config.mjs` (sitemap
-filter) and `Layout.astro` (noindex + hreflang filtering).
+`src/data/prune-noindex.json` lists pathnames that get `noindex`, are left out of the sitemap and get no hreflang link
+(`astro.config.mjs`, `Layout.astro`). **It is empty since 2026-12-28**: the owner opened the last 19 Russian calculator
+pages. The old generator, `~/Projects/DATA_HUB/_cryptocalk_prune_set.py`, writes straight into this repo with the June 2026
+policy and would close them again, so do not run it.
 
 ## Environment notes
 
