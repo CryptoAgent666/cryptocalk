@@ -690,7 +690,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
   .logo-text b {
     font-weight: 800;
     /* Solid brand colour: the wordmark keeps its accent without gradient-filled text. */
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .header-search {
@@ -794,7 +794,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
     gap: 6px;
     padding: 6px 16px;
     background-color: var(--color-primary-light);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     border-radius: 999px;
     font-size: 0.8rem;
     font-weight: 600;
@@ -833,10 +833,10 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
     padding: 12px 28px;
     background: linear-gradient(
       135deg,
-      var(--color-primary),
-      var(--color-accent-purple)
+      var(--color-primary-fill),
+      var(--color-primary-fill-2)
     );
-    color: white;
+    color: var(--color-on-primary);
     font-weight: 600;
     font-size: 0.95rem;
     border-radius: var(--radius-sm);
@@ -845,7 +845,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
   }
 
   .btn-primary:hover {
-    color: white;
+    color: var(--color-on-primary);
     transform: translateY(-1px);
     /* Neutral elevation instead of a cyan-tinted halo — the lift should read as the button
        rising, not as the button glowing. */
@@ -893,7 +893,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
     font-size: 1.5rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .stat-label {
@@ -972,17 +972,26 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
     text-transform: uppercase;
     letter-spacing: 0.05em;
     background-color: var(--color-primary-light);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .popular-tag[data-tag="popular"] {
     background-color: rgba(8, 145, 178, 0.15);
-    color: #0e7490;
+    color: #155e75;
   }
 
   .popular-tag[data-tag="trending"] {
     background-color: rgba(59, 130, 246, 0.15);
     color: #1d4ed8;
+  }
+
+  /* Same dark-card fix as on the English home page: lighten the text, keep the chip. */
+  :global([data-theme="dark"]) .popular-tag[data-tag="popular"] {
+    color: #67e8f9;
+  }
+
+  :global([data-theme="dark"]) .popular-tag[data-tag="trending"] {
+    color: #93c5fd;
   }
 
   .popular-arrow {
@@ -1100,7 +1109,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
   }
 
   .bento-title-link:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .bento-description {
@@ -1149,7 +1158,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
   }
 
   .bento-list a:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .bento-view-link {
@@ -1158,7 +1167,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
     align-items: center;
     gap: 4px;
     text-decoration: none;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     font-size: 0.82rem;
     font-weight: 600;
   }
@@ -1226,7 +1235,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
     font-size: 0.92rem;
   }
   .about-prose p { margin-bottom: 16px; }
-  .about-prose a { color: var(--color-primary); }
+  .about-prose a { color: var(--color-primary-text); }
   .about-prose strong { color: var(--color-text); }
 
   .home-faq {
@@ -1253,7 +1262,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
     line-height: 1.65;
     font-size: 0.85rem;
   }
-  .faq-item a { color: var(--color-primary); }
+  .faq-item a { color: var(--color-primary-text); }
 
   /* ===== Creator Section ===== */
   .creator-section {
@@ -1297,7 +1306,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
     align-items: center;
     gap: 4px;
     font-size: 0.85rem;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     white-space: nowrap;
   }
 

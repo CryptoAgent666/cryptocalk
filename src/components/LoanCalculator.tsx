@@ -119,7 +119,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
     let healthColor = 'var(--color-accent-green)';
     let healthLabel = 'Safe';
     if (healthPct >= 70) { healthColor = 'var(--color-accent-red)'; healthLabel = 'High Risk'; }
-    else if (healthPct >= 50) { healthColor = '#f59e0b'; healthLabel = 'Moderate'; }
+    else if (healthPct >= 50) { healthColor = 'var(--color-accent-amber)'; healthLabel = 'Moderate'; }
 
     const reset = () => {
         setCollateralValue('10000'); setLtv('50'); setApr('6.9');
@@ -291,7 +291,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                             {/* Hero */}
                             <div className="result-hero" style={{ borderColor: 'var(--color-primary)' }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Loan Amount')}</span>
-                                <span className="result-hero-value" style={{ color: 'var(--color-primary)' }}>
+                                <span className="result-hero-value" style={{ color: 'var(--color-primary-text)' }}>
                                     <Landmark size={28} />
                                     {formatUSD(loanAmount)}
                                 </span>
@@ -356,7 +356,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                                     <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', marginBottom: '2px' }}>
                                         {getUiString(lang, '⚠️ Margin Call')}
                                     </div>
-                                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#f59e0b' }}>
+                                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--color-accent-amber)' }}>
                                         {formatUSD(marginCallPrice)}
                                     </div>
                                     <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>

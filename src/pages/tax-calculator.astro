@@ -49,8 +49,8 @@ const LD_1 = faqPageSchema(FAQ);
 ---
 
 <Layout
-  title="Crypto Tax Calculator 2026 — US, UK, EU Capital Gains"
-  description="Free 2026 crypto tax calculator for 17 countries. Estimate capital gains tax on Bitcoin, Ethereum, and altcoin trades. Compare short-term vs long-term rates for US, UK, Germany, Japan and more."
+  title="Crypto Tax Calculator 2026/2027 — US, UK, EU Capital Gains"
+  description="Free crypto tax calculator for 17 countries with 2026 rates and the 2027 US bands. Estimate capital gains tax and compare FIFO, LIFO, HIFO and average cost."
   lang="en"
   pageType="calculator"
   dateModified={`${buildDate}T00:00:00+00:00`}
@@ -112,21 +112,22 @@ const LD_1 = faqPageSchema(FAQ);
     <section class="seo-content">
       <div class="section-container">
         <div class="quick-answer">
-          <strong>Quick answer:</strong> US crypto tax rates range from 0-20% for long-term gains (held 1+ year) and 10-37% for short-term gains. Germany and Portugal offer 0% tax on crypto held over 12 months. Enter your trade details below to estimate your tax in seconds.
+          <strong>Quick answer:</strong> US crypto tax rates range from 0-20% for long-term gains (held 1+ year) and 10-37% for short-term gains. Germany (held over a year) and Portugal (365 days or more) charge nothing on long-held crypto. Enter your trade details below to estimate your tax in seconds.
         </div>
         <h2>How to Use the Tax Calculator</h2>
         <p>Our crypto tax calculator helps you estimate your capital gains tax in seconds. Follow these simple steps to calculate your tax obligation:</p>
         <ol>
           <li><strong>Select your country</strong>: Choose from 17 countries including the US, UK, Germany, Japan, France, Brazil, Spain, South Korea, Portugal, Italy, Switzerland, Austria, Poland, Netherlands, Australia, Canada, and India. Each country has unique tax rules and rates.</li>
-          <li><strong>Enter your purchase price</strong>: Input the total amount you paid for the cryptocurrency, including all fees paid at the time of purchase.</li>
-          <li><strong>Enter your sale price</strong>: Input the total amount you received when selling the crypto, minus any transaction fees.</li>
-          <li><strong>Choose the holding period</strong>: Select whether you held the asset for less than 1 year (short-term) or 1 year or more (long-term). This affects your tax rate significantly in most countries.</li>
-          <li><strong>Select an accounting method</strong>: Choose between FIFO (First In, First Out), LIFO (Last In, First Out) or HIFO (Highest In, First Out) to see how different methods impact your tax liability.</li>
+          <li><strong>Pick a band and, for the US and the Netherlands, a tax year</strong>: 2026 and 2027 figures are both published there. Where the country has a yearly allowance, say whether you still have it.</li>
+          <li><strong>Enter your purchase price per coin</strong>: Add the buying fee to it. Bought in several parts? Add each purchase with its own price, amount and holding period.</li>
+          <li><strong>Enter your sale price per coin and the quantity sold</strong>: Take the selling fee off the price.</li>
+          <li><strong>Choose the holding period</strong>: The choice appears only where it changes the tax: the US, Germany, Australia and Portugal. In the other countries the rate is the same however long you held.</li>
+          <li><strong>Select an accounting method</strong>: With two or more purchases, compare FIFO, LIFO, HIFO and average cost. The results list the tax under each one. With a single purchase they all give the same answer.</li>
           <li><strong>Review your results</strong>: The calculator will instantly show your capital gain or loss, applicable tax rate, estimated tax owed, and a comparison between short-term and long-term rates.</li>
         </ol>
 
         <h2>How Is Cryptocurrency Taxed?</h2>
-        <p>In most countries, cryptocurrency is treated as property rather than currency for tax purposes. This classification has important implications: every time you sell, trade, or exchange crypto, it triggers a taxable event. You owe taxes on any capital gains, the difference between your purchase price (cost basis) and sale price. The tax rate applied depends on your holding period, income bracket, and country of residence. Understanding these fundamentals is essential for proper tax planning and compliance.</p>
+        <p>In most countries, cryptocurrency is treated as property rather than currency for tax purposes. This classification has important implications: every time you sell, trade, or exchange crypto, it triggers a taxable event. You owe tax on the gain, which is the sale price minus the purchase price (cost basis). The tax rate applied depends on your holding period, income bracket, and country of residence. Understanding these fundamentals is essential for proper tax planning and compliance.</p>
 
         <h2>Country-by-Country Tax Rates</h2>
         <div class="tax-table-wrap">
@@ -140,34 +141,37 @@ const LD_1 = faqPageSchema(FAQ);
               </tr>
             </thead>
             <tbody>
-              <tr><td>🇺🇸 USA</td><td>12–37%</td><td>0–20%</td><td>Property treatment, NIIT possible</td></tr>
+              <tr><td>🇺🇸 USA</td><td>10–37%</td><td>0–20%</td><td>Property treatment, NIIT possible</td></tr>
               <tr><td>🇬🇧 UK</td><td>18–24%</td><td>18–24%</td><td>£3,000 annual CGT exemption (2026/27)</td></tr>
-              <tr><td>🇩🇪 Germany</td><td>0–45%</td><td>Tax FREE</td><td>Held &gt;1 year = 0% tax!</td></tr>
+              <tr><td>🇩🇪 Germany</td><td>0–45%</td><td>Tax FREE</td><td>Held over 1 year = 0%; short-term gains under €1,000 a year are free</td></tr>
               <tr><td>🇦🇺 Australia</td><td>0–45%</td><td>0–22.5%</td><td>50% CGT discount after 12 months</td></tr>
               <tr><td>🇨🇦 Canada</td><td>7–16.5%</td><td>7–16.5%</td><td>50% capital gains inclusion (federal rates, 2026)</td></tr>
-              <tr><td>🇮🇳 India</td><td>30%</td><td>30%</td><td>Flat rate + 4% cess, 1% TDS</td></tr>
+              <tr><td>🇮🇳 India</td><td>30%</td><td>30%</td><td>31.2% with the 4% cess, 1% TDS</td></tr>
               <tr><td>🇯🇵 Japan</td><td>15–55%</td><td>15–55%</td><td>Miscellaneous income, incl. 10% local tax</td></tr>
               <tr><td>🇧🇷 Brazil</td><td>15–22.5%</td><td>15–22.5%</td><td>Progressive; disposals up to R$35,000/month exempt (the 17.5% flat rate was rejected in Oct 2025)</td></tr>
               <tr><td>🇫🇷 France</td><td>31.4%</td><td>31.4%</td><td>Flat PFU (raised from 30% in 2026), crypto-to-crypto exempt</td></tr>
               <tr><td>🇪🇸 Spain</td><td>19–30%</td><td>19–30%</td><td>Progressive savings tax, FIFO required</td></tr>
-              <tr><td>🇰🇷 South Korea</td><td>22%</td><td>22%</td><td>Scheduled from 1 Jan 2027 (delayed three times), ₩2.5M basic deduction</td></tr>
+              <tr><td>🇰🇷 South Korea</td><td>22%</td><td>22%</td><td>Not taxed until 1 Jan 2029 (fourth delay, passed 2 Dec 2026), then ₩2.5M yearly deduction</td></tr>
               <tr><td>🇵🇹 Portugal</td><td>28%</td><td>Tax FREE</td><td>Held &gt;365 days = 0% tax!</td></tr>
               <tr><td>🇮🇹 Italy</td><td>33%</td><td>33%</td><td>Raised from 26% in 2026; no annual exemption</td></tr>
               <tr><td>🇨🇭 Switzerland</td><td>0%</td><td>0%</td><td>No CGT for private investors, wealth tax only</td></tr>
               <tr><td>🇦🇹 Austria</td><td>27.5%</td><td>27.5%</td><td>Crypto-to-crypto swaps exempt</td></tr>
               <tr><td>🇵🇱 Poland</td><td>19%</td><td>19%</td><td>Crypto-to-crypto swaps tax-neutral</td></tr>
-              <tr><td>🇳🇱 Netherlands</td><td>~2.16%</td><td>~2.16%</td><td>Deemed return model, €59,357 tax-free threshold</td></tr>
+              <tr><td>🇳🇱 Netherlands</td><td>~2.16%</td><td>~2.16%</td><td>Share of the holding above €59,357 (2026) or €60,280 (2027), not of the gain; lower real return can be taxed instead</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2>FIFO vs LIFO Accounting</h2>
-        <p>The accounting method you choose affects your tax liability:</p>
+        <h2>FIFO, LIFO, HIFO and Average Cost</h2>
+        <p>If you bought the same coin at different prices, the method decides which purchase a sale uses up, and so how large the gain is:</p>
         <ul class="seo-list">
           <li><strong>FIFO (First In, First Out)</strong>: assumes you're selling your oldest coins first. Usually results in higher gains in a rising market.</li>
           <li><strong>LIFO (Last In, First Out)</strong>: assumes you're selling your newest coins first. Can reduce taxable gains if recent purchases were at higher prices.</li>
+          <li><strong>HIFO (Highest In, First Out)</strong>: assumes you're selling the most expensive coins first, which gives the smallest gain on that sale.</li>
+          <li><strong>Average cost</strong>: all purchases go into one pool and every coin costs the average.</li>
         </ul>
-        <p>Note: Not all countries allow all methods. The IRS (US) permits specific identification per <a href="https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-virtual-currency-transactions" target="_blank" rel="noopener noreferrer">IRS Virtual Currency FAQ</a>. Check with a tax professional for your jurisdiction.</p>
+        <p>For example, say you bought 1 BTC at $20,000, another at $60,000, and sold one at $70,000. FIFO shows a gain of $50,000, LIFO and HIFO $10,000, average cost $30,000. The rest of the gain is not gone: it stays with the coin you still hold.</p>
+        <p>You cannot always choose. The UK pools purchases at average cost (<a href="https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22200" target="_blank" rel="noopener noreferrer">HMRC Cryptoassets Manual</a>), Canada uses an average called adjusted cost base, and Spain requires FIFO. The IRS (US) permits specific identification per <a href="https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-virtual-currency-transactions" target="_blank" rel="noopener noreferrer">IRS Virtual Currency FAQ</a>. Check with a tax professional for your jurisdiction.</p>
 
         <h2>Taxable vs Non-Taxable Crypto Events</h2>
         <p>Understanding which cryptocurrency activities trigger taxes is crucial for compliance. Not every crypto transaction creates a taxable event. Here's a comprehensive breakdown:</p>
@@ -184,7 +188,7 @@ const LD_1 = faqPageSchema(FAQ);
           <li><strong>Buying cryptocurrency with fiat</strong>: Purchasing crypto with traditional currency is not taxable. The purchase establishes your cost basis for future calculations.</li>
           <li><strong>Holding cryptocurrency</strong>: Unrealized gains from price appreciation are not taxed until you dispose of the asset. You can hold indefinitely without tax consequences.</li>
           <li><strong>Transferring between your own wallets</strong>: Moving crypto from an exchange to a hardware wallet, or between wallets you control, is not a taxable event.</li>
-          <li><strong>Gifting cryptocurrency</strong>: In most countries, giving crypto as a gift is not taxable for the donor (though the recipient inherits your cost basis and may owe tax when they sell).</li>
+          <li><strong>Gifting cryptocurrency (in some countries)</strong>: In the US a gift is not a sale, and the recipient takes over your cost basis. In the UK, Canada and Australia it does count as a disposal at market value, so the donor can owe tax; gifts to a UK spouse are an exception.</li>
           <li><strong>Donating to qualified charities</strong>: Charitable donations of cryptocurrency are generally not taxable and may provide a deduction based on fair market value in some jurisdictions.</li>
         </ul>
 
@@ -320,6 +324,9 @@ const LD_1 = faqPageSchema(FAQ);
     padding: 24px;
     max-width: 100%;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
   .select-wrap {
@@ -373,12 +380,12 @@ const LD_1 = faqPageSchema(FAQ);
   }
   .holding-pill:hover {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
   .holding-pill.active {
-    background: var(--color-primary);
+    background: var(--color-primary-fill);
     border-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
   }
 
   /* Method Pills */
@@ -401,12 +408,12 @@ const LD_1 = faqPageSchema(FAQ);
   }
   .method-pill:hover {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
   .method-pill.active {
-    background: var(--color-primary);
+    background: var(--color-primary-fill);
     border-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
   }
   .method-desc {
     font-size: 0.72rem;
@@ -428,7 +435,7 @@ const LD_1 = faqPageSchema(FAQ);
     padding: 60px 20px;
     color: var(--color-text-muted);
   }
-  .tax-empty h3 {
+  .tax-empty h2 {
     font-size: 1.1rem;
     font-weight: 700;
     color: var(--color-text);
@@ -506,13 +513,26 @@ const LD_1 = faqPageSchema(FAQ);
   .tax-breakdown { margin-bottom: 20px; }
   .tax-breakdown .breakdown-row {
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
     padding: 10px 0;
+    background: none;
+    border: 0;
     border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
     font-size: 0.85rem;
   }
-  .tax-breakdown .breakdown-label { color: var(--color-text-secondary); }
+  .tax-breakdown .breakdown-label {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
   .tax-breakdown .breakdown-value {
+    font-size: 0.9rem;
+    text-align: right;
     font-weight: 600;
     color: var(--color-text);
     font-variant-numeric: tabular-nums;

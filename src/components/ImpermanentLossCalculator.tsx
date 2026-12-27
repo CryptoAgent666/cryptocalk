@@ -203,7 +203,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                             <input type="text" value={tokenASearch} onChange={(e) => handleSearchA(e.target.value)}
                                 placeholder={getUiString(lang, 'e.g. Ethereum')} id="il-token-a" />
                             {selectedTokenA && (
-                                <button className="coin-clear" onClick={() => { setSelectedTokenA(null); setTokenASearch(''); }} aria-label="Clear"><X size={14} /></button>
+                                <button className="coin-clear" onClick={() => { setSelectedTokenA(null); setTokenASearch(''); }} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
                             )}
                         </div>
                         {showSuggestionsA && suggestionsA.length > 0 && (
@@ -226,7 +226,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                             <input type="text" value={tokenBSearch} onChange={(e) => handleSearchB(e.target.value)}
                                 placeholder={getUiString(lang, 'e.g. USDC')} id="il-token-b" />
                             {selectedTokenB && (
-                                <button className="coin-clear" onClick={() => { setSelectedTokenB(null); setTokenBSearch(''); }} aria-label="Clear"><X size={14} /></button>
+                                <button className="coin-clear" onClick={() => { setSelectedTokenB(null); setTokenBSearch(''); }} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
                             )}
                         </div>
                         {showSuggestionsB && suggestionsB.length > 0 && (
@@ -343,13 +343,13 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                     {hasInputs ? (
                         <>
                             {/* IL Hero */}
-                            <div className="result-hero" style={{ borderColor: ilPercent < -5 ? '#ef4444' : ilPercent < -1 ? '#f59e0b' : 'var(--color-accent-green)' }}>
+                            <div className="result-hero" style={{ borderColor: ilPercent < -5 ? 'var(--color-accent-red)' : ilPercent < -1 ? 'var(--color-accent-amber)' : 'var(--color-accent-green)' }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Impermanent Loss')}</span>
-                                <span className="result-hero-value" style={{ color: '#ef4444' }}>
+                                <span className="result-hero-value" style={{ color: 'var(--color-accent-red)' }}>
                                     <Droplets size={28} />
                                     {ilPercent.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
                                 </span>
-                                <span className="result-hero-roi" style={{ color: '#ef4444' }}>
+                                <span className="result-hero-roi" style={{ color: 'var(--color-accent-red)' }}>
                                     {formatUSD(Math.abs(ilAbsolute))} {getUiString(lang, 'lost vs HODLing')}
                                 </span>
                             </div>
@@ -373,10 +373,10 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                                     border: `1px solid ${isFeesOvercomeIL ? 'rgba(34,197,94,0.3)' : 'rgba(239,68,68,0.3)'}`,
                                     borderRadius: '12px', textAlign: 'center',
                                 }}>
-                                    <div style={{ fontSize: '0.7rem', fontWeight: 600, color: isFeesOvercomeIL ? 'var(--color-accent-green)' : '#ef4444', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>
+                                    <div style={{ fontSize: '0.7rem', fontWeight: 600, color: isFeesOvercomeIL ? 'var(--color-accent-green)' : 'var(--color-accent-red)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>
                                         {getUiString(lang, 'LP Value (with fees)')}
                                     </div>
-                                    <div style={{ fontSize: '1.1rem', fontWeight: 700, color: isFeesOvercomeIL ? 'var(--color-accent-green)' : '#ef4444' }}>
+                                    <div style={{ fontSize: '1.1rem', fontWeight: 700, color: isFeesOvercomeIL ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                         {formatUSD(lpValueWithFees)}
                                     </div>
                                 </div>
@@ -388,7 +388,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                                 background: isFeesOvercomeIL ? 'rgba(34,197,94,0.1)' : 'rgba(249,115,22,0.1)',
                                 border: `1px solid ${isFeesOvercomeIL ? 'rgba(34,197,94,0.3)' : 'rgba(249,115,22,0.3)'}`,
                                 borderRadius: '10px', fontSize: '0.85rem',
-                                color: isFeesOvercomeIL ? 'var(--color-accent-green)' : '#f97316',
+                                color: isFeesOvercomeIL ? 'var(--color-accent-green)' : 'var(--color-accent-orange)',
                                 display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '12px',
                             }}>
                                 {isFeesOvercomeIL ? <TrendingUp size={16} /> : <AlertTriangle size={16} />}
@@ -475,10 +475,10 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                                                     <td style={{ padding: '8px', fontWeight: d.pct === changeA ? 600 : 400 }}>
                                                         {d.pct > 0 ? '+' : ''}{fmtPctValue(d.pct, lang)}%
                                                     </td>
-                                                    <td style={{ padding: '8px', textAlign: 'right', color: '#ef4444', fontWeight: 500 }}>
+                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-accent-red)', fontWeight: 500 }}>
                                                         {d.il.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
                                                     </td>
-                                                    <td style={{ padding: '8px', textAlign: 'right', color: '#ef4444' }}>
+                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-accent-red)' }}>
                                                         {formatUSD(Math.abs(d.il / 100 * investment))}
                                                     </td>
                                                 </tr>

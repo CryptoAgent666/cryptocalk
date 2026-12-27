@@ -333,7 +333,7 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                             {/* Trade break-even hero */}
                             <div className="result-hero" style={{ borderColor: 'var(--color-primary)' }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Break-Even Price')}</span>
-                                <span className="result-hero-value" style={{ color: 'var(--color-primary)' }}>
+                                <span className="result-hero-value" style={{ color: 'var(--color-primary-text)' }}>
                                     <Target size={28} />
                                     {formatUSD(breakEvenPrice)}
                                 </span>
@@ -349,7 +349,7 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Break-Even Price')}</span>
-                                    <span className="result-value" style={{ fontWeight: 600, color: 'var(--color-primary)' }}>{formatUSD(breakEvenPrice)}</span>
+                                    <span className="result-value" style={{ fontWeight: 600, color: 'var(--color-primary-text)' }}>{formatUSD(breakEvenPrice)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Price Difference')}</span>

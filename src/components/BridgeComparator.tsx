@@ -37,7 +37,6 @@ function BridgeComparator({ lang = 'en' }: { lang?: string }) {
   };
   const [fromChain, setFromChain] = useState('Ethereum');
   const [toChain, setToChain] = useState('Arbitrum');
-  const [token, setToken] = useState('USDC');
   const [amount, setAmount] = useState('1000');
 
   const results = useMemo(() => {
@@ -69,7 +68,6 @@ function BridgeComparator({ lang = 'en' }: { lang?: string }) {
   const reset = () => {
     setFromChain('Ethereum');
     setToChain('Arbitrum');
-    setToken('USDC');
     setAmount('1000');
   };
 
@@ -78,40 +76,25 @@ function BridgeComparator({ lang = 'en' }: { lang?: string }) {
       <div className="calc-grid">
         <div className="calc-input-panel">
           <div className="input-group">
-            <label htmlFor="bridge-from"><ArrowRightLeft size={14} /> {getUiString(lang, 'Route')}</label>
-            <div className="toggle-group" style={{ marginBottom: '8px' }}>
-              <button className="toggle-btn active" type="button">{getUiString(lang, 'From')}</button>
-              <button className="toggle-btn" type="button">{getUiString(lang, 'To')}</button>
-            </div>
-            <div className="select-wrap" style={{ marginBottom: '8px' }}>
+            <label htmlFor="bridge-from"><ArrowRightLeft size={14} /> {getUiString(lang, 'Source Chain')}</label>
+            <div className="select-wrap">
               <select className="input-select" value={fromChain} onChange={(e) => setFromChain(e.target.value)} id="bridge-from">
                 {CHAINS.map((chain) => <option key={`from-${chain}`} value={chain}>{chain}</option>)}
               </select>
             </div>
+          </div>
+
+          <div className="input-group">
+            <label htmlFor="bridge-to"><ArrowRightLeft size={14} /> {getUiString(lang, 'Destination Chain')}</label>
             <div className="select-wrap">
-              <select className="input-select" value={toChain} onChange={(e) => setToChain(e.target.value)} id="bridge-to" aria-label={getUiString(lang, 'To')}>
+              <select className="input-select" value={toChain} onChange={(e) => setToChain(e.target.value)} id="bridge-to">
                 {CHAINS.map((chain) => <option key={`to-${chain}`} value={chain}>{chain}</option>)}
               </select>
             </div>
           </div>
 
           <div className="input-group">
-            <label>{getUiString(lang, 'Token')}</label>
-            <div className="pills-row">
-              {['USDC', 'USDT', 'ETH', 'DAI'].map((symbol) => (
-                <button
-                  key={symbol}
-                  className={`pill-btn ${token === symbol ? 'active' : ''}`}
-                  onClick={() => setToken(symbol)}
-                >
-                  {symbol}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="input-group">
-            <label htmlFor="bridge-amount">{getUiString(lang, 'Amount')}</label>
+            <label htmlFor="bridge-amount">{getUiString(lang, 'Amount (USD)')}</label>
             <div className="input-with-prefix">
               <input
                 type="number" inputMode="decimal"
@@ -121,7 +104,7 @@ function BridgeComparator({ lang = 'en' }: { lang?: string }) {
                 onChange={(e) => setAmount(e.target.value)}
                 id="bridge-amount"
                 onFocus={(e) => e.target.select()} />
-              <span className="input-unit">{token}</span>
+              <span className="input-unit">USD</span>
             </div>
           </div>
 

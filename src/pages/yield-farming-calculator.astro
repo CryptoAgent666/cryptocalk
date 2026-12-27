@@ -1,4 +1,5 @@
 ---
+import { market, marketText } from '../utils/market-template';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import Layout from '../layouts/Layout.astro';
@@ -125,7 +126,7 @@ const LD_1 = faqPageSchema(FAQ);
 
         <h2>Hidden Costs of Yield Farming</h2>
         <p>The advertised APY on a yield farming pool is almost never the return you actually earn. Several hidden costs significantly erode your real yield, and ignoring them is the most common mistake new DeFi participants make.</p>
-        <p><strong>Gas costs</strong> are the most immediate expense. Every on-chain action, depositing liquidity, harvesting rewards, re-staking, and eventually withdrawing, requires a gas fee. On Ethereum mainnet in December 2026 a single swap or deposit costs about $0.01 to $0.10 on an ordinary day (base fee 0.05&ndash;0.2 gwei, ETH $1,500), but $20 to $45 when a sell-off pushes gas past 100 gwei. A full farming cycle (deposit, multiple harvests, withdrawal) therefore costs under $2 if you time it well, and several hundred dollars if every step lands in a spike.</p>
+        <p><strong>Gas costs</strong> are the most immediate expense. Every on-chain action, depositing liquidity, harvesting rewards, re-staking, and eventually withdrawing, requires a gas fee. On Ethereum mainnet in December 2026 a single swap or deposit costs about {market('133000*0.05e-9*eth','usd:2')} to {market('300000*0.2e-9*eth','usd:2')} on an ordinary day (base fee 0.05&ndash;0.2 gwei, ETH {market('eth','usd')}), but {market('133000*100e-9*eth','usd')} to {market('300000*100e-9*eth','usd')} when a sell-off pushes gas past 100 gwei. A full farming cycle (deposit, multiple harvests, withdrawal) therefore costs under $2 if you time it well, and several hundred dollars if every step lands in a spike.</p>
         <p><strong>Impermanent loss (IL)</strong> occurs when the relative price of the two tokens in your liquidity pool changes. The greater the price divergence, the more value you lose compared to simply holding the tokens. In a standard 50/50 pool, a 2x price change in one token results in roughly 5.7% impermanent loss, while a 5x change causes about 25.5% loss.</p>
         <p><strong>Opportunity cost</strong> is often overlooked. Capital locked in a farming pool cannot be used for other trades or investments. If the broader market rallies 50% while your farming pool earns 30% net, you have effectively lost 20% in relative terms.</p>
         <p><strong>Reward token depreciation</strong> is particularly dangerous with high-APY farms. Many protocols emit governance tokens at unsustainable rates, causing continuous sell pressure. A farm advertising 500% APY in its native token is meaningless if that token loses 90% of its value over the farming period.</p>
@@ -145,23 +146,23 @@ const LD_1 = faqPageSchema(FAQ);
         <p>On Layer 2 networks, where gas costs a fraction of a cent, daily harvesting is viable for almost any deposit size, and no spike can make one harvest expensive, which is one of the major advantages of farming on L2s.</p>
 
         <h2>Gas Cost Impact by Deposit Size</h2>
-        <p>The following table illustrates how gas fees affect your net yield at different deposit sizes, assuming a 50% APR pool on Ethereum mainnet with monthly harvesting (12 harvests per year plus deposit and withdrawal, 14 transactions). It compares an ordinary December 2026 day (about $0.10 per transaction at ~0.2 gwei and ETH $1,500) with the worst case where every transaction lands in a 100-gwei sell-off spike (about $35 each).</p>
+        <p>The following table illustrates how gas fees affect your net yield at different deposit sizes, assuming a 50% APR pool on Ethereum mainnet with monthly harvesting (12 harvests per year plus deposit and withdrawal, 14 transactions). It assumes 230,000 gas per transaction and ETH at {market('eth','usd')}, and compares an ordinary {marketText('asof')} day (0.2 gwei, about {market('230000*0.2e-9*eth','usd:2')} per transaction) with the worst case where every transaction lands in a 100-gwei sell-off spike (about {market('230000*100e-9*eth','usd')} each).</p>
         <div class="table-responsive">
           <table>
             <thead>
-              <tr><th>Deposit Size</th><th>Gross Yield (50% APR)</th><th>Gas, ordinary day (14 &times; $0.10)</th><th>Gas as % of Yield</th><th>Net Yield</th><th>Net if all 14 txns hit a spike ($490 gas)</th></tr>
+              <tr><th>Deposit Size</th><th>Gross Yield (50% APR)</th><th>Gas, ordinary day (14 &times; {market('230000*0.2e-9*eth','usd:2')})</th><th>Gas as % of Yield</th><th>Net Yield</th><th>Net if all 14 txns hit a spike ({market('14*230000*100e-9*eth','usd')} gas)</th></tr>
             </thead>
             <tbody>
-              <tr><td>$100</td><td>$50</td><td>$1.40</td><td>2.8%</td><td>$48.60</td><td>-$440 (loss)</td></tr>
-              <tr><td>$500</td><td>$250</td><td>$1.40</td><td>0.56%</td><td>$248.60</td><td>-$240 (loss)</td></tr>
-              <tr><td>$1,000</td><td>$500</td><td>$1.40</td><td>0.28%</td><td>$498.60</td><td>$10</td></tr>
-              <tr><td>$5,000</td><td>$2,500</td><td>$1.40</td><td>0.056%</td><td>$2,498.60</td><td>$2,010</td></tr>
-              <tr><td>$10,000</td><td>$5,000</td><td>$1.40</td><td>0.028%</td><td>$4,998.60</td><td>$4,510</td></tr>
-              <tr><td>$50,000</td><td>$25,000</td><td>$1.40</td><td>0.0056%</td><td>$24,998.60</td><td>$24,510</td></tr>
+              <tr><td>$100</td><td>$50</td><td>{market('14*230000*0.2e-9*eth','usd:2')}</td><td>{market('14*230000*0.2e-9*eth/50*100','num:1')}%</td><td>{market('50-14*230000*0.2e-9*eth','usd:2')}</td><td>-{market('14*230000*100e-9*eth-50','usd!')} (loss)</td></tr>
+              <tr><td>$500</td><td>$250</td><td>{market('14*230000*0.2e-9*eth','usd:2')}</td><td>{market('14*230000*0.2e-9*eth/250*100','num:1')}%</td><td>{market('250-14*230000*0.2e-9*eth','usd:2')}</td><td>-{market('14*230000*100e-9*eth-250','usd!')} (loss)</td></tr>
+              <tr><td>$1,000</td><td>$500</td><td>{market('14*230000*0.2e-9*eth','usd:2')}</td><td>{market('14*230000*0.2e-9*eth/500*100','num:2')}%</td><td>{market('500-14*230000*0.2e-9*eth','usd:2')}</td><td>-{market('14*230000*100e-9*eth-500','usd!')} (loss)</td></tr>
+              <tr><td>$5,000</td><td>$2,500</td><td>{market('14*230000*0.2e-9*eth','usd:2')}</td><td>{market('14*230000*0.2e-9*eth/2500*100','num:2')}%</td><td>{market('2500-14*230000*0.2e-9*eth','usd:2')}</td><td>{market('2500-14*230000*100e-9*eth','usd!')}</td></tr>
+              <tr><td>$10,000</td><td>$5,000</td><td>{market('14*230000*0.2e-9*eth','usd:2')}</td><td>{market('14*230000*0.2e-9*eth/5000*100','num:3')}%</td><td>{market('5000-14*230000*0.2e-9*eth','usd:2')}</td><td>{market('5000-14*230000*100e-9*eth','usd!')}</td></tr>
+              <tr><td>$50,000</td><td>$25,000</td><td>{market('14*230000*0.2e-9*eth','usd:2')}</td><td>{market('14*230000*0.2e-9*eth/25000*100','num:3')}%</td><td>{market('25000-14*230000*0.2e-9*eth','usd:2')}</td><td>{market('25000-14*230000*100e-9*eth','usd!')}</td></tr>
             </tbody>
           </table>
         </div>
-        <p>The table makes one thing clear: on an ordinary day gas no longer decides whether Ethereum L1 farming pays. Even a $100 deposit keeps about 97% of its yield. What still matters is timing: if every transaction landed in a 100-gwei sell-off spike, deposits under about $1,000 would lose money. So the practical rule is no longer a minimum deposit but not transacting during fee spikes (or farming on an L2, where spikes cost cents).</p>
+        <p>The table makes one thing clear: on an ordinary day gas no longer decides whether Ethereum L1 farming pays. Even a $100 deposit keeps about {market('100-14*230000*0.2e-9*eth/50*100','num')}% of its yield. What still matters is timing: if every transaction landed in a 100-gwei sell-off spike, deposits under about $1,000 would lose money. So the practical rule is no longer a minimum deposit but not transacting during fee spikes (or farming on an L2, where spikes cost cents).</p>
 
         <h2>L1 vs L2 Yield Farming</h2>
         <p>The choice of network dramatically changes the economics of yield farming. Ethereum mainnet (Layer 1) offers the deepest liquidity and most battle-tested protocols, and in late 2026 its gas is only a few cents per transaction on an ordinary day, so it is no longer out of reach for smaller farmers. The catch is sell-off spikes, when mainnet fees jump several hundred to a couple of thousand times. Layer 2 networks and alternative L1 chains stay cheap even then.</p>
@@ -198,7 +199,7 @@ const LD_1 = faqPageSchema(FAQ);
 <style>
   .site-header { position: sticky; top: 0; z-index: 100; background-color: var(--color-bg-header); backdrop-filter: blur(12px) saturate(180%); -webkit-backdrop-filter: blur(12px) saturate(180%); border-bottom: 1px solid var(--color-border); }
   .breadcrumb { padding: 16px 0; border-bottom: 1px solid var(--color-border); }
-  .breadcrumb a:hover { color: var(--color-primary); }
+  .breadcrumb a:hover { color: var(--color-primary-text); }
   .section-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   .seo-content { padding: 60px 0; border-top: 1px solid var(--color-border); }
   .seo-content h2 + h3 { margin-top: 16px; }

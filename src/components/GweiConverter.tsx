@@ -255,7 +255,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                                     {formatDisplay(inputAmount)} {currentUnit.label}
                                     {currentUnit.alias ? ` (${currentUnit.alias})` : ''}
                                 </span>
-                                <span className="result-hero-value" style={{ color: '#627EEA' }}>
+                                <span className="result-hero-value">
                                     <ArrowRightLeft size={28} />
                                     {formatDisplay(convertUnits(inputAmount, currentUnit.exp, 18), 12)} ETH
                                 </span>
@@ -285,7 +285,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                                                 className="result-value"
                                                 style={{
                                                     fontWeight: c.id === selectedUnit ? 700 : 400,
-                                                    color: c.id === selectedUnit ? '#627EEA' : undefined,
+                                                    color: c.id === selectedUnit ? 'var(--color-primary-text)' : undefined,
                                                     wordBreak: 'break-all',
                                                     maxWidth: '220px',
                                                     textAlign: 'right',

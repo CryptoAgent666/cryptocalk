@@ -105,8 +105,8 @@ const TOP_COINS_REFERENCE = [
 function getProbability(multiplier: number): { label: string; color: string } {
     if (multiplier < 2) return { label: 'Very Likely', color: 'var(--color-accent-green)' };
     if (multiplier < 5) return { label: 'Possible', color: 'var(--color-accent-green)' };
-    if (multiplier < 10) return { label: 'Challenging', color: '#eab308' };
-    if (multiplier < 50) return { label: 'Unlikely', color: '#f97316' };
+    if (multiplier < 10) return { label: 'Challenging', color: 'var(--color-accent-amber)' };
+    if (multiplier < 50) return { label: 'Unlikely', color: 'var(--color-accent-orange)' };
     if (multiplier < 100) return { label: 'Very Unlikely', color: 'var(--color-accent-red)' };
     return { label: 'Extremely Unlikely', color: 'var(--color-accent-red)' };
 }
@@ -384,7 +384,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                 id="reverse-roi-coin-search"
                             />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear selection">
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
                                     <X size={14} />
                                 </button>
                             )}
@@ -540,7 +540,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                     textAlign: 'center',
                                     padding: '10px 16px',
                                     borderRadius: '8px',
-                                    background: 'var(--color-surface)',
+                                    background: 'var(--color-bg-card)',
                                     border: '1px solid var(--color-border)',
                                     marginBottom: '16px',
                                     display: 'flex',
@@ -615,7 +615,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                     style={{
                                         padding: '12px 16px',
                                         borderRadius: '8px',
-                                        background: 'var(--color-surface)',
+                                        background: 'var(--color-bg-card)',
                                         border: '1px solid var(--color-border)',
                                         marginBottom: '16px',
                                         fontSize: '0.8rem',
@@ -631,7 +631,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                         {getUiString(lang, 'Current market cap:')} <strong>{formatBigNumber(results.currentMarketCap)}</strong>
                                     </div>
                                     <div style={{ marginBottom: '4px' }}>
-                                        {getUiString(lang, 'Required market cap:')} <strong style={{ color: 'var(--color-primary)' }}>{formatBigNumber(results.requiredMarketCap)}</strong>
+                                        {getUiString(lang, 'Required market cap:')} <strong style={{ color: 'var(--color-primary-text)' }}>{formatBigNumber(results.requiredMarketCap)}</strong>
                                     </div>
                                     {(() => {
                                         const comparison = getMarketCapComparison(results.requiredMarketCap!);

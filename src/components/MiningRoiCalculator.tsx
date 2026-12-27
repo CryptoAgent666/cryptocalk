@@ -220,8 +220,9 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
     const simpleRoiPerMonth = cost > 0 ? (monthlyProfit / cost) * 100 : 0;
     const hasResults = scenarios.length > 0;
 
-    const realisticScenario = scenarios.find((s) => s.key === 'realistic');
-    const realisticBreakEven = realisticScenario?.breakEvenMonth ?? null;
+    // The chosen scenario drives the headline and the monthly table; the comparison table shows all three.
+    const chosen = scenarios.find((s) => s.key === activeScenario);
+    const chosenBreakEven = chosen?.breakEvenMonth ?? null;
     const isProfit = monthlyProfit > 0;
 
     // SVG Chart Data
@@ -284,8 +285,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
         };
     }, [scenarios, cost]);
 
-    // Monthly breakdown for realistic scenario (first 12 months)
-    const realisticFirst12 = realisticScenario?.monthlyData.slice(0, 12) ?? [];
+    const chosenFirst12 = chosen?.monthlyData.slice(0, 12) ?? [];
 
     return (
         <div className="calc-wrapper">
@@ -437,12 +437,12 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {/* Hero: Break-Even */}
                             <div className={`result-hero ${isProfit ? 'profit' : 'fee'}`}>
                                 <span className="result-hero-label">
-                                    {getUiString(lang, 'Break-Even Period (Realistic)')}
+                                    {getUiString(lang, 'Break-Even Period')} ({getUiString(lang, chosen?.label ?? 'Realistic')})
                                 </span>
                                 <span className="result-hero-value">
                                     {isProfit ? <TrendingUp size={28} /> : <TrendingDown size={28} />}
-                                    {realisticBreakEven
-                                        ? <>{realisticBreakEven} {getUiString(lang, 'months')}</>
+                                    {chosenBreakEven
+                                        ? <>{chosenBreakEven} {getUiString(lang, 'months')}</>
                                         : getUiString(lang, 'Never (within 36mo)')}
                                 </span>
                                 <span className={`result-hero-roi ${isProfit ? 'profit' : 'fee'}`}>
@@ -529,10 +529,10 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                                         ...tdStyle,
                                                         fontWeight: 600,
                                                         color: s.key === 'optimistic'
-                                                            ? 'var(--color-accent-green, #22c55e)'
+                                                            ? 'var(--color-accent-green)'
                                                             : s.key === 'pessimistic'
-                                                                ? '#ef4444'
-                                                                : 'var(--color-primary, #0891b2)',
+                                                                ? 'var(--color-accent-red)'
+                                                                : 'var(--color-primary-text)',
                                                     }}>
                                                         {getUiString(lang, s.label)}
                                                     </td>
@@ -544,24 +544,24 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                                     <td style={{
                                                         ...tdStyle,
                                                         color: s.profitAfter1yr >= 0
-                                                            ? 'var(--color-accent-green, #22c55e)'
-                                                            : '#ef4444',
+                                                            ? 'var(--color-accent-green)'
+                                                            : 'var(--color-accent-red)',
                                                     }}>
                                                         {formatUSD(s.profitAfter1yr)}
                                                     </td>
                                                     <td style={{
                                                         ...tdStyle,
                                                         color: s.profitAfter2yr >= 0
-                                                            ? 'var(--color-accent-green, #22c55e)'
-                                                            : '#ef4444',
+                                                            ? 'var(--color-accent-green)'
+                                                            : 'var(--color-accent-red)',
                                                     }}>
                                                         {formatUSD(s.profitAfter2yr)}
                                                     </td>
                                                     <td style={{
                                                         ...tdStyle,
                                                         color: s.profitAfter3yr >= 0
-                                                            ? 'var(--color-accent-green, #22c55e)'
-                                                            : '#ef4444',
+                                                            ? 'var(--color-accent-green)'
+                                                            : 'var(--color-accent-red)',
                                                     }}>
                                                         {formatUSD(s.profitAfter3yr)}
                                                     </td>
@@ -667,7 +667,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                             <path
                                                 d={chartData.paths.pessimistic}
                                                 fill="none"
-                                                stroke="#ef4444"
+                                                stroke="var(--color-accent-red)"
                                                 strokeWidth="2"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
@@ -677,7 +677,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                             <path
                                                 d={chartData.paths.realistic}
                                                 fill="none"
-                                                stroke="var(--color-primary, #0891b2)"
+                                                stroke="var(--color-primary)"
                                                 strokeWidth="2.5"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
@@ -687,7 +687,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                             <path
                                                 d={chartData.paths.optimistic}
                                                 fill="none"
-                                                stroke="var(--color-accent-green, #22c55e)"
+                                                stroke="var(--color-accent-green)"
                                                 strokeWidth="2"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
@@ -725,7 +725,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                                     display: 'inline-block',
                                                     width: '16px',
                                                     height: '3px',
-                                                    background: 'var(--color-accent-green, #22c55e)',
+                                                    background: 'var(--color-accent-green)',
                                                     borderRadius: '2px',
                                                 }} />
                                                 {getUiString(lang, 'Optimistic')}
@@ -735,7 +735,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                                     display: 'inline-block',
                                                     width: '16px',
                                                     height: '3px',
-                                                    background: 'var(--color-primary, #0891b2)',
+                                                    background: 'var(--color-primary)',
                                                     borderRadius: '2px',
                                                 }} />
                                                 {getUiString(lang, 'Realistic')}
@@ -745,7 +745,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                                     display: 'inline-block',
                                                     width: '16px',
                                                     height: '3px',
-                                                    background: '#ef4444',
+                                                    background: 'var(--color-accent-red)',
                                                     borderRadius: '2px',
                                                 }} />
                                                 {getUiString(lang, 'Pessimistic')}
@@ -755,8 +755,8 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                             )}
 
-                            {/* Monthly Breakdown Table (first 12 months, realistic) */}
-                            {realisticFirst12.length > 0 && (
+                            {/* Monthly breakdown of the chosen scenario, first 12 months */}
+                            {chosenFirst12.length > 0 && (
                                 <div style={{ marginTop: '16px' }}>
                                     <h3 style={{
                                         fontSize: '0.85rem',
@@ -768,7 +768,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                         gap: '6px',
                                     }}>
                                         <Calendar size={14} />
-                                        {getUiString(lang, 'Monthly Breakdown (Realistic, First 12 Months)')}
+                                        {getUiString(lang, 'Monthly Breakdown, First 12 Months')} ({getUiString(lang, chosen?.label ?? 'Realistic')})
                                     </h3>
                                     <div style={{
                                         overflowX: 'auto',
@@ -790,20 +790,20 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                {realisticFirst12.map((row) => (
+                                                {chosenFirst12.map((row) => (
                                                     <tr key={row.month}>
                                                         <td style={tdStyle}>{row.month}</td>
-                                                        <td style={{ ...tdStyle, color: 'var(--color-accent-green, #22c55e)' }}>
+                                                        <td style={{ ...tdStyle, color: 'var(--color-accent-green)' }}>
                                                             {formatUSD2(row.revenue)}
                                                         </td>
-                                                        <td style={{ ...tdStyle, color: '#ef4444' }}>
+                                                        <td style={{ ...tdStyle, color: 'var(--color-accent-red)' }}>
                                                             -{formatUSD2(row.expenses)}
                                                         </td>
                                                         <td style={{
                                                             ...tdStyle,
                                                             color: row.profit >= 0
-                                                                ? 'var(--color-accent-green, #22c55e)'
-                                                                : '#ef4444',
+                                                                ? 'var(--color-accent-green)'
+                                                                : 'var(--color-accent-red)',
                                                             fontWeight: 600,
                                                         }}>
                                                             {row.profit >= 0 ? '+' : ''}{formatUSD2(row.profit)}
@@ -811,8 +811,8 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                                         <td style={{
                                                             ...tdStyle,
                                                             color: row.cumulativePL >= 0
-                                                                ? 'var(--color-accent-green, #22c55e)'
-                                                                : '#ef4444',
+                                                                ? 'var(--color-accent-green)'
+                                                                : 'var(--color-accent-red)',
                                                             fontWeight: 600,
                                                         }}>
                                                             {formatUSD2(row.cumulativePL)}

@@ -95,12 +95,25 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
         setAssets([...assets, { id: getNextId(), name: '', amount: 0, targetPct: 0, color: COLORS[idx] }]);
     };
 
+    // Total and amounts move together: a new total rescales every holding, an edited holding moves the total.
+    const tidy = (n: number) => Number(n.toPrecision(12));
+    const setAmounts = (next: Asset[]) => {
+        setAssets(next);
+        setTotalInvestment(String(tidy(next.reduce((sum, a) => sum + a.amount, 0))));
+    };
+    const changeTotal = (value: string) => {
+        setTotalInvestment(value);
+        const t = parseFloat(value) || 0;
+        if (t > 0 && actualTotal > 0) setAssets(assets.map(a => ({ ...a, amount: tidy(a.amount * t / actualTotal) })));
+    };
+
     const removeAsset = (id: number) => {
-        setAssets(assets.filter(a => a.id !== id));
+        setAmounts(assets.filter(a => a.id !== id));
     };
 
     const updateAsset = (id: number, field: keyof Asset, value: string | number) => {
-        setAssets(assets.map(a => a.id === id ? { ...a, [field]: value } : a));
+        const next = assets.map(a => a.id === id ? { ...a, [field]: value } : a);
+        if (field === 'amount') setAmounts(next); else setAssets(next);
     };
 
     const applyPreset = (preset: typeof PRESET_PORTFOLIOS[0]) => {
@@ -203,14 +216,14 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                                 <button
                                     key={preset}
                                     className={`pill-btn ${totalInvestment === String(preset) ? 'active' : ''}`}
-                                    onClick={() => setTotalInvestment(String(preset))}
+                                    onClick={() => changeTotal(String(preset))}
                                 >
                                     ${preset >= 1000 ? `${preset / 1000}k` : preset}
                                 </button>
                             ))}
                         </div>
                         <div className="input-with-prefix">
-                            <input type="number" inputMode="decimal" value={totalInvestment} onChange={(e) => setTotalInvestment(e.target.value)}
+                            <input type="number" inputMode="decimal" value={totalInvestment} onChange={(e) => changeTotal(e.target.value)}
                                 placeholder="" id="pf-total" step="any" min="0" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>
@@ -261,7 +274,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                             background: 'rgba(245,158,11,0.06)', fontSize: '0.8rem',
                             color: 'var(--color-text-secondary)',
                         }}>
-                            <AlertTriangle size={14} style={{ color: '#f59e0b' }} />
+                            <AlertTriangle size={14} style={{ color: 'var(--color-accent-amber)' }} />
                             {getUiString(lang, 'Target allocation')}: {targetTotal.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% ({getUiString(lang, 'should be 100%')})
                         </div>
                     )}
@@ -340,7 +353,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                                                     </td>
                                                     <td style={{ padding: '8px', textAlign: 'right' }}>{formatUSD(a.amount)}</td>
                                                     <td style={{ padding: '8px', textAlign: 'right' }}>{actualPct.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</td>
-                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-primary)' }}>{fmtPctValue(a.targetPct, lang)}%</td>
+                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-primary-text)' }}>{fmtPctValue(a.targetPct, lang)}%</td>
                                                     <td style={{
                                                         padding: '8px', textAlign: 'right', fontWeight: 600,
                                                         color: diff > 0 ? 'var(--color-accent-green)' : diff < 0 ? 'var(--color-accent-red)' : 'var(--color-text-muted)',
@@ -362,12 +375,12 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                                     let score = getUiString(lang, 'Poor');
                                     let scoreColor = 'var(--color-accent-red)';
                                     if (count >= 4 && maxPct < 50) { score = getUiString(lang, 'Good'); scoreColor = 'var(--color-accent-green)'; }
-                                    else if (count >= 3 && maxPct < 60) { score = getUiString(lang, 'Moderate'); scoreColor = '#f59e0b'; }
+                                    else if (count >= 3 && maxPct < 60) { score = getUiString(lang, 'Moderate'); scoreColor = 'var(--color-accent-amber)'; }
                                     return (
                                         <div style={{
                                             padding: '12px 16px', borderRadius: '10px',
-                                            border: `1px solid ${scoreColor}30`,
-                                            background: `${scoreColor}08`,
+                                            border: `1px solid color-mix(in srgb, ${scoreColor} 19%, transparent)`,
+                                            background: `color-mix(in srgb, ${scoreColor} 3%, transparent)`,
                                             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                                         }}>
                                             <div>

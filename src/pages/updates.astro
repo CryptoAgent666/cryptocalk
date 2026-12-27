@@ -19,7 +19,7 @@ const webPageSchema = {
   description: 'See what\'s new on CryptoCalk, new calculators, features, and improvements to our free crypto calculator suite.',
   url: 'https://cryptocalk.com/updates/',
   inLanguage: 'en',
-  dateModified: '2026-12-22T00:00:00+00:00',
+  dateModified: '2026-12-27T00:00:00+00:00',
 };
 ---
 
@@ -37,6 +37,34 @@ const webPageSchema = {
 
     <div class="updates-content">
 
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2026-12-27">December 27, 2026</time>
+        </div>
+        <h2>Tax Calculators Reworked: 2027 Brackets, Several Purchases, Allowances That Count</h2>
+        <p>The three tax tools now calculate what they used to only describe, and several rules were corrected:</p>
+        <ul>
+          <li><strong>US brackets:</strong> the crypto tax calculator was missing the 10% band and started the 20% long-term rate at $640,601 of income instead of $545,500. Both are fixed, and you can switch between tax years 2026 and 2027.</li>
+          <li><strong>FIFO, LIFO, HIFO and average cost:</strong> the buttons used to change nothing. Add your purchases one by one and each method now picks its own coins, with the tax for all of them shown side by side.</li>
+          <li><strong>Allowances:</strong> the UK&rsquo;s &pound;3,000, Germany&rsquo;s &euro;1,000 limit, France&rsquo;s &euro;305 and Brazil&rsquo;s R$35,000 of monthly sales were mentioned but not applied. They now reduce the tax, and you can mark an allowance as already used.</li>
+          <li><strong>South Korea:</strong> on 2 December parliament moved the start of its crypto tax from 1 January 2027 to 1 January 2029, so there is no tax on gains until then.</li>
+          <li><strong>Netherlands:</strong> if your real return was lower than the assumed one, the calculator uses the lower figure, as the tax office allows.</li>
+          <li><strong>Tax-loss harvesting:</strong> the 30-day wash-sale rule covers securities, not coins you hold directly. The calculator used to cancel the loss for coins as well; it now applies the rule only to positions you mark as ETF shares. Losses are set against this year&rsquo;s gains first, then up to $3,000 of income ($1,500 if married filing separately), and the rest is carried forward.</li>
+          <li><strong>Inheritance tax:</strong> amounts are in each country&rsquo;s own currency, and the US exemption for 2027 ($15.48 million) is available.</li>
+        </ul>
+        <p>Other calculators changed too:</p>
+        <ul>
+          <li><strong>Options:</strong> a Black-Scholes fair value, how far your premium is from it, and the delta.</li>
+          <li><strong>Leverage:</strong> the exit price and an estimated liquidation price now appear in the results.</li>
+          <li><strong>Portfolio allocation and mining ROI:</strong> the total and the amounts per coin stay in step, and the mining forecast follows the scenario you pick.</li>
+          <li><strong>Example prices</strong> were refreshed on 27 December: ETH $1,600 and SOL $60, with Bitcoin still at $50,000. Gas costs quoted in dollars moved with them. Bitcoin mining difficulty fell to 126.67 trillion the same day, down from 145 trillion at the start of December, so the mining examples look slightly better. In the coin comparison for graphics cards, Ergo is now clearly ahead of Ravencoin, though neither covers its electricity at usual rates.</li>
+          <li><strong>Bitcoin mining:</strong> the page could stay on &ldquo;Fetching network data&rdquo; when a data source did not answer. It now shows a result straight away, loads live price and difficulty after that, and says so when it could not. Losses in the mining calculators now carry a minus sign.</li>
+          <li><strong>Bridge comparator:</strong> the token choice did not affect the result, and an amount in ETH was counted as dollars. The amount is now simply in dollars.</li>
+          <li><strong>Dark theme:</strong> profit, loss and button text was too dim to read comfortably. Colours now meet the standard contrast level in both themes.</li>
+          <li><strong>Layout:</strong> several fields and drop-downs had lost their frame, icons sat above their labels, and long results were cut off on phones. All of this is fixed.</li>
+        </ul>
+        <p>These are estimates for general information, not tax or financial advice.</p>
+      </article>
       <article class="update-entry">
         <div class="update-date">
           <time datetime="2026-12-22">December 22, 2026</time>
@@ -758,7 +786,7 @@ const webPageSchema = {
   .update-date time {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
@@ -802,12 +830,12 @@ const webPageSchema = {
     content: '•';
     position: absolute;
     left: 4px;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     font-weight: 700;
   }
 
   .update-entry ul li a {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     text-decoration: none;
     font-weight: 500;
   }
@@ -832,7 +860,7 @@ const webPageSchema = {
   }
 
   .cta-link {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     font-weight: 600;
     text-decoration: none;
   }
@@ -842,7 +870,7 @@ const webPageSchema = {
   }
 
   code {
-    background: var(--color-bg-tertiary);
+    background: var(--color-bg);
     padding: 2px 6px;
     border-radius: 4px;
     font-size: 0.9em;

@@ -199,14 +199,14 @@ const description = 'The page you are looking for does not exist.';
     height: 32px;
     border-radius: 10px;
     background: var(--color-primary-light);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
 
   .notfound-brand-text b {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .notfound-chip {
@@ -216,7 +216,7 @@ const description = 'The page you are looking for does not exist.';
     padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--color-primary) 25%, var(--color-border));
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     background: var(--color-primary-light);
     font-weight: 700;
     font-size: 0.78rem;
@@ -267,13 +267,13 @@ const description = 'The page you are looking for does not exist.';
   }
 
   .notfound-btn--primary {
-    color: #fff;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+    color: var(--color-on-primary);
+    background: linear-gradient(135deg, var(--color-primary-fill), var(--color-primary-fill-2));
     box-shadow: 0 10px 24px rgba(79, 70, 229, 0.25);
   }
 
   .notfound-btn--primary:hover {
-    color: #fff;
+    color: var(--color-on-primary);
   }
 
   .notfound-btn--ghost {

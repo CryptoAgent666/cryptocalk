@@ -14,15 +14,16 @@
 export const MARKET_SNAPSHOT = {
   /** Month the figures describe; prose prints it via {{asof}} / {{asof_ru}} / {{asof_ru_gen}} / {{asof_ru_prep}}. */
   asOf: '2026-12',
-  /** USD prices used in worked examples (spot ~$49,750 / ~$1,497 / ~$61 on 2026-12-10). */
+  /** USD prices used in worked examples (spot ~$49,250 / ~$1,578 / ~$59.9 on 2026-12-27). */
   btc: 50_000,
-  eth: 1_500,
-  sol: 61,
-  /** BNB and DOGE, used only by the what-if returns table (BNB ~$450, DOGE ~$0.048 on 2026-12-10). */
-  bnb: 450,
-  doge: 0.048,
-  /** Bitcoin network difficulty in T (mempool.space == blockchain.info, 2026-12-10). */
-  btcDifficultyT: 145.09,
+  eth: 1_600,
+  sol: 60,
+  /** BNB and DOGE, used only by the what-if returns table (BNB ~$467, DOGE ~$0.0485 on 2026-12-27). */
+  bnb: 467,
+  doge: 0.0485,
+  /** Bitcoin network difficulty in T: 126.67 since block 981,792 (2026-12-27 05:08 UTC, -5.95%; blockstream.info ==
+   *  mempool.space block header). It was 145.09 until 12 Dec and 134.68 after that. */
+  btcDifficultyT: 126.67,
 } as const;
 
 export type MarketKey = Exclude<keyof typeof MARKET_SNAPSHOT, 'asOf'>;
@@ -45,9 +46,9 @@ export const MARKET_TEXT: Record<string, string> = {
 
 /**
  * Calculator defaults and presets as fractions of the snapshot price, returned as input strings:
- * `btcx(1)` → "50000" (spot), `btcx(0.9)` → "45000" (10% below), `ethx(1.05)` → "1575".
+ * `btcx(1)` → "50000" (spot), `btcx(0.9)` → "45000" (10% below), `ethx(1.05)` → "1680".
  * A preset keeps its shape (stop 4% below entry, strike 5% OTM) whatever the snapshot price is.
- * `dp` = decimal places kept (default 0; use it for cheap coins, e.g. solx(1.009, 2) → "61.55").
+ * `dp` = decimal places kept (default 0; use it for cheap coins, e.g. solx(1.009, 2) → "60.54").
  */
 function priced(price: number, f: number, dp = 0): string {
   const v = price * f;

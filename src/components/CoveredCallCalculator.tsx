@@ -242,7 +242,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
                 </thead>
                 <tbody>
                   {result.payoffPoints.map((pt) => (
-                    <tr key={pt.pct} style={{ borderBottom: '1px solid var(--color-border-soft)' }}>
+                    <tr key={pt.pct} style={{ borderBottom: '1px solid var(--color-border)' }}>
                       <td style={{ padding: '4px' }}>
                         {pt.pct >= 0 ? '+' : ''}{fmtPctValue(pt.pct, lang)}% {pt.calledAway ? '(called)' : ''}
                       </td>

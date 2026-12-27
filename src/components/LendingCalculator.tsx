@@ -191,7 +191,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Compounding Model')}</label>
-            <div className="toggle-group" role="tablist" aria-label="Compounding model">
+            <div className="toggle-group" role="tablist" aria-label={getUiString(lang, 'Compounding model')}>
               <button type="button" className={`toggle-btn ${compounding === 'simple' ? 'active' : ''}`} onClick={() => setCompounding('simple')}>
                 {getUiString(lang, 'Simple')}
               </button>

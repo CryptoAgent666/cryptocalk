@@ -312,9 +312,9 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
     const getRiskColor = (level: Results['riskLevel']) => {
         switch (level) {
             case 'safe': return 'var(--color-accent-green)';
-            case 'moderate': return '#f59e0b';
-            case 'danger': return '#f97316';
-            case 'extreme': return '#ef4444';
+            case 'moderate': return 'var(--color-accent-amber)';
+            case 'danger': return 'var(--color-accent-orange)';
+            case 'extreme': return 'var(--color-accent-red)';
         }
     };
 
@@ -375,7 +375,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                                 id="liq-coin-search"
                             />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear selection">
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
                                     <X size={14} />
                                 </button>
                             )}
@@ -397,7 +397,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                                 ))}
                             </div>
                         )}
-                        {searchError && <span className="input-hint" style={{ color: '#f97316' }}>{searchError}</span>}
+                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
                     </div>
 
                     {/* Exchange */}
@@ -643,7 +643,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span style={{ fontWeight: 600, color: getRiskColor(results.riskLevel) }}>
                                         {getRiskLabel(results.riskLevel)}
                                     </span>
-                                    <span style={{ color: '#ef4444' }}>{getUiString(lang, 'Danger')}</span>
+                                    <span style={{ color: 'var(--color-accent-red)' }}>{getUiString(lang, 'Danger')}</span>
                                 </div>
                             </div>
 
@@ -736,7 +736,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                             </div>
                             <h2>{getUiString(lang, 'Calculate Liquidation Price')}</h2>
                             <p>{getUiString(lang, 'Enter your leverage, entry price, and position size to see when your position would be liquidated.')}</p>
-                            {validationHint && <p style={{ color: '#f97316', fontSize: '0.85rem', marginTop: '8px' }}>{validationHint}</p>}
+                            {validationHint && <p style={{ color: 'var(--color-accent-orange)', fontSize: '0.85rem', marginTop: '8px' }}>{validationHint}</p>}
                         </div>
                     )}
                 </div>

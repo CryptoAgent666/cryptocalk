@@ -75,7 +75,7 @@ const allToolsHref = `${homeHref}#categories`;
   .logo-text b {
     font-weight: 800;
     /* Solid brand colour: the wordmark keeps its accent without gradient-filled text. */
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .site-header-actions {
@@ -95,7 +95,7 @@ const allToolsHref = `${homeHref}#categories`;
   }
 
   .site-header-link:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   @media (max-width: 768px) {
@@ -107,6 +107,27 @@ const allToolsHref = `${homeHref}#categories`;
 
     .site-header-link {
       font-size: 0.78rem;
+    }
+  }
+
+  /* 320px phones: logo, back link and two 44px buttons need every pixel in Russian. */
+  @media (max-width: 374px) {
+    .site-header-inner {
+      padding: 0 8px;
+      gap: 6px;
+    }
+
+    .site-header-actions {
+      gap: 6px;
+    }
+
+    .site-header-link {
+      font-size: 0.72rem;
+      line-height: 1.2;
+    }
+
+    .site-header-link :global(svg) {
+      display: none;
     }
   }
 </style>

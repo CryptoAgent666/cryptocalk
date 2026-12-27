@@ -314,7 +314,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                             <DollarSign size={14} />
                             {getUiString(lang, 'Current BTC Price')}
                             {btcPrice && <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>}
-                            {networkError && !btcPrice && <span className="label-hint" style={{ color: 'var(--color-accent-red, #ef4444)' }}>{getUiString(lang, 'Price fetch failed — enter manually')}</span>}
+                            {networkError && !btcPrice && <span className="label-hint" style={{ color: 'var(--color-accent-red)' }}>{getUiString(lang, 'Price fetch failed — enter manually')}</span>}
                         </label>
                         <div className="input-with-prefix">
                             <input
@@ -368,12 +368,12 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                 {/* ===== Right: Results Panel ===== */}
                 <div className="calc-results-panel">
                     {/* Part 1 — Halving Countdown (always visible) */}
-                    <div className="result-hero" style={{ borderColor: 'var(--color-accent-orange, #f59e0b)' }}>
+                    <div className="result-hero" style={{ borderColor: 'var(--color-accent-orange)' }}>
                         <span className="result-hero-label">
                             <Timer size={16} />
                             {getUiString(lang, 'Next Bitcoin Halving (#5)')}
                         </span>
-                        <span className="result-hero-value" style={{ color: 'var(--color-accent-orange, #f59e0b)' }}>
+                        <span className="result-hero-value" style={{ color: 'var(--color-accent-orange)' }}>
                             <Clock size={28} />
                             {countdown ? `${countdown.daysRemaining} ${getUiString(lang, 'Days')}, ${countdown.hoursRemaining} ${getUiString(lang, 'Hours')}` : '…'}
                         </span>
@@ -472,7 +472,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                                     alignItems: 'center',
                                     gap: '10px',
                                     fontSize: '0.82rem',
-                                    color: '#ef4444',
+                                    color: 'var(--color-accent-red)',
                                 }}>
                                     <AlertTriangle size={18} />
                                     <span>
@@ -516,19 +516,19 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                                             <td style={{ padding: '8px', textAlign: 'right' }}>{formatUSD(h.priceAtHalving)}</td>
                                             <td style={{
                                                 padding: '8px', textAlign: 'right',
-                                                color: h.priceAfter6m && h.priceAfter6m > h.priceAtHalving ? 'var(--color-accent-green, #10b981)' : 'var(--color-text)',
+                                                color: h.priceAfter6m && h.priceAfter6m > h.priceAtHalving ? 'var(--color-accent-green)' : 'var(--color-text)',
                                             }}>
                                                 {h.priceAfter6m !== null ? formatUSD(h.priceAfter6m) : getUiString(lang, 'TBD')}
                                             </td>
                                             <td style={{
                                                 padding: '8px', textAlign: 'right',
-                                                color: h.priceAfter12m && h.priceAfter12m > h.priceAtHalving ? 'var(--color-accent-green, #10b981)' : 'var(--color-text)',
+                                                color: h.priceAfter12m && h.priceAfter12m > h.priceAtHalving ? 'var(--color-accent-green)' : 'var(--color-text)',
                                             }}>
                                                 {h.priceAfter12m !== null ? formatUSD(h.priceAfter12m) : getUiString(lang, 'TBD')}
                                             </td>
                                             <td style={{
                                                 padding: '8px', textAlign: 'right',
-                                                color: h.priceAfter18m && h.priceAfter18m > h.priceAtHalving ? 'var(--color-accent-green, #10b981)' : 'var(--color-text)',
+                                                color: h.priceAfter18m && h.priceAfter18m > h.priceAtHalving ? 'var(--color-accent-green)' : 'var(--color-text)',
                                             }}>
                                                 {h.priceAfter18m !== null ? formatUSD(h.priceAfter18m) : getUiString(lang, 'TBD')}
                                             </td>

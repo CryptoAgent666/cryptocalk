@@ -278,8 +278,8 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                                     padding: '12px', background: 'rgba(99,102,241,0.06)',
                                     border: '1px solid rgba(99,102,241,0.3)', borderRadius: '10px', textAlign: 'center',
                                 }}>
-                                    <div style={{ fontSize: '0.7rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>{getUiString(lang, 'Compound Bonus')}</div>
-                                    <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-primary)' }}>+{formatUSD(compoundAdvantage)}</div>
+                                    <div style={{ fontSize: '0.7rem', color: 'var(--color-primary-text)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>{getUiString(lang, 'Compound Bonus')}</div>
+                                    <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-primary-text)' }}>+{formatUSD(compoundAdvantage)}</div>
                                 </div>
                             </div>
 
@@ -288,14 +288,14 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div style={{ display: 'flex', borderRadius: '8px', overflow: 'hidden', height: '24px' }}>
                                     <div style={{
                                         width: `${Math.min((totalDeposited / totalValue) * 100, 100)}%`,
-                                        background: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                        fontSize: '0.7rem', fontWeight: 600, color: '#fff', minWidth: '40px',
+                                        background: 'var(--color-primary-fill)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                        fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-on-primary)', minWidth: '40px',
                                     }}>
                                         {((totalDeposited / totalValue) * 100).toLocaleString(loc(lang), { minimumFractionDigits: 0, maximumFractionDigits: 0 })}%
                                     </div>
                                     <div style={{
                                         flex: 1, background: 'var(--color-accent-green)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                        fontSize: '0.7rem', fontWeight: 600, color: '#fff', minWidth: '40px',
+                                        fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-on-accent)', minWidth: '40px',
                                     }}>
                                         {((totalInterest / totalValue) * 100).toLocaleString(loc(lang), { minimumFractionDigits: 0, maximumFractionDigits: 0 })}%
                                     </div>

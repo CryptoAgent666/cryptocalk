@@ -394,8 +394,8 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
             <svg viewBox={`0 0 ${width} ${height}`} className="dca-chart-svg">
                 <defs>
                     <linearGradient id="valueGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor={isProfit ? '#10b981' : '#ef4444'} stopOpacity="0.2" />
-                        <stop offset="100%" stopColor={isProfit ? '#10b981' : '#ef4444'} stopOpacity="0" />
+                        <stop offset="0%" stopColor={isProfit ? 'var(--color-accent-green)' : 'var(--color-accent-red)'} stopOpacity="0.2" />
+                        <stop offset="100%" stopColor={isProfit ? 'var(--color-accent-green)' : 'var(--color-accent-red)'} stopOpacity="0" />
                     </linearGradient>
                 </defs>
 
@@ -407,14 +407,14 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                         y={padding.top}
                         width={Math.max(1, r.endX - r.startX)}
                         height={innerH}
-                        fill={r.type === 'acc' ? '#10b981' : '#ef4444'}
+                        fill={r.type === 'acc' ? 'var(--color-accent-green)' : 'var(--color-accent-red)'}
                         opacity="0.1"
                     />
                 ))}
 
                 <path d={areaPath} fill="url(#valueGrad)" />
                 <path d={investedPath} fill="none" stroke="var(--color-text-muted)" strokeWidth="1.5" strokeDasharray="4,4" opacity="0.5" />
-                <path d={valuePath} fill="none" stroke={isProfit ? '#10b981' : '#ef4444'} strokeWidth="2" />
+                <path d={valuePath} fill="none" stroke={isProfit ? 'var(--color-accent-green)' : 'var(--color-accent-red)'} strokeWidth="2" />
                 {chartData.map((d, i) =>
                     i % labelInterval === 0 || i === chartData.length - 1 ? (
                         <text
@@ -463,7 +463,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="selected-coin" onClick={() => { setShowSuggestions(true); setSuggestions(POPULAR_COINS); }}>
                                 <span className="coin-symbol">{selectedCoin.symbol.toUpperCase()}</span>
                                 <span className="coin-name">{selectedCoin.name}</span>
-                                <X size={14} className="coin-clear" onClick={clearSelectedCoin} />
+                                <button type="button" className="coin-clear" onClick={clearSelectedCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
                             </div>
                         ) : (
                             <div className="search-input-wrap">

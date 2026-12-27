@@ -251,7 +251,7 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
                             </div>
 
                             {!hasWill && (
-                                <p className="calc-disclaimer" style={{ color: 'var(--color-loss, #ef4444)' }}>
+                                <p className="calc-disclaimer" style={{ color: 'var(--color-accent-red)' }}>
                                     <Info size={12} />
                                     {getUiString(lang, 'Without a will, crypto assets may be subject to intestacy laws which vary by jurisdiction. Create an estate plan to protect your beneficiaries.')}
                                 </p>

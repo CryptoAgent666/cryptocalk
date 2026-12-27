@@ -273,7 +273,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                             <input type="text" value={coinSearch} onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin...')} id="stk-coin-search" />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear"><X size={14} /></button>
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
                             )}
                         </div>
                         {showSuggestions && suggestions.length > 0 && (
@@ -290,7 +290,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                         {loading && (
                             <span className="input-hint">{getUiString(lang, 'Searching coins...')}</span>
                         )}
-                        {searchError && <span className="input-hint" style={{ color: '#f97316' }}>{searchError}</span>}
+                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
                     </div>
 
                     {/* Amount */}

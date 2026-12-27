@@ -47,6 +47,8 @@ const GOV_HOSTS = [
   // Swiss federal statutes (fedlex.admin.ch) and the federal tax administration (estv.admin.ch): '.admin.ch'
   // contains no '.gov'. The Swiss source became fedlex on 2026-12-22.
   '.admin.ch',
+  // Cornell's Legal Information Institute republishes the text of the US Code itself, not a guide to it.
+  'law.cornell.edu/uscode',
 ];
 const PROTOCOL_HOSTS = [
   'github.com/bitcoin', 'zips.z.cash', 'ecips.ethereumclassic.org', 'docs.dash.org',
@@ -193,7 +195,7 @@ export const JURISDICTION_ROWS: JurisdictionRow[] = (() => {
         sourceUrl: headline.source_url ?? null,
         sourceHost: hostOf(headline.source_url),
         // The jurisdiction is only as strong as its weakest source of record.
-        tier: counts.secondary > 0 ? 'secondary' : (counts.gov > 0 ? 'gov' : 'protocol'),
+        tier: (counts.secondary > 0 ? 'secondary' : (counts.gov > 0 ? 'gov' : 'protocol')) as SourceTier,
         sources,
         tierSummary,
         verified: dates.length ? dates.sort().slice(-1)[0] : null,

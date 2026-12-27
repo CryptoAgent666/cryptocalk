@@ -174,7 +174,7 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Price Range')}</label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', alignItems: 'end' }}>
               <div>
                 <label htmlFor="cl-lower" style={{ fontSize: '0.75rem' }}>{getUiString(lang, 'Lower')}</label>
                 <input type="number" inputMode="decimal" id="cl-lower" value={priceLower}

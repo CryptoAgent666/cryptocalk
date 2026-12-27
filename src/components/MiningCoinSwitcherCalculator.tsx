@@ -4,7 +4,7 @@ import { Cpu, Info, RotateCcw, Pickaxe } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
 
-// Model constants re-derived from live network state on 2026-12-06 (first done
+// Model constants re-derived from live network state on 2026-12-27 (first done
 // 2026-09-10). `dailyPerHash` is not a tuned figure: it is (daily network emission
 // / network hashrate), so hashRate x dailyPerHash is the real expected coin yield
 // for that hash rate. Prices are a hand-refreshed spot snapshot (still not fetched
@@ -15,25 +15,24 @@ import { loc } from '../i18n/format';
 // by hand and had drifted apart from the chains by 1.4x (ERG) to ~500x (KAS). Because
 // the page exists to RANK coins, that inverted the ranking.
 //
-// Network state, two independent reads each (2026-12-06):
-//   BTC  difficulty 145,088,938,867,954 (mempool.space == blockchain.info),
-//        3.125 BTC/block -> 1/(D x 2^32) x 86400 x 3.125 = 4.3328095e-7 BTC per TH/s
-//   KAS  hashrate 2.74690e17 H/s (api.kaspa.org/info/hashrate; difficulty
-//        1.37258e16 x 2 x 10 BPS = 2.74516e17, 0.06% apart), 1.83540480 KAS/block x 10 BPS
-//        x 86400 = 1,585,790 KAS/day -> 0.005773009 per GH/s
-//   RVN  hashrate 371.3 / 369.0 GH/s (whattomine / 2miners node networkhashps),
-//        1250 RVN per 60s block = 1,800,000 RVN/day -> 4.862774 per MH/s
-//   ERG  hashrate 602.7 / 587.1 GH/s (whattomine / api.ergoplatform.com/info), 3 ERG miner
-//        reward per block, 117.8s measured over the last 700 blocks = 2,200 ERG/day
-//        -> 0.003697359 per MH/s
-//   ALPH hashrate 5.35711e15 / 5.04672e15 H/s (explorer backend daily / full node
-//        current, mean 5.20192e15); emission measured off the supply series,
-//        23,483 / 23,614 / 23,507 ALPH over three days -> 23,535 ALPH/day
-//        -> 0.004524233 per GH/s
+// Network state, two independent reads each (2026-12-27):
+//   BTC  difficulty 126,670,117,964,737 since block 981,792 (mempool.space == blockstream.info),
+//        3.125 BTC/block -> 1/(D x 2^32) x 86400 x 3.125 = 4.9628338e-7 BTC per TH/s
+//   KAS  hashrate 2.73737e17 / 2.73903e17 H/s (api.kaspa.org / whattomine), 1.83540480 KAS/block x 10 BPS
+//        x 86400 = 1,585,790 KAS/day -> 0.005791360 per GH/s
+//   RVN  hashrate 344.3 / 346.5 GH/s (whattomine / 2miners node networkhashps),
+//        1250 RVN per 60s block = 1,800,000 RVN/day -> 5.211208 per MH/s
+//   ERG  hashrate 415.0 / 392.2 GH/s (whattomine / api.ergoplatform.com/info), 3 ERG miner
+//        reward per block, 115.7s measured over the last 700 blocks = 2,239 ERG/day
+//        -> 0.005548585 per MH/s
+//   ALPH hashrate 5.12238e15 / 4.75058e15 H/s (explorer backend daily / full node
+//        current, mean 4.93648e15); emission measured off the supply series,
+//        23,723 / 23,675 / 23,696 ALPH over three days -> 23,698 ALPH/day
+//        -> 0.004800549 per GH/s
 //
 // KAS and ALPH are kept in the table precisely because the honest numbers are tiny:
 // both chains are ASIC-dominated (an Antminer KS7 is 40 TH/s against a 4090's
-// 1.79 GH/s), so a GPU earns ~$0.0002/day on Kaspa (2026-12-06). Showing that is the useful
+// 1.79 GH/s), so a GPU earns ~$0.0002/day on Kaspa (2026-12-27). Showing that is the useful
 // answer to "should I point my GPU at Kaspa?".
 //
 // KAS tracks Kaspa's monthly "chromatic halving": month 55 (since DAA 610,101,000,
@@ -45,7 +44,7 @@ import { loc } from '../i18n/format';
 // ended GPU mining entirely - blocks are produced by FluxNodes (Proof of Nodes).
 // Verified on-chain: the coinbase pays 14 FLUX split across node tiers + dev
 // fund with no miner output at all. Same removal as GpuMiningCalculator (2026-06-30).
-const PRICE_SNAPSHOT = '2026-12-06';
+const PRICE_SNAPSHOT = '2026-12-27';
 
 // Device hash rates are measured third-party benchmarks, not nameplate figures:
 // minerstat (per-algorithm, updated 2026-08-29) and 2CryptoCalc, averaged where both
@@ -68,11 +67,11 @@ const HARDWARE = [
 ] as const;
 
 const COINS = [
-  { id: 'bitcoin', label: 'BTC', algo: 'SHA-256', price: '43890', dailyPerHash: 0.00000043328095, hashUnit: 'TH/s' },
-  { id: 'kaspa', label: 'KAS', algo: 'kHeavyHash', price: '0.0227', dailyPerHash: 0.005773009, hashUnit: 'GH/s' },
-  { id: 'ravencoin', label: 'RVN', algo: 'KAWPOW', price: '0.000606', dailyPerHash: 4.862774, hashUnit: 'MH/s' },
-  { id: 'ergo', label: 'ERG', algo: 'Autolykos', price: '0.163', dailyPerHash: 0.003697359, hashUnit: 'MH/s' },
-  { id: 'alephium', label: 'ALPH', algo: 'Blake3', price: '0.0271', dailyPerHash: 0.004524233, hashUnit: 'GH/s' },
+  { id: 'bitcoin', label: 'BTC', algo: 'SHA-256', price: '49180', dailyPerHash: 0.00000049628338, hashUnit: 'TH/s' },
+  { id: 'kaspa', label: 'KAS', algo: 'kHeavyHash', price: '0.0241', dailyPerHash: 0.005791360, hashUnit: 'GH/s' },
+  { id: 'ravencoin', label: 'RVN', algo: 'KAWPOW', price: '0.000565', dailyPerHash: 5.211208, hashUnit: 'MH/s' },
+  { id: 'ergo', label: 'ERG', algo: 'Autolykos', price: '0.1527', dailyPerHash: 0.005548585, hashUnit: 'MH/s' },
+  { id: 'alephium', label: 'ALPH', algo: 'Blake3', price: '0.0257', dailyPerHash: 0.004800549, hashUnit: 'GH/s' },
 ] as const;
 
 function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
@@ -219,7 +218,7 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
                   {result.best.label}
                 </span>
                 <span className={`result-hero-roi ${result.zone}`}>
-                  {result.best.dailyNet >= 0 ? '+' : ''}{formatUSD(result.best.dailyNet)}/day · {getUiString(lang, result.rating)}
+                  {result.best.dailyNet >= 0 ? '+' : ''}{formatUSD(result.best.dailyNet)}/{getUiString(lang, 'day')} · {getUiString(lang, result.rating)}
                 </span>
               </div>
 
@@ -241,7 +240,7 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
                   <span className="result-label">{getUiString(lang, 'Switching advantage vs #2')}</span>
                   <span className="result-value">
                     {result.second
-                      ? `+${formatUSD(result.advantage)}/day${result.advantagePctMeaningful
+                      ? `+${formatUSD(result.advantage)}/${getUiString(lang, 'day')}${result.advantagePctMeaningful
                           ? ` (${result.advantagePct.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%)`
                           : ''}`
                       : '—'}
@@ -258,7 +257,7 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
                       {idx + 1}. {c.label} ({c.algo})
                     </span>
                     <span className={`result-value ${c.dailyNet >= 0 ? 'profit' : 'loss'}`}>
-                      {c.dailyNet >= 0 ? '+' : ''}{formatUSD(c.dailyNet)}/day
+                      {c.dailyNet >= 0 ? '+' : ''}{formatUSD(c.dailyNet)}/{getUiString(lang, 'day')}
                     </span>
                   </div>
                 ))}

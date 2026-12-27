@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import { getUiString } from '../i18n/ui-strings';
 import {
     Globe,
@@ -6,12 +6,15 @@ import {
     Calendar,
     RotateCcw,
     Info,
+    Plus,
+    Trash2,
     TrendingUp,
     TrendingDown,
     ChevronDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { allocateLots, computeTax, type LotMethod, type TaxRules } from '../utils/crypto-tax';
 
 interface TaxBracket {
     label: string;
@@ -26,44 +29,73 @@ interface CountryConfig {
     longTermLabel: string;
     longTermThreshold: string;
     brackets: TaxBracket[];
+    /** Band preselected when the country is chosen; the first one if absent. */
+    defaultBracket?: number;
+    /** Reliefs and special models, applied by computeTax() in utils/crypto-tax.ts. */
+    rules?: Pick<TaxRules, 'longOutside' | 'relief' | 'surcharge' | 'deemed'>;
+    /** Wording of the relief toggle, e.g. "£3,000 yearly allowance". */
+    reliefLabel?: string;
+    /** Published figures for 2027, offered as a second tax year. */
+    next?: Partial<Pick<CountryConfig, 'brackets' | 'rules' | 'reliefLabel' | 'notes'>>;
     notes: string;
 }
 
-const COUNTRIES: Record<string, CountryConfig> = {
+export const COUNTRIES: Record<string, CountryConfig> = {
     us: {
         name: 'United States',
         currency: 'USD',
-        shortTermLabel: 'Short-term (< 1 year)',
-        longTermLabel: 'Long-term (≥ 1 year)',
+        shortTermLabel: 'Short-term (1 year or less)',
+        longTermLabel: 'Long-term (over 1 year)',
         longTermThreshold: '1 year',
+        // Single filer, IRS Rev. Proc. 2025-32 (2026) and 2026-35 (2027), read 2026-12-27. The
+        // $256,226-$640,600 band is split where the long-term rate moves from 15% to 20%.
         brackets: [
-            { label: '$0 – $50,400', shortTermRate: 12, longTermRate: 0 },
+            { label: '$0 – $12,400', shortTermRate: 10, longTermRate: 0 },
+            { label: '$12,401 – $50,400', shortTermRate: 12, longTermRate: 0 },
             { label: '$50,401 – $105,700', shortTermRate: 22, longTermRate: 15 },
             { label: '$105,701 – $201,775', shortTermRate: 24, longTermRate: 15 },
             { label: '$201,776 – $256,225', shortTermRate: 32, longTermRate: 15 },
-            { label: '$256,226 – $640,600', shortTermRate: 35, longTermRate: 15 },
+            { label: '$256,226 – $545,500', shortTermRate: 35, longTermRate: 15 },
+            { label: '$545,501 – $640,600', shortTermRate: 35, longTermRate: 20 },
             { label: '$640,601+', shortTermRate: 37, longTermRate: 20 },
         ],
-        notes: 'US taxes crypto as property. Short-term gains taxed as ordinary income. NIIT (3.8%) may apply to high earners. Brackets updated for 2026 tax year (single filer).',
+        defaultBracket: 2,
+        notes: 'US taxes crypto as property. Gains on coins held a year or less are taxed as ordinary income. The 0% long-term rate ends at $49,450 of taxable income and the 20% rate starts above $545,500. A 3.8% net investment income tax may apply to high earners. Single-filer brackets for the 2026 tax year.',
+        next: {
+            brackets: [
+                { label: '$0 – $12,800', shortTermRate: 10, longTermRate: 0 },
+                { label: '$12,801 – $52,025', shortTermRate: 12, longTermRate: 0 },
+                { label: '$52,026 – $109,125', shortTermRate: 22, longTermRate: 15 },
+                { label: '$109,126 – $208,325', shortTermRate: 24, longTermRate: 15 },
+                { label: '$208,326 – $264,550', shortTermRate: 32, longTermRate: 15 },
+                { label: '$264,551 – $563,200', shortTermRate: 35, longTermRate: 15 },
+                { label: '$563,201 – $661,375', shortTermRate: 35, longTermRate: 20 },
+                { label: '$661,376+', shortTermRate: 37, longTermRate: 20 },
+            ],
+            notes: 'US taxes crypto as property. Gains on coins held a year or less are taxed as ordinary income. The 0% long-term rate ends at $51,050 of taxable income and the 20% rate starts above $563,200. A 3.8% net investment income tax may apply to high earners. Single-filer brackets for the 2027 tax year.',
+        },
     },
     uk: {
         name: 'United Kingdom',
         currency: 'GBP',
-        shortTermLabel: 'Basic rate taxpayer',
-        longTermLabel: 'Higher rate taxpayer',
+        shortTermLabel: 'Any holding period',
+        longTermLabel: 'Any holding period',
         longTermThreshold: 'N/A (no holding period benefit)',
         brackets: [
             { label: '£0 – £37,700', shortTermRate: 18, longTermRate: 18 },
             { label: '£37,701 – £125,140', shortTermRate: 24, longTermRate: 24 },
             { label: '£125,141+', shortTermRate: 24, longTermRate: 24 },
         ],
-        notes: 'UK has a £3,000 annual CGT exemption (2026/27). No distinction for holding period. 18% basic / 24% higher rate (updated Oct 2024 Budget).',
+        defaultBracket: 1,
+        rules: { relief: { kind: 'deduct', amount: 3000 } },
+        reliefLabel: '£3,000 yearly allowance',
+        notes: 'UK: the first £3,000 of gains in the tax year is free (2026/27). Above it, 18% within the basic-rate band and 24% beyond, however long you held. HMRC pools all your purchases of a coin at their average cost, with special rules for coins bought the same day or within 30 days after the sale.',
     },
     de: {
         name: 'Germany',
         currency: 'EUR',
-        shortTermLabel: 'Held < 1 year',
-        longTermLabel: 'Held ≥ 1 year',
+        shortTermLabel: 'Held 1 year or less',
+        longTermLabel: 'Held over 1 year',
         longTermThreshold: '1 year',
         brackets: [
             { label: '€0 – €12,348 (exempt)', shortTermRate: 0, longTermRate: 0 },
@@ -71,7 +103,10 @@ const COUNTRIES: Record<string, CountryConfig> = {
             { label: '€69,879 – €277,825', shortTermRate: 42, longTermRate: 0 },
             { label: '€277,826+', shortTermRate: 45, longTermRate: 0 },
         ],
-        notes: 'Germany: crypto held over 1 year is TAX FREE. Short-term gains under €1,000/year are exempt (raised from €600 in 2024). One of the most crypto-friendly tax regimes. Brackets updated for 2026. Pending, not law (as of 22 Dec 2026): a Finance Ministry draft would tax crypto bought from 1 Jan 2027 at 25% plus the solidarity surcharge however long it is held, while coins bought by 31 Dec 2026 would keep the one-year rule. The cabinet has not adopted it; until a law passes, the one-year rule applies to all purchases.',
+        defaultBracket: 1,
+        rules: { longOutside: true, relief: { kind: 'cliff', amount: 1000 } },
+        reliefLabel: '€1,000 yearly limit',
+        notes: 'Germany: crypto held over 1 year is TAX FREE. Short-term gains are free if they total less than €1,000 in the year; from €1,000 the whole gain is taxed, not just the excess. Rates here are typical marginal rates for 2026 and leave out the solidarity surcharge and church tax. Pending, not law (as of 22 Dec 2026): a Finance Ministry draft would tax crypto bought from 1 Jan 2027 at 25% plus the solidarity surcharge however long it is held, while coins bought by 31 Dec 2026 would keep the one-year rule. The cabinet has not adopted it; until a law passes, the one-year rule applies to all purchases.',
     },
     au: {
         name: 'Australia',
@@ -86,13 +121,14 @@ const COUNTRIES: Record<string, CountryConfig> = {
             { label: 'A$135,001 – A$190,000', shortTermRate: 37, longTermRate: 18.5 },
             { label: 'A$190,001+', shortTermRate: 45, longTermRate: 22.5 },
         ],
+        defaultBracket: 2,
         notes: 'Australia: 50% CGT discount for assets held over 12 months. Crypto treated as CGT asset. The A$18,201–A$45,000 bracket was cut to 15% from 1 Jul 2026 (16% in 2024–26), dropping again to 14% from 1 Jul 2027.',
     },
     ca: {
         name: 'Canada',
         currency: 'CAD',
-        shortTermLabel: 'Capital gains (50% inclusion)',
-        longTermLabel: 'Capital gains (50% inclusion)',
+        shortTermLabel: 'Any holding period',
+        longTermLabel: 'Any holding period',
         longTermThreshold: 'N/A (no holding period benefit)',
         // 2026 federal brackets (CRA "Tax rates and income brackets — current year", read 2026-10-13;
         // cross-checked on taxtips.ca) x 50% inclusion. The lowest federal rate fell 15% -> 14% on
@@ -105,6 +141,7 @@ const COUNTRIES: Record<string, CountryConfig> = {
             { label: 'C$181,441 – C$258,482', shortTermRate: 14.5, longTermRate: 14.5 },
             { label: 'C$258,483+', shortTermRate: 16.5, longTermRate: 16.5 },
         ],
+        defaultBracket: 1,
         notes: 'Canada: 50% of all capital gains are taxable (the proposed 66.67% inclusion above C$250K was cancelled in 2025 and never enacted). No distinction by holding period.',
     },
     in: {
@@ -116,7 +153,8 @@ const COUNTRIES: Record<string, CountryConfig> = {
         brackets: [
             { label: 'All gains', shortTermRate: 30, longTermRate: 30 },
         ],
-        notes: 'India: flat 30% tax on all crypto gains + 4% cess = 31.2% effective. No deduction allowed except cost of acquisition. 1% TDS on transfers above ₹10,000.',
+        rules: { surcharge: 1.04 },
+        notes: 'India: flat 30% tax on all crypto gains + 4% cess = 31.2% effective, the rate used here. No deduction allowed except cost of acquisition. 1% TDS on transfers above ₹10,000.',
     },
     jp: {
         name: 'Japan',
@@ -133,6 +171,7 @@ const COUNTRIES: Record<string, CountryConfig> = {
             { label: '¥18,000,001 – ¥40,000,000', shortTermRate: 50, longTermRate: 50 },
             { label: '¥40,000,001+', shortTermRate: 55, longTermRate: 55 },
         ],
+        defaultBracket: 1,
         notes: 'Japan classifies crypto as miscellaneous income (雑所得). Rates include 10% local inhabitant tax. A salaried employee (one employer, salary ≤¥20M, year-end adjustment completed) need not file an income tax return if TOTAL non-salary income is ¥200,000 or less — this waives the filing requirement, not the tax, and local inhabitant tax (住民税) must still be declared with your municipality.',
     },
     br: {
@@ -142,12 +181,14 @@ const COUNTRIES: Record<string, CountryConfig> = {
         longTermLabel: 'Progressive rate',
         longTermThreshold: 'N/A (progressive)',
         brackets: [
-            { label: 'Up to R$5M (R$35k/mo exempt)', shortTermRate: 15, longTermRate: 15 },
+            { label: 'Up to R$5M', shortTermRate: 15, longTermRate: 15 },
             { label: 'R$5M – R$10M', shortTermRate: 17.5, longTermRate: 17.5 },
             { label: 'R$10M – R$30M', shortTermRate: 20, longTermRate: 20 },
             { label: 'Above R$30M', shortTermRate: 22.5, longTermRate: 22.5 },
         ],
-        notes: 'Brazil: progressive 15%–22.5% on crypto gains (the 17.5% flat from MP 1303 was rejected by Congress in Oct 2025). R$35,000/month in disposals is exempt. Losses carry forward 5 quarters.',
+        rules: { relief: { kind: 'proceeds', amount: 35000 } },
+        reliefLabel: 'R$35,000 monthly sales limit',
+        notes: 'Brazil: progressive 15%–22.5% on crypto gains (the 17.5% flat from MP 1303 was rejected by Congress in Oct 2025). No tax in a month when your total sales are R$35,000 or less. Losses carry forward 5 quarters.',
     },
     fr: {
         name: 'France',
@@ -158,6 +199,8 @@ const COUNTRIES: Record<string, CountryConfig> = {
         brackets: [
             { label: 'All gains', shortTermRate: 31.4, longTermRate: 31.4 },
         ],
+        rules: { relief: { kind: 'proceeds', amount: 305 } },
+        reliefLabel: '€305 yearly sales limit',
         notes: 'France: 31.4% flat tax (PFU, raised from 30% effective 2026). Crypto-to-crypto swaps are NOT taxable. No tax if your total crypto sales in the year are €305 or less.',
     },
     es_country: {
@@ -173,18 +216,21 @@ const COUNTRIES: Record<string, CountryConfig> = {
             { label: '€200,001 – €300,000', shortTermRate: 27, longTermRate: 27 },
             { label: '€300,001+', shortTermRate: 30, longTermRate: 30 },
         ],
+        defaultBracket: 1,
         notes: 'Spain: progressive savings tax. No holding period benefit. FIFO required. Losses carry forward 4 years.',
     },
     kr: {
         name: 'South Korea',
         currency: 'KRW',
-        shortTermLabel: 'Flat rate (delayed)',
-        longTermLabel: 'Flat rate (delayed)',
+        shortTermLabel: 'Flat rate (from 2029)',
+        longTermLabel: 'Flat rate (from 2029)',
         longTermThreshold: 'N/A (flat rate)',
         brackets: [
             { label: 'All gains above ₩2.5M', shortTermRate: 22, longTermRate: 22 },
         ],
-        notes: 'South Korea: 22% (incl. local tax) on gains above ₩2.5M (the basic deduction; ₩50M is the listed-stocks figure). Currently delayed to 2027. No crypto tax enforced yet.',
+        rules: { relief: { kind: 'deduct', amount: 2500000 } },
+        reliefLabel: '₩2.5M yearly deduction',
+        notes: 'South Korea: no tax on crypto gains yet. On 2 December 2026 parliament passed a fourth delay and moved the start from 1 January 2027 to 1 January 2029. From then the rate is 22% (incl. local tax) on gains above a ₩2.5M yearly deduction. The figure here shows what the tax would be under those rules.',
     },
     pt_country: {
         name: 'Portugal',
@@ -195,6 +241,7 @@ const COUNTRIES: Record<string, CountryConfig> = {
         brackets: [
             { label: 'All gains', shortTermRate: 28, longTermRate: 0 },
         ],
+        rules: { longOutside: true },
         notes: 'Portugal: crypto held over 365 days is TAX FREE. Short-term gains taxed at 28%. Crypto-to-crypto swaps are not taxable.',
     },
     it: {
@@ -250,15 +297,31 @@ const COUNTRIES: Record<string, CountryConfig> = {
         brackets: [
             { label: 'Above €59,357 threshold', shortTermRate: 2.16, longTermRate: 2.16 },
         ],
-        notes: 'Netherlands: taxed on deemed return (6.00%), not actual gains. Effective rate ~2.16%. Tax-free threshold: €59,357 per person.',
+        // Belastingdienst, "Berekening box 3-inkomen" 2026 and 2027, read 2026-12-27.
+        rules: { deemed: { allowance: 59357, returnPct: 6, taxPct: 36 } },
+        reliefLabel: '€59,357 tax-free wealth',
+        notes: 'Netherlands: box 3 taxes your holding, not your sale. The tax office assumes a 6.00% return on the value above €59,357 per person (total savings and investments on 1 January) and taxes it at 36%, about 2.16% of that value. If your real return for the year was lower, you can have that taxed instead, with no tax-free amount. This estimate uses the lower of the two and treats the sale value as your 1 January holding and the gain as this year\'s return.',
+        next: {
+            brackets: [
+                { label: 'Above €60,280 threshold', shortTermRate: 2.2968, longTermRate: 2.2968 },
+            ],
+            rules: { deemed: { allowance: 60280, returnPct: 6.38, taxPct: 36 } },
+            reliefLabel: '€60,280 tax-free wealth',
+            notes: 'Netherlands: box 3 taxes your holding, not your sale. For 2027 the tax office assumes a 6.38% return on the value above €60,280 per person (total savings and investments on 1 January) and taxes it at 36%, about 2.30% of that value. If your real return for the year was lower, you can have that taxed instead, with no tax-free amount. This estimate uses the lower of the two and treats the sale value as your 1 January holding and the gain as this year\'s return.',
+        },
     },
 };
 
-const METHODS = [
+const METHODS: { id: LotMethod; label: string; description: string }[] = [
     { id: 'fifo', label: 'FIFO', description: 'First In, First Out — sell your oldest coins first' },
     { id: 'lifo', label: 'LIFO', description: 'Last In, First Out — sell your newest coins first' },
     { id: 'hifo', label: 'HIFO', description: 'Highest In, First Out — sell coins with the highest cost basis first (best for tax minimization)' },
+    { id: 'avg', label: 'AVG', description: 'Average cost — all purchases pooled at one average price, as the UK and Canada require' },
 ];
+
+const MAX_PURCHASES = 6;
+/** The UK (section 104 pool) and Canada (adjusted cost base) price a sale at the average cost. */
+const defaultMethod = (country: string): LotMethod => (country === 'uk' || country === 'ca' ? 'avg' : 'fifo');
 
 const BUY_PRICE_PILLS = ['10000', '30000', '60000', '100000'];
 const SELL_PRICE_PILLS = ['30000', '50000', '90000', '120000'];
@@ -271,8 +334,7 @@ const TAX_SCENARIOS = [
         sellPrice: '50000',
         quantity: '1',
         holdingPeriod: 'short' as const,
-        bracketIndex: 1,
-        method: 'fifo',
+        bracketIndex: 2,
     },
     {
         label: 'DE 1Y+ Exempt',
@@ -282,7 +344,6 @@ const TAX_SCENARIOS = [
         quantity: '1',
         holdingPeriod: 'long' as const,
         bracketIndex: 1,
-        method: 'fifo',
     },
     {
         label: 'PT 365D Free',
@@ -292,7 +353,6 @@ const TAX_SCENARIOS = [
         quantity: '1',
         holdingPeriod: 'long' as const,
         bracketIndex: 0,
-        method: 'fifo',
     },
     {
         label: 'CH 0% Tax',
@@ -302,7 +362,6 @@ const TAX_SCENARIOS = [
         quantity: '1',
         holdingPeriod: 'short' as const,
         bracketIndex: 0,
-        method: 'fifo',
     },
     {
         label: 'JP High Rate',
@@ -312,95 +371,126 @@ const TAX_SCENARIOS = [
         quantity: '1',
         holdingPeriod: 'short' as const,
         bracketIndex: 4,
-        method: 'fifo',
     },
 ] as const;
 
-interface TaxResult {
-    capitalGain: number;
-    taxRate: number;
-    estimatedTax: number;
-    effectiveRate: number;
-    isLongTerm: boolean;
-    holdingPeriodLabel: string;
-    bracketLabel: string;
+interface Purchase {
+    price: string;
+    qty: string;
+    long: boolean;
 }
 
 function TaxCalculator({ lang = 'en' }: { lang?: string }) {
     const [country, setCountry] = useState('us');
+    const [taxYear, setTaxYear] = useState<'2026' | '2027'>('2026');
     const [buyPrice, setBuyPrice] = useState('');
     const [sellPrice, setSellPrice] = useState('');
     const [quantity, setQuantity] = useState('1');
     const [holdingPeriod, setHoldingPeriod] = useState<'short' | 'long'>('short');
-    const [bracketIndex, setBracketIndex] = useState(1);
-    const [method, setMethod] = useState('fifo');
-    const [result, setResult] = useState<TaxResult | null>(null);
+    const [bracketIndex, setBracketIndex] = useState(COUNTRIES.us.defaultBracket ?? 0);
+    const [reliefAvailable, setReliefAvailable] = useState(true);
+    // With one purchase its quantity is the quantity sold. Further purchases turn the form into a list
+    // of lots, oldest first; only then does the accounting method change anything.
+    const [firstQty, setFirstQty] = useState('1');
+    const [extra, setExtra] = useState<Purchase[]>([]);
+    const [method, setMethod] = useState<LotMethod>('fifo');
+    const multi = extra.length > 0;
+
+    const chooseCountry = (next: string) => {
+        setCountry(next);
+        setBracketIndex(COUNTRIES[next].defaultBracket ?? 0);
+        setMethod(defaultMethod(next));
+        setReliefAvailable(true);
+        if (!COUNTRIES[next].next) setTaxYear('2026');
+    };
     const applyScenario = (scenario: (typeof TAX_SCENARIOS)[number]) => {
-        setCountry(scenario.country);
+        chooseCountry(scenario.country);
+        setTaxYear('2026');
         setBuyPrice(scenario.buyPrice);
         setSellPrice(scenario.sellPrice);
         setQuantity(scenario.quantity);
         setHoldingPeriod(scenario.holdingPeriod);
         setBracketIndex(scenario.bracketIndex);
-        setMethod(scenario.method);
+        setExtra([]);
     };
     const isScenarioActive = (scenario: (typeof TAX_SCENARIOS)[number]) => (
-        country === scenario.country
+        !multi
+        && country === scenario.country
+        && taxYear === '2026'
         && buyPrice === scenario.buyPrice
         && sellPrice === scenario.sellPrice
         && quantity === scenario.quantity
         && holdingPeriod === scenario.holdingPeriod
         && bracketIndex === scenario.bracketIndex
-        && method === scenario.method
     );
 
-    const config = COUNTRIES[country];
+    const base = COUNTRIES[country];
+    const config: CountryConfig = taxYear === '2027' && base.next ? { ...base, ...base.next } : base;
+    const bracket = config.brackets[Math.min(bracketIndex, config.brackets.length - 1)];
+    const holdingMatters = config.brackets.some((b) => b.shortTermRate !== b.longTermRate);
 
-    const calculate = useCallback(() => {
-        const buy = parseFloat(buyPrice);
+    const addPurchase = () => {
+        if (!multi) setFirstQty(quantity);
+        setExtra((prev) => [...prev, { price: '', qty: '1', long: false }]);
+    };
+    const updatePurchase = (index: number, patch: Partial<Purchase>) =>
+        setExtra((prev) => prev.map((p, i) => (i === index ? { ...p, ...patch } : p)));
+
+    const results = useMemo(() => {
         const sell = parseFloat(sellPrice);
         const qty = parseFloat(quantity);
+        const rows: Purchase[] = [
+            { price: buyPrice, qty: multi ? firstQty : quantity, long: holdingPeriod === 'long' },
+            ...extra,
+        ];
+        const lots = rows
+            .map((p) => ({ price: parseFloat(p.price), qty: parseFloat(p.qty), long: p.long }))
+            .filter((l) => !isNaN(l.price) && l.qty > 0);
+        if (isNaN(sell) || isNaN(qty) || qty <= 0 || lots.length === 0) return null;
 
-        if (isNaN(buy) || isNaN(sell) || isNaN(qty) || qty <= 0) {
-            setResult(null);
-            return;
-        }
+        const evaluate = (m: LotMethod, hold?: 'short' | 'long') => {
+            const alloc = allocateLots(hold ? lots.map((l) => ({ ...l, long: hold === 'long' })) : lots, qty, m);
+            const proceeds = sell * alloc.soldQty;
+            const outcome = computeTax({
+                shortGain: sell * alloc.shortQty - alloc.shortCost,
+                longGain: sell * alloc.longQty - alloc.longCost,
+                proceeds,
+                reliefAvailable,
+            }, { shortRate: bracket.shortTermRate, longRate: bracket.longTermRate, ...config.rules });
+            const cost = alloc.shortCost + alloc.longCost;
+            return { ...alloc, ...outcome, proceeds, cost, gain: proceeds - cost };
+        };
+        return {
+            main: evaluate(method),
+            byMethod: multi ? METHODS.map((m) => ({ id: m.id, label: m.label, ...evaluate(m.id) })) : [],
+            ifShort: evaluate(method, 'short').tax,
+            ifLong: evaluate(method, 'long').tax,
+            shortOfLots: multi && lots.reduce((sum, l) => sum + l.qty, 0) < qty,
+        };
+    }, [buyPrice, sellPrice, quantity, firstQty, extra, multi, holdingPeriod, method, reliefAvailable, bracket, config]);
 
-        const totalBuy = buy * qty;
-        const totalSell = sell * qty;
-        const capitalGain = totalSell - totalBuy;
-
-        const isLong = holdingPeriod === 'long';
-        const bracket = config.brackets[Math.min(bracketIndex, config.brackets.length - 1)];
-        const taxRate = isLong ? bracket.longTermRate : bracket.shortTermRate;
-
-        const estimatedTax = capitalGain > 0 ? capitalGain * (taxRate / 100) : 0;
-        const effectiveRate = capitalGain > 0 ? (estimatedTax / capitalGain) * 100 : 0;
-
-        setResult({
-            capitalGain,
-            taxRate,
-            estimatedTax,
-            effectiveRate,
-            isLongTerm: isLong,
-            holdingPeriodLabel: isLong ? config.longTermLabel : config.shortTermLabel,
-            bracketLabel: bracket.label,
-        });
-    }, [buyPrice, sellPrice, quantity, holdingPeriod, bracketIndex, config, country]);
-
-    // Auto-calculate on input change
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
+    const result = results?.main ?? null;
+    // Rate on the taxable amount, with any cess; two figures when the sale mixes holding periods.
+    const surcharge = config.rules?.surcharge ?? 1;
+    const rateText = (() => {
+        const pct = (n: number) => `${fmtPctValue(Math.round(n * surcharge * 100) / 100, lang)}%`;
+        if (!result) return '';
+        if (result.basis === 'actual') return pct(config.rules?.deemed?.taxPct ?? 0);
+        if (!holdingMatters || result.longQty === 0) return pct(bracket.shortTermRate);
+        if (result.shortQty === 0) return pct(bracket.longTermRate);
+        return `${pct(bracket.shortTermRate)} / ${pct(bracket.longTermRate)}`;
+    })();
+    const effectiveRate = result && result.gain > 0 ? (result.tax / result.gain) * 100 : 0;
 
     const reset = () => {
+        chooseCountry('us');
+        setTaxYear('2026');
         setBuyPrice('');
         setSellPrice('');
         setQuantity('1');
+        setFirstQty('1');
+        setExtra([]);
         setHoldingPeriod('short');
-        setBracketIndex(1);
-        setMethod('fifo');
-        setResult(null);
     };
 
     const formatCurrency = (n: number) => {
@@ -411,10 +501,35 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
         const sym = symbols[config.currency] || '$';
         const noDecimals = config.currency === 'JPY' || config.currency === 'KRW';
         const digits = noDecimals ? 0 : 2;
-        return `${sym}${Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+        return `${sym}${Math.abs(n).toLocaleString(loc(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
     };
 
-    const isGain = result ? result.capitalGain >= 0 : true;
+    const isGain = result ? result.gain >= 0 : true;
+
+    const holdingToggle = (isLong: boolean, onChange: (long: boolean) => void) => (
+        <div className="holding-pills">
+            <button type="button" className={`holding-pill ${!isLong ? 'active' : ''}`} onClick={() => onChange(false)}>
+                {getUiString(lang, config.shortTermLabel)}
+            </button>
+            <button type="button" className={`holding-pill ${isLong ? 'active' : ''}`} onClick={() => onChange(true)}>
+                {getUiString(lang, config.longTermLabel)}
+            </button>
+        </div>
+    );
+    const numberField = (id: string, value: string, onChange: (v: string) => void, label?: string) => (
+        <div className="input-with-unit">
+            <input
+                type="number" inputMode="decimal"
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                placeholder=""
+                id={id}
+                aria-label={label}
+                step="any"
+                min="0"
+                onFocus={(e) => e.target.select()} />
+        </div>
+    );
 
     return (
         <div className="tax-wrapper">
@@ -445,10 +560,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="select-wrap">
                             <select
                                 value={country}
-                                onChange={(e) => {
-                                    setCountry(e.target.value);
-                                    setBracketIndex(1);
-                                }}
+                                onChange={(e) => chooseCountry(e.target.value)}
                                 className="select-input"
                                 id="tax-country"
                             >
@@ -460,7 +572,25 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                         </div>
                     </div>
 
-                    {/* Income Bracket */}
+                    {/* Tax year: only where next year's figures are published and differ */}
+                    {base.next && (
+                        <div className="input-group">
+                            <label className="input-label">
+                                <Calendar size={14} />
+                                {getUiString(lang, 'TAX YEAR')}
+                            </label>
+                            <div className="pills-row">
+                                {(['2026', '2027'] as const).map((y) => (
+                                    <button key={y} type="button" className={`pill-btn ${taxYear === y ? 'active' : ''}`} onClick={() => setTaxYear(y)}>
+                                        {y}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Income Bracket: nothing to choose under a flat rate */}
+                    {config.brackets.length > 1 && (
                     <div className="input-group">
                         <label className="input-label" htmlFor="tax-bracket">
                             <DollarSign size={14} />
@@ -468,7 +598,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <div className="select-wrap">
                             <select
-                                value={bracketIndex}
+                                value={Math.min(bracketIndex, config.brackets.length - 1)}
                                 onChange={(e) => {
                                     setBracketIndex(parseInt(e.target.value));
                                 }}
@@ -483,57 +613,101 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                         </div>
                     </div>
 
-                    {/* Holding Period */}
-                    <div className="input-group">
-                        <label className="input-label">
-                            <Calendar size={14} />
-                            {getUiString(lang, 'HOLDING PERIOD')}
-                        </label>
-                        <div className="holding-pills">
-                            <button
-                                className={`holding-pill ${holdingPeriod === 'short' ? 'active' : ''}`}
-                                onClick={() => setHoldingPeriod('short')}
-                            >
-                                {getUiString(lang, config.shortTermLabel)}
-                            </button>
-                            <button
-                                className={`holding-pill ${holdingPeriod === 'long' ? 'active' : ''}`}
-                                onClick={() => setHoldingPeriod('long')}
-                            >
-                                {getUiString(lang, config.longTermLabel)}
-                            </button>
-                        </div>
-                    </div>
+                    )}
 
-                    {/* Buy Price */}
-                    <div className="input-group">
-                        <label className="input-label" htmlFor="tax-buy-price">
-                            <DollarSign size={14} />
-                            {getUiString(lang, 'BUY PRICE (per coin)')}
-                        </label>
-                        <div className="pills-row">
-                            {BUY_PRICE_PILLS.map((price) => (
-                                <button
-                                    key={price}
-                                    className={`pill-btn ${buyPrice === price ? 'active' : ''}`}
-                                    onClick={() => setBuyPrice(price)}
-                                >
-                                    {Number(price).toLocaleString(loc(lang))}
+                    {/* Holding Period */}
+                    {holdingMatters && !multi && (
+                        <div className="input-group">
+                            <label className="input-label">
+                                <Calendar size={14} />
+                                {getUiString(lang, 'HOLDING PERIOD')}
+                            </label>
+                            {holdingToggle(holdingPeriod === 'long', (long) => setHoldingPeriod(long ? 'long' : 'short'))}
+                        </div>
+                    )}
+
+                    {/* Yearly allowance, where the country has one */}
+                    {config.reliefLabel && (
+                        <div className="input-group">
+                            <label className="input-label">{getUiString(lang, config.reliefLabel)}</label>
+                            <div className="pills-row">
+                                <button type="button" className={`pill-btn ${reliefAvailable ? 'active' : ''}`} onClick={() => setReliefAvailable(true)}>
+                                    {getUiString(lang, 'Still available')}
                                 </button>
-                            ))}
+                                <button type="button" className={`pill-btn ${!reliefAvailable ? 'active' : ''}`} onClick={() => setReliefAvailable(false)}>
+                                    {getUiString(lang, 'Already used up')}
+                                </button>
+                            </div>
                         </div>
-                        <div className="input-with-unit">
-                            <input
-                                type="number" inputMode="decimal"
-                                value={buyPrice}
-                                onChange={(e) => setBuyPrice(e.target.value)}
-                                placeholder=""
-                                id="tax-buy-price"
-                                step="any"
-                                min="0"
-                                onFocus={(e) => e.target.select()} />
+                    )}
+
+                    {/* Buy price, or the list of purchases */}
+                    {!multi ? (
+                        <div className="input-group">
+                            <label className="input-label" htmlFor="tax-buy-price">
+                                <DollarSign size={14} />
+                                {getUiString(lang, 'BUY PRICE (per coin)')}
+                            </label>
+                            <div className="pills-row">
+                                {BUY_PRICE_PILLS.map((price) => (
+                                    <button
+                                        key={price}
+                                        className={`pill-btn ${buyPrice === price ? 'active' : ''}`}
+                                        onClick={() => setBuyPrice(price)}
+                                    >
+                                        {Number(price).toLocaleString(loc(lang))}
+                                    </button>
+                                ))}
+                            </div>
+                            {numberField('tax-buy-price', buyPrice, setBuyPrice)}
                         </div>
-                    </div>
+                    ) : (
+                        <div className="input-group">
+                            <span className="input-label">
+                                <DollarSign size={14} />
+                                {getUiString(lang, 'PURCHASES (oldest first)')}
+                            </span>
+                            {[{ price: buyPrice, qty: firstQty, long: holdingPeriod === 'long' }, ...extra].map((p, i) => {
+                                const update = (patch: Partial<Purchase>) => {
+                                    if (i > 0) { updatePurchase(i - 1, patch); return; }
+                                    if (patch.price !== undefined) setBuyPrice(patch.price);
+                                    if (patch.qty !== undefined) setFirstQty(patch.qty);
+                                    if (patch.long !== undefined) setHoldingPeriod(patch.long ? 'long' : 'short');
+                                };
+                                return (
+                                    <div key={i} style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)', padding: '10px', marginBottom: '8px' }}>
+                                        <div style={{ display: 'grid', gridTemplateColumns: i > 0 ? '1fr 1fr 44px' : '1fr 1fr', gap: '8px', alignItems: 'end' }}>
+                                            <label style={{ fontSize: '0.75rem', flexDirection: 'column', alignItems: 'stretch' }}>
+                                                {getUiString(lang, 'Price per coin')}
+                                                {numberField(`tax-lot-price-${i}`, p.price, (v) => update({ price: v }))}
+                                            </label>
+                                            <label style={{ fontSize: '0.75rem', flexDirection: 'column', alignItems: 'stretch' }}>
+                                                {getUiString(lang, 'Coins bought')}
+                                                {numberField(`tax-lot-qty-${i}`, p.qty, (v) => update({ qty: v }))}
+                                            </label>
+                                            {i > 0 && (
+                                                <button
+                                                    type="button"
+                                                    aria-label={getUiString(lang, 'Remove purchase')}
+                                                    onClick={() => setExtra((prev) => prev.filter((_, k) => k !== i - 1))}
+                                                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-accent-red)', minWidth: '44px', minHeight: '44px' }}
+                                                >
+                                                    <Trash2 size={14} />
+                                                </button>
+                                            )}
+                                        </div>
+                                        {holdingMatters && <div style={{ marginTop: '8px' }}>{holdingToggle(p.long, (long) => update({ long }))}</div>}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
+                    {extra.length < MAX_PURCHASES - 1 && (
+                        <button type="button" className="reset-btn" onClick={addPurchase}>
+                            <Plus size={14} />
+                            {getUiString(lang, multi ? 'Add another purchase' : 'Bought in several parts? Add a purchase')}
+                        </button>
+                    )}
 
                     {/* Sell Price */}
                     <div className="input-group">
@@ -568,7 +742,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                     {/* Quantity */}
                     <div className="input-group">
                         <label className="input-label" htmlFor="tax-quantity">
-                            {getUiString(lang, 'QUANTITY')}
+                            {getUiString(lang, multi ? 'QUANTITY SOLD' : 'QUANTITY')}
                         </label>
                         <div className="pills-row">
                             {QUANTITY_PILLS.map((qty) => (
@@ -594,25 +768,26 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                         </div>
                     </div>
 
-                    {/* Method */}
-                    <div className="input-group">
-                        <label className="input-label">{getUiString(lang, 'ACCOUNTING METHOD')}</label>
-                        <div className="method-pills">
-                            {METHODS.map(m => (
-                                <button
-                                    key={m.id}
-                                    className={`method-pill ${method === m.id ? 'active' : ''}`}
-                                    onClick={() => setMethod(m.id)}
-                                    title={m.description}
-                                >
-                                    {m.label}
-                                </button>
-                            ))}
+                    {/* Method: with a single purchase every method gives the same answer */}
+                    {multi && (
+                        <div className="input-group">
+                            <label className="input-label">{getUiString(lang, 'ACCOUNTING METHOD')}</label>
+                            <div className="method-pills" style={{ flexWrap: 'wrap' }}>
+                                {METHODS.map(m => (
+                                    <button
+                                        key={m.id}
+                                        className={`method-pill ${method === m.id ? 'active' : ''}`}
+                                        onClick={() => setMethod(m.id)}
+                                    >
+                                        {m.label}
+                                    </button>
+                                ))}
+                            </div>
+                            <p className="method-desc">
+                                {getUiString(lang, METHODS.find(m => m.id === method)?.description ?? '')}
+                            </p>
                         </div>
-                        <p className="method-desc">
-                            {getUiString(lang, METHODS.find(m => m.id === method)?.description ?? '')}
-                        </p>
-                    </div>
+                    )}
 
                     <button className="reset-btn" onClick={reset}>
                         <RotateCcw size={14} />
@@ -634,7 +809,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 </span>
                                 <span className="tax-hero-value">
                                     {isGain ? <TrendingUp size={24} /> : <TrendingDown size={24} />}
-                                    {isGain ? '' : '−'}{formatCurrency(result.capitalGain)}
+                                    {isGain ? '' : '−'}{formatCurrency(result.gain)}
                                 </span>
                             </div>
 
@@ -643,16 +818,16 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="tax-owed-row">
                                     <span className="tax-owed-label">{getUiString(lang, 'Estimated Tax')}</span>
                                     <span className="tax-owed-value">
-                                        {result.estimatedTax > 0 ? formatCurrency(result.estimatedTax) : getUiString(lang, 'No tax owed')}
+                                        {result.tax > 0 ? formatCurrency(result.tax) : getUiString(lang, 'No tax owed')}
                                     </span>
                                 </div>
                                 <div className="tax-owed-row">
                                     <span className="tax-owed-label">{getUiString(lang, 'Applicable Rate')}</span>
-                                    <span className="tax-owed-value">{fmtPctValue(result.taxRate, lang)}%</span>
+                                    <span className="tax-owed-value">{rateText}</span>
                                 </div>
                                 <div className="tax-owed-row">
                                     <span className="tax-owed-label">{getUiString(lang, 'Effective Rate')}</span>
-                                    <span className="tax-owed-value">{result.effectiveRate.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
+                                    <span className="tax-owed-value">{effectiveRate.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
                                 </div>
                             </div>
 
@@ -664,70 +839,92 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Income Bracket')}</span>
-                                    <span className="breakdown-value">{getUiString(lang, result.bracketLabel)}</span>
+                                    <span className="breakdown-value">{getUiString(lang, bracket.label)}</span>
                                 </div>
-                                <div className="breakdown-row">
-                                    <span className="breakdown-label">{getUiString(lang, 'Holding Period')}</span>
-                                    <span className="breakdown-value">{getUiString(lang, result.holdingPeriodLabel)}</span>
-                                </div>
-                                <div className="breakdown-row">
-                                    <span className="breakdown-label">{getUiString(lang, 'Method')}</span>
-                                    <span className="breakdown-value">{method.toUpperCase()}</span>
-                                </div>
+                                {holdingMatters && !multi && (
+                                    <div className="breakdown-row">
+                                        <span className="breakdown-label">{getUiString(lang, 'Holding Period')}</span>
+                                        <span className="breakdown-value">{getUiString(lang, holdingPeriod === 'long' ? config.longTermLabel : config.shortTermLabel)}</span>
+                                    </div>
+                                )}
+                                {multi && (
+                                    <div className="breakdown-row">
+                                        <span className="breakdown-label">{getUiString(lang, 'Method')}</span>
+                                        <span className="breakdown-value">{method.toUpperCase()}</span>
+                                    </div>
+                                )}
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Total Cost Basis')}</span>
-                                    <span className="breakdown-value">{formatCurrency(parseFloat(buyPrice) * (parseFloat(quantity) || 1))}</span>
+                                    <span className="breakdown-value">{formatCurrency(result.cost)}</span>
                                 </div>
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Total Proceeds')}</span>
-                                    <span className="breakdown-value">{formatCurrency(parseFloat(sellPrice) * (parseFloat(quantity) || 1))}</span>
+                                    <span className="breakdown-value">{formatCurrency(result.proceeds)}</span>
                                 </div>
+                                {result.reliefUsed > 0 && (
+                                    <div className="breakdown-row">
+                                        <span className="breakdown-label">{getUiString(lang, 'Tax-free part of the gain')}</span>
+                                        <span className="breakdown-value">{formatCurrency(result.reliefUsed)}</span>
+                                    </div>
+                                )}
+                                {config.rules?.deemed && (
+                                    <div className="breakdown-row">
+                                        <span className="breakdown-label">{getUiString(lang, result.basis === 'actual' ? 'Taxed on your real return' : 'Taxed on the deemed return')}</span>
+                                        <span className="breakdown-value">{formatCurrency(result.taxable)}</span>
+                                    </div>
+                                )}
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'After-Tax Proceeds')}</span>
                                     <span className={`breakdown-value ${isGain ? 'text-profit' : 'text-loss'}`}>
-                                        {formatCurrency(parseFloat(sellPrice) * (parseFloat(quantity) || 1) - result.estimatedTax)}
+                                        {formatCurrency(result.proceeds - result.tax)}
                                     </span>
                                 </div>
                             </div>
 
-                            {/* Short vs Long Comparison */}
-                            {config.brackets[Math.min(bracketIndex, config.brackets.length - 1)].shortTermRate !==
-                                config.brackets[Math.min(bracketIndex, config.brackets.length - 1)].longTermRate && result.capitalGain > 0 && (
-                                    <div className="tax-comparison">
-                                        <h2 className="comparison-title">{getUiString(lang, 'Short-Term vs Long-Term')}</h2>
-                                        <div className="comparison-grid">
-                                            <div className={`comparison-card ${!result.isLongTerm ? 'current' : ''}`}>
-                                                <span className="comparison-label">{getUiString(lang, 'Short-Term')}</span>
-                                                <span className="comparison-value">
-                                                    {fmtPctValue(config.brackets[Math.min(bracketIndex, config.brackets.length - 1)].shortTermRate, lang)}%
-                                                </span>
-                                                <span className="comparison-tax">
-                                                    {formatCurrency(result.capitalGain * config.brackets[Math.min(bracketIndex, config.brackets.length - 1)].shortTermRate / 100)}
-                                                </span>
-                                            </div>
-                                            <div className={`comparison-card ${result.isLongTerm ? 'current' : ''}`}>
-                                                <span className="comparison-label">{getUiString(lang, 'Long-Term')}</span>
-                                                <span className="comparison-value">
-                                                    {fmtPctValue(config.brackets[Math.min(bracketIndex, config.brackets.length - 1)].longTermRate, lang)}%
-                                                </span>
-                                                <span className="comparison-tax">
-                                                    {formatCurrency(result.capitalGain * config.brackets[Math.min(bracketIndex, config.brackets.length - 1)].longTermRate / 100)}
-                                                </span>
-                                            </div>
+                            {results?.shortOfLots && (
+                                <div className="tax-notes">
+                                    <Info size={14} />
+                                    <p>{getUiString(lang, 'You entered fewer coins bought than sold. Only the coins you listed are counted.')}</p>
+                                </div>
+                            )}
+
+                            {/* The same sale under every method */}
+                            {results && results.byMethod.length > 0 && (
+                                <div className="tax-breakdown">
+                                    <h2 className="comparison-title">{getUiString(lang, 'Tax by Accounting Method')}</h2>
+                                    {results.byMethod.map((m) => (
+                                        <div key={m.id} className="breakdown-row">
+                                            <span className="breakdown-label">
+                                                {m.label} · {getUiString(lang, m.gain >= 0 ? 'gain' : 'loss')} {formatCurrency(m.gain)}
+                                            </span>
+                                            <span className="breakdown-value">{formatCurrency(m.tax)}</span>
                                         </div>
-                                        <p className="comparison-saving">
-                                            💡 {getUiString(lang, 'Holding longer could save you')}{' '}
-                                            <strong>
-                                                {formatCurrency(
-                                                    result.capitalGain *
-                                                    (config.brackets[Math.min(bracketIndex, config.brackets.length - 1)].shortTermRate -
-                                                        config.brackets[Math.min(bracketIndex, config.brackets.length - 1)].longTermRate) /
-                                                    100
-                                                )}
-                                            </strong>
-                                        </p>
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* Short vs Long Comparison */}
+                            {results && holdingMatters && !multi && result.gain > 0 && results.ifShort > results.ifLong && (
+                                <div className="tax-comparison">
+                                    <h2 className="comparison-title">{getUiString(lang, 'Short-Term vs Long-Term')}</h2>
+                                    <div className="comparison-grid">
+                                        <div className={`comparison-card ${holdingPeriod === 'short' ? 'current' : ''}`}>
+                                            <span className="comparison-label">{getUiString(lang, 'Short-Term')}</span>
+                                            <span className="comparison-value">{fmtPctValue(bracket.shortTermRate, lang)}%</span>
+                                            <span className="comparison-tax">{formatCurrency(results.ifShort)}</span>
+                                        </div>
+                                        <div className={`comparison-card ${holdingPeriod === 'long' ? 'current' : ''}`}>
+                                            <span className="comparison-label">{getUiString(lang, 'Long-Term')}</span>
+                                            <span className="comparison-value">{fmtPctValue(bracket.longTermRate, lang)}%</span>
+                                            <span className="comparison-tax">{formatCurrency(results.ifLong)}</span>
+                                        </div>
                                     </div>
-                                )}
+                                    <p className="comparison-saving">
+                                        💡 {getUiString(lang, 'Holding longer could save you')}{' '}
+                                        <strong>{formatCurrency(results.ifShort - results.ifLong)}</strong>
+                                    </p>
+                                </div>
+                            )}
 
                             {/* Country Notes */}
                             <div className="tax-notes">
@@ -747,7 +944,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                             <p>{getUiString(lang, 'Select your country, enter your trade details, and see your estimated capital gains tax instantly.')}</p>
                             <div className="tax-features">
                                 <span>🌍 {getUiString(lang, '17 countries')}</span>
-                                <span>📊 FIFO / LIFO</span>
+                                <span>📊 FIFO / LIFO / HIFO</span>
                                 <span>📅 {getUiString(lang, 'Short / Long-term')}</span>
                             </div>
                         </div>

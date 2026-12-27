@@ -296,7 +296,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                 }}>
                     <span style={{
                         position: 'absolute', left: '-60px', top: '-10px',
-                        fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-primary)',
+                        fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-primary-text)',
                         width: '55px', textAlign: 'right',
                     }}>{getUiString(lang, 'Entry')}</span>
                     <span style={{
@@ -309,17 +309,17 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                 <div style={{
                     position: 'absolute', left: '60px', right: '10px',
                     bottom: `${toPercent(sl)}%`,
-                    height: '2px', background: '#ef4444',
+                    height: '2px', background: 'var(--color-accent-red)',
                     borderStyle: 'dashed',
                 }}>
                     <span style={{
                         position: 'absolute', left: '-60px', top: '-10px',
-                        fontSize: '0.7rem', fontWeight: 600, color: '#ef4444',
+                        fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-accent-red)',
                         width: '55px', textAlign: 'right',
                     }}>{getUiString(lang, 'Stop Loss')}</span>
                     <span style={{
                         position: 'absolute', right: 0, top: '-10px',
-                        fontSize: '0.7rem', fontWeight: 500, color: '#ef4444',
+                        fontSize: '0.7rem', fontWeight: 500, color: 'var(--color-accent-red)',
                     }}>${sl.toLocaleString()} (−{formatPercent(slDistPercent)})</span>
                 </div>
 
@@ -328,16 +328,16 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                     <div key={i} style={{
                         position: 'absolute', left: '60px', right: '10px',
                         bottom: `${toPercent(tp.tp)}%`,
-                        height: '2px', background: '#22c55e',
+                        height: '2px', background: 'var(--color-accent-green)',
                     }}>
                         <span style={{
                             position: 'absolute', left: '-60px', top: '-10px',
-                            fontSize: '0.7rem', fontWeight: 600, color: '#22c55e',
+                            fontSize: '0.7rem', fontWeight: 600, color: 'var(--color-accent-green)',
                             width: '55px', textAlign: 'right',
                         }}>TP{tpLevelCount > 1 ? i + 1 : ''}</span>
                         <span style={{
                             position: 'absolute', right: 0, top: '-10px',
-                            fontSize: '0.7rem', fontWeight: 500, color: '#22c55e',
+                            fontSize: '0.7rem', fontWeight: 500, color: 'var(--color-accent-green)',
                         }}>${tp.tp.toLocaleString()} (+{formatPercent(tp.tpDistPercent)}) {tpLevelCount > 1 ? `[${tp.percent}%]` : ''}</span>
                     </div>
                 ))}
@@ -372,7 +372,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                             <input type="text" value={coinSearch} onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin...')} id="tpsl-coin-search" />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear"><X size={14} /></button>
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
                             )}
                         </div>
                         {showSuggestions && suggestions.length > 0 && (
@@ -494,7 +494,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                     {/* Manual TP override */}
                     {tpLevels.map((level, i) => (
                         <div className="input-group" key={i}>
-                            <label>
+                            <label htmlFor={`tpsl-tp-${i}`}>
                                 TP{tpLevelCount > 1 ? ` ${i + 1}` : ''} {getUiString(lang, 'Price')}
                                 {tpLevelCount > 1 && <span className="label-hint">{fmtPctValue(level.percent, lang)}% {getUiString(lang, 'of position')}</span>}
                             </label>
@@ -525,16 +525,16 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                     {hasResults ? (
                         <>
                             {/* Overall R:R */}
-                            <div className="result-hero" style={{ borderColor: overallRR >= 2 ? 'var(--color-accent-green)' : overallRR >= 1 ? '#f59e0b' : '#ef4444' }}>
+                            <div className="result-hero" style={{ borderColor: overallRR >= 2 ? 'var(--color-accent-green)' : overallRR >= 1 ? 'var(--color-accent-amber)' : 'var(--color-accent-red)' }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Risk : Reward Ratio')}</span>
                                 <span className="result-hero-value" style={{
-                                    color: overallRR >= 2 ? 'var(--color-accent-green)' : overallRR >= 1 ? '#f59e0b' : '#ef4444'
+                                    color: overallRR >= 2 ? 'var(--color-accent-green)' : overallRR >= 1 ? 'var(--color-accent-amber)' : 'var(--color-accent-red)'
                                 }}>
                                     <Target size={28} />
                                     1 : {overallRR.toFixed(2)}
                                 </span>
                                 <span className="result-hero-roi" style={{
-                                    color: overallRR >= 2 ? 'var(--color-accent-green)' : overallRR >= 1 ? '#f59e0b' : '#ef4444'
+                                    color: overallRR >= 2 ? 'var(--color-accent-green)' : overallRR >= 1 ? 'var(--color-accent-amber)' : 'var(--color-accent-red)'
                                 }}>
                                     {overallRR >= 2 ? getUiString(lang, 'Excellent ratio') : overallRR >= 1.5 ? getUiString(lang, 'Good ratio') : overallRR >= 1 ? getUiString(lang, 'Acceptable') : getUiString(lang, 'Poor — consider adjusting')}
                                 </span>

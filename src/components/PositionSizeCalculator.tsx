@@ -361,7 +361,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                                 id="position-coin-search"
                             />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear selection">
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
                                     <X size={14} />
                                 </button>
                             )}
@@ -383,7 +383,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                                 ))}
                             </div>
                         )}
-                        {searchError && <span className="input-hint" style={{ color: '#f97316' }}>{searchError}</span>}
+                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
                     </div>
 
                     {/* Position Type */}
@@ -729,7 +729,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                             </div>
                             <h2>{getUiString(lang, 'Calculate Your Position Size')}</h2>
                             <p>{getUiString(lang, 'Enter your account balance, risk %, entry price, and stop-loss to see the optimal position size.')}</p>
-                            {validationHint && <p style={{ color: '#f97316', fontSize: '0.85rem', marginTop: '8px' }}>{validationHint}</p>}
+                            {validationHint && <p style={{ color: 'var(--color-accent-orange)', fontSize: '0.85rem', marginTop: '8px' }}>{validationHint}</p>}
                         </div>
                     )}
                 </div>

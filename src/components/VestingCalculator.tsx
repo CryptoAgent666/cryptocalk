@@ -496,7 +496,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                             {/* Hero */}
                             <div className="result-hero" style={{ borderColor: 'var(--color-primary)' }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Total Value')}</span>
-                                <span className="result-hero-value" style={{ color: 'var(--color-primary)' }}>
+                                <span className="result-hero-value" style={{ color: 'var(--color-primary-text)' }}>
                                     <Coins size={28} />
                                     {formatUSD(totalValue)}
                                 </span>
@@ -689,7 +689,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                                                         <td style={{ padding: '8px', textAlign: 'right', fontWeight: 500 }}>
                                                             {formatTokens(row.cumulative)}
                                                         </td>
-                                                        <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-primary)' }}>
+                                                        <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-primary-text)' }}>
                                                             {row.cumulativePct.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                                                         </td>
                                                         <td style={{ padding: '8px', textAlign: 'right' }}>
@@ -715,7 +715,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                                     alignItems: 'center',
                                     gap: '10px',
                                     fontSize: '0.82rem',
-                                    color: '#ef4444',
+                                    color: 'var(--color-accent-red)',
                                 }}>
                                     <TrendingDown size={18} style={{ flexShrink: 0 }} />
                                     <span>

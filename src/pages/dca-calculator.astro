@@ -428,13 +428,13 @@ const LD_1 = faqPageSchema(FAQ);
 
   .freq-pill:hover {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .freq-pill.active {
-    background: var(--color-primary);
+    background: var(--color-primary-fill);
     border-color: var(--color-primary);
-    color: white;
+    color: var(--color-on-primary);
   }
 
   /* Quick Amounts */
@@ -460,12 +460,12 @@ const LD_1 = faqPageSchema(FAQ);
 
   .quick-amount:hover {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .quick-amount.active {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     background: rgba(8, 145, 178, 0.05);
   }
 
@@ -477,8 +477,8 @@ const LD_1 = faqPageSchema(FAQ);
     gap: 8px;
     width: 100%;
     padding: 12px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
-    color: white;
+    background: linear-gradient(135deg, var(--color-primary-fill), var(--color-primary-fill-2));
+    color: var(--color-on-primary);
     font-weight: 600;
     font-size: 0.9rem;
     border: none;
@@ -728,8 +728,8 @@ const LD_1 = faqPageSchema(FAQ);
     display: block;
     text-align: center;
     padding: 12px 24px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
-    color: white;
+    background: linear-gradient(135deg, var(--color-primary-fill), var(--color-primary-fill-2));
+    color: var(--color-on-primary);
     font-weight: 600;
     font-size: 0.9rem;
     border-radius: var(--radius-sm);
@@ -739,7 +739,7 @@ const LD_1 = faqPageSchema(FAQ);
   }
 
   .dca-cta:hover {
-    color: white;
+    color: var(--color-on-primary);
     transform: translateY(-1px);
     box-shadow: 0 4px 15px rgba(8, 145, 178, 0.3);
   }

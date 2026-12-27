@@ -425,13 +425,13 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                     {hasInputs ? (
                         <>
                             {/* Hero */}
-                            <div className="result-hero" style={{ borderColor: isProfit ? 'var(--color-accent-green)' : '#ef4444' }}>
+                            <div className="result-hero" style={{ borderColor: isProfit ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Net Profit')}</span>
-                                <span className="result-hero-value" style={{ color: isProfit ? 'var(--color-accent-green)' : '#ef4444' }}>
+                                <span className="result-hero-value" style={{ color: isProfit ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                     {isProfit ? <TrendingUp size={28} /> : <TrendingDown size={28} />}
                                     {netProfitEth >= 0 ? '' : '-'}{formatETH(Math.abs(netProfitEth))}
                                 </span>
-                                <span className="result-hero-roi" style={{ color: isProfit ? 'var(--color-accent-green)' : '#ef4444' }}>
+                                <span className="result-hero-roi" style={{ color: isProfit ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                     {netProfitUsd >= 0 ? '+' : '-'}{formatUSD(Math.abs(netProfitUsd))}
                                 </span>
                             </div>
@@ -495,7 +495,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                     color: 'var(--color-text)',
                                     display: 'flex', gap: '8px', alignItems: 'center', margin: '12px 0',
                                 }}>
-                                    <Info size={16} style={{ flexShrink: 0, color: '#0891b2' }} />
+                                    <Info size={16} style={{ flexShrink: 0, color: 'var(--color-primary-text)' }} />
                                     {getUiString(lang, 'You need to sell above')} {formatETH(breakEvenSell)} ({formatUSD(breakEvenSell * ethPriceUsd)}) {getUiString(lang, 'to break even')}
                                 </div>
                             )}
@@ -507,7 +507,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                     background: 'rgba(249,115,22,0.1)',
                                     border: '1px solid rgba(249,115,22,0.3)',
                                     borderRadius: '10px', fontSize: '0.85rem',
-                                    color: '#f97316',
+                                    color: 'var(--color-accent-orange)',
                                     display: 'flex', gap: '8px', alignItems: 'center', margin: '12px 0',
                                 }}>
                                     <AlertTriangle size={16} style={{ flexShrink: 0 }} />

@@ -234,9 +234,9 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
     const getHealthColor = (status: Results['healthStatus']) => {
         switch (status) {
             case 'healthy': return 'var(--color-accent-green)';
-            case 'warning': return '#f59e0b';
-            case 'danger': return '#f97316';
-            case 'critical': return '#ef4444';
+            case 'warning': return 'var(--color-accent-amber)';
+            case 'danger': return 'var(--color-accent-orange)';
+            case 'critical': return 'var(--color-accent-red)';
         }
     };
 
@@ -276,7 +276,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                             <input type="text" value={coinSearch} onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin...')} id="margin-coin-search" />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear"><X size={14} /></button>
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
                             )}
                         </div>
                         {showSuggestions && suggestions.length > 0 && (
@@ -290,7 +290,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                                 ))}
                             </div>
                         )}
-                        {searchError && <span className="input-hint" style={{ color: '#f97316' }}>{searchError}</span>}
+                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
                     </div>
 
                     {/* Direction */}
@@ -350,7 +350,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="margin-leverage">
                             <Scale size={14} /> {getUiString(lang, 'Leverage')}
-                            {highLev && <span style={{ color: '#f97316', fontSize: '0.75rem', marginLeft: '6px' }}>⚠ {getUiString(lang, 'High risk')}</span>}
+                            {highLev && <span style={{ color: 'var(--color-accent-orange)', fontSize: '0.75rem', marginLeft: '6px' }}>⚠ {getUiString(lang, 'High risk')}</span>}
                         </label>
                         <div className="pills-row">
                             {LEVERAGE_PRESETS.map((l) => (
@@ -418,7 +418,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                     <span className="input-hint">
                         {getUiString(lang, 'Auto-calculates as you type. Leave wallet empty to estimate isolated margin.')}
                     </span>
-                    {validationHint && <span className="input-hint" style={{ color: '#f97316' }}>{validationHint}</span>}
+                    {validationHint && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{validationHint}</span>}
                 </div>
 
                 {/* Results */}
@@ -429,7 +429,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div style={{
                                     padding: '10px 14px', background: 'rgba(249,115,22,0.1)',
                                     border: '1px solid rgba(249,115,22,0.3)', borderRadius: '10px',
-                                    fontSize: '0.85rem', color: '#f97316', display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '12px',
+                                    fontSize: '0.85rem', color: 'var(--color-accent-orange)', display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '12px',
                                 }}>
                                     <AlertTriangle size={16} /> {getUiString(lang, 'High leverage')} ({lev}×) {getUiString(lang, 'significantly increases liquidation risk.')}
                                 </div>
@@ -438,7 +438,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                             {/* Required Margin */}
                             <div className="result-hero" style={{ borderColor: getHealthColor(results.healthStatus) }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Required Margin')}</span>
-                                <span className="result-hero-value" style={{ color: 'var(--color-primary)' }}>
+                                <span className="result-hero-value" style={{ color: 'var(--color-primary-text)' }}>
                                     <Shield size={28} />
                                     {formatUSD(results.requiredMargin)}
                                 </span>

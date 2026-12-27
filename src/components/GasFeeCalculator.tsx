@@ -71,10 +71,11 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                 ]);
                 if (!mounted) return;
                 if (gasRes?.result?.SafeGasPrice) {
-                    setGasPrice(String(gasRes.result.SafeGasPrice));
+                    // Only over the untouched default: the visitor may have picked another network meanwhile.
+                    setGasPrice((cur) => (cur === '0.15' ? String(gasRes.result.SafeGasPrice) : cur));
                 }
                 if (priceRes?.ethereum?.usd) {
-                    setEthPrice(String(priceRes.ethereum.usd));
+                    setEthPrice((cur) => (cur === ethx(1) ? String(priceRes.ethereum.usd) : cur));
                 }
                 if (gasRes?.result?.SafeGasPrice || priceRes?.ethereum?.usd) {
                     setLiveGas(true);
@@ -183,7 +184,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                     style={{
                                         borderColor: network === n.id ? n.color : undefined,
                                         background: network === n.id ? `${n.color}15` : undefined,
-                                        color: network === n.id ? n.color : undefined,
+                                        color: network === n.id ? 'var(--color-text)' : undefined,
                                     }}>
                                     {getUiString(lang, n.label)}
                                 </button>
@@ -302,7 +303,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                             {/* Hero */}
                             <div className="result-hero" style={{ borderColor: currentNetwork.color }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Gas Cost')} — {getUiString(lang, currentTx.label)}</span>
-                                <span className="result-hero-value" style={{ color: currentNetwork.color }}>
+                                <span className="result-hero-value">
                                     <Fuel size={28} />
                                     {formatUSD(gasCostUSD)}
                                 </span>
@@ -321,7 +322,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                             borderColor: speed === s.id ? currentNetwork.color : undefined,
                                         }}>
                                             <div className="speed-card-label">{getUiString(lang, s.label)}</div>
-                                            <div className="speed-card-value" style={{ color: speed === s.id ? currentNetwork.color : undefined }}>
+                                            <div className="speed-card-value">
                                                 {formatUSD(c)}
                                             </div>
                                         </div>
@@ -333,7 +334,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="result-breakdown">
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Network')}</span>
-                                    <span className="result-value" style={{ color: currentNetwork.color, fontWeight: 600 }}>{getUiString(lang, currentNetwork.label)}</span>
+                                    <span className="result-value" style={{ fontWeight: 600 }}>{getUiString(lang, currentNetwork.label)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Gas Limit')}</span>

@@ -156,6 +156,9 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
 
     // Liquidation % move
     const liqPercent = 100 / lev;
+    // Bankruptcy price: the margin is gone. Exchanges close earlier, by their maintenance margin.
+    const liqPrice = entry * (isShort ? 1 + 1 / lev : Math.max(0, 1 - 1 / lev));
+    const exitPrice = entry * (1 + change / 100);
 
     const reset = () => {
         setEntryPrice(''); setPositionSize('1000'); setLeverage('10');
@@ -164,6 +167,11 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
 
     const formatUSD = (n: number) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
         style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
+    }).format(n);
+
+    // Cheap coins need more than cents.
+    const formatPrice = (n: number) => new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, {
+        style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: n > 0 && n < 1 ? 6 : 2,
     }).format(n);
 
     const formatPercent = (n: number) => fmtPercent(n, lang, { decimals: 2, signed: true });
@@ -203,7 +211,7 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                             <input type="text" value={coinSearch} onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin...')} id="leverage-coin-search" />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear"><X size={14} /></button>
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
                             )}
                         </div>
                         {showSuggestions && suggestions.length > 0 && (
@@ -276,7 +284,7 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="lev-leverage">
                             <Scale size={14} /> {getUiString(lang, 'Leverage')}
-                            {highLev && <span style={{ color: '#f97316', fontSize: '0.75rem', marginLeft: '6px' }}>⚠ {getUiString(lang, 'High risk')}</span>}
+                            {highLev && <span style={{ color: 'var(--color-accent-orange)', fontSize: '0.75rem', marginLeft: '6px' }}>⚠ {getUiString(lang, 'High risk')}</span>}
                         </label>
                         <div className="pills-row">
                             {LEVERAGE_PRESETS.map((l) => (
@@ -325,7 +333,7 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div style={{
                                     padding: '10px 14px', background: 'rgba(249,115,22,0.1)',
                                     border: '1px solid rgba(249,115,22,0.3)', borderRadius: '10px',
-                                    fontSize: '0.85rem', color: '#f97316', display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '12px',
+                                    fontSize: '0.85rem', color: 'var(--color-accent-orange)', display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '12px',
                                 }}>
                                     <AlertTriangle size={16} /> {getUiString(lang, 'Liquidation at just')} {liqPercent.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% {getUiString(lang, 'price move against you.')}
                                 </div>
@@ -341,10 +349,10 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                                     <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                                         {getUiString(lang, 'Without Leverage (1×)')}
                                     </div>
-                                    <div style={{ fontSize: '1.2rem', fontWeight: 700, color: noLevPnl >= 0 ? 'var(--color-accent-green)' : '#ef4444', marginBottom: '4px' }}>
+                                    <div style={{ fontSize: '1.2rem', fontWeight: 700, color: noLevPnl >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)', marginBottom: '4px' }}>
                                         {noLevPnl >= 0 ? '+' : ''}{formatUSD(noLevPnl)}
                                     </div>
-                                    <div style={{ fontSize: '0.85rem', color: noLevRoi >= 0 ? 'var(--color-accent-green)' : '#ef4444' }}>
+                                    <div style={{ fontSize: '0.85rem', color: noLevRoi >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                         ROI: {formatPercent(noLevRoi)}
                                     </div>
                                     <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginTop: '8px' }}>
@@ -358,24 +366,24 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                                     border: `1px solid ${isLiquidated ? 'rgba(239,68,68,0.3)' : 'var(--color-primary)'}`,
                                     borderRadius: '12px',
                                 }}>
-                                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-primary)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-primary-text)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                                         {getUiString(lang, 'With')} {lev}× {getUiString(lang, 'Leverage')}
                                     </div>
                                     {isLiquidated ? (
                                         <>
-                                            <div style={{ fontSize: '1.2rem', fontWeight: 700, color: '#ef4444', marginBottom: '4px' }}>
+                                            <div style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--color-accent-red)', marginBottom: '4px' }}>
                                                 {getUiString(lang, 'LIQUIDATED')}
                                             </div>
-                                            <div style={{ fontSize: '0.85rem', color: '#ef4444' }}>
+                                            <div style={{ fontSize: '0.85rem', color: 'var(--color-accent-red)' }}>
                                                 {getUiString(lang, 'Loss')}: −{formatUSD(margin)}
                                             </div>
                                         </>
                                     ) : (
                                         <>
-                                            <div style={{ fontSize: '1.2rem', fontWeight: 700, color: levPnl >= 0 ? 'var(--color-accent-green)' : '#ef4444', marginBottom: '4px' }}>
+                                            <div style={{ fontSize: '1.2rem', fontWeight: 700, color: levPnl >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)', marginBottom: '4px' }}>
                                                 {levPnl >= 0 ? '+' : ''}{formatUSD(levPnl)}
                                             </div>
-                                            <div style={{ fontSize: '0.85rem', color: levRoi >= 0 ? 'var(--color-accent-green)' : '#ef4444' }}>
+                                            <div style={{ fontSize: '0.85rem', color: levRoi >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                                 ROI: {formatPercent(levRoi)}
                                             </div>
                                             <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginTop: '8px' }}>
@@ -393,8 +401,8 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                                 textAlign: 'center', marginBottom: '16px',
                             }}>
                                 <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>{getUiString(lang, 'Leverage amplifies your PnL by')} </span>
-                                <strong style={{ color: 'var(--color-primary)', fontSize: '1rem' }}>{lev}×</strong>
-                                <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}> {getUiString(lang, '— liquidation at')} <strong style={{ color: '#ef4444' }}>{liqPercent.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</strong> {getUiString(lang, 'move')}</span>
+                                <strong style={{ color: 'var(--color-primary-text)', fontSize: '1rem' }}>{lev}×</strong>
+                                <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}> {getUiString(lang, '— liquidation at')} <strong style={{ color: 'var(--color-accent-red)' }}>{liqPercent.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</strong> {getUiString(lang, 'move')}</span>
                             </div>
 
                             {/* Breakdown */}
@@ -417,6 +425,10 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-value">{formatPercent(change)}</span>
                                 </div>
                                 <div className="result-row">
+                                    <span className="result-label">{getUiString(lang, 'Exit Price')}</span>
+                                    <span className="result-value">{formatPrice(exitPrice)}</span>
+                                </div>
+                                <div className="result-row">
                                     <span className="result-label"><strong>{getUiString(lang, 'Leveraged PnL')}</strong></span>
                                     <span className={`result-value ${levPnl >= 0 ? 'profit' : 'fee'}`}>
                                         <strong>{levPnl >= 0 ? '+' : ''}{formatUSD(levPnl)}</strong>
@@ -433,6 +445,12 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-label">{getUiString(lang, 'Liquidation Distance')}</span>
                                     <span className="result-value fee">{liqPercent.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
                                 </div>
+                                {liqPrice > 0 && (
+                                    <div className="result-row">
+                                        <span className="result-label">{getUiString(lang, 'Liquidation Price')}</span>
+                                        <span className="result-value fee">{formatPrice(liqPrice)}</span>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Scenarios Table */}
@@ -464,18 +482,18 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                                                     </td>
                                                     <td style={{
                                                         padding: '8px', textAlign: 'right', fontWeight: 500,
-                                                        color: s.liquidated ? '#ef4444' : s.pnl >= 0 ? 'var(--color-accent-green)' : '#ef4444',
+                                                        color: s.liquidated ? 'var(--color-accent-red)' : s.pnl >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)',
                                                     }}>
                                                         {s.liquidated ? getUiString(lang, 'LIQUIDATED') : `${s.pnl >= 0 ? '+' : ''}${formatUSD(s.pnl)}`}
                                                     </td>
                                                     <td style={{
                                                         padding: '8px', textAlign: 'right',
-                                                        color: s.liquidated ? '#ef4444' : s.roi >= 0 ? 'var(--color-accent-green)' : '#ef4444',
+                                                        color: s.liquidated ? 'var(--color-accent-red)' : s.roi >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)',
                                                     }}>
                                                         {s.liquidated ? '−100%' : formatPercent(s.roi)}
                                                     </td>
                                                     <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>
-                                                        {s.liquidated ? '$0.00' : formatUSD(s.finalBalance)}
+                                                        {formatUSD(s.liquidated ? 0 : s.finalBalance)}
                                                     </td>
                                                 </tr>
                                             ))}

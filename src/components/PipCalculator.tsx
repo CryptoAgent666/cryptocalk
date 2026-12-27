@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { btcx, ethx } from '../data/market-snapshot';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import {
     TrendingUp,
@@ -43,7 +44,7 @@ const PIP_STEPS = [1, 10, 50, 100, 500, 1000];
 const PIP_SCENARIOS = [
     {
         label: 'BTC Swing Long',
-        currentPrice: '50000',
+        currentPrice: btcx(1),
         positionSize: '10000',
         sizeMode: 'usd' as const,
         tickSize: '10',
@@ -51,7 +52,7 @@ const PIP_SCENARIOS = [
     },
     {
         label: 'ETH Day Trade',
-        currentPrice: '1500',
+        currentPrice: ethx(1),
         positionSize: '5000',
         sizeMode: 'usd' as const,
         tickSize: '1',
@@ -340,7 +341,7 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                                 id="pip-coin-search"
                             />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear selection">
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
                                     <X size={14} />
                                 </button>
                             )}

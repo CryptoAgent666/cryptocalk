@@ -62,20 +62,20 @@ const GPU_PRESETS: GpuPreset[] = [
 // Network data snapshot, used only when the live feed (/api/whattomine) is unreachable —
 // the calculator then tells the visitor which date the figures are from. Price and
 // networkHashrate are whattomine's exchange_rate / nethash on NETWORK_SNAPSHOT_DATE (prices
-// matched CoinGecko within 0.3% that day). networkHashrate is in MH/s like the GPU presets:
+// matched CoinGecko within 0.5% that day). networkHashrate is in MH/s like the GPU presets:
 // whattomine's nethash is H/s, so divide by 1e6. (The previous snapshot had ETC at 200,000,
 // ERGO 15,000 and KAS 300,000,000 — GH/s-scale numbers in an MH/s field, which overstated
 // GPU revenue ~700–1,100× whenever the snapshot was in use.)
-const NETWORK_SNAPSHOT_DATE = '2026-10-13';
+const NETWORK_SNAPSHOT_DATE = '2026-12-27';
 const COINS: Record<string, CoinData> = {
-    ETC: { symbol: 'ETC', name: 'Ethereum Classic', price: 8.23, blockReward: 1.6384, networkHashrate: 146800000, algo: 'Ethash', blockTime: 13 }, // ECIP-1017 era 6 since block 25,000,000 (22 Jul 2026); -20% to 1.31072 at block 30,000,001 (~2028)
-    RVN: { symbol: 'RVN', name: 'Ravencoin', price: 0.0016, blockReward: 1250, networkHashrate: 609400, algo: 'KawPow', blockTime: 60 },
-    ERGO: { symbol: 'ERGO', name: 'Ergo', price: 0.303, blockReward: 3, networkHashrate: 515300, algo: 'Autolykos2', blockTime: 120 },
+    ETC: { symbol: 'ETC', name: 'Ethereum Classic', price: 4.86, blockReward: 1.6384, networkHashrate: 153900000, algo: 'Ethash', blockTime: 13 }, // ECIP-1017 era 6 since block 25,000,000 (22 Jul 2026); -20% to 1.31072 at block 30,000,001 (~2028)
+    RVN: { symbol: 'RVN', name: 'Ravencoin', price: 0.000565, blockReward: 1250, networkHashrate: 344300, algo: 'KawPow', blockTime: 60 },
+    ERGO: { symbol: 'ERGO', name: 'Ergo', price: 0.1525, blockReward: 3, networkHashrate: 415000, algo: 'Autolykos2', blockTime: 120 },
     // Kaspa's chromatic halving steps the reward down ~5.6% EVERY MONTH, so this fallback is a
     // dated snapshot by nature — the live whattomine/API value is authoritative. 1.83540480 = emission
     // month 55 (consensus SUBSIDY_BY_MONTH_TABLE[55] 1835404799 sompi / 10 BPS, div_ceil; api.kaspa.org
     // 2026-12-06, DAA 611,248,882, past 610,101,000). Next step month 56 at DAA 636,399,000 (~2027-01-04) → 1.73239145.
-    KAS: { symbol: 'KAS', name: 'Kaspa', price: 0.039, blockReward: 1.83540480, networkHashrate: 341600000000, algo: 'kHeavyHash', blockTime: 0.1 },
+    KAS: { symbol: 'KAS', name: 'Kaspa', price: 0.0241, blockReward: 1.83540480, networkHashrate: 273900000000, algo: 'kHeavyHash', blockTime: 0.1 },
     // FLUX removed 2026-06: Proof-of-Useful-Work v2 hard fork (block 2,020,000, ~Oct 2025) eliminated GPU mining entirely; Flux now produced by FluxNodes (Proof of Nodes), not GPUs.
 };
 
@@ -580,7 +580,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 </span>
                                 <span className="result-hero-value">
                                     {isProfit ? <TrendingUp size={28} /> : <Zap size={28} />}
-                                    {formatUSD(Math.abs(results[0].netProfit))}
+                                    {formatUSD(results[0].netProfit)}
                                 </span>
                                 <span className={`result-hero-roi ${isProfit ? 'profit' : 'loss'}`}>
                                     {isProfit ? getUiString(lang, 'Profitable') : getUiString(lang, 'Unprofitable')} {getUiString(lang, 'at')} ${electricityCost}/kWh
@@ -661,7 +661,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                             {getUiString(lang, 'Break-even in')} <strong>{breakEvenDays} {getUiString(lang, 'days')}</strong> (~{(breakEvenDays / 30).toFixed(1)} {getUiString(lang, 'months')})
                                         </span>
                                     ) : (
-                                        <span style={{ color: 'var(--color-accent-red, #ef4444)' }}>
+                                        <span style={{ color: 'var(--color-accent-red)' }}>
                                             {getUiString(lang, 'Mining is')} <strong>{getUiString(lang, 'not profitable')}</strong> {getUiString(lang, 'at current rates — hardware cost will not be recovered')}
                                         </span>
                                     )}

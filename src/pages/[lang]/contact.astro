@@ -263,7 +263,7 @@ const webPageSchema = {
     align-items: flex-start;
   }
   .contact-details :global(.icon) {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     margin-top: 4px;
   }
   .contact-details strong {
@@ -276,7 +276,7 @@ const webPageSchema = {
     text-decoration: none;
   }
   .contact-details a:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     text-decoration: underline;
   }
   .hint {
@@ -331,8 +331,8 @@ const webPageSchema = {
   }
   .btn-primary {
     padding: 14px;
-    background: var(--color-primary);
-    color: white;
+    background: var(--color-primary-fill);
+    color: var(--color-on-primary);
     font-weight: 600;
     border: none;
     border-radius: var(--radius-sm);
@@ -340,7 +340,7 @@ const webPageSchema = {
     transition: background 0.2s;
   }
   .btn-primary:hover {
-    background: var(--color-primary-dark);
+    background: var(--color-primary-hover);
   }
   .btn-primary:disabled {
     opacity: 0.65;

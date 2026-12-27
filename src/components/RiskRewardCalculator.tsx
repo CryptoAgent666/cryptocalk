@@ -207,8 +207,8 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
 
     const getRRColor = (rr: number): string => {
         if (rr >= 2) return 'var(--color-accent-green)';
-        if (rr >= 1) return '#f59e0b';
-        return '#ef4444';
+        if (rr >= 1) return 'var(--color-accent-amber)';
+        return 'var(--color-accent-red)';
     };
 
     const getRRLabel = (rr: number): string => {

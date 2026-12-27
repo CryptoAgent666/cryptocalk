@@ -124,8 +124,8 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
         : avs <= 5 ? getUiString(lang, 'High')
         : getUiString(lang, 'Very High');
     const riskColor = avs <= 1 ? 'var(--color-accent-green)'
-        : avs <= 3 ? '#f59e0b'
-        : '#ef4444';
+        : avs <= 3 ? 'var(--color-accent-amber)'
+        : 'var(--color-accent-red)';
 
     const reset = () => {
         setEthStaked('32'); setBaseApy('2.7'); setRestakingApy('3.5');
@@ -236,7 +236,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <input type="number" inputMode="decimal" value={ethPrice} onChange={(e) => setEthPrice(e.target.value)}
                             id="rst-price" step="any" min="0" onFocus={(e) => e.target.select()} />
-                        {priceError && <span className="input-hint" style={{ color: '#f97316' }}>{priceError}</span>}
+                        {priceError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{priceError}</span>}
                     </div>
 
                     <button className="reset-btn" onClick={reset}>

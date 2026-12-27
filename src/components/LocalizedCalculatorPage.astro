@@ -127,10 +127,12 @@ function getCalculatorScopedCss(currentSlug: string): string {
 
 const calculatorScopedCss = getCalculatorScopedCss(slug);
 
+// Meta titles carry a search tail after the dash ("Crypto Tax Calculator 2026/2027 — US, UK, EU…"); links need the name only.
+const linkTitle = (s: string) => (CALCULATOR_META[lang]?.[s]?.title ?? CALCULATOR_META['en']?.[s]?.title ?? s).replace(/ — .*$/, '');
+
 const relatedSlugs = RELATED_CALCULATORS[slug as SpecCalculatorSlug] ?? [];
 const relatedLinks = relatedSlugs.map((rSlug) => {
-  const meta = CALCULATOR_META[lang]?.[rSlug];
-  const title = meta?.title ?? CALCULATOR_META['en']?.[rSlug]?.title ?? rSlug;
+  const title = linkTitle(rSlug);
   const href = getLocalizedPath(`/${rSlug}`, lang);
   return { title, href };
 });
@@ -144,8 +146,7 @@ const POPULAR_SLUGS = [
 const popularLinks = POPULAR_SLUGS
   .filter((s) => s !== slug && !relatedSlugs.includes(s as SpecCalculatorSlug))
   .map((s) => {
-    const meta = CALCULATOR_META[lang]?.[s];
-    const title = meta?.title ?? CALCULATOR_META['en']?.[s]?.title ?? s;
+    const title = linkTitle(s);
     const href = getLocalizedPath(`/${s}`, lang);
     return { title, href };
   })
@@ -418,7 +419,7 @@ const howToSchema = howToSteps.length >= 3 ? {
       <nav class="header-actions" aria-label="Main navigation">
         <a href={homePath} class="header-link">
           <ArrowLeft size={14} />
-          {t.allCalculators}
+          {t.allCalculators.replace('← ', '')}
         </a>
         <LanguageSwitcher
           client:idle
@@ -645,7 +646,7 @@ const howToSchema = howToSteps.length >= 3 ? {
   }
 
   .related-calculators-list li a:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     border-color: var(--color-primary);
     background: var(--color-bg-card-hover, var(--color-bg-card));
   }
@@ -674,7 +675,7 @@ const howToSchema = howToSteps.length >= 3 ? {
     transition: all 0.15s ease;
   }
   .popular-calcs-list li a:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     border-color: var(--color-primary);
   }
 
@@ -705,8 +706,8 @@ const howToSchema = howToSteps.length >= 3 ? {
     top: 12px;
     width: 22px;
     height: 22px;
-    background: var(--color-primary);
-    color: #fff;
+    background: var(--color-primary-fill);
+    color: var(--color-on-primary);
     border-radius: 50%;
     font-size: 0.75rem;
     font-weight: 700;
@@ -741,7 +742,7 @@ const howToSchema = howToSteps.length >= 3 ? {
     width: 22px;
     height: 22px;
     background: rgba(239, 68, 68, 0.15);
-    color: #ef4444;
+    color: var(--color-accent-red);
     border-radius: 50%;
     font-size: 0.7rem;
     font-weight: 700;

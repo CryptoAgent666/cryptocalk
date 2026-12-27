@@ -270,9 +270,9 @@ const datasetSchema = {
         <li>Exchange execution differs from theoretical values (slippage, spread, funding timing).</li>
         <li>Tax treatment can vary by jurisdiction and account structure.</li>
         <li>Market conditions can change faster than API refresh cadence.</li>
-        <li><strong>Inheritance tax, currency:</strong> the inheritance calculator asks for a portfolio value in USD but applies each country's thresholds in that country's own currency (yen, euro, pound). For a rough comparison this is fine; for a real estate near a threshold, convert to the local currency first.</li>
+        <li><strong>Tax calculators, currency:</strong> the tax and inheritance calculators work in the currency of the country you pick (yen, euro, pound) and convert nothing. Enter prices and values in that currency.</li>
         <li><strong>Inheritance tax, Japan:</strong> heirs are assumed to take equal statutory shares, and the spouse tax credit (配偶者の税額軽減) is not modelled — both can materially reduce a real liability.</li>
-        <li>Announced-but-not-yet-in-force changes are not applied early. Where a change has a known start date (for example an Australian band stepping down on 1 July 2027), the current-year figure is used until that date arrives.</li>
+        <li>Announced-but-not-yet-in-force changes are not applied early. Where a change has a known start date (for example an Australian band stepping down on 1 July 2027), the current-year figure is used until that date arrives. Where next year's figures are already official, as for the US and the Netherlands in 2027, you can choose the year yourself.</li>
       </ul>
 
       <h2 id="using-outputs">6. How to Use Outputs Correctly</h2>
@@ -334,7 +334,7 @@ const datasetSchema = {
   }
 
   a {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   /* ── Source-of-record tables ───────────────────────────────────────────── */

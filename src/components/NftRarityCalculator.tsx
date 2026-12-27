@@ -188,11 +188,11 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
 
     const tierColor = (tier: string) => {
         switch (tier) {
-            case 'Legendary': return '#ffd700';
-            case 'Epic': return '#a855f7';
-            case 'Rare': return '#3b82f6';
-            case 'Uncommon': return '#22c55e';
-            default: return '#9ca3af';
+            case 'Legendary': return 'var(--color-accent-amber)';
+            case 'Epic': return 'var(--color-accent-pink)';
+            case 'Rare': return 'var(--color-accent-blue)';
+            case 'Uncommon': return 'var(--color-accent-green)';
+            default: return 'var(--color-text-secondary)';
         }
     };
 
@@ -242,6 +242,7 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
                                     value={t.name}
                                     onChange={(e) => updateTrait(t.id, 'name', e.target.value)}
                                     placeholder={getUiString(lang, 'Trait Name')}
+                                    aria-label={getUiString(lang, 'Trait Name')}
                                     style={{ flex: 1 }}
                                 />
                                 <input
@@ -250,6 +251,7 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
                                     value={t.count}
                                     onChange={(e) => updateTrait(t.id, 'count', e.target.value)}
                                     placeholder={getUiString(lang, 'Items with trait')}
+                                    aria-label={getUiString(lang, 'Items with trait')}
                                     style={{ width: '120px' }}
                                     min="0"
                                     onFocus={(e) => e.target.select()}

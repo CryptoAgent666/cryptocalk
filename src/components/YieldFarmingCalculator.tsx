@@ -388,13 +388,13 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                     {hasInputs ? (
                         <>
                             {/* Hero */}
-                            <div className="result-hero" style={{ borderColor: netYield >= 0 ? 'var(--color-accent-green)' : '#ef4444' }}>
+                            <div className="result-hero" style={{ borderColor: netYield >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Net Yield')} — {days} {getUiString(lang, 'Days')}</span>
-                                <span className="result-hero-value" style={{ color: netYield >= 0 ? 'var(--color-accent-green)' : '#ef4444' }}>
+                                <span className="result-hero-value" style={{ color: netYield >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                     <Sprout size={28} />
                                     {netYield >= 0 ? '+' : ''}{formatUSD(netYield)}
                                 </span>
-                                <span className="result-hero-roi" style={{ color: netYield >= 0 ? 'var(--color-accent-green)' : '#ef4444' }}>
+                                <span className="result-hero-roi" style={{ color: netYield >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                     {depositVal > 0 ? `${netYield >= 0 ? '+' : ''}${((netYield / depositVal) * 100).toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ${getUiString(lang, 'net ROI')}` : ''}
                                 </span>
                             </div>
@@ -455,7 +455,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                     color: 'var(--color-text)',
                                     display: 'flex', gap: '8px', alignItems: 'center', marginTop: '12px',
                                 }}>
-                                    <Clock size={16} style={{ flexShrink: 0, color: '#0891b2' }} />
+                                    <Clock size={16} style={{ flexShrink: 0, color: 'var(--color-primary-text)' }} />
                                     <span>
                                         <strong>{getUiString(lang, 'Optimal harvest')}: {getUiString(lang, optimalHarvest.label)}</strong> {getUiString(lang, '— harvesting more often costs more in gas than the compounding benefit.')}
                                     </span>
@@ -471,7 +471,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                 color: 'var(--color-text)',
                                 display: 'flex', gap: '8px', alignItems: 'center', marginTop: '8px',
                             }}>
-                                <Info size={16} style={{ flexShrink: 0, color: breakEvenDays !== null ? 'var(--color-accent-green)' : '#f97316' }} />
+                                <Info size={16} style={{ flexShrink: 0, color: breakEvenDays !== null ? 'var(--color-accent-green)' : 'var(--color-accent-orange)' }} />
                                 <span>
                                     {breakEvenDays !== null
                                         ? `${getUiString(lang, 'Your gas costs are covered after')} ${breakEvenDays} ${breakEvenDays !== 1 ? getUiString(lang, 'days') : getUiString(lang, 'day')}.`
@@ -486,7 +486,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                     background: 'rgba(249,115,22,0.1)',
                                     border: '1px solid rgba(249,115,22,0.3)',
                                     borderRadius: '10px', fontSize: '0.85rem',
-                                    color: '#f97316',
+                                    color: 'var(--color-accent-orange)',
                                     display: 'flex', gap: '8px', alignItems: 'center', marginTop: '8px',
                                 }}>
                                     <AlertTriangle size={16} style={{ flexShrink: 0 }} />
@@ -524,18 +524,18 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                                     <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-accent-green)' }}>
                                                         +{formatUSD(row.gross)}
                                                     </td>
-                                                    <td style={{ padding: '8px', textAlign: 'right', color: '#ef4444' }}>
+                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-accent-red)' }}>
                                                         -{formatUSD(row.gas)}
                                                     </td>
                                                     <td style={{
                                                         padding: '8px', textAlign: 'right', fontWeight: 600,
-                                                        color: row.gasPct > 50 ? '#ef4444' : row.gasPct > 20 ? '#f97316' : 'var(--color-accent-green)',
+                                                        color: row.gasPct > 50 ? 'var(--color-accent-red)' : row.gasPct > 20 ? 'var(--color-accent-orange)' : 'var(--color-accent-green)',
                                                     }}>
                                                         {row.gasPct.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                                                     </td>
                                                     <td style={{
                                                         padding: '8px', textAlign: 'right', fontWeight: 600,
-                                                        color: row.net >= 0 ? 'var(--color-accent-green)' : '#ef4444',
+                                                        color: row.net >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)',
                                                     }}>
                                                         {row.net >= 0 ? '+' : ''}{formatUSD(row.net)}
                                                     </td>

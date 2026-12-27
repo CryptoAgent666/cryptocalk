@@ -312,7 +312,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                                 id="mcc-target-search"
                             />
                             {targetCoin && (
-                                <button className="coin-clear" onClick={clearTargetCoin} aria-label="Clear">
+                                <button className="coin-clear" onClick={clearTargetCoin} aria-label={getUiString(lang, 'Clear selection')}>
                                     <X size={14} />
                                 </button>
                             )}
@@ -374,7 +374,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                                 id="mcc-ref-search"
                             />
                             {refCoin && (
-                                <button className="coin-clear" onClick={clearRefCoin} aria-label="Clear">
+                                <button className="coin-clear" onClick={clearRefCoin} aria-label={getUiString(lang, 'Clear selection')}>
                                     <X size={14} />
                                 </button>
                             )}

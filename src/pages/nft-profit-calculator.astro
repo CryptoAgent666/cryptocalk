@@ -128,7 +128,7 @@ const lastReviewedISO = `${lastReviewed}T00:00:00+00:00`;
         <p>NFT trading involves three distinct layers of fees that reduce your profit on every sale. Understanding each layer is critical for setting realistic profit targets and identifying which trades are actually worth making.</p>
         <p><strong>Marketplace fees</strong> are the commissions charged by the platform that facilitates the trade. They differ by platform and change over time: OpenSea, for example, raised its selling fee from 0.5% to 1% on 15 September 2025. The fee is typically deducted from the seller's proceeds at the time of sale.</p>
         <p><strong>Creator royalties</strong> are payments to the original NFT creator or collection team, set when the smart contract is deployed. Royalties typically range from 2.5% to 10% of the sale price. In 2023 and 2024, many marketplaces made royalties optional to attract traders, leading to a significant debate within the NFT community about the sustainability of creator revenue models.</p>
-        <p><strong>Gas fees</strong> are the blockchain transaction costs paid to network validators. On Ethereum, an NFT purchase uses roughly 150,000&ndash;200,000 gas. In December 2026 that costs about $0.03&ndash;0.05 on an ordinary day (base fee around 0.15 gwei, ETH at $1,500), but $10&ndash;30 during sell-off spikes, when the base fee has jumped past 100 gwei. On low-fee networks gas can be a fraction of a cent. This calculator works in ETH, so enter Ethereum trades.</p>
+        <p><strong>Gas fees</strong> are the blockchain transaction costs paid to network validators. On Ethereum, an NFT purchase uses roughly 150,000&ndash;200,000 gas. In December 2026 that costs about {market('150000*0.15e-9*eth','usd:2')}&ndash;{market('200000*0.15e-9*eth','num:2')} on an ordinary day (base fee around 0.15 gwei, ETH at {market('eth','usd')}), but {market('150000*100e-9*eth','usd')}&ndash;{market('200000*100e-9*eth','num')} during sell-off spikes, when the base fee has jumped past 100 gwei. On low-fee networks gas can be a fraction of a cent. This calculator works in ETH, so enter Ethereum trades.</p>
 
         <h2>NFT Marketplace Fee Comparison</h2>
         <p>Choosing the right marketplace can meaningfully impact your net profit. These are the marketplace fees the calculator uses. Platforms change their fees and royalty rules, so check the current figure on the listing screen before you sell and type it in with Custom if it differs:</p>
@@ -189,7 +189,7 @@ const lastReviewedISO = `${lastReviewed}T00:00:00+00:00`;
 <style>
   .site-header { position: sticky; top: 0; z-index: 100; background-color: var(--color-bg-header); backdrop-filter: blur(12px) saturate(180%); -webkit-backdrop-filter: blur(12px) saturate(180%); border-bottom: 1px solid var(--color-border); }
   .breadcrumb { padding: 16px 0; border-bottom: 1px solid var(--color-border); }
-  .breadcrumb a:hover { color: var(--color-primary); }
+  .breadcrumb a:hover { color: var(--color-primary-text); }
   .section-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   .seo-content { padding: 60px 0; border-top: 1px solid var(--color-border); }
   .seo-content h2 + h3 { margin-top: 16px; }

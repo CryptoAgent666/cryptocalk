@@ -112,9 +112,9 @@ function CryptoCorrelationCalculator({ lang = 'en' }: { lang?: string }) {
     };
 
     const getCorrelationColor = (r: number): string => {
-        if (r >= 0.5) return 'var(--color-profit, #22c55e)';
-        if (r >= 0) return 'var(--color-warning, #f59e0b)';
-        return 'var(--color-loss, #ef4444)';
+        if (r >= 0.5) return 'var(--color-accent-green)';
+        if (r >= 0) return 'var(--color-accent-amber)';
+        return 'var(--color-accent-red)';
     };
 
     return (

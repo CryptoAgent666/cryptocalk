@@ -267,7 +267,7 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                             </div>
                         </div>
                     )}
-                    {searchError && <span className="input-hint" style={{ color: '#f97316' }}>{searchError}</span>}
+                    {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
                 </div>
 
                 {/* Direction Marker */}
@@ -339,7 +339,7 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                                 )}
                             </div>
                             <div className="result-actions">
-                                <button className="refresh-btn" onClick={fetchRate} aria-label="Refresh rate">
+                                <button className="refresh-btn" onClick={fetchRate} aria-label={getUiString(lang, 'Refresh rate')}>
                                     <RefreshCw size={14} />
                                     {getUiString(lang, 'Refresh')}
                                 </button>
@@ -356,7 +356,7 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                         </div>
                     )}
                 </div>
-                {fetchError && <div className="input-hint" style={{ color: '#f97316', marginTop: '0.5rem' }}>{fetchError}</div>}
+                {fetchError && <div className="input-hint" style={{ color: 'var(--color-accent-orange)', marginTop: '0.5rem' }}>{fetchError}</div>}
 
             </div>
 

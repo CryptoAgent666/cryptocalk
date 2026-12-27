@@ -225,7 +225,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                     background: 'var(--color-bg)', cursor: 'pointer', display: 'flex', alignItems: 'center',
                                     gap: '4px', fontSize: '0.7rem', color: 'var(--color-text-secondary)', fontFamily: 'inherit',
                                 }}
-                                aria-label="Refresh price"
+                                aria-label={getUiString(lang, 'Refresh price')}
                             >
                                 <RefreshCw size={12} /> {getUiString(lang, 'Refresh')}
                             </button>

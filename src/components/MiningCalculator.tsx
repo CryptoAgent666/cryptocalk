@@ -8,11 +8,11 @@ import {
     Calendar,
     ChevronDown,
     RotateCcw,
-    Loader2,
     Info,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { MARKET_SNAPSHOT, MARKET_TEXT } from '../data/market-snapshot';
 
 interface AsicPreset {
     name: string;
@@ -21,7 +21,13 @@ interface AsicPreset {
     price: number; // USD
 }
 
-// Difficulty & price fallbacks updated 2026-12-10 (CoinGecko $49,744 / CoinPaprika $49,759, mempool.space == blockchain.info 145.09T). Fetch live data when available.
+// Shown until live data arrives, and kept if it does not. Values are updated in src/data/market-snapshot.ts.
+const SNAPSHOT_NETWORK: NetworkData = {
+    difficulty: MARKET_SNAPSHOT.btcDifficultyT * 1e12,
+    btcPrice: MARKET_SNAPSHOT.btc,
+    blockReward: 3.125,
+};
+
 const ASIC_PRESETS: AsicPreset[] = [
     { name: 'Custom', hashrate: 0, power: 0, price: 0 },
     { name: 'Antminer S21 Hyd', hashrate: 335, power: 5360, price: 5200 },
@@ -94,55 +100,52 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
     const [hardwareCost, setHardwareCost] = useState('');
 
     // Network data
-    const [network, setNetwork] = useState<NetworkData | null>(null);
+    const [network, setNetwork] = useState<NetworkData>(SNAPSHOT_NETWORK);
     const [loadingNetwork, setLoadingNetwork] = useState(true);
-    const [networkError, setNetworkError] = useState('');
+    const [missingLiveData, setMissingLiveData] = useState(false);
 
     // Results
     const [results, setResults] = useState<MiningResult[]>([]);
     const [breakEvenDays, setBreakEvenDays] = useState<number | null>(null);
 
-    // Fetch network data
+    // Start from the snapshot so the result is there at once, then swap in live figures as they arrive.
     useEffect(() => {
-        const fetchNetwork = async () => {
-            setLoadingNetwork(true);
+        let mounted = true;
+        const get = async <V,>(url: string, read: (r: Response) => Promise<V>): Promise<V | null> => {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 8000);
             try {
-                // Fetch BTC price + difficulty in parallel
-                const [priceRes, diffRes] = await Promise.all([
-                    fetch(
-                        `https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`
-                    ).then(r => r.ok ? r.json() : null).catch(() => null),
-                    fetch('https://blockchain.info/q/getdifficulty')
-                        .then(r => r.ok ? r.text() : null).catch(() => null),
-                ]);
-
-                const btcPrice = priceRes?.bitcoin?.usd || 50000;
-                const liveDifficulty = diffRes ? parseFloat(diffRes) : NaN;
-                const difficulty = (!isNaN(liveDifficulty) && liveDifficulty > 0)
-                    ? liveDifficulty
-                    : 145_090_000_000_000;
-
-                // Block reward after 2024 halving: 3.125 BTC
-                setNetwork({
-                    difficulty,
-                    btcPrice,
-                    blockReward: 3.125,
-                });
-
-                if (!priceRes?.bitcoin?.usd && (isNaN(liveDifficulty) || liveDifficulty <= 0)) {
-                    setNetworkError(getUiString(lang, 'Failed to fetch live BTC price. Using fallback data ($50,000).'));
-                }
+                const res = await fetch(url, { signal: controller.signal });
+                return res.ok ? await read(res) : null;
             } catch {
-                setNetwork({
-                    difficulty: 145_090_000_000_000, // updated 2026-12-10
-                    btcPrice: 50000,
-                    blockReward: 3.125,
-                });
-                setNetworkError(getUiString(lang, 'Failed to fetch live BTC price. Using fallback data ($50,000).'));
+                return null;
+            } finally {
+                clearTimeout(timer);
             }
-            setLoadingNetwork(false);
         };
-        fetchNetwork();
+        const positive = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null);
+        const loadPrice = async () => {
+            const data = await get(
+                `https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`,
+                (r) => r.json(),
+            );
+            const btcPrice = positive(data?.bitcoin?.usd);
+            if (mounted && btcPrice) setNetwork((n) => ({ ...n, btcPrice }));
+            return btcPrice !== null;
+        };
+        const loadDifficulty = async () => {
+            const pool = await get('https://mempool.space/api/v1/mining/hashrate/3d', (r) => r.json());
+            const difficulty = positive(pool?.currentDifficulty)
+                ?? positive(parseFloat((await get('https://blockchain.info/q/getdifficulty', (r) => r.text())) ?? ''));
+            if (mounted && difficulty) setNetwork((n) => ({ ...n, difficulty }));
+            return difficulty !== null;
+        };
+        Promise.all([loadPrice(), loadDifficulty()]).then(([price, difficulty]) => {
+            if (!mounted) return;
+            setLoadingNetwork(false);
+            setMissingLiveData(!price || !difficulty);
+        });
+        return () => { mounted = false; };
     }, []);
 
     // Select ASIC preset
@@ -174,8 +177,6 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
 
     // Calculate mining profitability
     const calculate = useCallback(() => {
-        if (!network) return;
-
         const hr = parseFloat(hashrate);
         const pw = parseFloat(power);
         const elCost = parseFloat(electricityCost);
@@ -263,7 +264,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
 
     const formatBTC = (n: number) => {
         if (n < 0.00001) return n.toExponential(4) + ' BTC';
-        return n.toFixed(8) + ' BTC';
+        return n.toLocaleString(loc(lang), { minimumFractionDigits: 8, maximumFractionDigits: 8 }) + ' BTC';
     };
 
     const isProfit = results.length > 0 && results[0].netProfit >= 0;
@@ -487,32 +488,32 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <span className="input-hint">
                         {getUiString(lang, 'Auto-calculates as you type. Use hashrate, power, and cost presets for faster setup.')}
                     </span>
-                    {networkError && <span className="input-hint" style={{ color: '#f97316', marginTop: '0.5rem' }}>{networkError}</span>}
+                    {loadingNetwork && <span className="input-hint">{getUiString(lang, 'Fetching network data...')}</span>}
+                    {missingLiveData && (
+                        <span className="input-hint" style={{ color: 'var(--color-accent-amber)' }}>
+                            {getUiString(lang, 'Live data did not load. Some figures come from our snapshot: {date}.').replace('{date}', lang === 'ru' ? MARKET_TEXT.asof_ru : MARKET_TEXT.asof)}
+                        </span>
+                    )}
                 </div>
 
                 {/* Right: Results */}
                 <div className="mining-results-panel">
-                    {loadingNetwork ? (
-                        <div className="mining-loading">
-                            <Loader2 size={24} className="spin-icon" />
-                            <span>{getUiString(lang, 'Fetching network data...')}</span>
-                        </div>
-                    ) : results.length > 0 ? (
+                    {results.length > 0 ? (
                         <>
                             {/* Network Info Bar */}
                             <div className="network-info">
                                 <div className="network-item">
                                     <span className="network-label">{getUiString(lang, 'BTC Price')}</span>
-                                    <span className="network-value">{formatUSD(network!.btcPrice)}</span>
+                                    <span className="network-value">{formatUSD(network.btcPrice)}</span>
                                 </div>
                                 <div className="network-item">
                                     <span className="network-label">{getUiString(lang, 'Block Reward')}</span>
-                                    <span className="network-value">{network!.blockReward} BTC</span>
+                                    <span className="network-value">{network.blockReward.toLocaleString(loc(lang), { maximumFractionDigits: 8 })} BTC</span>
                                 </div>
                                 <div className="network-item">
                                     <span className="network-label">{getUiString(lang, 'Difficulty')}</span>
                                     <span className="network-value">
-                                        {(network!.difficulty / 1e12).toFixed(1)}T
+                                        {(network.difficulty / 1e12).toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}T
                                     </span>
                                 </div>
                             </div>
@@ -522,7 +523,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 <span className="mining-hero-label">{getUiString(lang, 'Daily Net Profit')}</span>
                                 <span className="mining-hero-value">
                                     {isProfit ? <TrendingUp size={24} /> : <span>⚠️</span>}
-                                    {formatUSD(Math.abs(results[0].netProfit))}
+                                    {formatUSD(results[0].netProfit)}
                                     {!isProfit && <span className="mining-hero-neg">({getUiString(lang, 'Loss')})</span>}
                                 </span>
                                 <span className="mining-hero-sub">
@@ -546,7 +547,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                         {results.map((r) => (
                                             <tr key={r.period}>
                                                 <td className="period-cell">{getUiString(lang, r.period)}</td>
-                                                <td className="btc-cell">{r.revenueBtc.toFixed(8)}</td>
+                                                <td className="btc-cell">{r.revenueBtc.toLocaleString(loc(lang), { minimumFractionDigits: 8, maximumFractionDigits: 8 })}</td>
                                                 <td>{formatUSD(r.revenueUsd)}</td>
                                                 <td className="cost-cell">-{formatUSD(r.electricityCost)}</td>
                                                 <td className={r.netProfit >= 0 ? 'profit-cell' : 'loss-cell'}>
@@ -570,7 +571,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                         <div className="mining-period-grid">
                                             <div className="mining-period-item">
                                                 <span className="mining-period-label">{getUiString(lang, 'Revenue')} (BTC)</span>
-                                                <span className="mining-period-value">{r.revenueBtc.toFixed(8)}</span>
+                                                <span className="mining-period-value">{r.revenueBtc.toLocaleString(loc(lang), { minimumFractionDigits: 8, maximumFractionDigits: 8 })}</span>
                                             </div>
                                             <div className="mining-period-item">
                                                 <span className="mining-period-label">{getUiString(lang, 'Revenue')} (USD)</span>
@@ -595,8 +596,8 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     <Calendar size={16} />
                                     {breakEvenDays > 0 ? (
                                         <span>
-                                            {getUiString(lang, 'Break-even in')} <strong>{breakEvenDays} {getUiString(lang, 'days')}</strong> (~
-                                            {(breakEvenDays / 30).toFixed(1)} {getUiString(lang, 'months')})
+                                            {getUiString(lang, 'Break-even in')} <strong>{breakEvenDays.toLocaleString(loc(lang))} {getUiString(lang, 'days')}</strong> (~
+                                            {(breakEvenDays / 30).toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} {getUiString(lang, 'months')})
                                         </span>
                                     ) : (
                                         <span className="break-even-never">

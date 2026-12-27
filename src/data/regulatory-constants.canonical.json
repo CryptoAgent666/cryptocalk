@@ -82,7 +82,8 @@
     "reconcile_note_2026_08_19": "Monitor flagged 2 sources / 3 constants (au.brackets; pt.longTermThreshold + pt.short_term_rate) → ALL CURRENT, 0 changes, no .tsx edit, no deploy. AU verified vs ATO 2026–27 resident rates (15c band in force 1 Jul 2026 → 30 Jun 2027; drops to 14c on 1 Jul 2027 as already noted). PT verified for the FIRST time against the consolidated CIRS PDF: art. 72.º n.º 1 al. c) = 28% autonomous rate on the positive mais-valias balance incl. al. k) of art. 10.º n.º 1 (crypto that are not securities), and art. 10.º n.º 22 = gains AND losses excluded when held ≥365 days. Code text current to Lei n.º 26/2026 de 3/06 (a DAC8/CARF reporting-obligations amendment — no rate or holding-period change). BOTH FLAGS WERE PURE NOISE, and worse, both constants are monitor BLIND SPOTS: the render-assist entries hold 242-char (ATO) and 255-char (koinly) bodies — an Akamai \"Access Denied\" page whose rotating Reference #18.caa4c11.<epoch>.<id> is what produced the alert figures 068.178 / 740.286, and a Cloudflare \"Just a moment...\" interstitial whose rotating ray-id flips the txt: hash every cycle. Neither page has ever been hashed with real content. Recommended de-noise: drop source-hash for both (calendar-only — AU keyed to the legislated 1 Jul 2027 step-down, PT to the annual OE window), and teach the monitor to classify sub-~600-char bodies / \"Access Denied\" / \"Just a moment\" as blocked rather than changed (this bug class is fleet-wide, not cryptocalk-specific).",
     "reconcile_note_2026_09_10": "Monitor calendar flag: 1 market constant (COINS.KAS.blockReward / blockTime), overdue only because the monitor had no per-constant verification stamp and fell back to the 2026-07-20 domain baseline. Re-verified against the Kaspa consensus source: value CURRENT (2.18267645), 0 code changes, no deploy. Source of record upgraded api.kaspa.org → kaspanet/rusty-kaspa coinbase.rs (the rule, not an indexer's report of it); exact month-boundary DAA arithmetic recorded so the next step (month 53, DAA 557,505,000, ~2026-10-05, → 2.06017223) is checkable rather than projected. Monitor config repointed off minerstat (it carried a bogus 'blockReward ~55, blockTime 1') and stamped last_verified=2026-09-10.",
     "reconcile_note_2026_09_10b": "MiningCoinSwitcherCalculator inventoried properly (2 -> 9 entries). It had only the bitcoin pair and the S21 hashrate, so the 2026-06-30 fleet-wide FLUX removal never reached it and it kept selling ZelHash GPU mining for 10 months after the chain stopped having any. Also caught by the same gap: every price in the table dated from the 2026-05-29 calibration and had drifted 1.3x-34x, which INVERTED the coin ranking this calculator exists to produce (KAS #1 -> ERG #1; ALPH #2 -> last). NOTE: the previous identity '22 unverified == 22 is_regulatory:false' no longer holds — the new market entries carry a real verified_date because they were genuinely re-read against two independent sources on 2026-09-10.",
-    "reconcile_note_2026_09_10c": "MiningCoinSwitcherCalculator re-derived from live network state, not recalibrated. The 2026-09-10 price fix corrected WHAT the coins were worth but left the tuned per-hash yields untouched, so the ranking was still wrong: measured against real difficulty and emission the constants were off by 1.4x (ERG) to ~500x (KAS), and RVN — ranked 3rd — is in fact the best GPU coin on the page. The net $/day looked plausible only because at $0.10/kWh the electricity bill swamps every altcoin's revenue. Root cause of the whole class: KAS and ALPH stopped being GPU coins when ASICs took both chains (Kaspa network hashrate 3.23e17 H/s; an Antminer KS7 is 40 TH/s against a 4090's 1.79 GH/s), so a GPU now earns ~$0.0004/day on Kaspa and ~$0.0007/day on Alephium — three orders of magnitude behind Ravencoin, not the near-tie the old constants implied. Also fixed: the GPU hash table carried MH/s figures under GH/s labels, and the KS5 was listed at 29 TH/s (no such model; it is 20 TH/s at 3150 W). The FAQ layer (calculator-faq.ts, deferred on 2026-09-10 as 'unverified numbers replaced by other unverified numbers') was rewritten from these same derivations across all 6 languages, along with the quickAnswer and the two profitability paragraphs in calculator-seo-content.ts / calculator-seo-ext.ts. source_url stays null on these entries: tierOf() would label a whattomine or mempool.space URL 'secondary — queued for re-verification', which is a false accusation for live network state. The market tier label ('Live market data or model assumption') is the accurate one; derivations live in notes."
+    "reconcile_note_2026_09_10c": "MiningCoinSwitcherCalculator re-derived from live network state, not recalibrated. The 2026-09-10 price fix corrected WHAT the coins were worth but left the tuned per-hash yields untouched, so the ranking was still wrong: measured against real difficulty and emission the constants were off by 1.4x (ERG) to ~500x (KAS), and RVN — ranked 3rd — is in fact the best GPU coin on the page. The net $/day looked plausible only because at $0.10/kWh the electricity bill swamps every altcoin's revenue. Root cause of the whole class: KAS and ALPH stopped being GPU coins when ASICs took both chains (Kaspa network hashrate 3.23e17 H/s; an Antminer KS7 is 40 TH/s against a 4090's 1.79 GH/s), so a GPU now earns ~$0.0004/day on Kaspa and ~$0.0007/day on Alephium — three orders of magnitude behind Ravencoin, not the near-tie the old constants implied. Also fixed: the GPU hash table carried MH/s figures under GH/s labels, and the KS5 was listed at 29 TH/s (no such model; it is 20 TH/s at 3150 W). The FAQ layer (calculator-faq.ts, deferred on 2026-09-10 as 'unverified numbers replaced by other unverified numbers') was rewritten from these same derivations across all 6 languages, along with the quickAnswer and the two profitability paragraphs in calculator-seo-content.ts / calculator-seo-ext.ts. source_url stays null on these entries: tierOf() would label a whattomine or mempool.space URL 'secondary — queued for re-verification', which is a false accusation for live network state. The market tier label ('Live market data or model assumption') is the accurate one; derivations live in notes.",
+    "reconcile_note_2026_12_27": "US 2026 bands corrected (10% band, 20% long-term start) and 2027 figures added; Korea moved to 2029; wash-sale check limited to ETF shares; NL lower actual return; UK/DE/FR/BR/KR allowances now applied in the maths."
   },
   "constants": [
     {
@@ -402,14 +403,14 @@
       "surfaces": [
         "src/components/CryptoInheritanceCalculator.tsx:262"
       ],
-      "last_updated_hint": "2026-10-13",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "IRS",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). | 2026-10-13: label no longer reads \"stale 2023 figure\" (it was rendered on the live page in the \"Where these numbers come from\" table). Re-read IR (TY2026 inflation adjustments incl. OBBBA): \"Estates of decedents who die during 2026 have a basic exclusion amount of $15,000,000\"; annual gift exclusion remains $19,000.",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). | 2026-10-13: label no longer reads \"stale 2023 figure\" (it was rendered on the live page in the \"Where these numbers come from\" table). Re-read IR (TY2026 inflation adjustments incl. OBBBA): \"Estates of decedents who die during 2026 have a basic exclusion amount of $15,000,000\"; annual gift exclusion remains $19,000. VERIFIED 2026-12-27: $15,000,000 (2026), $15,480,000 (2027).",
       "official_value": "15000000",
-      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
-      "verified_date": "2026-10-13"
+      "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "DustAttackCalculator__avgDustSats (default)",
@@ -724,7 +725,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:68-73"
+        "src/components/InheritanceTaxCalculator.tsx:116-123"
       ],
       "last_updated_hint": null,
       "source_hint": "ATO",
@@ -744,7 +745,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:89-95"
+        "src/components/InheritanceTaxCalculator.tsx:140-147"
       ],
       "last_updated_hint": "2026-07-06",
       "source_hint": "State tax authorities (Receita Estadual) Brazil",
@@ -764,7 +765,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:75-80"
+        "src/components/InheritanceTaxCalculator.tsx:124-131"
       ],
       "last_updated_hint": "2026-07-20",
       "source_hint": "CRA",
@@ -784,7 +785,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:30-32"
+        "src/components/InheritanceTaxCalculator.tsx:70-92"
       ],
       "last_updated_hint": null,
       "source_hint": "Bundesfinanzministerium / ErbStG",
@@ -804,7 +805,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:33-48"
+        "src/components/InheritanceTaxCalculator.tsx:70-92"
       ],
       "last_updated_hint": "2026-07-06",
       "source_hint": "Bundesfinanzministerium / ErbStG",
@@ -824,7 +825,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:82-87"
+        "src/components/InheritanceTaxCalculator.tsx:132-139"
       ],
       "last_updated_hint": "2026-07-06",
       "source_hint": "CBDT India",
@@ -844,7 +845,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:52-54"
+        "src/components/InheritanceTaxCalculator.tsx:93-115"
       ],
       "last_updated_hint": "2026-07-20",
       "source_hint": "National Tax Agency (NTA) Japan",
@@ -864,7 +865,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:55-63"
+        "src/components/InheritanceTaxCalculator.tsx:93-115"
       ],
       "last_updated_hint": "2026-07-20",
       "source_hint": "NTA Japan",
@@ -885,14 +886,15 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:23-28"
+        "src/components/InheritanceTaxCalculator.tsx:61-69"
       ],
-      "last_updated_hint": null,
+      "last_updated_hint": "2026-12-27",
       "source_hint": "HMRC",
       "conflict": false,
       "status": "current",
-      "notes": "£325K nil-rate band; 40% IHT above it. Spouse transfers fully exempt (exemption modeled as 1e15 = effectively unlimited). No step-up in basis for CGT.",
-      "source_url": "https://www.gov.uk/government/publications/inheritance-tax-thresholds/inheritance-tax-thresholds"
+      "notes": "£325K nil-rate band; 40% IHT above it. Spouse transfers fully exempt (exemption modeled as 1e15 = effectively unlimited). No step-up in basis for CGT. VERIFIED 2026-12-27: gov.uk threshold table lists £325,000 through 5 April 2031. CORRECTION: the earlier remark 'no step-up in basis for CGT' was wrong; under TCGA 1992 s.62(1) the heir is treated as acquiring at market value on the date of death.",
+      "source_url": "https://www.gov.uk/government/publications/rates-and-allowances-inheritance-tax-thresholds-and-interest-rates/inheritance-tax-thresholds-and-interest-rates",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "InheritanceTaxCalculator__uk.iht_rate",
@@ -905,7 +907,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:26"
+        "src/components/InheritanceTaxCalculator.tsx:61-69"
       ],
       "last_updated_hint": null,
       "source_hint": "HMRC",
@@ -925,15 +927,16 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:18-21"
+        "src/components/InheritanceTaxCalculator.tsx:50-60"
       ],
-      "last_updated_hint": "2026-07-06",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "IRS",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4).",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). VERIFIED 2026-12-27 on irs.gov (estate tax page): $15,000,000 for deaths in 2026, $15,480,000 in 2027 (Rev. Proc. 2026-35), both selectable. Spouse exempt under 26 USC 2056.",
       "official_value": "15000000",
-      "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+      "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "InheritanceTaxCalculator__us.estate_tax_rate",
@@ -946,7 +949,7 @@
       "theme": "inheritance_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/InheritanceTaxCalculator.tsx:19"
+        "src/components/InheritanceTaxCalculator.tsx:50-60"
       ],
       "last_updated_hint": "2026-07-06",
       "source_hint": "IRS",
@@ -1055,7 +1058,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:215-224"
+        "src/components/TaxCalculator.tsx:269-279"
       ],
       "last_updated_hint": null,
       "source_hint": "BMF Austria",
@@ -1077,7 +1080,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:82-88"
+        "src/components/TaxCalculator.tsx:111-126"
       ],
       "last_updated_hint": "2026-08-19",
       "source_hint": "ATO",
@@ -1097,7 +1100,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:79-81"
+        "src/components/TaxCalculator.tsx:111-126"
       ],
       "last_updated_hint": "2026-06-30",
       "source_hint": "ATO",
@@ -1117,7 +1120,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:140-143"
+        "src/components/TaxCalculator.tsx:177-192"
       ],
       "last_updated_hint": "2026-06-23",
       "source_hint": "Receita Federal Brazil",
@@ -1141,7 +1144,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:97-103"
+        "src/components/TaxCalculator.tsx:127-146"
       ],
       "last_updated_hint": "2026-10-13",
       "source_hint": "CRA",
@@ -1165,7 +1168,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:104"
+        "src/components/TaxCalculator.tsx:127-146"
       ],
       "last_updated_hint": "2026-06-23",
       "source_hint": "CRA",
@@ -1188,7 +1191,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:204-213"
+        "src/components/TaxCalculator.tsx:258-268"
       ],
       "last_updated_hint": "2026-12-22",
       "source_hint": "ESTV / Swiss Federal Tax Administration",
@@ -1209,7 +1212,7 @@
       "theme": "income_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:213"
+        "src/components/TaxCalculator.tsx:258-268"
       ],
       "last_updated_hint": null,
       "source_hint": "Cantonal tax authorities Switzerland",
@@ -1229,7 +1232,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:68-73"
+        "src/components/TaxCalculator.tsx:94-110"
       ],
       "last_updated_hint": "2026-07-06",
       "source_hint": "Bundesfinanzministerium",
@@ -1250,7 +1253,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:65-67"
+        "src/components/TaxCalculator.tsx:94-110"
       ],
       "last_updated_hint": "2026-12-22",
       "source_hint": "Bundesfinanzministerium",
@@ -1271,14 +1274,14 @@
       "theme": "allowance",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:74"
+        "src/components/TaxCalculator.tsx:94-110"
       ],
       "last_updated_hint": "2026-12-22",
       "source_hint": "Bundesfinanzministerium",
       "conflict": false,
       "status": "current",
       "verified_date": "2026-12-22",
-      "notes": "Short-term gains under €1,000/year are exempt (Freigrenze, raised from €600 in 2024). Stated in notes string; not applied in calc math. RE-VERIFIED 2026-12-22 against § 23 EStG (gesetze-im-internet.de): Abs. 1 Satz 1 Nr. 2 'nicht mehr als ein Jahr'; Abs. 3 Satz 5 Gesamtgewinn 'weniger als 1 000 Euro' im Kalenderjahr (Freigrenze). Source repointed koinly -> § 23 EStG. PENDING, NOT LAW: BMF-Referentenentwurf 'Gesetz zur Reform der Besteuerung bestimmter Kryptowerte im Privatvermögen' (30.09.2026): crypto acquired from 01.01.2027 taxed as Kapitalerträge at 25% + Soli regardless of holding period, Sparer-Pauschbetrag instead of the Freigrenze; holdings acquired by 31.12.2026 keep the one-year rule. Cabinet did not adopt it on 14.10, in November, 09.12 or 16.12.2026 (69. Sitzung, bundesregierung.de results). Monitor watch item set.",
+      "notes": "Short-term gains under €1,000/year are exempt (Freigrenze, raised from €600 in 2024). Applied in the calculation since 2026-12-27. RE-VERIFIED 2026-12-22 against § 23 EStG (gesetze-im-internet.de): Abs. 1 Satz 1 Nr. 2 'nicht mehr als ein Jahr'; Abs. 3 Satz 5 Gesamtgewinn 'weniger als 1 000 Euro' im Kalenderjahr (Freigrenze). Source repointed koinly -> § 23 EStG. PENDING, NOT LAW: BMF-Referentenentwurf 'Gesetz zur Reform der Besteuerung bestimmter Kryptowerte im Privatvermögen' (30.09.2026): crypto acquired from 01.01.2027 taxed as Kapitalerträge at 25% + Soli regardless of holding period, Sparer-Pauschbetrag instead of the Freigrenze; holdings acquired by 31.12.2026 keep the one-year rule. Cabinet did not adopt it on 14.10, in November, 09.12 or 16.12.2026 (69. Sitzung, bundesregierung.de results). Monitor watch item set.",
       "source_url": "https://www.gesetze-im-internet.de/estg/__23.html"
     },
     {
@@ -1292,7 +1295,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:162-168"
+        "src/components/TaxCalculator.tsx:206-221"
       ],
       "last_updated_hint": "2026-07-06",
       "source_hint": "Agencia Tributaria Spain",
@@ -1312,13 +1315,13 @@
       "theme": "allowance",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:154"
+        "src/components/TaxCalculator.tsx:193-205"
       ],
       "last_updated_hint": null,
       "source_hint": "DGFiP France",
       "conflict": false,
       "status": "current",
-      "notes": "Total annual crypto disposals under €305 are exempt. Stated in notes string. 2026-08-31 verified against BOFiP (official tax-administration doctrine): «cessions dont la somme des prix n'excède pas 305 €», citing CGI art. 150 VH bis, B du II. Source migrated off blockpit.io — BOFiP answers 200 with the figure from the DATA_HUB server, so this one no longer depends on a secondary guide or on the reader proxy.",
+      "notes": "Total annual crypto disposals under €305 are exempt. Applied in the calculation since 2026-12-27. 2026-08-31 verified against BOFiP (official tax-administration doctrine): «cessions dont la somme des prix n'excède pas 305 €», citing CGI art. 150 VH bis, B du II. Source migrated off blockpit.io — BOFiP answers 200 with the figure from the DATA_HUB server, so this one no longer depends on a secondary guide or on the reader proxy.",
       "source_url": "https://bofip.impots.gouv.fr/bofip/11969-PGP.html/identifiant=BOI-RPPM-PVBMC-30-30-20240423",
       "official_value": 305,
       "verified_date": "2026-08-31"
@@ -1334,7 +1337,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:145-154"
+        "src/components/TaxCalculator.tsx:193-205"
       ],
       "last_updated_hint": "2026-12-22",
       "source_hint": "DGFiP France",
@@ -1356,7 +1359,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:112-115"
+        "src/components/TaxCalculator.tsx:147-158"
       ],
       "last_updated_hint": "2026-07-06",
       "source_hint": "Income Tax Department India / CBDT",
@@ -1376,7 +1379,7 @@
       "theme": "income_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:115"
+        "src/components/TaxCalculator.tsx:147-158"
       ],
       "last_updated_hint": "2026-07-06",
       "source_hint": "CBDT India",
@@ -1396,7 +1399,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:193-202"
+        "src/components/TaxCalculator.tsx:247-257"
       ],
       "last_updated_hint": "2026-06-23",
       "source_hint": "Agenzia delle Entrate Italy",
@@ -1417,7 +1420,7 @@
       "theme": "income_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:123-131"
+        "src/components/TaxCalculator.tsx:159-176"
       ],
       "last_updated_hint": "2026-07-06",
       "source_hint": "National Tax Agency (NTA) Japan",
@@ -1437,7 +1440,7 @@
       "theme": "allowance",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:132"
+        "src/components/TaxCalculator.tsx:159-176"
       ],
       "last_updated_hint": "2026-07-20",
       "source_hint": "NTA Japan",
@@ -1457,15 +1460,16 @@
       "theme": "allowance",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:178"
+        "src/components/TaxCalculator.tsx:222-234"
       ],
-      "last_updated_hint": "2026-06-23",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "NTS Korea",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4).",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). CHANGED 2026-12-27: on 2 December 2026 the National Assembly passed a fourth delay (142 for, 97 against, 14 abstentions); start moved from 1 Jan 2027 to 1 Jan 2029. Rate 22% and the ₩2.5M deduction are unchanged. Sources: fnnews, SBS Biz, Metro Seoul; the finance ministry announced the plan on 5 Nov 2026.",
       "official_value": "2500000",
-      "source_url": "https://www.koreatimes.co.kr/economy/cryptocurrency/20251118/after-3-delays-korea-still-unprepared-for-2027-crypto-tax-rollout"
+      "source_url": "https://www.fnnews.com/news/202612022307529318",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "TaxCalculator__kr.flat_rate",
@@ -1474,18 +1478,19 @@
       "value": "22",
       "unit": "percent",
       "jurisdiction": "KR",
-      "law": "Korea crypto gains tax (incl. 2% local tax) — delayed to 2027",
+      "law": "Korea crypto gains tax (incl. 2% local tax), starts 1 Jan 2029",
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:171-180"
+        "src/components/TaxCalculator.tsx:222-234"
       ],
-      "last_updated_hint": "2026-07-06",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "National Tax Service (NTS) Korea",
       "conflict": false,
       "status": "current",
-      "notes": "Re-verified 2026-07-06: 22% (20%+2% local) on annual gains >₩2.5M, effective 1 Jan 2027 (MOEF confirmed May 2026), NOT in force in 2026. ⚠ A 4th delay is discussed but NOT enacted — recheck late 2026.",
-      "source_url": "https://www.cryptopolitan.com/south-korea-locks-22-crypto-tax-for-2027/"
+      "notes": "Re-verified 2026-07-06: 22% (20%+2% local) on annual gains >₩2.5M, effective 1 Jan 2027 (MOEF confirmed May 2026), NOT in force in 2026. ⚠ A 4th delay is discussed but NOT enacted — recheck late 2026. CHANGED 2026-12-27: on 2 December 2026 the National Assembly passed a fourth delay (142 for, 97 against, 14 abstentions); start moved from 1 Jan 2027 to 1 Jan 2029. Rate 22% and the ₩2.5M deduction are unchanged. Sources: fnnews, SBS Biz, Metro Seoul; the finance ministry announced the plan on 5 Nov 2026.",
+      "source_url": "https://www.fnnews.com/news/202612022307529318",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "TaxCalculator__nl.box3_tax_free_threshold",
@@ -1498,15 +1503,16 @@
       "theme": "allowance",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:244-246"
+        "src/components/TaxCalculator.tsx:291-312"
       ],
-      "last_updated_hint": "2026-06-23",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "Belastingdienst Netherlands",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4).",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). VERIFIED 2026-12-27 on belastingdienst.nl: €59,357 (2026), €60,280 (2027), both selectable.",
       "official_value": "59357",
-      "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/en/income-in-box-3/content/box-3-provisional-assessment-2026"
+      "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/heffingsvrij-vermogen",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "TaxCalculator__nl.deemed_return_effective_rate",
@@ -1519,15 +1525,16 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:237-247"
+        "src/components/TaxCalculator.tsx:291-312"
       ],
-      "last_updated_hint": "2026-06-23",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "Belastingdienst Netherlands",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4).",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). VERIFIED 2026-12-27 on belastingdienst.nl: 6.00% x 36% (2026), 6.38% x 36% = 2.30% (2027). The page now also applies the lower actual return, which gets no tax-free amount.",
       "official_value": "2.16",
-      "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/en/income-in-box-3/content/box-3-provisional-assessment-2026"
+      "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-2026",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "TaxCalculator__pl.flat_rate",
@@ -1540,7 +1547,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:226-235"
+        "src/components/TaxCalculator.tsx:280-290"
       ],
       "last_updated_hint": null,
       "source_hint": "Ministerstwo Finansów Poland",
@@ -1560,14 +1567,14 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:185-189"
+        "src/components/TaxCalculator.tsx:235-246"
       ],
       "last_updated_hint": "2026-12-15",
       "source_hint": "Autoridade Tributária Portugal",
       "conflict": false,
       "status": "current",
       "verified_date": "2026-12-15",
-      "notes": "First PRIMARY-source verification 2026-08-02: holdings of 365 days or more are EXCLUDED from taxation (gains AND losses) — Art. 10.º n.º 22 CIRS. Unchanged by OE2026; next legislative window is OE2027. RE-VERIFIED 2026-08-19 against the consolidated Código do IRS PDF (info.portaldasfinancas.gov.pt .../Cod_download/Documents/CIRS.pdf, \"Última atualização: Lei n.º 26/2026, de 3 de junho\"). ⚠ Paragraph renumbering by Decreto-Lei n.º 97/2026 de 20 de maio: the crypto exclusion is now art. 10.º n.º 22 (ex-n.º 19). WATCH (not law): Bloco de Esquerda / Livre have tabled proposals to tax >365-day crypto gains at 28% — proposals only, nothing enacted; next real window is OE2027. RE-VERIFIED 2026-12-15 (OE2027 window): OE2027 = Proposta de Lei 110/XVII, final global vote 24.11.2026, Decreto da AR 124/XVII (final wording fixed 10.12.2026, awaiting promulgation). It amends CIRS art. 10.\u00ba only for real estate (n.\u00ba 6, n.\u00ba 27, new n.os 32-38): n.os 1-31 untouched, so the crypto exclusion stays art. 10.\u00ba n.\u00ba 22; art. 72.\u00ba is not amended; the text never mentions crypto-assets. PJL 267/XVII (BE) and PJL 275/XVII (Livre) are still at initial committee distribution (since 14.10.2025), no vote. Consolidated CIRS re-read (latest update Decreto-Lei n.\u00ba 212/2026 de 4 de novembro): art. 72.\u00ba n.\u00ba 1 al. c) 28%, art. 10.\u00ba n.\u00ba 22 (>=365 days excluded, gains and losses) and n.\u00ba 23 (crypto-to-crypto not taxed). Next window: OE2028 (proposal due by 10.10.2027).",
+      "notes": "First PRIMARY-source verification 2026-08-02: holdings of 365 days or more are EXCLUDED from taxation (gains AND losses) — Art. 10.º n.º 22 CIRS. Unchanged by OE2026; next legislative window is OE2027. RE-VERIFIED 2026-08-19 against the consolidated Código do IRS PDF (info.portaldasfinancas.gov.pt .../Cod_download/Documents/CIRS.pdf, \"Última atualização: Lei n.º 26/2026, de 3 de junho\"). ⚠ Paragraph renumbering by Decreto-Lei n.º 97/2026 de 20 de maio: the crypto exclusion is now art. 10.º n.º 22 (ex-n.º 19). WATCH (not law): Bloco de Esquerda / Livre have tabled proposals to tax >365-day crypto gains at 28% — proposals only, nothing enacted; next real window is OE2027. RE-VERIFIED 2026-12-15 (OE2027 window): OE2027 = Proposta de Lei 110/XVII, final global vote 24.11.2026, Decreto da AR 124/XVII (final wording fixed 10.12.2026, awaiting promulgation). It amends CIRS art. 10.º only for real estate (n.º 6, n.º 27, new n.os 32-38): n.os 1-31 untouched, so the crypto exclusion stays art. 10.º n.º 22; art. 72.º is not amended; the text never mentions crypto-assets. PJL 267/XVII (BE) and PJL 275/XVII (Livre) are still at initial committee distribution (since 14.10.2025), no vote. Consolidated CIRS re-read (latest update Decreto-Lei n.º 212/2026 de 4 de novembro): art. 72.º n.º 1 al. c) 28%, art. 10.º n.º 22 (>=365 days excluded, gains and losses) and n.º 23 (crypto-to-crypto not taxed). Next window: OE2028 (proposal due by 10.10.2027).",
       "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIRS.pdf"
     },
     {
@@ -1581,14 +1588,14 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:188-189"
+        "src/components/TaxCalculator.tsx:235-246"
       ],
       "last_updated_hint": "2026-12-15",
       "source_hint": "Autoridade Tributária Portugal",
       "conflict": false,
       "status": "current",
       "verified_date": "2026-12-15",
-      "notes": "First PRIMARY-source verification 2026-08-02 (CIRS): 28% autonomous rate on the positive mais-valias balance for crypto that are not securities — Art. 72.º n.º 1 al. c) CIRS, cross-referencing Art. 10.º n.º 1 al. k). Unchanged by OE2026. Englobamento option exists; professional/mining income is Categoria B. Previously only koinly-sourced. RE-VERIFIED 2026-08-19 against the consolidated Código do IRS PDF (info.portaldasfinancas.gov.pt .../Cod_download/Documents/CIRS.pdf, \"Última atualização: Lei n.º 26/2026, de 3 de junho\"). ⚠ Paragraph renumbering by Decreto-Lei n.º 97/2026 de 20 de maio: the crypto exclusion is now art. 10.º n.º 22 (ex-n.º 19). WATCH (not law): Bloco de Esquerda / Livre have tabled proposals to tax >365-day crypto gains at 28% — proposals only, nothing enacted; next real window is OE2027. RE-VERIFIED 2026-12-15 (OE2027 window): OE2027 = Proposta de Lei 110/XVII, final global vote 24.11.2026, Decreto da AR 124/XVII (final wording fixed 10.12.2026, awaiting promulgation). It amends CIRS art. 10.\u00ba only for real estate (n.\u00ba 6, n.\u00ba 27, new n.os 32-38): n.os 1-31 untouched, so the crypto exclusion stays art. 10.\u00ba n.\u00ba 22; art. 72.\u00ba is not amended; the text never mentions crypto-assets. PJL 267/XVII (BE) and PJL 275/XVII (Livre) are still at initial committee distribution (since 14.10.2025), no vote. Consolidated CIRS re-read (latest update Decreto-Lei n.\u00ba 212/2026 de 4 de novembro): art. 72.\u00ba n.\u00ba 1 al. c) 28%, art. 10.\u00ba n.\u00ba 22 (>=365 days excluded, gains and losses) and n.\u00ba 23 (crypto-to-crypto not taxed). Next window: OE2028 (proposal due by 10.10.2027).",
+      "notes": "First PRIMARY-source verification 2026-08-02 (CIRS): 28% autonomous rate on the positive mais-valias balance for crypto that are not securities — Art. 72.º n.º 1 al. c) CIRS, cross-referencing Art. 10.º n.º 1 al. k). Unchanged by OE2026. Englobamento option exists; professional/mining income is Categoria B. Previously only koinly-sourced. RE-VERIFIED 2026-08-19 against the consolidated Código do IRS PDF (info.portaldasfinancas.gov.pt .../Cod_download/Documents/CIRS.pdf, \"Última atualização: Lei n.º 26/2026, de 3 de junho\"). ⚠ Paragraph renumbering by Decreto-Lei n.º 97/2026 de 20 de maio: the crypto exclusion is now art. 10.º n.º 22 (ex-n.º 19). WATCH (not law): Bloco de Esquerda / Livre have tabled proposals to tax >365-day crypto gains at 28% — proposals only, nothing enacted; next real window is OE2027. RE-VERIFIED 2026-12-15 (OE2027 window): OE2027 = Proposta de Lei 110/XVII, final global vote 24.11.2026, Decreto da AR 124/XVII (final wording fixed 10.12.2026, awaiting promulgation). It amends CIRS art. 10.º only for real estate (n.º 6, n.º 27, new n.os 32-38): n.os 1-31 untouched, so the crypto exclusion stays art. 10.º n.º 22; art. 72.º is not amended; the text never mentions crypto-assets. PJL 267/XVII (BE) and PJL 275/XVII (Livre) are still at initial committee distribution (since 14.10.2025), no vote. Consolidated CIRS re-read (latest update Decreto-Lei n.º 212/2026 de 4 de novembro): art. 72.º n.º 1 al. c) 28%, art. 10.º n.º 22 (>=365 days excluded, gains and losses) and n.º 23 (crypto-to-crypto not taxed). Next window: OE2028 (proposal due by 10.10.2027).",
       "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIRS.pdf"
     },
     {
@@ -1602,7 +1609,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:55-59"
+        "src/components/TaxCalculator.tsx:78-93"
       ],
       "last_updated_hint": "updated Oct 2024 Budget; 2025/26",
       "source_hint": "HMRC",
@@ -1622,35 +1629,37 @@
       "theme": "allowance",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:60"
+        "src/components/TaxCalculator.tsx:78-93"
       ],
-      "last_updated_hint": "2025/26",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "HMRC",
       "conflict": false,
       "status": "current",
-      "notes": "£3,000 annual CGT exemption (2025/26) stated in country notes string; not applied in the calculation math (informational).",
-      "source_url": "https://www.gov.uk/capital-gains-tax/allowances"
+      "notes": "£3,000 annual CGT exemption (2025/26) stated in country notes string; not applied in the calculation math (informational). VERIFIED 2026-12-27 on gov.uk: £3,000. Now applied in the calculation (can be switched off when already used).",
+      "source_url": "https://www.gov.uk/capital-gains-tax/allowances",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "TaxCalculator__us.brackets",
       "calculator": "TaxCalculator",
       "key": "us.brackets",
-      "value": "[{'label': '$0 – $50,400', 'shortTermRate': 12, 'longTermRate': 0}, {'label': '$50,401 – $105,700', 'shortTermRate': 22, 'longTermRate': 15}, {'label': '$105,701 – $201,775', 'shortTermRate': 24, 'longTermRate': 15}, {'label': '$201,776 – $256,225', 'shortTermRate': 32, 'longTermRate': 15}, {'label': '$256,226 – $640,600', 'shortTermRate': 35, 'longTermRate': 15}, {'label': '$640,601+', 'shortTermRate': 37, 'longTermRate': 20}]",
+      "value": "[{'label': '$0 – $12,400', 'shortTermRate': 10, 'longTermRate': 0}, {'label': '$12,401 – $50,400', 'shortTermRate': 12, 'longTermRate': 0}, {'label': '$50,401 – $105,700', 'shortTermRate': 22, 'longTermRate': 15}, {'label': '$105,701 – $201,775', 'shortTermRate': 24, 'longTermRate': 15}, {'label': '$201,776 – $256,225', 'shortTermRate': 32, 'longTermRate': 15}, {'label': '$256,226 – $545,500', 'shortTermRate': 35, 'longTermRate': 15}, {'label': '$545,501 – $640,600', 'shortTermRate': 35, 'longTermRate': 20}, {'label': '$640,601+', 'shortTermRate': 37, 'longTermRate': 20}]",
       "unit": "percent_by_income_bracket",
       "jurisdiction": "US",
       "law": "IRC §1(h) capital gains rates + ordinary income brackets",
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:39-46"
+        "src/components/TaxCalculator.tsx:44-77"
       ],
-      "last_updated_hint": "2026-06-30",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "IRS",
       "conflict": false,
       "status": "current",
-      "notes": "Re-verified 2026-06-30 vs IRS Rev. Proc. 2025-32 (single filer 2026): thresholds 50,400/105,700/201,775/256,225/640,600 match .tsx exactly. LTCG single breakpoints 0% to $49,450 / 15% to $545,500 / 20% above. Ledger previously held stale 2025 figures; synced to 2026.",
-      "official_value": "[{'label': '$0 – $50,400', 'shortTermRate': 12, 'longTermRate': 0}, {'label': '$50,401 – $105,700', 'shortTermRate': 22, 'longTermRate': 15}, {'label': '$105,701 – $201,775', 'shortTermRate': 24, 'longTermRate': 15}, {'label': '$201,776 – $256,225', 'shortTermRate': 32, 'longTermRate': 15}, {'label': '$256,226 – $640,600', 'shortTermRate': 35, 'longTermRate': 15}, {'label': '$640,601+', 'shortTermRate': 37, 'longTermRate': 20}]",
-      "source_url": "https://taxfoundation.org/data/all/federal/2026-tax-brackets/"
+      "notes": "Re-verified 2026-06-30 vs IRS Rev. Proc. 2025-32 (single filer 2026): thresholds 50,400/105,700/201,775/256,225/640,600 match .tsx exactly. LTCG single breakpoints 0% to $49,450 / 15% to $545,500 / 20% above. Ledger previously held stale 2025 figures; synced to 2026. VERIFIED 2026-12-27 against Rev. Proc. 2025-32 (single filer, 2026): 12,400 / 50,400 / 105,700 / 201,775 / 256,225 / 640,600; long-term 0% ends at 49,450, 20% starts above 545,500. The 10% band was missing and the 20% long-term rate started at 640,601 instead of 545,501: both fixed. 2027 bands from Rev. Proc. 2026-35 are selectable on the page: 12,800 / 52,025 / 109,125 / 208,325 / 264,550 / 661,375; long-term 51,050 / 563,200.",
+      "official_value": "[{'label': '$0 – $12,400', 'shortTermRate': 10, 'longTermRate': 0}, {'label': '$12,401 – $50,400', 'shortTermRate': 12, 'longTermRate': 0}, {'label': '$50,401 – $105,700', 'shortTermRate': 22, 'longTermRate': 15}, {'label': '$105,701 – $201,775', 'shortTermRate': 24, 'longTermRate': 15}, {'label': '$201,776 – $256,225', 'shortTermRate': 32, 'longTermRate': 15}, {'label': '$256,226 – $545,500', 'shortTermRate': 35, 'longTermRate': 15}, {'label': '$545,501 – $640,600', 'shortTermRate': 35, 'longTermRate': 20}, {'label': '$640,601+', 'shortTermRate': 37, 'longTermRate': 20}]",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "TaxCalculator__us.longTermThreshold",
@@ -1663,14 +1672,15 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:36-38"
+        "src/components/TaxCalculator.tsx:44-77"
       ],
-      "last_updated_hint": "2026 tax year (single filer)",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "IRS",
       "conflict": false,
       "status": "current",
-      "notes": "US taxes crypto as property. <1yr = short-term (ordinary income rates); >=1yr = long-term (preferential rates). shortTermLabel 'Short-term (< 1 year)', longTermLabel 'Long-term (>= 1 year)'.",
-      "source_url": "https://www.irs.gov/taxtopics/tc409"
+      "notes": "US taxes crypto as property. <1yr = short-term (ordinary income rates); >=1yr = long-term (preferential rates). shortTermLabel 'Short-term (< 1 year)', longTermLabel 'Long-term (>= 1 year)'. VERIFIED 2026-12-27 against IRS Topic 409: long-term means held MORE than one year. Labels corrected from '< 1 year' / '>= 1 year' to '1 year or less' / 'over 1 year'.",
+      "source_url": "https://www.irs.gov/taxtopics/tc409",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "TaxCalculator__us.niit",
@@ -1683,7 +1693,7 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxCalculator.tsx:47"
+        "src/components/TaxCalculator.tsx:44-77"
       ],
       "last_updated_hint": "2026 tax year",
       "source_hint": "IRS",
@@ -1703,35 +1713,36 @@
       "theme": "allowance",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxLossHarvestingCalculator.tsx:103",
-        "src/components/TaxLossHarvestingCalculator.tsx:122"
+        "src/components/TaxLossHarvestingCalculator.tsx:41"
       ],
-      "last_updated_hint": null,
+      "last_updated_hint": "2026-12-27",
       "source_hint": "IRS",
       "conflict": false,
       "status": "current",
-      "notes": "Losses first offset gains, then up to $3,000/year deductible against ordinary income. Code comment '// IRS limit $3,000 for both' — same $3,000 cap for single AND married (no MFJ doubling; excess carries forward).",
-      "source_url": "https://www.irs.gov/taxtopics/tc409"
+      "notes": "Losses first offset gains, then up to $3,000/year deductible against ordinary income. Code comment '// IRS limit $3,000 for both' — same $3,000 cap for single AND married (no MFJ doubling; excess carries forward). VERIFIED 2026-12-27 against 26 USC 1211(b): $3,000, and $1,500 for a married individual filing a separate return. The page now offers separate returns and applies $1,500.",
+      "source_url": "https://www.irs.gov/taxtopics/tc409",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "TaxLossHarvestingCalculator__us.tax_bracket_presets",
       "calculator": "TaxLossHarvestingCalculator",
       "key": "us.tax_bracket_presets",
-      "value": "[12, 22, 24, 32, 35, 37]",
+      "value": "[10, 12, 22, 24, 32, 35, 37]",
       "unit": "percent",
       "jurisdiction": "US",
       "law": "IRC ordinary income tax brackets (marginal rates)",
       "theme": "income_tax",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxLossHarvestingCalculator.tsx:178"
+        "src/components/TaxLossHarvestingCalculator.tsx:203"
       ],
-      "last_updated_hint": null,
+      "last_updated_hint": "2026-12-27",
       "source_hint": "IRS",
       "conflict": false,
       "status": "current",
-      "notes": "Preset marginal-rate pills (12/22/24/32/35/37%) used to value the loss deduction. Default bracket 24%. User-editable. These are the US federal ordinary income marginal rates.",
-      "source_url": "https://taxfoundation.org/data/all/federal/2026-tax-brackets/"
+      "notes": "Preset marginal-rate pills (12/22/24/32/35/37%) used to value the loss deduction. Default bracket 24%. User-editable. These are the US federal ordinary income marginal rates. 2026-12-27: the 10% preset was missing and has been added; rates read in Rev. Proc. 2025-32.",
+      "source_url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "TaxLossHarvestingCalculator__us.wash_sale_window_days",
@@ -1744,15 +1755,15 @@
       "theme": "capital_gains",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/TaxLossHarvestingCalculator.tsx:27-37",
-        "src/components/TaxLossHarvestingCalculator.tsx:364"
+        "src/components/TaxLossHarvestingCalculator.tsx:32-128"
       ],
-      "last_updated_hint": "2026-07-06",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "IRS",
       "conflict": false,
       "status": "current",
-      "notes": "Re-verified 2026-07-06 (IRS gov + congress.gov): US crypto still EXEMPT from wash-sale (§1091 applies only to stock/securities; crypto = property). OBBBA (P.L. 119-21, Jul 2025) did NOT include crypto wash-sale — Lummis amendment stripped → standalone S.2207 (in Senate Finance Cmte). ⚠ WATCH: S.2207 / H.R.9172 (Arrington) / H.R.8899 (PARITY) all pending in 119th Congress — recheck before any 2026 enactment. NB: spot crypto ETFs (IBIT) ARE securities → already wash-sale.",
-      "source_url": "https://www.irs.gov/filing/digital-assets"
+      "notes": "Re-verified 2026-07-06 (IRS gov + congress.gov): US crypto still EXEMPT from wash-sale (§1091 applies only to stock/securities; crypto = property). OBBBA (P.L. 119-21, Jul 2025) did NOT include crypto wash-sale — Lummis amendment stripped → standalone S.2207 (in Senate Finance Cmte). ⚠ WATCH: S.2207 / H.R.9172 (Arrington) / H.R.8899 (PARITY) all pending in 119th Congress — recheck before any 2026 enactment. NB: spot crypto ETFs (IBIT) ARE securities → already wash-sale. VERIFIED 2026-12-27 against the text of 26 USC 1091: 'shares of stock or securities', 30 days before or after. Until today the calculator disallowed the loss for ANY coin rebought within 30 days, contradicting its own FAQ; the check now applies only to positions marked as crypto ETF shares.",
+      "source_url": "https://www.law.cornell.edu/uscode/text/26/1091",
+      "verified_date": "2026-12-27"
     },
     {
       "id": "ValidatorCalculator__NETWORKS.avalanche.minStake",
@@ -2022,7 +2033,7 @@
       "id": "MiningCoinSwitcherCalculator__COINS.bitcoin (price/dailyPerHash)",
       "calculator": "MiningCoinSwitcherCalculator",
       "key": "COINS.bitcoin (price/dailyPerHash)",
-      "value": "price 43890, dailyPerHash 0.00000043328095",
+      "value": "price 49180, dailyPerHash 0.00000049628338",
       "unit": "USD / coin-per-hash-unit per day",
       "jurisdiction": "",
       "law": "BTC price + real per-TH/s daily yield (network-derived)",
@@ -2031,13 +2042,13 @@
       "surfaces": [
         "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
       ],
-      "last_updated_hint": "2026-12-06",
-      "source_hint": "mempool.space + blockchain.info (difficulty); CoinGecko + CoinPaprika (price).",
+      "last_updated_hint": "2026-12-27",
+      "source_hint": "mempool.space + blockstream.info (difficulty); CoinGecko + CoinPaprika (price).",
       "conflict": false,
       "status": "current",
-      "notes": "BTC difficulty 145,088,938,867,954 (mempool.space currentDifficulty == blockchain.info getdifficulty, 2026-12-06); 3.125 BTC/block -> 1/(D x 2^32) x 86400 x 3.125 = 4.3328095e-7 BTC per TH/s. Price CoinGecko $43,862 / CoinPaprika $43,920 -> 43,890.",
-      "official_value": "price 43890, dailyPerHash 0.00000043328095",
-      "verified_date": "2026-12-06",
+      "notes": "BTC difficulty 126,670,117,964,737 since block 981,792 (2026-12-27 05:08 UTC; mempool.space block header == blockstream.info); 3.125 BTC/block -> 4.9628338e-7 BTC per TH/s per day. Price CoinGecko $49,166 / CoinPaprika $49,189 -> 49,180.",
+      "official_value": "price 49180, dailyPerHash 0.00000049628338",
+      "verified_date": "2026-12-27",
       "verify_method": "two independent network reads + two price sources (CoinGecko + CoinPaprika/whattomine)",
       "source_url": null
     },
@@ -2240,7 +2251,7 @@
       "id": "MiningCoinSwitcherCalculator__COINS.kaspa (price/dailyPerHash)",
       "calculator": "MiningCoinSwitcherCalculator",
       "key": "COINS.kaspa (price/dailyPerHash)",
-      "value": "price 0.0227, dailyPerHash 0.005773009",
+      "value": "price 0.0241, dailyPerHash 0.005791360",
       "unit": "USD / coin-per-hash-unit per day",
       "jurisdiction": "",
       "law": "KAS price + real per-GH/s daily yield (network-derived; tracks monthly emission step)",
@@ -2249,21 +2260,21 @@
       "surfaces": [
         "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
       ],
-      "last_updated_hint": "2026-12-06",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "api.kaspa.org hashrate + difficulty; CoinGecko + CoinPaprika (price).",
       "conflict": false,
       "status": "current",
-      "notes": "KAS hashrate 2.74690e17 H/s (api.kaspa.org/info/hashrate 274,690.34 TH/s) vs difficulty 1.37258e16 x 2 x 10 BPS = 2.74516e17 (0.06% apart; whattomine 2.73983e17); emission 1.83540480 x 10 x 86400 = 1,585,790 KAS/day (month 55); dailyPerHash = 1,585,790 / (2.74690e17 / 1e9) = 0.005773009 KAS per GH/s per day. Price CoinGecko $0.022657 / CoinPaprika $0.022667 -> 0.0227. Read 2026-12-06.",
-      "official_value": "price 0.0227, dailyPerHash 0.005773009",
+      "notes": "KAS hashrate 2.73737e17 H/s (api.kaspa.org/info/hashrate) / 2.73903e17 (whattomine); emission 1.83540480 x 10 x 86400 = 1,585,790 KAS/day (month 55) -> 0.005791360 KAS per GH/s per day. Price CoinGecko $0.024130 / CoinPaprika $0.024149 -> 0.0241. Read 2026-12-27.",
+      "official_value": "price 0.0241, dailyPerHash 0.005791360",
       "source_url": null,
-      "verified_date": "2026-12-06",
+      "verified_date": "2026-12-27",
       "verify_method": "two independent network reads + two price sources (CoinGecko + CoinPaprika/whattomine)"
     },
     {
       "id": "MiningCoinSwitcherCalculator__COINS.ravencoin (price/dailyPerHash)",
       "calculator": "MiningCoinSwitcherCalculator",
       "key": "COINS.ravencoin (price/dailyPerHash)",
-      "value": "price 0.000606, dailyPerHash 4.862774",
+      "value": "price 0.000565, dailyPerHash 5.211208",
       "unit": "USD / coin-per-hash-unit per day",
       "jurisdiction": "",
       "law": "RVN price + real per-MH/s daily yield (network-derived)",
@@ -2272,21 +2283,21 @@
       "surfaces": [
         "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
       ],
-      "last_updated_hint": "2026-12-06",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "whattomine + 2miners (nethash, block reward); CoinGecko + CoinPaprika (price).",
       "conflict": false,
       "status": "current",
-      "notes": "RVN hashrate 371.3 GH/s (whattomine nethash) / 369.0 GH/s (2miners node networkhashps), mean 370.16 GH/s; 1250 RVN per 60 s block = 1,800,000 RVN/day -> 4.862774 RVN per MH/s per day. Price CoinGecko $0.00060611 / CoinPaprika $0.00060627 -> 0.000606. Read 2026-12-06.",
-      "official_value": "price 0.000606, dailyPerHash 4.862774",
+      "notes": "RVN hashrate 344.3 GH/s (whattomine nethash) / 346.5 GH/s (2miners node networkhashps); 1250 RVN per 60 s block = 1,800,000 RVN/day -> 5.211208 RVN per MH/s per day. Price CoinGecko $0.00056486 / CoinPaprika $0.00056531 -> 0.000565. Read 2026-12-27.",
+      "official_value": "price 0.000565, dailyPerHash 5.211208",
       "source_url": null,
-      "verified_date": "2026-12-06",
+      "verified_date": "2026-12-27",
       "verify_method": "two independent network reads + two price sources (CoinGecko + CoinPaprika/whattomine)"
     },
     {
       "id": "MiningCoinSwitcherCalculator__COINS.ergo (price/dailyPerHash)",
       "calculator": "MiningCoinSwitcherCalculator",
       "key": "COINS.ergo (price/dailyPerHash)",
-      "value": "price 0.163, dailyPerHash 0.003697359",
+      "value": "price 0.1527, dailyPerHash 0.005548585",
       "unit": "USD / coin-per-hash-unit per day",
       "jurisdiction": "",
       "law": "ERG price + real per-MH/s daily yield (network-derived)",
@@ -2295,21 +2306,21 @@
       "surfaces": [
         "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
       ],
-      "last_updated_hint": "2026-12-06",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "whattomine + api.ergoplatform.com (nethash); CoinGecko + CoinPaprika (price).",
       "conflict": false,
       "status": "current",
-      "notes": "ERG hashrate 602.7 GH/s (whattomine) / 587.1 GH/s (api.ergoplatform.com/info), mean 594.9; 3 ERG miner reward, 117.8 s measured over the last 700 blocks (1,931,534 -> 1,932,234) = 2,199.6 ERG/day -> 0.003697359 ERG per MH/s per day. Price CoinGecko $0.1631 / CoinPaprika $0.16317 -> 0.163. Read 2026-12-06.",
-      "official_value": "price 0.163, dailyPerHash 0.003697359",
+      "notes": "ERG hashrate 415.0 GH/s (whattomine) / 392.2 GH/s (api.ergoplatform.com/info); 3 ERG miner reward, 115.7 s measured over the last 700 blocks (1,946,430 -> 1,947,130) = 2,239.4 ERG/day -> 0.005548585 ERG per MH/s per day. Price CoinGecko $0.152744 / whattomine $0.15222 -> 0.1527. Read 2026-12-27.",
+      "official_value": "price 0.1527, dailyPerHash 0.005548585",
       "source_url": null,
-      "verified_date": "2026-12-06",
+      "verified_date": "2026-12-27",
       "verify_method": "two independent network reads + two price sources (CoinGecko + CoinPaprika/whattomine)"
     },
     {
       "id": "MiningCoinSwitcherCalculator__COINS.alephium (price/dailyPerHash)",
       "calculator": "MiningCoinSwitcherCalculator",
       "key": "COINS.alephium (price/dailyPerHash)",
-      "value": "price 0.0271, dailyPerHash 0.004524233",
+      "value": "price 0.0257, dailyPerHash 0.004800549",
       "unit": "USD / coin-per-hash-unit per day",
       "jurisdiction": "",
       "law": "ALPH price + real per-GH/s daily yield (network-derived)",
@@ -2318,14 +2329,14 @@
       "surfaces": [
         "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
       ],
-      "last_updated_hint": "2026-12-06",
+      "last_updated_hint": "2026-12-27",
       "source_hint": "backend.mainnet.alephium.org (hashrate + supply series); CoinGecko + CoinPaprika (price).",
       "conflict": false,
       "status": "current",
-      "notes": "ALPH hashrate 5.35711e15 H/s (backend daily) / 5.04672e15 (full node current-hashrate), mean 5.20192e15; emission from backend /infos/supply total, day-over-day deltas 23,483 / 23,614 / 23,507 ALPH -> 23,535 ALPH/day -> 0.004524233 ALPH per GH/s per day. Price CoinGecko $0.027097 / CoinPaprika $0.027008 -> 0.0271. Read 2026-12-06.",
-      "official_value": "price 0.0271, dailyPerHash 0.004524233",
+      "notes": "ALPH hashrate 5.12238e15 H/s (backend daily) / 4.75058e15 (full node current-hashrate); emission from backend /infos/supply total, day-over-day deltas 23,723 / 23,675 / 23,696 -> 23,698 ALPH/day -> 0.004800549 ALPH per GH/s per day. Price CoinGecko $0.025648 / CoinPaprika $0.025737 -> 0.0257. Read 2026-12-27.",
+      "official_value": "price 0.0257, dailyPerHash 0.004800549",
       "source_url": null,
-      "verified_date": "2026-12-06",
+      "verified_date": "2026-12-27",
       "verify_method": "two independent network reads + two price sources (CoinGecko + CoinPaprika/whattomine)"
     },
     {

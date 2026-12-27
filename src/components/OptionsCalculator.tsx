@@ -11,7 +11,8 @@ import {
     BarChart3,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue } from '../i18n/format';
+import { fmtPercent, fmtPctValue, loc } from '../i18n/format';
+import { btcx, ethx } from '../data/market-snapshot';
 
 interface Results {
     breakEven: number;
@@ -48,7 +49,7 @@ function normalCDF(x: number): number {
 
 // Black-Scholes pricing with risk-free rate r=0 (close enough for short-dated crypto options).
 // Returns { price, delta }.
-function blackScholes(spot: number, strike: number, daysToExpiry: number, ivPct: number, isCall: boolean): { price: number; delta: number } {
+export function blackScholes(spot: number, strike: number, daysToExpiry: number, ivPct: number, isCall: boolean): { price: number; delta: number } {
     if (spot <= 0 || strike <= 0 || daysToExpiry <= 0 || ivPct <= 0) {
         return { price: 0, delta: 0 };
     }
@@ -70,19 +71,19 @@ const SCENARIOS = [
     {
         label: 'BTC Call ATM',
         optionType: 'call' as const,
-        spotPrice: '50000',
-        strikePrice: '50000',
-        premium: '2370',
+        spotPrice: btcx(1),
+        strikePrice: btcx(1),
+        premium: btcx(0.07),
         contracts: '1',
         daysToExpiry: '30',
-        iv: '55',
+        iv: '60',
     },
     {
         label: 'ETH Put OTM',
         optionType: 'put' as const,
-        spotPrice: '1500',
-        strikePrice: '1375',
-        premium: '50',
+        spotPrice: ethx(1),
+        strikePrice: ethx(0.9375),
+        premium: ethx(0.028),
         contracts: '5',
         daysToExpiry: '14',
         iv: '65',
@@ -90,12 +91,12 @@ const SCENARIOS = [
     {
         label: 'BTC Call Deep ITM',
         optionType: 'call' as const,
-        spotPrice: '50000',
-        strikePrice: '40000',
-        premium: '10600',
+        spotPrice: btcx(1),
+        strikePrice: btcx(0.8),
+        premium: btcx(0.224),
         contracts: '1',
         daysToExpiry: '60',
-        iv: '50',
+        iv: '60',
     },
 ] as const;
 
@@ -106,7 +107,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
     const [premium, setPremium] = useState('');
     const [contracts, setContracts] = useState('1');
     const [daysToExpiry, setDaysToExpiry] = useState('30');
-    const [iv, setIv] = useState('55');
+    const [iv, setIv] = useState('60');
     const [results, setResults] = useState<Results | null>(null);
     const [payoffTable, setPayoffTable] = useState<PayoffRow[]>([]);
 
@@ -185,7 +186,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setOptionType('call'); setSpotPrice(''); setStrikePrice(''); setPremium('');
-        setContracts('1'); setDaysToExpiry('30'); setIv('55');
+        setContracts('1'); setDaysToExpiry('30'); setIv('60');
         setResults(null); setPayoffTable([]);
     };
 
@@ -273,7 +274,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="opt-iv"><Percent size={14} /> {getUiString(lang, 'Implied Volatility (%)')}</label>
                         <div className="pills-row">
-                            {['30', '45', '55', '70', '100'].map((v) => (
+                            {['40', '50', '60', '70', '100'].map((v) => (
                                 <button key={v} className={`pill-btn ${iv === v ? 'active' : ''}`}
                                     onClick={() => setIv(v)}>{fmtPctValue(v, lang)}%</button>
                             ))}
@@ -328,6 +329,23 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-label">{getUiString(lang, 'Time Value')}</span>
                                     <span className="result-value">{formatUSD(results.timeValue)}</span>
                                 </div>
+                                {results.fairValue > 0 && (
+                                    <>
+                                        <div className="result-divider" />
+                                        <div className="result-row">
+                                            <span className="result-label">{getUiString(lang, 'Fair Value (Black-Scholes)')}</span>
+                                            <span className="result-value">{formatUSD(results.fairValue)}</span>
+                                        </div>
+                                        <div className="result-row">
+                                            <span className="result-label">{getUiString(lang, 'Your Premium vs Fair Value')}</span>
+                                            <span className="result-value">{fmtPercent(results.impliedMispricing, lang, { decimals: 1, signed: true })}</span>
+                                        </div>
+                                        <div className="result-row">
+                                            <span className="result-label">{getUiString(lang, 'Delta')}</span>
+                                            <span className="result-value">{results.delta.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                        </div>
+                                    </>
+                                )}
                             </div>
 
                             {/* Payoff Table */}
@@ -352,7 +370,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                                                     <td style={{ padding: '8px', textAlign: 'right' }}>{formatUSD(row.spotPrice)}</td>
                                                     <td style={{
                                                         padding: '8px', textAlign: 'right', fontWeight: 600,
-                                                        color: row.pnl >= 0 ? 'var(--color-accent-green)' : '#ef4444',
+                                                        color: row.pnl >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)',
                                                     }}>
                                                         {row.pnl >= 0 ? '+' : ''}{formatUSD(row.pnl)}
                                                     </td>
@@ -365,7 +383,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
 
                             <p className="calc-disclaimer">
                                 <Info size={12} />
-                                {getUiString(lang, 'Options pricing is complex. This simplified calculator shows payoff at expiry only. Actual P&L depends on Greeks, liquidity, and market conditions.')}
+                                {getUiString(lang, 'Payoff is shown at expiry. Fair value uses Black-Scholes with the days and volatility you enter and a zero interest rate; before expiry the option\'s price also moves with volatility, time and liquidity.')}
                             </p>
                         </>
                     ) : (

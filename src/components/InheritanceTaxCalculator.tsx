@@ -4,9 +4,13 @@ import { ChevronDown, Info, RotateCcw, Shield, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
 
+type DeathYear = '2026' | '2027';
+
 interface CountryRule {
   name: string;
-  exemption: (rel: string, heirs: number) => number;
+  /** The country's own currency: thresholds and amounts are all in it, nothing is converted. */
+  currency: string;
+  exemption: (rel: string, heirs: number, year: DeathYear) => number;
   rate: (taxable: number, rel: string, heirs: number) => number;
   /**
    * Statutory override for jurisdictions whose tax is NOT simply
@@ -17,6 +21,9 @@ interface CountryRule {
   computeTax?: (taxable: number, rel: string, heirs: number) => number;
   /** Show the "statutory heirs" input — only meaningful where heirs affect the maths. */
   usesHeirCount?: boolean;
+  /** Thresholds are published for both years and differ, so ask for the year of death. */
+  usesYear?: boolean;
+  /** The heir's own cost basis becomes the market value at death, with no tax on the earlier gain. */
   stepUp: boolean;
   notes: string;
 }
@@ -42,20 +49,27 @@ const jpBandFor = (share: number) =>
 const COUNTRIES: Record<string, CountryRule> = {
   us: {
     name: 'United States',
-    exemption: () => 15000000,
+    currency: 'USD',
+    // Basic exclusion amount, irs.gov estate tax page and Rev. Proc. 2026-35 (read 2026-12-27).
+    // Property left to a spouse is deducted in full (IRC § 2056).
+    exemption: (rel, _heirs, year) => rel === 'spouse' ? 1e15 : year === '2027' ? 15480000 : 15000000,
+    usesYear: true,
     rate: (taxable) => taxable > 0 ? 40 : 0,
     stepUp: true,
-    notes: 'US estate tax applies above the $15M exemption (2026, made permanent by the One Big Beautiful Bill). Inherited assets receive a step-up in cost basis to FMV at death.',
+    notes: 'US federal estate tax applies above $15M for deaths in 2026 and $15.48M in 2027. Whatever passes to a spouse who is a US citizen is exempt. The heir\'s cost basis resets to the market value at death. Some states charge their own estate or inheritance tax with much lower thresholds.',
   },
   uk: {
     name: 'United Kingdom',
+    currency: 'GBP',
     exemption: (rel) => rel === 'spouse' ? 1e15 : 325000,
     rate: (taxable) => taxable > 0 ? 40 : 0,
-    stepUp: false,
-    notes: 'UK IHT at 40% above £325K nil-rate band. Spouse transfers are fully exempt. No step-up in basis for CGT purposes.',
+    // TCGA 1992 s.62(1): personal representatives acquire at market value at death, and no gain arises.
+    stepUp: true,
+    notes: 'UK: 40% above the £325K nil-rate band. Transfers to a spouse are exempt. For capital gains tax the heir is treated as having acquired the crypto at its market value on the date of death, so earlier gains are not taxed. The extra £175K allowance for a home left to children is not included.',
   },
   de: {
     name: 'Germany',
+    currency: 'EUR',
     exemption: (rel) => rel === 'spouse' ? 500000 : rel === 'child' ? 400000 : 20000,
     rate: (taxable, rel) => {
       if (taxable <= 0) return 0;
@@ -72,11 +86,13 @@ const COUNTRIES: Record<string, CountryRule> = {
       if (taxable <= 26000000) return 27;
       return 30;
     },
-    stepUp: true,
-    notes: 'Germany: €400K-€500K exemption by relationship class. Spouse €500K, child €400K, others €20K. Progressive rates 7%-50%.',
+    // EStG § 23(1) sentence 3: the heir takes over the deceased's purchase date and price.
+    stepUp: false,
+    notes: 'Germany: the exemption depends on the relationship: spouse €500K, child €400K, others €20K (brothers and sisters are in between on rates). Rates run from 7% to 50%. There is no step-up: the heir takes over the original purchase date and price, so coins the deceased held for over a year can be sold free of income tax.',
   },
   jp: {
     name: 'Japan',
+    currency: 'JPY',
     // 基礎控除 = ¥30M + ¥6M × number of statutory heirs (NTA No.4152).
     exemption: (_rel, heirs) => 30000000 + 6000000 * heirs,
     // Marginal band of a single heir's statutory share — shown as "Tax Rate".
@@ -99,6 +115,7 @@ const COUNTRIES: Record<string, CountryRule> = {
   },
   au: {
     name: 'Australia',
+    currency: 'AUD',
     exemption: () => 0,
     rate: () => 0,
     stepUp: false,
@@ -106,13 +123,15 @@ const COUNTRIES: Record<string, CountryRule> = {
   },
   ca: {
     name: 'Canada',
+    currency: 'CAD',
     exemption: () => 0,
     rate: () => 0,
     stepUp: false,
-    notes: 'Canada has no inheritance tax. A deemed disposition occurs at death — the estate pays capital gains tax on unrealized gains at the deceased\'s marginal rate.',
+    notes: 'Canada has no inheritance tax. A deemed disposition occurs at death — the estate pays capital gains tax on unrealized gains at the deceased\'s marginal rate, and the heir then starts from the market value at death.',
   },
   in: {
     name: 'India',
+    currency: 'INR',
     exemption: () => 0,
     rate: () => 0,
     stepUp: false,
@@ -120,6 +139,7 @@ const COUNTRIES: Record<string, CountryRule> = {
   },
   br: {
     name: 'Brazil',
+    currency: 'BRL',
     exemption: () => 0,
     rate: () => 8,
     stepUp: false,
@@ -130,11 +150,10 @@ const COUNTRIES: Record<string, CountryRule> = {
 const SCENARIOS = [
   {
     label: 'US Large Estate',
-    portfolioValue: '15000000',
+    portfolioValue: '20000000',
     country: 'us',
     relationship: 'child',
     costBasis: '2000000',
-    holdingYears: '5',
   },
   {
     label: 'UK Moderate',
@@ -142,7 +161,6 @@ const SCENARIOS = [
     country: 'uk',
     relationship: 'child',
     costBasis: '100000',
-    holdingYears: '3',
   },
   {
     label: 'Germany Child',
@@ -150,33 +168,33 @@ const SCENARIOS = [
     country: 'de',
     relationship: 'child',
     costBasis: '200000',
-    holdingYears: '4',
   },
 ] as const;
 
-function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
-  const fmtUSD = (value: number): string =>
-    new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, {
-      style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0,
-    }).format(value);
+export { COUNTRIES as INHERITANCE_COUNTRIES };
 
+function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
   const [portfolioValue, setPortfolioValue] = useState('500000');
   const [country, setCountry] = useState('us');
   const [relationship, setRelationship] = useState('child');
   const [costBasis, setCostBasis] = useState('100000');
-  const [holdingYears, setHoldingYears] = useState('5');
+  const [deathYear, setDeathYear] = useState<DeathYear>('2026');
   const [heirCount, setHeirCount] = useState('1');
 
   const applyScenario = (s: (typeof SCENARIOS)[number]) => {
     setPortfolioValue(s.portfolioValue); setCountry(s.country);
-    setRelationship(s.relationship); setCostBasis(s.costBasis); setHoldingYears(s.holdingYears);
+    setRelationship(s.relationship); setCostBasis(s.costBasis); setDeathYear('2026');
   };
 
   const isActive = (s: (typeof SCENARIOS)[number]) =>
     portfolioValue === s.portfolioValue && country === s.country && relationship === s.relationship &&
-    costBasis === s.costBasis && holdingYears === s.holdingYears;
+    costBasis === s.costBasis && deathYear === '2026';
 
   const config = COUNTRIES[country];
+  const fmtMoney = (value: number): string =>
+    new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, {
+      style: 'currency', currency: config.currency, minimumFractionDigits: 0, maximumFractionDigits: 0,
+    }).format(value);
 
   const result = useMemo(() => {
     const value = parseFloat(portfolioValue) || 0;
@@ -185,7 +203,7 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
     if (value <= 0) return null;
 
     const heirs = Math.max(1, Math.floor(parseFloat(heirCount) || 1));
-    const exemption = config.exemption(relationship, heirs);
+    const exemption = config.exemption(relationship, heirs, deathYear);
     const taxableEstate = Math.max(0, value - exemption);
     const taxRate = config.rate(taxableEstate, relationship, heirs);
     const estimatedTax = config.computeTax
@@ -205,11 +223,11 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
       stepUpBenefit,
       unrealizedGain: value - basis,
     };
-  }, [portfolioValue, country, relationship, costBasis, heirCount, config]);
+  }, [portfolioValue, country, relationship, costBasis, heirCount, deathYear, config]);
 
   const reset = () => {
     setPortfolioValue('500000'); setCountry('us'); setRelationship('child');
-    setCostBasis('100000'); setHoldingYears('5'); setHeirCount('1');
+    setCostBasis('100000'); setDeathYear('2026'); setHeirCount('1');
   };
 
   return (
@@ -228,7 +246,7 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
           </div>
 
           <div className="input-group">
-            <label htmlFor="inh-value">{getUiString(lang, 'Portfolio Value (USD)')}</label>
+            <label htmlFor="inh-value">{getUiString(lang, 'Portfolio Value')} ({config.currency})</label>
             <input type="number" inputMode="decimal" id="inh-value" value={portfolioValue} onChange={(e) => setPortfolioValue(e.target.value)} min="0" step="any" onFocus={(e) => e.target.select()} />
           </div>
 
@@ -246,7 +264,7 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Relationship to Decedent')}</label>
-            <div className="toggle-group" role="tablist" aria-label="Relationship">
+            <div className="toggle-group" role="tablist" aria-label={getUiString(lang, 'Relationship')}>
               {(['spouse', 'child', 'other'] as const).map((r) => (
                 <button key={r} type="button" className={`toggle-btn ${relationship === r ? 'active' : ''}`} onClick={() => setRelationship(r)}>
                   {getUiString(lang, r === 'spouse' ? 'Spouse' : r === 'child' ? 'Child' : 'Other')}
@@ -264,14 +282,20 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
           )}
 
           <div className="input-group">
-            <label htmlFor="inh-basis">{getUiString(lang, 'Cost Basis (USD)')}</label>
+            <label htmlFor="inh-basis">{getUiString(lang, 'Cost Basis')} ({config.currency})</label>
             <input type="number" inputMode="decimal" id="inh-basis" value={costBasis} onChange={(e) => setCostBasis(e.target.value)} min="0" step="any" onFocus={(e) => e.target.select()} />
           </div>
 
-          <div className="input-group">
-            <label htmlFor="inh-years">{getUiString(lang, 'Holding Period (years)')}</label>
-            <input type="number" inputMode="decimal" id="inh-years" value={holdingYears} onChange={(e) => setHoldingYears(e.target.value)} min="0" step="1" onFocus={(e) => e.target.select()} />
-          </div>
+          {config.usesYear && (
+            <div className="input-group">
+              <label>{getUiString(lang, 'Year of Death')}</label>
+              <div className="pills-row">
+                {(['2026', '2027'] as const).map((y) => (
+                  <button key={y} type="button" className={`pill-btn ${deathYear === y ? 'active' : ''}`} onClick={() => setDeathYear(y)}>{y}</button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>
           <span className="input-hint">{getUiString(lang, 'Auto-calculates as you type. Tax rules are simplified estimates for comparison purposes.')}</span>
@@ -282,20 +306,20 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
             <>
               <div className={`result-hero ${result.estimatedTax === 0 ? 'profit' : 'loss'}`}>
                 <span className="result-hero-label">{getUiString(lang, 'Estimated Inheritance Tax')}</span>
-                <span className="result-hero-value"><Shield size={28} />{fmtUSD(result.estimatedTax)}</span>
+                <span className="result-hero-value"><Shield size={28} />{fmtMoney(result.estimatedTax)}</span>
                 <span className={`result-hero-roi ${result.effectiveRate === 0 ? 'profit' : 'loss'}`}>{result.effectiveRate.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% {getUiString(lang, 'effective rate')}</span>
               </div>
 
               <div className="result-breakdown">
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Taxable Estate')}</span><span className="result-value">{fmtUSD(result.taxableEstate)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Exemption Applied')}</span><span className="result-value profit">{fmtUSD(result.exemption)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Taxable Estate')}</span><span className="result-value">{fmtMoney(result.taxableEstate)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Exemption Applied')}</span><span className="result-value profit">{fmtMoney(result.exemption)}</span></div>
                 <div className="result-row"><span className="result-label">{getUiString(lang, 'Tax Rate')}</span><span className="result-value">{fmtPctValue(result.taxRate, lang)}%</span></div>
                 <div className="result-divider" />
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Net Inheritance')}</span><span className="result-value profit">{fmtUSD(result.netInheritance)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Net Inheritance')}</span><span className="result-value profit">{fmtMoney(result.netInheritance)}</span></div>
                 {config.stepUp && result.stepUpBenefit > 0 && (
-                  <div className="result-row"><span className="result-label">{getUiString(lang, 'Step-Up Benefit')}</span><span className="result-value profit">{fmtUSD(result.stepUpBenefit)}</span></div>
+                  <div className="result-row"><span className="result-label">{getUiString(lang, 'Step-Up Benefit')}</span><span className="result-value profit">{fmtMoney(result.stepUpBenefit)}</span></div>
                 )}
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Unrealized Gain')}</span><span className="result-value">{fmtUSD(result.unrealizedGain)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Unrealized Gain')}</span><span className="result-value">{fmtMoney(result.unrealizedGain)}</span></div>
               </div>
 
               <div className="result-breakdown" style={{ marginTop: '1rem' }}>

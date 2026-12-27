@@ -38,7 +38,7 @@
 .logo-text b {
   font-weight: 800;
   /* Solid brand colour: the wordmark keeps its accent without gradient-filled text. */
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .header-actions {
@@ -132,7 +132,7 @@
 }
 
 .byline-link:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .byline-name {
@@ -188,7 +188,7 @@
   margin-bottom: 8px;
 }
 
-.seo-content a { color: var(--color-primary); text-decoration: none; }
+.seo-content a { color: var(--color-primary-text); text-decoration: none; }
 .seo-content a:hover { text-decoration: underline; }
 
 .seo-content details {
@@ -221,7 +221,7 @@
 .formula-block code {
   font-family: 'SF Mono', 'Fira Code', monospace;
   font-size: 0.9rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .quick-answer {
@@ -236,7 +236,7 @@
   color: var(--color-text-secondary);
 }
 .quick-answer strong { color: var(--color-text); }
-.quick-answer a { color: var(--color-primary); }
+.quick-answer a { color: var(--color-primary-text); }
 
 .table-responsive { overflow-x: auto; margin: 16px 0; }
 .table-responsive table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
@@ -251,7 +251,7 @@
 }
 
 .hub-backlink a {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-decoration: none;
   font-weight: 500;
 }

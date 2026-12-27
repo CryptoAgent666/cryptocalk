@@ -150,7 +150,7 @@ function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <input type="number" inputMode="decimal" value={btcPrice} onChange={(e) => setBtcPrice(e.target.value)}
                             id="s2f-price" step="any" min="0" onFocus={(e) => e.target.select()} />
-                        {priceError && <span className="input-hint" style={{ color: '#f97316' }}>{priceError}</span>}
+                        {priceError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{priceError}</span>}
                     </div>
 
                     <button className="reset-btn" onClick={reset}>
@@ -166,7 +166,7 @@ function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
                         <>
                             <div className="result-hero" style={{ borderColor: 'var(--color-primary)' }}>
                                 <span className="result-hero-label">{getUiString(lang, 'Stock-to-Flow Ratio')}</span>
-                                <span className="result-hero-value" style={{ color: 'var(--color-primary)' }}>
+                                <span className="result-hero-value" style={{ color: 'var(--color-primary-text)' }}>
                                     <Layers size={28} />
                                     {s2fRatio.toFixed(1)}
                                 </span>

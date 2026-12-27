@@ -244,11 +244,11 @@ function FlashLoanCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="calc-results-panel">
                     {results ? (
                         <>
-                            <div className="result-hero" style={{ borderColor: results.netProfit > 0 ? 'var(--color-accent-green, #22c55e)' : '#ef4444' }}>
+                            <div className="result-hero" style={{ borderColor: results.netProfit > 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                 <span className="result-hero-label">
                                     {getUiString(lang, 'Net Profit')}
                                 </span>
-                                <span className="result-hero-value" style={{ color: results.netProfit > 0 ? 'var(--color-accent-green, #22c55e)' : '#ef4444' }}>
+                                <span className="result-hero-value" style={{ color: results.netProfit > 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                     <Zap size={28} />
                                     {formatUSD(results.netProfit)}
                                 </span>
@@ -260,19 +260,19 @@ function FlashLoanCalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="result-breakdown">
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Gross Profit')}</span>
-                                    <span className="result-value" style={{ color: 'var(--color-accent-green, #22c55e)' }}>
+                                    <span className="result-value" style={{ color: 'var(--color-accent-green)' }}>
                                         {formatUSD(results.grossProfit)}
                                     </span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Protocol Fee')}</span>
-                                    <span className="result-value" style={{ color: '#ef4444' }}>
+                                    <span className="result-value" style={{ color: 'var(--color-accent-red)' }}>
                                         −{formatUSD(results.protocolFeeAmount)}
                                     </span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Total Gas Cost')}</span>
-                                    <span className="result-value" style={{ color: '#ef4444' }}>
+                                    <span className="result-value" style={{ color: 'var(--color-accent-red)' }}>
                                         −{formatUSD(results.gasCostTotal)}
                                     </span>
                                 </div>
@@ -281,7 +281,7 @@ function FlashLoanCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-label">
                                         <strong>{getUiString(lang, 'Net Profit')}</strong>
                                     </span>
-                                    <span className="result-value" style={{ color: results.netProfit > 0 ? 'var(--color-accent-green, #22c55e)' : '#ef4444' }}>
+                                    <span className="result-value" style={{ color: results.netProfit > 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                         <strong>{formatUSD(results.netProfit)}</strong>
                                     </span>
                                 </div>

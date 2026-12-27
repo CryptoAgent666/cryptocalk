@@ -19,6 +19,11 @@
   /* Accessible variant of the brand colour for TEXT: #0891b2 on white is 3.68:1, below
      WCAG AA for anything under 18px. Use this for small link/label text, not for fills. */
   --color-primary-text: #0e7490;
+  /* Fills that carry text: white on #0891b2 is only 3.68:1, so buttons use the darker cyan. */
+  --color-primary-fill: #0e7490;
+  --color-primary-fill-2: #155e75;
+  --color-on-primary: #ffffff;
+  --color-on-accent: #ffffff;   /* text on a green/red accent fill */
   --color-accent-green: #047857;
   --color-accent-red: #b91c1c;
   --color-accent-amber: #b45309;
@@ -54,6 +59,19 @@
   --color-primary-hover: #06b6d4;
   --color-primary-light: rgba(6, 182, 212, 0.15);
   --color-primary-text: #22d3ee;   /* already high-contrast on the dark surfaces */
+  --color-primary-fill: #22d3ee;
+  --color-primary-fill-2: #06b6d4;
+  --color-on-primary: #06222b;
+  --color-on-accent: #0f1117;
+  /* The light-theme accents are tuned for white cards and drop to 2-3:1 on the dark ones. */
+  --color-accent-green: #34d399;
+  --color-accent-red: #f98080;
+  --color-accent-amber: #fbbf24;
+  --color-accent-blue: #93c5fd;
+  --color-accent-purple: #67e8f9;
+  --color-accent-pink: #f9a8d4;
+  --color-accent-teal: #5eead4;
+  --color-accent-orange: #fdba74;
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-card-hover: 0 10px 25px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.3);
   --shadow-header: 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -84,8 +102,8 @@
   }
 
   ::selection {
-    background-color: var(--color-primary);
-    color: white;
+    background-color: var(--color-primary-fill);
+    color: var(--color-on-primary);
   }
 
   h1, h2, h3 {
@@ -93,7 +111,7 @@
   }
 
   a {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     text-decoration: none;
     transition: color 0.2s ease;
   }
@@ -117,8 +135,8 @@
     top: 0;
     z-index: 9999;
     padding: 0.75rem 1.5rem;
-    background: var(--color-primary);
-    color: white;
+    background: var(--color-primary-fill);
+    color: var(--color-on-primary);
     font-weight: 600;
     border-radius: 0 0 var(--radius-sm) 0;
     text-decoration: none;
@@ -230,7 +248,7 @@
 }
 
 .lang-option.active {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 600;
 }
 
@@ -249,7 +267,7 @@
 }
 
 .lang-check {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -306,18 +324,22 @@
   font-weight: 500;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
 .pill-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   background: var(--color-primary-light);
 }
 
 .pill-btn.active {
-  background: var(--color-primary);
+  background: var(--color-primary-fill);
   border-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .pill-btn.pill-danger {
@@ -328,7 +350,7 @@
 .pill-btn.pill-danger.active {
   background: var(--color-accent-red);
   border-color: var(--color-accent-red);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .leverage-warning {
@@ -421,6 +443,7 @@
 .whatif-input-panel,
 .mining-input-panel,
 .tax-input-panel {
+  min-width: 0;   /* a grid child is otherwise as wide as its longest unbreakable content */
   background-color: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -475,7 +498,8 @@
   color: var(--color-text-muted);
 }
 
-.input-with-prefix {
+.input-with-prefix,
+.input-with-unit {
   display: flex;
   align-items: center;
   min-height: 48px;
@@ -486,12 +510,14 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.input-with-prefix:hover {
+.input-with-prefix:hover,
+.input-with-unit:hover {
   border-color: var(--color-border-hover);
   background-color: var(--color-bg-card);
 }
 
-.input-with-prefix:focus-within {
+.input-with-prefix:focus-within,
+.input-with-unit:focus-within {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px var(--color-primary-light);
   background-color: var(--color-bg-card);
@@ -521,7 +547,10 @@
 }
 
 .input-with-prefix input,
-.input-group>input {
+.input-with-unit input,
+.input-group>input,
+.input-group>div:not([class])>input:not([type="checkbox"]),
+.input-group>div:not([class])>div:not([class])>input:not([type="checkbox"]) {
   width: 100%;
   border: none;
   background: none;
@@ -536,19 +565,26 @@
   font-feature-settings: "tnum" 1;
 }
 
-.input-group>input {
+/* Fields laid out in rows sit one or two plain divs below the group; without these they had no box at all. */
+.input-group>input,
+.input-group>div:not([class])>input:not([type="checkbox"]),
+.input-group>div:not([class])>div:not([class])>input:not([type="checkbox"]) {
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.input-group>input:hover {
+.input-group>input:hover,
+.input-group>div:not([class])>input:not([type="checkbox"]):hover,
+.input-group>div:not([class])>div:not([class])>input:not([type="checkbox"]):hover {
   border-color: var(--color-border-hover);
   background-color: var(--color-bg-card);
 }
 
-.input-group>input:focus {
+.input-group>input:focus,
+.input-group>div:not([class])>input:not([type="checkbox"]):focus,
+.input-group>div:not([class])>div:not([class])>input:not([type="checkbox"]):focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px var(--color-primary-light);
   background-color: var(--color-bg-card);
@@ -564,7 +600,9 @@
   position: relative;
 }
 
-.input-select {
+.input-select,
+.select-input,
+.input-group>select {
   width: 100%;
   appearance: none;
   min-height: 48px;
@@ -581,18 +619,29 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.input-select:hover {
+.input-select:hover,
+.select-input:hover,
+.input-group>select:hover {
   border-color: var(--color-border-hover);
   background-color: var(--color-bg-card);
 }
 
-.input-select:focus {
+.input-select:focus,
+.select-input:focus,
+.input-group>select:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px var(--color-primary-light);
   background-color: var(--color-bg-card);
 }
 
-.select-arrow {
+/* No arrow icon in the markup here, so keep the browser's own. */
+.input-group>select {
+  appearance: auto;
+  padding-right: 14px;
+}
+
+.select-arrow,
+.select-icon {
   position: absolute;
   right: 12px;
   top: 50%;
@@ -620,6 +669,15 @@
   padding: 9px 16px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.toggle-btn > svg,
+.pill-btn > svg {
+  flex-shrink: 0;
 }
 
 .toggle-btn:not(:last-child) {
@@ -628,7 +686,7 @@
 
 .toggle-btn.active {
   background-color: var(--color-primary-light);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 600;
 }
 
@@ -747,7 +805,7 @@
   border-radius: 8px;
   border: 1px dashed var(--color-border);
   background: transparent;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
   font-size: 0.85rem;
   font-weight: 500;
@@ -824,7 +882,7 @@
 
 .network-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .network-btn.active {
@@ -1064,7 +1122,7 @@
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--color-text-secondary);
-  background: rgba(107, 114, 128, 0.12);
+  background: rgba(107, 114, 128, 0.08);
   animation: resultSnap 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
 }
 
@@ -1206,10 +1264,34 @@
   opacity: 0.35;
 }
 
-.results-empty h3 {
+.results-empty h2,
+.results-empty h3,
+.whatif-empty h2,
+.dca-empty h2 {
   font-size: 1.05rem;
+  font-weight: 700;
   margin-bottom: 8px;
   color: var(--color-text);
+}
+
+/* The CSS reset turns every svg into a block, so centred text left the icon stranded on the left. */
+.results-empty-icon > svg,
+.whatif-empty > svg,
+.dca-empty > svg,
+.tax-empty > svg {
+  margin-inline: auto;
+}
+
+/* Same reset, opposite case: an icon that opens a line of text belongs on that line. */
+/* Long Russian words («конфиденциальности», «Использования») are wider than a 320px screen at heading size. */
+h1,
+h2 {
+  overflow-wrap: break-word;
+}
+
+main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coin) > svg {
+  display: inline-block;
+  vertical-align: -0.15em;
 }
 
 @media (max-width: 1024px) {
@@ -1455,23 +1537,16 @@
     font-size: 0.82rem;
   }
 
-  body.calc-mobile-ux .calculator-section .result-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
+  /* Long labels and values wrap: cutting them off hid part of the answer on phones. */
   body.calc-mobile-ux .calculator-section .result-value {
     flex-shrink: 0;
-    max-width: 55%;
-    word-break: break-word;
-    white-space: nowrap;
+    max-width: 60%;
+    overflow-wrap: break-word;
   }
 
   body.calc-mobile-ux .calculator-section .toggle-btn {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    line-height: 1.25;
     padding: 9px 10px;
     font-size: 0.82rem;
   }
@@ -1537,7 +1612,7 @@
 
   body.calc-mobile-ux .seo-mobile-toggle:hover {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   body.calc-mobile-ux .seo-mobile-collapsible {
@@ -1816,8 +1891,8 @@
 
 .pill-btn.active,
 .freq-pill.active {
-  background: var(--color-primary);
-  color: #ffffff;
+  background: var(--color-primary-fill);
+  color: var(--color-on-primary);
   border-color: var(--color-primary);
   box-shadow: 0 4px 12px rgba(8, 145, 178, 0.25);
 }
@@ -1889,6 +1964,7 @@
 }
 
 .selected-coin {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1947,8 +2023,8 @@
   width: 100%;
   padding: 16px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-primary-fill), var(--color-primary-fill-2));
+  color: var(--color-on-primary);
   font-size: 1rem;
   font-weight: 700;
   border: none;
@@ -2161,16 +2237,6 @@
   background: rgba(4, 120, 87, 0.03);
 }
 
-.comparison-card.winner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: var(--color-accent-green);
-}
-
 .comparison-label {
   font-size: 0.85rem;
   font-weight: 600;
@@ -2203,7 +2269,7 @@
   align-items: center;
   padding: 16px;
   background: var(--color-primary-light);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 700;
   border-radius: var(--radius-md);
   text-decoration: none;
@@ -2211,8 +2277,8 @@
 }
 
 .dca-cta:hover {
-  background: var(--color-primary);
-  color: #ffffff;
+  background: var(--color-primary-fill);
+  color: var(--color-on-primary);
 }
 
 .calc-disclaimer {

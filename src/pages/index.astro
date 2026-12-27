@@ -659,7 +659,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
   .logo-text b {
     font-weight: 800;
     /* Solid brand colour: the wordmark keeps its accent without gradient-filled text. */
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .header-search {
@@ -763,7 +763,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
     gap: 6px;
     padding: 6px 16px;
     background-color: var(--color-primary-light);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     border-radius: 999px;
     font-size: 0.8rem;
     font-weight: 600;
@@ -800,8 +800,8 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
     gap: 6px;
     min-height: 44px;
     padding: 12px 28px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
-    color: white;
+    background: linear-gradient(135deg, var(--color-primary-fill), var(--color-primary-fill-2));
+    color: var(--color-on-primary);
     font-weight: 600;
     font-size: 0.95rem;
     border-radius: var(--radius-sm);
@@ -810,7 +810,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
   }
 
   .btn-primary:hover {
-    color: white;
+    color: var(--color-on-primary);
     transform: translateY(-1px);
     /* Neutral elevation instead of a cyan-tinted halo — the lift should read as the button
        rising, not as the button glowing. */
@@ -847,7 +847,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
   }
 
   .hero-accent {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   /* ===== Popular Section ===== */
@@ -914,7 +914,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
     text-transform: uppercase;
     letter-spacing: 0.05em;
     background-color: var(--color-primary-light);
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .popular-tag[data-tag="popular"] {
@@ -1066,7 +1066,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
   }
 
   .bento-title-link:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .bento-description {
@@ -1115,7 +1115,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
   }
 
   .bento-list a:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .bento-view-link {
@@ -1160,7 +1160,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
     font-size: 1.5rem;
   }
   .feature-icon--green { background-color: rgba(4, 120, 93, 0.1); color: var(--color-accent-green); }
-  .feature-icon--cyan { background-color: var(--color-primary-light); color: var(--color-primary); }
+  .feature-icon--cyan { background-color: var(--color-primary-light); color: var(--color-primary-text); }
   .feature-icon--amber { background-color: rgba(180, 83, 9, 0.1); color: var(--color-accent-amber); }
   .feature-icon--pink { background-color: rgba(190, 24, 93, 0.1); color: var(--color-accent-pink); }
 
@@ -1221,7 +1221,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, newC
     line-height: 1.65;
     font-size: 0.85rem;
   }
-  .faq-item a { color: var(--color-primary); }
+  .faq-item a { color: var(--color-primary-text); }
 
   /* ===== Creator Section ===== */
   .creator-section {

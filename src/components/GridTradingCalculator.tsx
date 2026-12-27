@@ -164,7 +164,7 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Grid Type')}</label>
-            <div className="toggle-group" role="tablist" aria-label="Grid type">
+            <div className="toggle-group" role="tablist" aria-label={getUiString(lang, 'Grid type')}>
               {(['arithmetic', 'geometric'] as const).map((t) => (
                 <button key={t} type="button" className={`toggle-btn ${gridType === t ? 'active' : ''}`} onClick={() => setGridType(t)}>
                   {getUiString(lang, t === 'arithmetic' ? 'Arithmetic' : 'Geometric')}

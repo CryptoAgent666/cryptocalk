@@ -272,7 +272,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                                 id="airdrop-coin-search"
                             />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear">
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
                                     <X size={14} />
                                 </button>
                             )}
@@ -293,7 +293,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                                 <Loader2 size={12} className="spin" /> {getUiString(lang, 'Fetching price...')}
                             </div>
                         )}
-                        {searchError && <span className="input-hint" style={{ color: '#f97316' }}>{searchError}</span>}
+                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
                     </div>
 
                     {/* Token Amount */}
@@ -564,7 +564,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                                                     <td style={{ padding: '8px', fontWeight: 600 }}>{a.name}</td>
                                                     <td style={{ padding: '8px', color: 'var(--color-text-muted)' }}>{a.date}</td>
                                                     <td style={{ padding: '8px', textAlign: 'right' }}>{a.avgTokens}</td>
-                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-accent-green, #10b981)', fontWeight: 500 }}>{a.athValue}</td>
+                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-accent-green)', fontWeight: 500 }}>{a.athValue}</td>
                                                 </tr>
                                             ))}
                                         </tbody>

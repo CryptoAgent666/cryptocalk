@@ -18,11 +18,11 @@ const buildDate = CALCULATOR_UPDATED['mining-calculator'] ?? '2026-07-03';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
-  { q: "Is Bitcoin mining still profitable in 2026?", a: "Yes, but only with efficient hardware and cheap electricity. After the April 2024 halving cut the block reward to 3.125 BTC, miners need electricity below about $0.06/kWh and a modern ASIC like the Antminer S21 Pro (15 J/TH) to remain profitable. At $0.05/kWh a 200 TH/s Antminer S21 nets roughly {{200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*(1-0.01)*btc-3.5*24*0.05|usd:2}}/day after power and a 1% pool fee at {{asof}} difficulty, with BTC near {{btc|usd}}. Use this mining calculator to model your specific setup." },
+  { q: "Is Bitcoin mining still profitable?", a: "Yes, but only with efficient hardware and cheap electricity. After the April 2024 halving cut the block reward to 3.125 BTC, miners need electricity below about $0.06/kWh and a modern ASIC like the Antminer S21 Pro (15 J/TH) to remain profitable. At $0.05/kWh a 200 TH/s Antminer S21 nets roughly {{200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*(1-0.01)*btc-3.5*24*0.05|usd:2}}/day after power and a 1% pool fee at {{asof}} difficulty, with BTC near {{btc|usd}}. Use this mining calculator to model your specific setup." },
   { q: "How much does it cost to mine 1 Bitcoin?", a: "At {{asof}} network difficulty (~{{btcDifficultyT|num}} trillion), mining 1 BTC requires enormous hashpower over time. A single Antminer S21 at 200 TH/s earns approximately {{200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)|num:6}} BTC per day, so it would take roughly {{1/(200e12*86400*3.125/(btcDifficultyT*1e12*4294967296))/365|num}} years to accumulate a full Bitcoin. Electricity cost per BTC mined varies by rate: at $0.05/kWh it costs roughly {{3.5*24*0.05/(200e12*86400*3.125/(btcDifficultyT*1e12*4294967296))/1000|usd}},000 in power alone, against a BTC price of about {{btc|usd}}, and at $0.12/kWh about {{3.5*24*0.12/(200e12*86400*3.125/(btcDifficultyT*1e12*4294967296))/1000|usd}},000." },
-  { q: "What is the best ASIC miner to buy right now?", a: "The most efficient miners available in 2026 are the Antminer S21 XP at 13.5 J/TH (270 TH/s, ~$4,800) and the Antminer S21 Pro at 15 J/TH. For the best balance of price and performance, the standard Antminer S21 at 200 TH/s (~$3,500) remains popular. The key metric is joules per terahash (J/TH), lower means more energy-efficient and more profitable at any electricity rate." },
+  { q: "What is the best ASIC miner to buy right now?", a: "Among the most efficient miners on sale are the Antminer S21 XP at 13.5 J/TH (270 TH/s, ~$4,800) and the Antminer S21 Pro at 15 J/TH. For the best balance of price and performance, the standard Antminer S21 at 200 TH/s (~$3,500) remains popular. The key metric is joules per terahash (J/TH), lower means more energy-efficient and more profitable at any electricity rate." },
   { q: "How much electricity does a Bitcoin miner use per month?", a: "A typical ASIC miner like the Antminer S21 consumes 3,500W continuously, which equals 2,520 kWh per month (3.5 kW x 24 hours x 30 days). At the US average of $0.12/kWh, that costs $302/month. At Texas industrial rates of $0.05/kWh, the cost drops to $126/month. Electricity is the single largest ongoing expense and determines whether mining is profitable or not." },
-  { q: "How long does it take to break even on a mining rig?", a: "Break-even time depends on your hardware cost, electricity rate, and current BTC price. For an Antminer S21 ($3,500) running at $0.05/kWh, it barely covers its power bill at {{asof}} difficulty and price (roughly {{200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*(1-0.01)*btc-3.5*24*0.05|usd:2}}/day after power and a 1% pool fee, with BTC near {{btc|usd}}), so payback would take decades. At $0.03/kWh payback is about {{3500/(200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*(1-0.01)*btc-3.5*24*0.03)/(365.25/12)|num}} months; at $0.10/kWh the same machine no longer covers its electricity, so it never pays back unless BTC rises or difficulty falls. Enter your hardware cost in this calculator to see a personalized break-even estimate based on current network difficulty and BTC price." },
+  { q: "How long does it take to break even on a mining rig?", a: "Break-even time depends on your hardware cost, electricity rate, and current BTC price. For an Antminer S21 ($3,500) running at $0.05/kWh, it earns little beyond its power bill at {{asof}} difficulty and price (roughly {{200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*(1-0.01)*btc-3.5*24*0.05|usd:2}}/day after power and a 1% pool fee, with BTC near {{btc|usd}}), so payback would take about {{3500/(200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*(1-0.01)*btc-3.5*24*0.05)/365.25|num!}} years. At $0.03/kWh payback is about {{3500/(200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*(1-0.01)*btc-3.5*24*0.03)/(365.25/12)|num}} months; at $0.10/kWh the same machine no longer covers its electricity, so it never pays back unless BTC rises or difficulty falls. Enter your hardware cost in this calculator to see a personalized break-even estimate based on current network difficulty and BTC price." },
 ]);
 
 const LD_0 = {
@@ -50,8 +50,8 @@ const LD_1 = faqPageSchema(FAQ);
 ---
 
 <Layout
-  title="Bitcoin Mining Profitability Calculator 2026 — BTC per Day"
-  description="Free Bitcoin mining profitability calculator for 2026. Turn hashrate, power, and electricity cost into daily and monthly BTC profit at the 3.125 BTC block reward."
+  title="Bitcoin Mining Profitability Calculator — BTC per Day"
+  description="Free Bitcoin mining profitability calculator. Turn hashrate, power, and electricity cost into daily and monthly BTC profit at the 3.125 BTC block reward."
   lang="en"
   pageType="calculator"
   dateModified={`${buildDate}T00:00:00+00:00`}
@@ -145,7 +145,7 @@ const LD_1 = faqPageSchema(FAQ);
         </div>
         <p>After the April 2024 halving, the block reward is <strong>3.125 BTC</strong>. The next halving is expected around 2028, which will further reduce the reward to 1.5625 BTC.</p>
 
-        <h2>Popular ASIC Miners (2025-2026)</h2>
+        <h2>Popular ASIC Miners</h2>
         <div class="asic-table-wrap">
           <table class="asic-table">
             <thead>
@@ -402,6 +402,7 @@ const LD_1 = faqPageSchema(FAQ);
 
   /* Results Panel */
   .mining-results-panel {
+    min-width: 0;
     background: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -437,7 +438,7 @@ const LD_1 = faqPageSchema(FAQ);
   /* Network Info */
   .network-info {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
     gap: 12px;
     margin-bottom: 20px;
   }
@@ -598,8 +599,8 @@ const LD_1 = faqPageSchema(FAQ);
     display: block;
     text-align: center;
     padding: 12px 24px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-accent-purple));
-    color: white;
+    background: linear-gradient(135deg, var(--color-primary-fill), var(--color-primary-fill-2));
+    color: var(--color-on-primary);
     font-weight: 600;
     font-size: 0.9rem;
     border-radius: var(--radius-sm);
@@ -609,7 +610,7 @@ const LD_1 = faqPageSchema(FAQ);
   }
 
   .mining-cta:hover {
-    color: white;
+    color: var(--color-on-primary);
     transform: translateY(-1px);
     box-shadow: 0 4px 15px rgba(8, 145, 178, 0.3);
   }

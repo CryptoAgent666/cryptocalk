@@ -98,7 +98,7 @@ const methodologyHref = getLocalizedPath('/methodology', lang);
   .logo-text b {
     font-weight: 800;
     /* Solid brand colour: the wordmark keeps its accent without gradient-filled text. */
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .site-chrome-actions {
@@ -118,7 +118,7 @@ const methodologyHref = getLocalizedPath('/methodology', lang);
   }
 
   .site-chrome-link:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .site-chrome-footer {
@@ -149,7 +149,7 @@ const methodologyHref = getLocalizedPath('/methodology', lang);
   }
 
   .site-chrome-links a:hover {
-    color: var(--color-primary);
+    color: var(--color-primary-text);
   }
 
   .site-chrome-copy {
@@ -178,6 +178,27 @@ const methodologyHref = getLocalizedPath('/methodology', lang);
 
     .site-chrome-brand p {
       font-size: 0.84rem;
+    }
+  }
+
+  /* 320px phones: same squeeze as in SiteHeader.astro. */
+  @media (max-width: 374px) {
+    .site-chrome-header .site-chrome-inner {
+      padding: 0 8px;
+      gap: 6px;
+    }
+
+    .site-chrome-actions {
+      gap: 6px;
+    }
+
+    .site-chrome-link {
+      font-size: 0.72rem;
+      line-height: 1.2;
+    }
+
+    .site-chrome-link :global(svg) {
+      display: none;
     }
   }
 </style>

@@ -19,8 +19,8 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Free DCA Calculator for Bitcoin, Ethereum, and 500+ cryptos. Simulate dollar-cost averaging with historical data and compare DCA vs lump sum.'
     },
     'tax-calculator': {
-      title: 'Crypto Tax Calculator 2026 — US, UK, EU Capital Gains',
-      description: 'Free 2026 crypto tax calculator for 17 countries. Estimate capital gains tax on Bitcoin, Ethereum, and altcoin trades.'
+      title: 'Crypto Tax Calculator 2026/2027 — US, UK, EU Capital Gains',
+      description: 'Free crypto tax calculator for 17 countries with 2026 rates and the 2027 US bands. Estimate capital gains tax and compare FIFO, LIFO, HIFO and average cost.'
     },
     'what-if': {
       title: 'What If Calculator',

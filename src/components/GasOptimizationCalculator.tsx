@@ -268,11 +268,11 @@ function GasOptimizationCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="calc-results-panel">
                     {results ? (
                         <>
-                            <div className="result-hero" style={{ borderColor: results.savings > 0 ? 'var(--color-accent-green, #22c55e)' : 'var(--color-text-muted, #94a3b8)' }}>
+                            <div className="result-hero" style={{ borderColor: results.savings > 0 ? 'var(--color-accent-green)' : 'var(--color-text-muted, #94a3b8)' }}>
                                 <span className="result-hero-label">
                                     {getUiString(lang, 'Savings from Batching')}
                                 </span>
-                                <span className="result-hero-value" style={{ color: results.savings > 0 ? 'var(--color-accent-green, #22c55e)' : 'var(--color-text-muted, #94a3b8)' }}>
+                                <span className="result-hero-value" style={{ color: results.savings > 0 ? 'var(--color-accent-green)' : 'var(--color-text-muted, #94a3b8)' }}>
                                     <Fuel size={28} />
                                     {formatUSD(results.savings)}
                                 </span>

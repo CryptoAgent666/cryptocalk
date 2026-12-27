@@ -113,7 +113,7 @@ const LD_0 = [
           <li>Input the <strong>price change percentage</strong>: the expected or hypothetical price movement (e.g., +5% gain or -3% loss).</li>
           <li>Review the <strong>required margin</strong>: the actual capital you need to post to open the position.</li>
           <li>Compare <strong>spot vs leveraged results</strong> side-by-side, including profit/loss in dollars and ROI percentage.</li>
-          <li>Check the <strong>liquidation distance</strong> to understand how far the price can move against you before your position is closed.</li>
+          <li>Add your <strong>entry price</strong> to see the exit price and the liquidation price, next to the <strong>liquidation distance</strong> in percent. They ignore the maintenance margin, so an exchange closes the position a little earlier; the <a href="/liquidation-calculator/">liquidation calculator</a> includes it.</li>
         </ol>
 
         <h2>How Leverage Works in Crypto</h2>
@@ -197,9 +197,9 @@ const LD_0 = [
         </ul>
 
         <h2>The Risks of High Leverage</h2>
-        <p>While high leverage offers the allure of massive returns, it comes with severe risks that wipe out the majority of traders. Studies show that 70-80% of retail traders using leverage lose money. Here's why:</p>
+        <p>While high leverage offers the allure of massive returns, it comes with severe risks that wipe out the majority of traders. When EU regulators checked retail accounts trading leveraged CFDs, <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors" target="_blank" rel="noopener noreferrer">74-89% of them lost money</a>. Here's why:</p>
         <p><strong>Liquidation Cascades:</strong> When the market moves against you, your position gets automatically closed at the worst possible time. During volatile moves, mass liquidations create cascading sell pressure, pushing prices even further against leveraged traders. You lose 100% of your margin with no chance to recover.</p>
-        <p><strong>Funding Rate Costs:</strong> Perpetual futures contracts charge periodic funding rates (typically every 8 hours). In trending markets, these rates can be 0.01-0.1% per period. At 50× leverage, you're paying 0.5-5% of your margin per day just to hold the position, significantly eating into profits on longer holds.</p>
+        <p><strong>Funding Rate Costs:</strong> Perpetual futures contracts charge periodic funding rates (typically every 8 hours). In trending markets, these rates can be 0.01-0.1% per period. At 50× leverage that is 0.5-5% of your margin every eight hours, or 1.5-15% a day, just to hold the position, significantly eating into profits on longer holds.</p>
         <p><strong>Slippage at Liquidation:</strong> Liquidations execute as market orders, often during volatile conditions. You may be liquidated at prices worse than the theoretical liquidation price, losing more than expected. In flash crashes, liquidation engines can fail to close positions fast enough, potentially creating negative balances.</p>
         <p><strong>Emotional Trading:</strong> High leverage amplifies emotional responses. Small price movements create large P&L swings, leading to panic selling, revenge trading, and abandoning your strategy. The psychological pressure of being one 2% move from liquidation causes poor decision-making.</p>
 
@@ -231,7 +231,7 @@ const LD_0 = [
 <style>
   .site-header { position: sticky; top: 0; z-index: 100; background-color: var(--color-bg-header); backdrop-filter: blur(12px) saturate(180%); -webkit-backdrop-filter: blur(12px) saturate(180%); border-bottom: 1px solid var(--color-border); }
   .breadcrumb { padding: 16px 0; border-bottom: 1px solid var(--color-border); }
-  .breadcrumb a:hover { color: var(--color-primary); }
+  .breadcrumb a:hover { color: var(--color-primary-text); }
   .section-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   .seo-content { padding: 60px 0; border-top: 1px solid var(--color-border); }
   .seo-content strong { color: var(--color-text); }

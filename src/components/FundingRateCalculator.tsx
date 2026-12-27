@@ -264,7 +264,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                                 id="funding-coin-search"
                             />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear">
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
                                     <X size={14} />
                                 </button>
                             )}
@@ -280,7 +280,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                                 ))}
                             </div>
                         )}
-                        {searchError && <span className="input-hint" style={{ color: '#f97316' }}>{searchError}</span>}
+                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
                     </div>
 
                     {/* Position Type */}
@@ -411,7 +411,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                     <span className="input-hint">
                         {getUiString(lang, 'Auto-calculates as you type. Use size, rate, and period presets for quick funding projections.')}
                     </span>
-                    {validationHint && <span className="input-hint" style={{ color: '#f97316' }}>{validationHint}</span>}
+                    {validationHint && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{validationHint}</span>}
                 </div>
 
                 {/* Right: Results */}
@@ -420,19 +420,19 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                         <>
                             {/* Direction indicator */}
                             <div className={`result-hero ${results.direction === 'receive' ? 'profit' : ''}`}
-                                style={results.direction === 'pay' ? { borderColor: '#f97316' } : {}}
+                                style={results.direction === 'pay' ? { borderColor: 'var(--color-accent-orange)' } : {}}
                             >
                                 <span className="result-hero-label">
                                     {results.direction === 'pay' ? getUiString(lang, 'You Pay Funding') : getUiString(lang, 'You Receive Funding')}
                                 </span>
                                 <span className="result-hero-value" style={{
-                                    color: results.direction === 'pay' ? '#f97316' : 'var(--color-accent-green)'
+                                    color: results.direction === 'pay' ? 'var(--color-accent-orange)' : 'var(--color-accent-green)'
                                 }}>
                                     <Zap size={28} />
                                     {formatUSD(totalCost)}
                                 </span>
                                 <span className="result-hero-roi" style={{
-                                    color: results.direction === 'pay' ? '#f97316' : 'var(--color-accent-green)'
+                                    color: results.direction === 'pay' ? 'var(--color-accent-orange)' : 'var(--color-accent-green)'
                                 }}>
                                     {results.direction === 'pay' ? '−' : '+'}{totalAsPercent.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% {getUiString(lang, 'over')} {selectedPeriod?.label || `${holdingDays} ${getUiString(lang, 'days')}`}
                                 </span>
@@ -512,7 +512,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                                 marginTop: '8px',
                             }}>
                                 <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
-                                    <Info size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--color-primary)' }} />
+                                    <Info size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--color-primary-text)' }} />
                                     <span>
                                         {results.direction === 'pay'
                                             ? getUiString(lang, 'Funding fees erode your margin over time. Consider the total cost when planning holding duration.')

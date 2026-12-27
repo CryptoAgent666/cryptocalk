@@ -203,7 +203,7 @@ function RainbowChartCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Deviation from Model')}</span>
-                  <span className="result-value" style={{ color: results.deviation >= 0 ? 'var(--color-accent-orange, #f59e0b)' : 'var(--color-accent-green, #10b981)' }}>
+                  <span className="result-value" style={{ color: results.deviation >= 0 ? 'var(--color-accent-orange)' : 'var(--color-accent-green)' }}>
                     {formatPercent(results.deviation)}
                   </span>
                 </div>
@@ -258,7 +258,7 @@ function RainbowChartCalculator({ lang = 'en' }: { lang?: string }) {
                             }} />
                             {getUiString(lang, band.key)}
                             {idx === results.currentBandIndex && (
-                              <span style={{ marginLeft: '6px', fontSize: '0.7rem', color: band.color, fontWeight: 700 }}>
+                              <span style={{ marginLeft: '6px', fontSize: '0.7rem', color: 'var(--color-text)', fontWeight: 700 }}>
                                 {'\u25C0'}
                               </span>
                             )}

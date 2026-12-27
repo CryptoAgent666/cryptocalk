@@ -313,7 +313,7 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                 id="coin-search"
                             />
                             {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label="Clear selection">
+                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
                                     <X size={14} />
                                 </button>
                             )}

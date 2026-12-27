@@ -105,8 +105,8 @@ const privacyHref = lang === 'en' ? '/privacy/' : `/${lang}/privacy/`;
   }
 
   .cookie-btn--primary {
-    background: var(--color-primary-text);
-    color: #fff;
+    background: var(--color-primary-fill);
+    color: var(--color-on-primary);
   }
 
   .cookie-btn--primary:hover {
@@ -133,6 +133,7 @@ const privacyHref = lang === 'en' ? '/privacy/' : `/${lang}/privacy/`;
 
     .cookie-actions {
       width: 100%;
+      flex-wrap: wrap;   /* two Russian labels do not fit side by side at 320px */
     }
 
     .cookie-btn {

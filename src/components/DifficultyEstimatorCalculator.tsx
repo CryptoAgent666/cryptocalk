@@ -5,10 +5,10 @@ import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
 import { MARKET_SNAPSHOT } from '../data/market-snapshot';
 
-// Difficulty pills (T) updated 2026-10-13: ~145T at the mid-2026 peak, 132.7T on 13 Oct 2026 (mempool.space).
+// Difficulty pills (T): round levels around the snapshot value, which is a pill itself.
 // Default = the dated market snapshot (src/data/market-snapshot.ts), rounded to whole T (was a hard-coded 133, October 2026).
 const DEFAULT_DIFFICULTY = String(Math.round(MARKET_SNAPSHOT.btcDifficultyT));
-const DIFFICULTY_PILLS = ['100', '120', '133', '145', '170'];
+const DIFFICULTY_PILLS = ['100', DEFAULT_DIFFICULTY, '135', '145', '170'];
 const CHANGE_PILLS = ['-10', '-5', '5', '8', '15'];
 const REVENUE_PILLS = ['50', '120', '250', '500'];
 const SHARE_PILLS = ['0.001', '0.0025', '0.005', '0.01'];

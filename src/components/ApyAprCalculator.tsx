@@ -276,7 +276,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                                 <span className="result-hero-label">
                                     {mode === 'apr-to-apy' ? getUiString(lang, 'Equivalent APY') : getUiString(lang, 'Equivalent APR')}
                                 </span>
-                                <span className="result-hero-value" style={{ color: 'var(--color-primary)' }}>
+                                <span className="result-hero-value" style={{ color: 'var(--color-primary-text)' }}>
                                     <ArrowRightLeft size={28} />
                                     {mode === 'apr-to-apy'
                                         ? formatPercent(apy * 100)
@@ -304,8 +304,8 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                                     padding: '12px', background: 'rgba(99,102,241,0.06)',
                                     border: '1px solid rgba(99,102,241,0.3)', borderRadius: '10px', textAlign: 'center',
                                 }}>
-                                    <div style={{ fontSize: '0.7rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>{getUiString(lang, 'APY')}</div>
-                                    <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-primary)' }}>{formatPercent(apy * 100)}</div>
+                                    <div style={{ fontSize: '0.7rem', color: 'var(--color-primary-text)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>{getUiString(lang, 'APY')}</div>
+                                    <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-primary-text)' }}>{formatPercent(apy * 100)}</div>
                                 </div>
                                 <div style={{
                                     padding: '12px', background: 'rgba(34,197,94,0.06)',
@@ -399,7 +399,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                                                     <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text)' }}>
                                                         {formatPercent(row.apr * 100)}
                                                     </td>
-                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-primary)', fontWeight: 600 }}>
+                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-primary-text)', fontWeight: 600 }}>
                                                         {formatPercent(row.apy * 100)}
                                                     </td>
                                                     <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-accent-green)', fontWeight: 500 }}>

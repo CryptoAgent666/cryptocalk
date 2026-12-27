@@ -160,7 +160,7 @@ function VarCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Confidence Level')}</label>
-            <div className="toggle-group" role="tablist" aria-label="Confidence level">
+            <div className="toggle-group" role="tablist" aria-label={getUiString(lang, 'Confidence level')}>
               {(['90', '95', '99'] as const).map((level) => (
                 <button
                   type="button"

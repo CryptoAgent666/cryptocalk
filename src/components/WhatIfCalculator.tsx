@@ -246,15 +246,15 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                 <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="whatif-svg">
                     <defs>
                         <linearGradient id="whatifGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor={isPositive ? '#10b981' : '#ef4444'} stopOpacity="0.2" />
-                            <stop offset="100%" stopColor={isPositive ? '#10b981' : '#ef4444'} stopOpacity="0" />
+                            <stop offset="0%" stopColor={isPositive ? 'var(--color-accent-green)' : 'var(--color-accent-red)'} stopOpacity="0.2" />
+                            <stop offset="100%" stopColor={isPositive ? 'var(--color-accent-green)' : 'var(--color-accent-red)'} stopOpacity="0" />
                         </linearGradient>
                     </defs>
                     <polygon points={gradientPoints} fill="url(#whatifGrad)" />
                     <polyline
                         points={linePoints}
                         fill="none"
-                        stroke={isPositive ? '#10b981' : '#ef4444'}
+                        stroke={isPositive ? 'var(--color-accent-green)' : 'var(--color-accent-red)'}
                         strokeWidth="2"
                     />
                     {/* Invested line */}

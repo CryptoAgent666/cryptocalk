@@ -156,7 +156,7 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Put Spread (lower wing)')}</label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', alignItems: 'end' }}>
               <div>
                 <label htmlFor="ic-spk" style={{ fontSize: '0.75rem' }}>{getUiString(lang, 'Short Put Strike')}</label>
                 <input type="number" inputMode="decimal" id="ic-spk" value={shortPut}
@@ -186,7 +186,7 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Call Spread (upper wing)')}</label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', alignItems: 'end' }}>
               <div>
                 <label htmlFor="ic-sck" style={{ fontSize: '0.75rem' }}>{getUiString(lang, 'Short Call Strike')}</label>
                 <input type="number" inputMode="decimal" id="ic-sck" value={shortCall}
@@ -292,7 +292,7 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
                 </thead>
                 <tbody>
                   {result.payoffPoints.map((pt) => (
-                    <tr key={pt.pct} style={{ borderBottom: '1px solid var(--color-border-soft)' }}>
+                    <tr key={pt.pct} style={{ borderBottom: '1px solid var(--color-border)' }}>
                       <td style={{ padding: '4px' }}>{pt.pct >= 0 ? '+' : ''}{fmtPctValue(pt.pct, lang)}%</td>
                       <td style={{ textAlign: 'right', padding: '4px' }}>{formatUSD(pt.futureSpot)}</td>
                       <td style={{ textAlign: 'right', padding: '4px', color: pt.totalPnl >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
