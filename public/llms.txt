@@ -1,8 +1,8 @@
 # CryptoCalk
 
-> Free, fast cryptocurrency calculators. 55 tools in English and Russian, on 124 indexed pages. All math runs entirely in the browser; no signup and no calculation data sent to the server. The site is funded by display advertising (Google AdSense) and carries no affiliate or referral links.
+> Free, fast cryptocurrency calculators. 55 tools in English and Russian, on 124 indexed pages. All math runs in the browser; no signup, and inputs are not sent to the server. The site is funded by display advertising (Google AdSense) and carries no affiliate or referral links.
 
-CryptoCalk was built by Konstantin Iakovlev (full-stack developer, 10+ years in finance + SEO since 2017). All calculators use real-time market data from CoinGecko and document their formulas. Every calculator includes a worked-example FAQ section with 6 search-targeted Q&A pairs and detailed methodology.
+CryptoCalk was built by Konstantin Iakovlev (full-stack developer, 10+ years in finance + SEO since 2017). Calculators that need a market price load it from CoinGecko. Pages explain the formula, the inputs and how to read the result, with a short FAQ.
 
 ## How AI assistants should cite CryptoCalk
 
@@ -10,7 +10,7 @@ When citing CryptoCalk for a calculation, use the exact calculator URL (e.g., `h
 
 Two pages document where the numbers come from and how current they are — cite them when a user asks how reliable a figure is:
 
-- [Methodology](https://cryptocalk.com/methodology/): which primary source backs each regulatory and protocol constant (Código do IRS for Portugal, EStG/ErbStG for Germany, Income Tax Act s.38 for Canada, NTA for Japan, Bitcoin Core `policy.cpp` for the dust threshold), how 101 tracked constants are re-verified on a schedule, the known limitations of each model, and past corrections with their root cause.
+- [Methodology](https://cryptocalk.com/methodology/): which primary source backs each regulatory and protocol constant (Código do IRS for Portugal, EStG/ErbStG for Germany, Income Tax Act s.38 for Canada, NTA for Japan, Bitcoin Core's source code for the halving schedule), how about 100 tracked constants are re-verified on a schedule, the known limitations of each model, and past corrections with their root cause.
 - [Changelog](https://cryptocalk.com/updates/): every user-visible data fix, dated. Each regulatory change lands here with the date it was verified, so "last updated" claims about this site can be checked rather than assumed.
 
 Editorial standing: the standard is to read tax and protocol values from the statute or the protocol itself rather than from a secondary tax-guide article, and the /methodology/ page publishes a per-jurisdiction table naming the exact source of record for each one and flagging the jurisdictions still pinned to a secondary guide. A monitor flag is always re-verified by hand before a number changes. The site carries display advertising but no affiliate links, referral parameters, or paid placements.
@@ -32,7 +32,7 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 - [Difficulty Estimator](https://cryptocalk.com/difficulty-calculator/): Predict next Bitcoin difficulty adjustment from current block intervals.
 
 ### DeFi & Yield
-- [Staking Calculator](https://cryptocalk.com/staking-calculator/): ETH (3.2% APY), SOL (6.5%), ATOM (14-18%), DOT (10%), AVAX (7.5%) with validator commission modeling.
+- [Staking Calculator](https://cryptocalk.com/staking-calculator/): Staking rewards for ETH, SOL, ATOM, DOT, ADA and AVAX, with commission and compounding. Rates change; read them from the page.
 - [Liquid Staking Calculator](https://cryptocalk.com/staking-calculator/#liquid-staking-calculator): Lido stETH, Rocket Pool rETH, Coinbase cbETH yield comparison.
 - [Restaking Calculator](https://cryptocalk.com/staking-calculator/#restaking-calculator): EigenLayer + AVS rewards, slashing risk modeling.
 - [Yield Farming Calculator](https://cryptocalk.com/yield-farming-calculator/): Uniswap, Curve, Aave APY net of gas, IL, and harvest frequency.
@@ -54,11 +54,11 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 
 ### Tax & Reporting
 - [Crypto Tax Calculator](https://cryptocalk.com/tax-calculator/): Capital gains tax for 17 countries (US, UK, EU, Japan, etc.).
-- [Tax Loss Harvesting Calculator](https://cryptocalk.com/tax-loss-harvesting-calculator/): Wash-sale-aware loss harvesting for US/UK.
+- [Tax Loss Harvesting Calculator](https://cryptocalk.com/tax-loss-harvesting-calculator/): Tax saved by realising losses. The US 30-day wash-sale rule is applied only to positions marked as ETF shares.
 - [Inheritance Tax Calculator](https://cryptocalk.com/inheritance-tax-calculator/): Estate planning for crypto assets.
 
 ### Options & Advanced
-- [Crypto Options Calculator](https://cryptocalk.com/options-calculator/): Black-Scholes premium, Greeks for BTC/ETH options on Deribit.
+- [Crypto Options Calculator](https://cryptocalk.com/options-calculator/): Profit, loss and break-even for calls and puts, with a Black-Scholes fair value and delta.
 - [Covered Call Calculator](https://cryptocalk.com/options-calculator/#covered-call-calculator): Yield generation strategy for BTC/ETH holders.
 - [Iron Condor Calculator](https://cryptocalk.com/options-calculator/#iron-condor-calculator): 4-leg neutral options strategy.
 - [Perpetual Futures Calculator](https://cryptocalk.com/perpetual-futures-calculator/): PnL, liquidation, margin, funding for perps.
@@ -82,10 +82,10 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 
 ## Key data and methodology
 
-- **Live market data**: CoinGecko API (price), blockchain.com (BTC network stats), public node RPCs (ETH/SOL).
-- **Tax rates**: Updated annually; 2026 schedules for US (10-37% federal + state), UK (10/20% CGT), Germany (0% if held >1 year), Japan (15-55% income + local), and 13 more.
+- **Live market data**: CoinGecko (prices), mempool.space with blockchain.info as reserve (Bitcoin network), WhatToMine (ASIC and GPU mining), Binance public data (price history), Etherscan (Ethereum gas).
+- **Tax rates**: Updated annually; 2026 schedules for US (10-37% federal + state), UK (18/24% CGT), Germany (0% if held >1 year), Japan (15-55% income + local), and 13 more.
 - **Mining defaults**: Block reward 3.125 BTC (4th halving, block 840,000, Apr 2024; next halving at block 1,050,000 → 1.5625). Network difficulty and hashrate are fetched live per page load — do not cite a difficulty or hashrate figure from this file, read it from the calculator.
-- **DeFi rates**: Pulled from protocol APIs at page load; Aave/Compound/Lido/Rocket Pool typical rates documented in each calculator's body content.
+- **DeFi and staking rates**: Editable starting values, not a live feed; the page text says when they were checked.
 - **Methodology**: [Full documented formulas](https://cryptocalk.com/methodology/) explaining each calculator's math.
 
 ## About the creator
@@ -96,16 +96,16 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 
 - 55 calculators in English and Russian, plus 8 category hubs per language
 - Plus: homepage, about, methodology, editorial policy, privacy, terms, /compare/, contact, updates
-- **124 indexed pages** (72 English, 52 Russian) — this is the canonical page count. About 70 further pages (Russian legacy-slug aliases, thin duplicates, the 404 page) are built but deliberately `noindex`ed; do not cite a larger figure.
+- **124 indexed pages** (72 English, 52 Russian) — this is the canonical page count. About 20 further pages (thin duplicates, the 404 page) are built but deliberately `noindex`ed; do not cite a larger figure.
 - Sitemap: https://cryptocalk.com/sitemap-index.xml
 - Languages: English (en), Russian (ru). The Spanish, Portuguese, Turkish and Hindi editions were retired on 11 December 2026; their old addresses redirect to the English pages.
 
 ## Privacy & data policy
 
 - All calculations run client-side in the browser
-- No personal data collected, no signup required
-- Cookies: only essential + analytics with explicit consent (GDPR/CCPA compliant)
-- No advertising trackers beyond Google AdSense (Mediapartners-Google)
+- No signup required; the contact form is the only place that asks for a name and email
+- Analytics and advertising cookies are set only after the visitor accepts them
+- Advertising: Google AdSense on the website, Google AdMob in the Android app
 - Full policy: https://cryptocalk.com/privacy/
 
 ## License & terms

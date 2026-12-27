@@ -3,9 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { JURISDICTION_ROWS, PROTOCOL_ROWS, LEDGER_STATS, TIER_LABEL } from '../data/source-ledger';
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { PERSON_SAME_AS, PUBLISHING_PRINCIPLES, CORRECTIONS_POLICY, AUTHOR_NAME, AUTHOR_URL, AUTHOR_ID } from '../data/entity';
 
-const lastUpdated = '13/10/2026';
+// One date for the page, the schemas and the sitemap.
+const isoUpdated = CALCULATOR_UPDATED['methodology'];
+const lastUpdated = isoUpdated.split('-').reverse().join('/');
 const pageUrl = 'https://cryptocalk.com/methodology/';
 const authorNode = {
   '@type': 'Person',
@@ -27,7 +30,7 @@ const webPageSchema = {
     'How CryptoCalk calculator outputs are computed, validated, and interpreted across profit, DCA, tax, mining, and risk tools.',
   inLanguage: 'en',
   datePublished: '2025-11-01',
-  dateModified: '2026-10-13',
+  dateModified: isoUpdated,
   author: authorNode,
   publisher: { '@type': 'Organization', '@id': 'https://cryptocalk.com/#organization', name: 'CryptoCalk' },
   publishingPrinciples: PUBLISHING_PRINCIPLES,
@@ -41,23 +44,22 @@ const datasetSchema = {
   '@id': `${pageUrl}#constants-ledger`,
   name: 'CryptoCalk regulatory and protocol constants ledger',
   description:
-    `${LEDGER_STATS.total} constants used by CryptoCalk calculators (${LEDGER_STATS.regulatory} regulatory across ` +
-    `${LEDGER_STATS.jurisdictions} jurisdictions, plus protocol and formula values). Each value records the source ` +
-    'it was verified against, the tier of that source (government statute, protocol specification, or secondary guide) ' +
-    'and the date of the last verification.',
+    `${LEDGER_STATS.total} constants used by CryptoCalk calculators (${LEDGER_STATS.taxRules} tax rules across ` +
+    `${LEDGER_STATS.jurisdictions} jurisdictions, plus protocol, formula and market values). Tax and protocol values ` +
+    'record the page they were read from and the tier of that source (government statute, protocol specification, or ' +
+    `secondary guide); ${LEDGER_STATS.dated} values also carry the date of an individual re-check.`,
   url: pageUrl,
   license: 'https://cryptocalk.com/terms/',
   isAccessibleForFree: true,
   creator: authorNode,
   publisher: { '@type': 'Organization', '@id': 'https://cryptocalk.com/#organization', name: 'CryptoCalk' },
-  dateModified: '2026-10-13',
+  dateModified: isoUpdated,
   variableMeasured: [
     'crypto capital gains tax rate',
     'crypto long-term holding threshold',
     'crypto inheritance and estate tax threshold',
     'blockchain block subsidy',
     'validator minimum stake',
-    'dust relay threshold',
   ],
   spatialCoverage: JURISDICTION_ROWS.map((r) => r.name),
 };
@@ -93,16 +95,20 @@ const datasetSchema = {
 
       <h3>Live market data</h3>
       <p>
-        Prices are fetched at page load, primarily from CoinGecko; client requests are cached and deduplicated in-browser, and these values are as fresh as the upstream API. The ASIC and GPU mining calculators take network difficulty, hashrate, block reward and coin prices from WhatToMine, fetched through our own server, which keeps a copy for up to ten minutes. If that feed cannot be reached, the calculator falls back to a dated snapshot and shows the snapshot's date on screen.
+        Prices are fetched when the page loads, mostly from CoinGecko, and cached in your browser for a short time, so they are as fresh as the service they come from. The DCA and What If calculators use daily closing prices stored on our site and ask Binance's public data service for anything newer. The ASIC and GPU mining calculators take network difficulty, hashrate, block reward and coin prices from WhatToMine, fetched through our own server, which keeps a copy for up to ten minutes. If that feed cannot be reached, the calculator falls back to a dated snapshot and shows the snapshot's date on screen.
+      </p>
+      <p>
+        The Bitcoin mining calculator starts from such a snapshot, so you see a result at once. It then loads the current price from CoinGecko and the network difficulty from mempool.space, with blockchain.info as the reserve, and says so if they could not be loaded. The gas fee calculator asks Etherscan for the current Ethereum gas price.
       </p>
       <ul>
         <li><a href="https://www.coingecko.com/en/api/documentation" target="_blank" rel="nofollow noopener noreferrer">CoinGecko API Documentation</a></li>
         <li><a href="https://whattomine.com/" target="_blank" rel="nofollow noopener noreferrer">WhatToMine</a> (mining network data)</li>
+        <li><a href="https://mempool.space/docs/api/rest" target="_blank" rel="nofollow noopener noreferrer">mempool.space API</a> (Bitcoin difficulty)</li>
       </ul>
 
       <h3>Regulatory and protocol constants</h3>
       <p>
-        Tax rates, holding-period thresholds, inheritance allowances and protocol facts cannot come from a price API — they come from law and from consensus rules. CryptoCalk tracks <strong>{LEDGER_STATS.total} such constants</strong> ({LEDGER_STATS.regulatory} regulatory across {LEDGER_STATS.jurisdictions} jurisdictions, plus protocol, formula and market values) in a versioned ledger, each with the primary source it was verified against and the date of that verification.
+        Tax rates, holding-period thresholds, inheritance allowances and protocol facts cannot come from a price API — they come from law and from consensus rules. CryptoCalk tracks <strong>{LEDGER_STATS.total} such values</strong> in a versioned ledger: {LEDGER_STATS.taxRules} tax rules across {LEDGER_STATS.jurisdictions} jurisdictions, plus protocol, formula and market values. Tax and protocol values record the page they were read from, and {LEDGER_STATS.dated} values carry the date of an individual re-check.
       </p>
       <p>
         The standard is to read the primary source, not a summary of it. Examples of what that means in practice:
@@ -111,7 +117,7 @@ const datasetSchema = {
         <li>Portugal's 28% rate and 365-day exclusion are read from the consolidated <em>Código do IRS</em> itself (art. 72.º n.º 1 al. c) and art. 10.º n.º 22) — not from a tax-guide blog.</li>
         <li>Australian resident bands come from the ATO's own rate tables; Germany's income and inheritance figures from the statutory texts of EStG §32a and ErbStG §16/§19.</li>
         <li>Canada's 50% capital-gains inclusion is taken from the Income Tax Act s.38; Japan's inheritance bands and filing rules from the NTA; Brazil's progressive 15–22.5% from Lei 8.981.</li>
-        <li>Protocol facts are read from the protocol: the 546-satoshi dust threshold comes from Bitcoin Core's <code>policy.cpp</code>, and mining block rewards are reconciled against on-chain coinbase outputs.</li>
+        <li>Protocol facts are read from the protocol: the Bitcoin halving schedule comes from Bitcoin Core's source code, Zcash block times and rewards from its improvement proposals, and mining block rewards are reconciled against on-chain coinbase outputs.</li>
       </ul>
 
       <h3>Which source backs which jurisdiction</h3>
@@ -135,7 +141,7 @@ const datasetSchema = {
       </p>
       <div class="table-scroll">
         <table class="source-table">
-          <caption>Tax jurisdictions tracked by CryptoCalk ({LEDGER_STATS.jurisdictions} jurisdictions, {LEDGER_STATS.regulatory} regulatory constants)</caption>
+          <caption>Tax jurisdictions tracked by CryptoCalk ({LEDGER_STATS.jurisdictions} jurisdictions, {LEDGER_STATS.taxRules} tax rules)</caption>
           <thead>
             <tr>
               <th scope="col">Jurisdiction</th>
@@ -226,7 +232,7 @@ const datasetSchema = {
         <li><strong>A Kaspa block reward was 10× too low</strong> — a per-second emission figure had been recorded as a per-block reward.</li>
       </ul>
       <p>
-        If you find a number you believe is wrong, <a href="/contact/">tell us</a> and include the source you are comparing against; that is how several of the above were caught.
+        If you find a number you believe is wrong, <a href="/contact/">tell us</a> and include the source you are comparing against, so that we can check it.
       </p>
 
       <h2 id="formula-families">3. Formula Families</h2>

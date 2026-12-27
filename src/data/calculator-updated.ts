@@ -11,6 +11,9 @@
 // changed the KAS fallback block reward (2.3125 -> 2.18267645), which is rendered on the GPU mining
 // page both in the calculator and in its "Where these numbers come from" block; /updates/ gained a
 // new entry. Both are real rendered-content changes, not a build stamp.
+// 2026-12-28: tax-calculator (new IRS reporting and cost-basis section, US note under the accounting methods); privacy,
+// methodology, editorial-policy and about rewritten in both languages (consent, data providers, ledger counts, full Russian
+// versions); updates. These trust pages now take the date on the page and in the schema from here, like the calculators.
 // 2026-12-27: tax, inheritance and tax-loss-harvesting calculators reworked (2027 bands, purchase lots, allowances, Korea
 // 2029, wash sale only for ETF shares); options (Black-Scholes value, delta), leverage (exit and liquidation price),
 // portfolio (total and amounts in step), asic-mining (ROI tab follows the scenario), asic/gpu/mining (losses carry a minus
@@ -119,7 +122,7 @@
 // restaking base yield, retirement/salary/rebalance/pizza figures and the RWA T-bill reference (4.5% -> 4.1%).
 export const CALCULATOR_UPDATED: Record<string, string> = {
   "404": "2026-05-11",
-  "about": "2026-12-11",
+  "about": "2026-12-28",
   "airdrop-calculator": "2026-12-27",
   "apy-apr-calculator": "2026-12-12",
   "arbitrage-calculator": "2026-12-11",
@@ -134,7 +137,7 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "crypto-loan-calculator": "2026-12-11",
   "dca-calculator": "2026-12-11",
   "difficulty-calculator": "2026-12-27",
-  "editorial-policy": "2026-08-25",
+  "editorial-policy": "2026-12-28",
   "exchange-fees": "2026-12-12",
   "flash-loan-calculator": "2026-12-27",
   "funding-rate-calculator": "2026-12-11",
@@ -153,7 +156,7 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "looping-yield-calculator": "2026-12-11",
   "margin-calculator": "2026-12-11",
   "market-cap-calculator": "2026-12-27",
-  "methodology": "2026-12-27",
+  "methodology": "2026-12-28",
   "mining-calculator": "2026-12-27",
   "nft-profit-calculator": "2026-12-27",
   "nft-rarity-calculator": "2026-12-11",
@@ -163,7 +166,7 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "polymarket-odds-calculator": "2026-12-11",
   "portfolio-calculator": "2026-12-27",
   "position-size-calculator": "2026-12-11",
-  "privacy": "2026-05-17",
+  "privacy": "2026-12-28",
   "profit-calculator": "2026-12-12",
   "rebalancing-calculator": "2026-12-11",
   "satoshi-converter": "2026-12-12",
@@ -171,13 +174,13 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "slippage-calculator": "2026-12-11",
   "staking-calculator": "2026-12-12",
   "stock-to-flow-calculator": "2026-12-11",
-  "tax-calculator": "2026-12-27",
+  "tax-calculator": "2026-12-28",
   "tax-loss-harvesting-calculator": "2026-12-27",
   "terms": "2026-05-17",
   "tp-sl-calculator": "2026-12-11",
   "trade-expectancy-calculator": "2026-12-11",
   "uniswap-calculator": "2026-12-12",
-  "updates": "2026-12-27",
+  "updates": "2026-12-28",
   "validator-calculator": "2026-12-27",
   "var-calculator": "2026-12-11",
   "vesting-calculator": "2026-12-11",

@@ -10,7 +10,7 @@
  * which is a real content change — so the page's dateModified may move honestly rather than being
  * stamped with a build date.
  */
-import { verificationFor, TIER_LABEL, type SourceTier } from '../data/source-ledger';
+import { verificationFor, JURISDICTION_NAMES_RU, TIER_LABEL, type SourceTier } from '../data/source-ledger';
 
 interface Props {
   /** React component name(s) as recorded in the constants ledger, e.g. "TaxCalculator". */
@@ -118,7 +118,7 @@ const shown = v ? v.rows.slice(0, limit) : [];
           {shown.map((r) => (
             <tr>
               <th scope="row">
-                {r.jurisdiction && <span class="dv-juris">{r.jurisdiction}</span>}
+                {r.jurisdiction && <span class="dv-juris">{(lang === 'ru' && r.jurisdictionCode && JURISDICTION_NAMES_RU[r.jurisdictionCode]) || r.jurisdiction}</span>}
                 {r.what}
               </th>
               <td class="dv-num">{r.value}</td>

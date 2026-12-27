@@ -675,7 +675,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                     if (patch.long !== undefined) setHoldingPeriod(patch.long ? 'long' : 'short');
                                 };
                                 return (
-                                    <div key={i} style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)', padding: '10px', marginBottom: '8px' }}>
+                                    <div key={i} data-share-row style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)', padding: '10px', marginBottom: '8px' }}>
                                         <div style={{ display: 'grid', gridTemplateColumns: i > 0 ? '1fr 1fr 44px' : '1fr 1fr', gap: '8px', alignItems: 'end' }}>
                                             <label style={{ fontSize: '0.75rem', flexDirection: 'column', alignItems: 'stretch' }}>
                                                 {getUiString(lang, 'Price per coin')}
@@ -687,6 +687,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                             </label>
                                             {i > 0 && (
                                                 <button
+                                                    data-share-remove
                                                     type="button"
                                                     aria-label={getUiString(lang, 'Remove purchase')}
                                                     onClick={() => setExtra((prev) => prev.filter((_, k) => k !== i - 1))}
@@ -703,7 +704,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                         </div>
                     )}
                     {extra.length < MAX_PURCHASES - 1 && (
-                        <button type="button" className="reset-btn" onClick={addPurchase}>
+                        <button data-share-add type="button" className="reset-btn" onClick={addPurchase}>
                             <Plus size={14} />
                             {getUiString(lang, multi ? 'Add another purchase' : 'Bought in several parts? Add a purchase')}
                         </button>
@@ -786,6 +787,11 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                             <p className="method-desc">
                                 {getUiString(lang, METHODS.find(m => m.id === method)?.description ?? '')}
                             </p>
+                            {country === 'us' && (
+                                <p className="method-desc">
+                                    {getUiString(lang, 'US: choose the coins by the time of the sale and keep a record, otherwise the IRS applies FIFO within each wallet or account. Average cost is not available for ordinary coins.')}
+                                </p>
+                            )}
                         </div>
                     )}
 

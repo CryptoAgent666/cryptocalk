@@ -204,7 +204,7 @@ function RebalancingCalculator({ lang = 'en' }: { lang?: string }) {
             </div>
             <div className="rebal-asset-stack">
               {assets.map((row) => (
-                <div key={row.id} className="rebal-asset-row">
+                <div key={row.id} data-share-row className="rebal-asset-row">
                   <input
                     type="text"
                     value={row.symbol}
@@ -231,13 +231,13 @@ function RebalancingCalculator({ lang = 'en' }: { lang?: string }) {
                     aria-label={`Target weight ${row.id}`}
                     className="rebal-asset-target"
                     onFocus={(e) => e.target.select()} />
-                  <button className="pill-btn rebal-asset-remove" onClick={() => removeAsset(row.id)} aria-label={`Remove ${row.symbol}`}>
+                  <button data-share-remove className="pill-btn rebal-asset-remove" onClick={() => removeAsset(row.id)} aria-label={`Remove ${row.symbol}`}>
                     <Trash2 size={14} />
                   </button>
                 </div>
               ))}
             </div>
-            <button className="pill-btn" onClick={addAsset} style={{ width: 'fit-content' }}>
+            <button data-share-add className="pill-btn" onClick={addAsset} style={{ width: 'fit-content' }}>
               <Plus size={14} /> {getUiString(lang, 'Add Asset')}
             </button>
           </div>

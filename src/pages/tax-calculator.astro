@@ -171,7 +171,33 @@ const LD_1 = faqPageSchema(FAQ);
           <li><strong>Average cost</strong>: all purchases go into one pool and every coin costs the average.</li>
         </ul>
         <p>For example, say you bought 1 BTC at $20,000, another at $60,000, and sold one at $70,000. FIFO shows a gain of $50,000, LIFO and HIFO $10,000, average cost $30,000. The rest of the gain is not gone: it stays with the coin you still hold.</p>
-        <p>You cannot always choose. The UK pools purchases at average cost (<a href="https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22200" target="_blank" rel="noopener noreferrer">HMRC Cryptoassets Manual</a>), Canada uses an average called adjusted cost base, and Spain requires FIFO. The IRS (US) permits specific identification per <a href="https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-virtual-currency-transactions" target="_blank" rel="noopener noreferrer">IRS Virtual Currency FAQ</a>. Check with a tax professional for your jurisdiction.</p>
+        <p>You cannot always choose. The UK pools purchases at average cost (<a href="https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22200" target="_blank" rel="noopener noreferrer">HMRC Cryptoassets Manual</a>), Canada uses an average called adjusted cost base, and Spain requires FIFO. In the US you may pick the exact coins, and FIFO applies if you do not. Average cost is not an option there for ordinary coins. The details are in the next section.</p>
+
+        <h2 id="us-reporting">How Do You Report Crypto to the IRS?</h2>
+        <p>This part is for US taxpayers. We checked it against the IRS pages linked below on 27 December 2026. The calculator estimates the tax; it does not import transactions or fill in forms.</p>
+        <p><strong>The yes-or-no question.</strong> The federal return asks whether you had any digital asset transactions. Selling, swapping or spending crypto, or receiving it as income, generally means &ldquo;Yes&rdquo;. If you only bought crypto with dollars, held it, or moved it between your own wallets, the answer is generally &ldquo;No&rdquo;, unless you paid the transfer fee in crypto.</p>
+        <p><strong>Form 8949 and Schedule D.</strong> Sales and swaps of crypto held as an investment go on <a href="https://www.irs.gov/instructions/i8949" target="_blank" rel="noopener noreferrer">Form 8949</a>, and the totals go on Schedule D. Crypto now has its own boxes. The one you tick depends on what your exchange reported on Form 1099-DA:</p>
+        <div class="tax-table-wrap">
+          <table class="tax-country-table">
+            <thead>
+              <tr>
+                <th scope="col">What your exchange sent</th>
+                <th scope="col">Held one year or less</th>
+                <th scope="col">Held longer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Form 1099-DA, cost basis reported to the IRS</td><td>Box G</td><td>Box J</td></tr>
+              <tr><td>Form 1099-DA, cost basis missing or not reported</td><td>Box H</td><td>Box K</td></tr>
+              <tr><td>No Form 1099-DA</td><td>Box I</td><td>Box L</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The boxes come from the instructions for the 2025 form, the latest the IRS had published when we checked. If the basis was reported and needs no correction, you may be able to enter the totals straight on Schedule D.</p>
+        <p><strong>Form 1099-DA.</strong> US exchanges report what you received for each sale. They must report your cost basis only for coins you bought after 2025 and kept in the same account until the sale. For coins bought earlier or moved in from another wallet, <a href="https://www.irs.gov/instructions/i1099da" target="_blank" rel="noopener noreferrer">the basis may be left blank</a>. Blank does not mean zero: you fill it in from your own records. You also report a sale when no form arrives.</p>
+        <p><strong>Cost basis.</strong> For coins you bought, it is the price plus the fees. For coins received as income, such as staking rewards, it is the value you reported as income. Since 1 January 2025 basis is tracked separately for each wallet or account, not across all of them. <a href="https://www.irs.gov/pub/irs-drop/rp-24-28.pdf" target="_blank" rel="noopener noreferrer">Rev. Proc. 2024-28</a> set out how to divide up basis from before that date.</p>
+        <p><strong>Choosing which coins you sold.</strong> LIFO and HIFO work in the US only as a choice of specific coins, made no later than the moment of the sale. With no choice on record, the oldest coins in that wallet or account count as sold first. For coins on an exchange, you normally have to tell the exchange. <a href="https://www.irs.gov/pub/irs-drop/n-26-20.pdf" target="_blank" rel="noopener noreferrer">Notice 2026-20</a> lets you note the choice in your own records instead, but only for sales up to 31 December 2026.</p>
+        <p>The rule behind all of this is <a href="https://www.irs.gov/pub/irs-drop/n-14-21.pdf" target="_blank" rel="noopener noreferrer">Notice 2014-21</a>, which treats crypto as property. The IRS keeps its current guidance on the <a href="https://www.irs.gov/filing/digital-assets" target="_blank" rel="noopener noreferrer">digital assets page</a>.</p>
 
         <h2>Taxable vs Non-Taxable Crypto Events</h2>
         <p>Understanding which cryptocurrency activities trigger taxes is crucial for compliance. Not every crypto transaction creates a taxable event. Here's a comprehensive breakdown:</p>

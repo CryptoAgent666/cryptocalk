@@ -4,6 +4,8 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { Mail, Briefcase, Code, Award, Twitter, Linkedin, Instagram, Globe } from 'lucide-react';
 import type { Lang } from '../../i18n/utils';
+import { LEDGER_STATS } from '../../data/source-ledger';
+import { CALCULATOR_UPDATED } from '../../data/calculator-updated';
 
 export function getStaticPaths() {
   return ['ru'].map((lang) => ({
@@ -34,8 +36,6 @@ interface AboutContent {
   highlightProjectsTitle: string;
   highlightProjectsDesc: string;
   contactMe: string;
-  /* Optional trust/funding sections — added for tr and pt on 2026-08-24 to match the
-     depth of the EN /about/ page. Locales without them simply render nothing. */
   trustTitle?: string;
   trustItems?: string[];
   fundingTitle?: string;
@@ -46,26 +46,42 @@ interface AboutContent {
 
 const content: Record<Exclude<Lang, 'en'>, AboutContent> = {
   ru: {
-    pageTitle: 'О Нас — CryptoCalk',
-    metaDescription: 'Узнайте о CryptoCalk и Константине Яковлеве — основателе и разработчике быстрых и точных крипто-калькуляторов.',
+    pageTitle: 'О проекте — CryptoCalk',
+    metaDescription: 'CryptoCalk — бесплатные крипто-калькуляторы на русском и английском. Кто их делает, откуда берутся ставки и формулы и на что живёт сайт.',
     heading: 'О CryptoCalk',
-    subtitle: 'Создаём самые быстрые и надёжные финансовые инструменты для крипто-сообщества.',
-    missionTitle: 'Наша Миссия',
-    missionP1: 'CryptoCalk был создан с единственной целью: предоставить крипто-сообществу <strong>молниеносные, точные и ориентированные на конфиденциальность</strong> инструменты для расчётов. В пространстве, переполненном медленными сайтами с навязчивой рекламой, мы видели потребность в чистой и профессиональной альтернативе.',
-    missionP2: 'Рассчитываете ли вы прибыльность майнинга, планируете стратегию DCA или оцениваете налоговые обязательства — наши инструменты загружаются мгновенно и работают полностью в вашем браузере. Без регистрации, без сбора данных — только математика.',
-    meetCreator: 'Создатель',
-    role: 'Основатель и Ведущий Разработчик',
-    bio1: 'Привет! Я Константин — фулстек-разработчик с глубоким профессиональным опытом в финансах, криптовалютах и SEO с 2017 года. Я создал CryptoCalk, объединив свою экспертизу в финансовых рынках, техническом SEO и современной веб-разработке, чтобы создавать инструменты, которые действительно важны.',
-    bio2: 'Я заметил, что большинство крипто-калькуляторов в интернете были либо устаревшими, невероятно медленными, либо заваленными навязчивой рекламой. Поэтому я создал CryptoCalk — экосистему быстрых, точных и ориентированных на конфиденциальность калькуляторов, которые загружаются мгновенно, приносят реальную пользу и никогда не нарушают конфиденциальность пользователей.',
-    highlightFinanceTitle: 'Опыт в Финансах и Крипто',
-    highlightFinanceDesc: 'Глубокое понимание доходности, токеномики, кредитов и торговых механик — перевод сложной математики в простые инструменты.',
-    highlightSeoTitle: 'SEO Экспертиза',
-    highlightSeoDesc: 'Специализация на структурировании и оптимизации сложных финансовых данных в универсально понятный, высокоранжируемый веб-контент.',
-    highlightCodeTitle: 'Современная Веб-разработка',
-    highlightCodeDesc: 'Эксперт в Astro, React и TypeScript с архитектурой, ориентированной на производительность — молниеносные статические приложения с приоритетом конфиденциальности.',
-    highlightProjectsTitle: 'Другие Проекты',
-    highlightProjectsDesc: 'Создатель <a href="https://zanimaem.kz" target="_blank" rel="noopener noreferrer" class="project-link">zanimaem.kz</a> и <a href="https://calk.kz" target="_blank" rel="noopener noreferrer" class="project-link">calk.kz</a> — ведущих платформ финансового сравнения и калькуляторов.',
-    contactMe: 'Связаться со Мной',
+    subtitle: 'Бесплатные калькуляторы для тех, кто хочет посчитать, прежде чем действовать.',
+    missionTitle: 'Зачем нужен этот сайт',
+    missionP1: 'Прежде чем открыть позицию, купить майнер или продать монеты, полезно увидеть числа: сколько уйдёт на комиссии, где цена ликвидации, какой налог придётся заплатить. CryptoCalk помогает это посчитать: от <a href="/ru/kalkulyator-dca/" class="project-link">DCA</a> и <a href="/ru/kalkulyator-likvidacii/" class="project-link">цены ликвидации</a> до <a href="/ru/kalkulyator-mayninga-bitkoin/" class="project-link">доходности майнинга</a> и <a href="/ru/kalkulyator-nalogov-kripto/" class="project-link">налогов</a>.',
+    missionP2: 'Расчёты идут прямо в вашем браузере, регистрация не нужна. Формулы описаны на страницах, поэтому результат можно проверить самостоятельно. Сайт доступен на русском и английском языках.',
+    meetCreator: 'Кто делает CryptoCalk',
+    role: 'Основатель и ведущий разработчик',
+    bio1: 'Меня зовут Константин. Я больше 10 лет работаю на стыке финансов и технологий: начинал с сервисов для обычных займов, а с 2017 года занимаюсь криптовалютами. В CryptoCalk я собрал то, что узнал о том, какие расчёты действительно нужны людям, когда они решают, что делать с деньгами.',
+    bio2: 'До этого я создал zanimaem.kz, казахстанский сервис сравнения финансовых предложений, и calk.kz, сайт с калькуляторами на разные темы. CryptoCalk написан на Astro, React и TypeScript: страницы собраны заранее, поэтому открываются быстро.',
+    highlightFinanceTitle: 'Финансы и криптовалюты',
+    highlightFinanceDesc: 'Более 10 лет работы с финансовыми инструментами, доходностью, маржой и налогами. На крипторынке с 2017 года.',
+    highlightSeoTitle: 'Работа с источниками',
+    highlightSeoDesc: 'Налоговые ставки и параметры сетей сверяются с законами и документацией протоколов, а найденные ошибки публикуются.',
+    highlightCodeTitle: 'Веб-разработка',
+    highlightCodeDesc: 'Astro, React, TypeScript. Калькуляторы удобны и на телефоне, и на компьютере.',
+    highlightProjectsTitle: 'Другие проекты',
+    highlightProjectsDesc: 'Создатель <a href="https://zanimaem.kz" target="_blank" rel="noopener noreferrer" class="project-link">zanimaem.kz</a> и <a href="https://calk.kz" target="_blank" rel="noopener noreferrer" class="project-link">calk.kz</a>.',
+    contactMe: 'Связаться со мной',
+    trustTitle: 'Почему расчётам можно доверять',
+    trustItems: [
+      '<strong>Формулы открыты.</strong> На странице калькулятора описано, как он считает, и расчёт можно повторить вручную.',
+      '<strong>Первоисточники вместо пересказов.</strong> Налоговые ставки мы стремимся брать из закона или у налоговой службы, а параметры сетей — из кода и спецификаций протоколов. Где значение пока опирается на вторичный источник, это указано на <a href="/ru/methodology/" class="project-link">странице методологии</a>.',
+      `<strong>Регулярная перепроверка.</strong> В реестре ${LEDGER_STATS.total} налоговых, протокольных и модельных значений с источниками и датами проверок. Программа следит за страницами-источниками, но число на сайте меняется только после чтения первоисточника.`,
+      '<strong>Ошибки публикуются.</strong> Если мы ошиблись, исправление и причина попадают в <a href="/ru/updates/" class="project-link">журнал обновлений</a>.',
+      '<strong>Конфиденциальность.</strong> Введённые числа остаются в браузере, а cookie рекламы и аналитики ставятся только с вашего согласия. Подробнее в <a href="/ru/privacy/" class="project-link">политике конфиденциальности</a>.',
+    ],
+    fundingTitle: 'На что живёт сайт',
+    fundingIntro: 'CryptoCalk бесплатный и финансируется рекламой. Вот чего у нас нет:',
+    fundingItems: [
+      '<strong>Партнёрских ссылок.</strong> Мы ничего не получаем, если вы откроете счёт на бирже, у брокера или в кошельке.',
+      '<strong>Платных мест.</strong> Биржи и проекты не платят за попадание в сравнения, значения по умолчанию или рекомендации.',
+      '<strong>Влияния рекламы на расчёты.</strong> Рекламодатели не видят введённые вами числа и не влияют на формулы, комиссии и ставки.',
+    ],
+    fundingOutro: 'Если какое-то число выглядит неверным, <a href="/ru/contact/" class="project-link">напишите нам</a>: мы проверим его и, если это ошибка, исправим и опишем в журнале.',
   },
 };
 
@@ -78,7 +94,7 @@ const webPageSchema = {
   description: c.metaDescription,
   url: `https://cryptocalk.com/${lang}/about/`,
   inLanguage: lang,
-  dateModified: '2026-02-26',
+  dateModified: CALCULATOR_UPDATED['about'],
 };
 ---
 

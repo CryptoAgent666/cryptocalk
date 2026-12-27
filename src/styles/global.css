@@ -88,6 +88,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;   /* the sticky header would cover the heading an anchor leads to */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -479,7 +480,6 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--color-text);
-  opacity: 0.86;
 }
 
 .label-hint {
@@ -1857,7 +1857,6 @@ main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coi
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--color-text);
-  opacity: 0.86;
   margin-bottom: 8px;
   text-transform: uppercase;
   letter-spacing: 0.05em;

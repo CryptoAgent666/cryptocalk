@@ -80,6 +80,10 @@ const CATEGORY_NAMES: Record<string, string> = {
 const calcName = title.split(' — ')[0].split(' | ')[0].trim();
 const calcSlug = basePath.replace(/^\//, '').replace(/\/$/, '');
 const categorySlug = CALCULATOR_CATEGORY[calcSlug] ?? null;
+// The phone styles hang off body.calc-mobile-ux. The class used to be added by a script after first paint, which shrank the
+// header by 4px and moved the whole page (CLS 0.15-0.40 on every calculator, Lighthouse 2026-12-27). It is in the HTML now;
+// the script below still re-checks it.
+const isCalculatorPage = calcSlug in CALCULATOR_CATEGORY;
 const categoryName = categorySlug ? CATEGORY_NAMES[categorySlug] : null;
 
 const webPageSchema = pageType === 'calculator' ? {
@@ -231,7 +235,7 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      // Default: deny ad cookies until user accepts via cookie banner
+      // Default: no analytics or advertising cookies until the visitor accepts them in the cookie banner.
       gtag('consent', 'default', {
         ad_storage: 'denied',
         analytics_storage: 'denied',
@@ -239,14 +243,27 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
         ad_user_data: 'denied',
         wait_for_update: 500,
       });
-      // Restore saved consent immediately (before banner is painted)
+      // The one place that acts on the choice; CookieBanner.astro calls it too. "Essential only" means no analytics
+      // cookies either, as /privacy/ promises. Until 2026-12-27 it granted analytics_storage, so declining SET the _ga
+      // cookies; they are removed here for people who declined earlier.
+      window.ccApplyConsent = function (choice) {
+        window.ccChoice = choice;
+        var g = choice === 'all' ? 'granted' : 'denied';
+        gtag('consent', 'update', { ad_storage: g, analytics_storage: g, ad_personalization: g, ad_user_data: g });
+        if (choice === 'all') { if (window.ccLoadAds) window.ccLoadAds(); return; }
+        var host = location.hostname.replace(/^www\./, '');
+        document.cookie.split(';').forEach(function (c) {
+          var n = c.split('=')[0].trim();
+          if (n.indexOf('_ga') !== 0) return;
+          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+            document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
+        });
+      };
+      // Restore a saved choice before anything loads.
       try {
         var saved = localStorage.getItem('cc_consent');
-        if (saved === 'all') {
-          gtag('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted', ad_personalization: 'granted', ad_user_data: 'granted' });
-        } else if (saved === 'essential') {
-          gtag('consent', 'update', { ad_storage: 'denied', analytics_storage: 'granted', ad_personalization: 'denied', ad_user_data: 'denied' });
-        }
+        if (saved === 'all' || saved === 'essential') window.ccApplyConsent(saved);
       } catch(e) {}
     </script>
     <!-- GA (gtag.js) + AdSense loaders — active on the public website ONLY, and SKIPPED
@@ -265,12 +282,25 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
         ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-BVPMVV27NH';
         document.head.appendChild(ga);
         gtag('js', new Date());
-        gtag('config', 'G-BVPMVV27NH');
-        var ad = document.createElement('script');
-        ad.async = true;
-        ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4859241862365215';
-        ad.crossOrigin = 'anonymous';
-        document.head.appendChild(ad);
+        // Links made with the Share button carry the visitor's inputs in the query string. Analytics gets the
+        // address without them: only campaign tags are kept.
+        var kept = [];
+        location.search.slice(1).split('&').forEach(function (kv) { if (/^(utm_|gclid)/.test(kv)) kept.push(kv); });
+        gtag('config', 'G-BVPMVV27NH', {
+          page_location: location.origin + location.pathname + (kept.length ? '?' + kept.join('&') : ''),
+        });
+        // AdSense does not follow the consent signal above: with ad_storage denied it still set doubleclick cookies,
+        // before any choice and after "Essential only" (checked live 2026-12-27). So the script itself waits for "Accept".
+        window.ccLoadAds = function () {
+          if (window.ccAdsLoaded) return;
+          window.ccAdsLoaded = true;
+          var ad = document.createElement('script');
+          ad.async = true;
+          ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4859241862365215';
+          ad.crossOrigin = 'anonymous';
+          document.head.appendChild(ad);
+        };
+        if (window.ccChoice === 'all') window.ccLoadAds();
       })();
     </script>
     <meta name="google-adsense-account" content="ca-pub-4859241862365215" />
@@ -342,7 +372,7 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
       }
     </script>
   </head>
-  <body>
+  <body class={isCalculatorPage ? 'calc-mobile-ux' : undefined}>
     <a href="#main-content" class="skip-to-content">{lang === 'ru' ? 'Перейти к основному содержанию' : 'Skip to main content'}</a>
     <slot />
     <AgentNudge lang={lang} />
@@ -406,7 +436,20 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
             container.append(toggle, collapsible);
             section.setAttribute('data-mobile-collapsed', 'true');
           });
+          revealHashTarget();
         };
+
+        // A link such as /tax-calculator/#us-reporting must not land in the cut-off part of a collapsed guide.
+        const revealHashTarget = () => {
+          let id = '';
+          try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return; }
+          const target = id && document.getElementById(id);
+          const container = target && target.closest('.seo-mobile-collapsible') && target.closest('.section-container');
+          if (!container || container.getAttribute('data-expanded') === 'true') return;
+          container.querySelector('.seo-mobile-toggle').click();
+          target.scrollIntoView();
+        };
+        window.addEventListener('hashchange', revealHashTarget);
 
         const init = () => {
           markCalculatorContext();

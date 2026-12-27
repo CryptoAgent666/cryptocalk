@@ -233,7 +233,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                         <label><PieChart size={14} /> {getUiString(lang, 'Assets')} ({assets.length})</label>
                         <div className="portfolio-asset-stack">
                             {assets.map((asset) => (
-                                <div key={asset.id} className="portfolio-asset-row">
+                                <div key={asset.id} data-share-row className="portfolio-asset-row">
                                     <div className="portfolio-asset-dot" style={{ background: asset.color }} />
                                     <input type="text" value={asset.name}
                                         onChange={(e) => updateAsset(asset.id, 'name', e.target.value)}
@@ -256,13 +256,13 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                                             className="portfolio-asset-input portfolio-asset-input-target" onFocus={(e) => e.target.select()} />
                                         <span className="portfolio-asset-suffix">%</span>
                                     </div>
-                                    <button onClick={() => removeAsset(asset.id)} className="portfolio-asset-remove" aria-label={getUiString(lang, 'Remove asset')}>
+                                    <button data-share-remove onClick={() => removeAsset(asset.id)} className="portfolio-asset-remove" aria-label={getUiString(lang, 'Remove asset')}>
                                         <Trash2 size={14} />
                                     </button>
                                 </div>
                             ))}
                         </div>
-                        <button onClick={addAsset} className="portfolio-add-asset-btn">
+                        <button data-share-add onClick={addAsset} className="portfolio-add-asset-btn">
                             <Plus size={14} /> {getUiString(lang, 'Add Asset')}
                         </button>
                     </div>

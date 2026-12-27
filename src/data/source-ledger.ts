@@ -141,6 +141,14 @@ const JURISDICTION_NAMES: Record<string, string> = {
   UK: 'United Kingdom', US: 'United States',
 };
 
+/** Russian names for /ru/methodology/ and the per-calculator source block. */
+export const JURISDICTION_NAMES_RU: Record<string, string> = {
+  AT: 'Австрия', AU: 'Австралия', BR: 'Бразилия', CA: 'Канада', CH: 'Швейцария',
+  DE: 'Германия', ES: 'Испания', FR: 'Франция', IN: 'Индия', IT: 'Италия', JP: 'Япония',
+  KR: 'Южная Корея', NL: 'Нидерланды', PL: 'Польша', PT: 'Португалия',
+  UK: 'Великобритания', US: 'США',
+};
+
 export interface JurisdictionRow {
   code: string;
   name: string;
@@ -155,6 +163,8 @@ export interface JurisdictionRow {
   sources: Array<{ host: string; url: string; tier: SourceTier }>;
   /** e.g. "2 statute · 1 secondary" — a jurisdiction is rarely uniform */
   tierSummary: string;
+  /** the same counts as numbers, for other languages */
+  tierCounts: Record<SourceTier, number>;
   verified: string | null;
 }
 
@@ -198,6 +208,7 @@ export const JURISDICTION_ROWS: JurisdictionRow[] = (() => {
         tier: (counts.secondary > 0 ? 'secondary' : (counts.gov > 0 ? 'gov' : 'protocol')) as SourceTier,
         sources,
         tierSummary,
+        tierCounts: counts,
         verified: dates.length ? dates.sort().slice(-1)[0] : null,
       };
     })
@@ -238,9 +249,15 @@ export const PROTOCOL_ROWS: ProtocolRow[] = PROTOCOL_KEYS.flatMap(([frag, label]
   }];
 });
 
+/** Entries still behind a calculator. The page used to count the removed ones as well (110 instead of 102). */
+const LIVE = CONSTANTS.filter((c) => c.status !== 'removed');
+
 export const LEDGER_STATS = {
-  total: CONSTANTS.length,
-  regulatory: CONSTANTS.filter((c) => c.is_regulatory).length,
+  total: LIVE.length,
+  /** tax rules, i.e. exactly the values counted in the jurisdiction table */
+  taxRules: JURISDICTION_ROWS.reduce((n, r) => n + r.tracked, 0),
+  /** values with the date of an individual re-check */
+  dated: LIVE.filter((c) => isoDate(c.last_updated_hint)).length,
   jurisdictions: JURISDICTION_ROWS.length,
   /** jurisdictions where EVERY tracked value is backed by a statute/authority page */
   govBacked: JURISDICTION_ROWS.filter((r) => r.tier === 'gov').length,
@@ -277,6 +294,7 @@ export interface CalcConstantRow {
   what: string;
   value: string;
   jurisdiction: string | null;
+  jurisdictionCode: string | null;
   sourceUrl: string | null;
   sourceHost: string;
   tier: SourceTier;
@@ -311,6 +329,7 @@ export function constantsForComponent(component: string | string[]): CalcConstan
       what: shortLabel(label),
       value: withUnit(shortValue(c.value, c.key), c.unit),
       jurisdiction: juris,
+      jurisdictionCode: c.jurisdiction ?? null,
       sourceUrl: c.source_url ?? null,
       sourceHost: hostOf(c.source_url),
       tier: tierOf(c.source_url, c.is_regulatory !== false),

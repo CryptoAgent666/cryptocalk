@@ -72,7 +72,9 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                 if (!mounted) return;
                 if (gasRes?.result?.SafeGasPrice) {
                     // Only over the untouched default: the visitor may have picked another network meanwhile.
-                    setGasPrice((cur) => (cur === '0.15' ? String(gasRes.result.SafeGasPrice) : cur));
+                    // Etherscan sends nine decimals; three significant digits are plenty for a fee estimate.
+                    const live = Number(Number(gasRes.result.SafeGasPrice).toPrecision(3));
+                    if (live > 0) setGasPrice((cur) => (cur === '0.15' ? String(live) : cur));
                 }
                 if (priceRes?.ethereum?.usd) {
                     setEthPrice((cur) => (cur === ethx(1) ? String(priceRes.ethereum.usd) : cur));

@@ -7,18 +7,20 @@ export interface Props {
 
 const { lang = 'en' } = Astro.props;
 
-const copy: Record<string, { text: string; accept: string; decline: string; learnMore: string }> = {
+const copy: Record<string, { text: string; accept: string; decline: string; learnMore: string; label: string }> = {
   en: {
     text: 'We use cookies for analytics and personalised advertising. You can accept all or use essential cookies only.',
     accept: 'Accept all',
     decline: 'Essential only',
     learnMore: 'Privacy Policy',
+    label: 'Cookie consent',
   },
   ru: {
     text: 'Мы используем cookie для аналитики и персонализированной рекламы. Вы можете принять все или использовать только необходимые.',
     accept: 'Принять все',
     decline: 'Только необходимые',
     learnMore: 'Политика конфиденциальности',
+    label: 'Согласие на cookie',
   },
 };
 
@@ -27,7 +29,7 @@ const c = copy[langKey];
 const privacyHref = lang === 'en' ? '/privacy/' : `/${lang}/privacy/`;
 ---
 
-<div id="cookie-banner" class="cookie-banner" aria-live="polite" role="region" aria-label="Cookie consent">
+<div id="cookie-banner" class="cookie-banner" aria-live="polite" role="region" aria-label={c.label}>
   <div class="cookie-inner">
     <p class="cookie-text">
       {c.text}
@@ -161,42 +163,34 @@ const privacyHref = lang === 'en' ? '/privacy/' : `/${lang}/privacy/`;
     } catch {}
   }
 
-  // Enable / disable Google Ads personalisation based on consent
+  // Consent signals, the ad script and the clean-up of old cookies all live in Layout.astro.
   function applyConsent(value: 'all' | 'essential'): void {
-    if (typeof window.gtag === 'function') {
-      if (value === 'all') {
-        window.gtag('consent', 'update', {
-          ad_storage: 'granted',
-          analytics_storage: 'granted',
-          ad_personalization: 'granted',
-          ad_user_data: 'granted',
-        });
-      } else {
-        window.gtag('consent', 'update', {
-          ad_storage: 'denied',
-          analytics_storage: 'granted',
-          ad_personalization: 'denied',
-          ad_user_data: 'denied',
-        });
-      }
-    }
+    const w = window as Window & { ccApplyConsent?: (v: 'all' | 'essential') => void; ccAdsLoaded?: boolean };
+    w.ccApplyConsent?.(value);
+    // The ad script cannot be unloaded, so withdrawing consent needs a fresh page.
+    if (value === 'essential' && w.ccAdsLoaded) window.location.reload();
   }
 
   // Inside the native app this banner is worse than useless: GA and AdSense are skipped there
   // (see Layout.astro), so it asks consent for things that never load — while AdMob, which DOES
   // run on Android, is not covered by it at all. It was also cited in the iOS 5.1.2 rejection.
-  // Hide it here; the correct consent surface for AdMob is Google's UMP form, which is not wired
-  // up yet — until it is, EEA/UK users see no ad-consent prompt in the app.
+  // Hide it here; the consent surface for AdMob is Google's UMP form (AdMobAds.astro).
   if (document.documentElement.getAttribute('data-native') === '1') {
     banner?.remove();
   } else
 
-  // On page load: restore consent or show banner
+  // On page load: no banner once a choice is saved
   if (hasConsent()) {
-    banner?.classList.add('hidden');
-    const saved = localStorage.getItem(COOKIE_KEY) as 'all' | 'essential';
-    applyConsent(saved ?? 'essential');
+    banner?.classList.add('hidden');   // Layout.astro has already applied the saved choice
   }
+
+  // "Cookie settings" buttons (privacy pages) bring the banner back so the choice can be changed.
+  document.querySelectorAll('[data-cookie-settings]').forEach((el) => {
+    el.addEventListener('click', () => {
+      banner?.classList.remove('hidden');
+      document.getElementById('cookie-decline')?.focus();
+    });
+  });
 
   document.getElementById('cookie-accept')?.addEventListener('click', () => {
     setConsent('all');

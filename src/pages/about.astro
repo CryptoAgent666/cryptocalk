@@ -3,6 +3,8 @@ import { PERSON_SAME_AS } from '../data/entity';
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { LEDGER_STATS } from '../data/source-ledger';
+import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { Mail, Briefcase, Code, Twitter, Linkedin, Instagram, Globe } from 'lucide-react';
 
 const breadcrumbSchema = {
@@ -23,7 +25,7 @@ const webPageSchema = {
   url: 'https://cryptocalk.com/about/',
   inLanguage: 'en',
   dateCreated: '2024-02-01T00:00:00+00:00',
-  dateModified: '2026-08-25T00:00:00+00:00',
+  dateModified: CALCULATOR_UPDATED['about'],
   mainEntity: {
     '@type': 'Person',
     '@id': 'https://cryptocalk.com/about/#founder',
@@ -146,10 +148,10 @@ const webPageSchema = {
         <h2>Why Trust CryptoCalk</h2>
         <ul class="trust-list">
           <li><strong>Transparent calculations</strong>: every formula is visible on the page it belongs to. You can verify the math yourself.</li>
-          <li><strong>Primary sources, not summaries</strong>: tax rates and thresholds are read from the statute or the tax authority itself — Portugal's figures from the <em>Código do IRS</em>, Germany's from EStG and ErbStG, Canada's from the Income Tax Act, Japan's from the NTA. Protocol facts are read from the protocol, down to Bitcoin Core's own dust threshold.</li>
-          <li><strong>Verified on a schedule, and dated</strong>: 101 regulatory and protocol constants are tracked in a ledger with the source and date each was last confirmed. An automated monitor watches those sources; every flag is re-checked by hand against the primary source before a number changes. See the <a href="/methodology/" class="project-link">methodology</a>.</li>
+          <li><strong>Primary sources, not summaries</strong>: tax rates and thresholds are read from the statute or the tax authority itself — Portugal's figures from the <em>Código do IRS</em>, Germany's from EStG and ErbStG, Canada's from the Income Tax Act, Japan's from the NTA. Protocol facts are read from the protocol, such as the halving schedule in Bitcoin Core's source code. Where a value still rests on a secondary guide, the methodology page says so.</li>
+          <li><strong>Verified on a schedule</strong>: {LEDGER_STATS.total} tax, protocol and model values are tracked in a ledger, which records their sources and the dates of re-checks. An automated monitor watches those sources; every flag is re-checked by hand against the primary source before a number changes. See the <a href="/methodology/" class="project-link">methodology</a>.</li>
           <li><strong>Corrections are published, not buried</strong>: when we have got a number wrong — a Dash mining reward overstated 4×, a Japanese inheritance estimate ~3× too high — the fix and its reasoning go into the <a href="/updates/" class="project-link">changelog</a>.</li>
-          <li><strong>Privacy-first</strong>: all calculations run in your browser. Your numbers are never sent to our servers.</li>
+          <li><strong>Privacy</strong>: all calculations run in your browser. Advertising and analytics cookies are set only if you accept them; the <a href="/privacy/" class="project-link">privacy policy</a> lists what is stored and who receives what.</li>
         </ul>
       </section>
 
@@ -162,7 +164,7 @@ const webPageSchema = {
           <li><strong>No affiliate links.</strong> We do not earn a commission when you open an account at an exchange, a broker, or a wallet. There are no referral parameters anywhere on this site.</li>
           <li><strong>No paid placements or sponsored results.</strong> No exchange, miner, or protocol pays to appear in a comparison, a default value, or a recommendation.</li>
           <li><strong>Advertising never touches the math.</strong> Ad slots are placed around content; they have no access to your inputs and no influence on a formula, a fee assumption, or a tax rate.</li>
-          <li><strong>No account, no tracking of your figures.</strong> Nothing you type into a calculator is transmitted or stored.</li>
+          <li><strong>No account, no tracking of your figures.</strong> What you type into a calculator stays in your browser, unless you press Share and send the link to someone.</li>
         </ul>
         <p>If you ever find a number here that looks like it was chosen to sell you something rather than to be correct, <a href="/contact/" class="project-link">write to us</a> — that is a bug, and it will be fixed and logged like any other.</p>
       </section>

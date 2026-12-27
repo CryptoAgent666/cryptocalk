@@ -329,7 +329,7 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
         </div>
 
         <!-- Trusted by users worldwide -->
-        <p class="hero-trust">{t.freeForever} — {t.noSignup}.</p>
+        <p class="hero-trust">Введённые числа остаются в вашем браузере.</p>
       </div>
     </section>
 
@@ -1403,6 +1403,10 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
       min-height: 40px;
       padding: 0 10px;
     }
+    /* the header is two rows tall here, so anchors need more room than the 88px set for every page */
+    :global(html) {
+      scroll-padding-top: 140px;
+    }
     .hero {
       padding: 48px 24px 40px;
     }
@@ -1427,6 +1431,13 @@ const homepageSchemas = [websiteSchema, organizationSchema, itemListSchema, home
     .footer-links {
       flex-direction: column;
       gap: 32px;
+    }
+  }
+
+  /* On a phone this link pushed the header to three rows (166px, always on screen); the hero button goes to the same list. */
+  @media (max-width: 480px) {
+    .header-link {
+      display: none;
     }
   }
 </style>

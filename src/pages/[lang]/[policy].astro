@@ -3,24 +3,32 @@ import Layout from '../../layouts/Layout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import type { Lang } from '../../i18n/utils';
-import { LEDGER_STATS } from '../../data/source-ledger';
+import { JURISDICTION_NAMES_RU, JURISDICTION_ROWS, LEDGER_STATS, PROTOCOL_ROWS, type SourceTier } from '../../data/source-ledger';
+import { CALCULATOR_UPDATED } from '../../data/calculator-updated';
 
-// Policy strings use <strong>/<em> for emphasis (e.g. "Google AdSense", "Google AdMob" in the ads section
-// added 2026-08-25). Rendered as {paragraph} they reached readers as literal "<strong>…</strong>" on all five
-// locale privacy pages (calkcheck 2026-10-13). Escape everything, then restore only those two inline tags.
+// Policy strings may use <strong>, <em>, <code> and same-site links. Rendered as {paragraph} the tags reached readers as
+// literal text (calkcheck 2026-10-13), so everything is escaped first and only these are restored.
 function renderInline(t: string): string {
   return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/&lt;(\/?)(strong|em)&gt;/g, '<$1$2>');
+    .replace(/&lt;(\/?)(strong|em|code)&gt;/g, '<$1$2>')
+    .replace(/&lt;a href="(\/[^"]*)"&gt;(.*?)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
 }
 
 type PolicyKey = 'privacy' | 'editorial-policy' | 'methodology';
 type LocalizedLang = Exclude<Lang, 'en'>;
 
 interface PolicySection {
+  id?: string;
   heading: string;
+  /** a sub-section: rendered as h3 */
+  sub?: boolean;
   paragraphs?: string[];
   bullets?: string[];
   links?: Array<{ href: string; label: string }>;
+  table?: 'jurisdictions' | 'protocol';
+  /** the button that brings the cookie banner back (website only) */
+  cookieButton?: string;
+  after?: string[];
 }
 
 interface PolicyContent {
@@ -32,61 +40,109 @@ interface PolicyContent {
   sections: PolicySection[];
 }
 
-const LAST_UPDATED = '20/02/2026';
-// Only the pages whose text actually changed carry a newer date — a shared constant would
-// stamp fake freshness on the ones that did not change.
-const UPDATED_OVERRIDES: Partial<Record<PolicyKey, Partial<Record<LocalizedLang, string>>>> = {
-  privacy: { ru: '25/08/2026' },
+/** «1 статья, 2 статьи, 5 статей» */
+const plural = (n: number, one: string, few: string, many: string) => {
+  const m10 = n % 10, m100 = n % 100;
+  return `${n} ${m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many}`;
 };
+const values = (n: number) => plural(n, 'значение', 'значения', 'значений');
+
+const TIER_RU: Record<SourceTier, string> = { gov: 'закон', protocol: 'протокол', secondary: 'вторичный', market: 'рынок' };
+const PROTOCOL_RU: Record<string, string> = {
+  'Bitcoin block subsidy': 'Награда за блок биткоина',
+  'Bitcoin block subsidy (halving model)': 'Награда за блок биткоина (модель халвинга)',
+  'Next Bitcoin halving block': 'Блок следующего халвинга биткоина',
+  'Ethereum validator activation balance': 'Минимум для валидатора Ethereum',
+  'Avalanche Primary Network validator minimum': 'Минимум для валидатора основной сети Avalanche',
+  'Zcash miner block reward': 'Награда майнера за блок Zcash',
+  'Dash miner block reward': 'Награда майнера за блок Dash',
+};
+// A new ledger row without a Russian name must stop the build, not print English on a Russian page.
+for (const r of JURISDICTION_ROWS) if (!JURISDICTION_NAMES_RU[r.code]) throw new Error(`No Russian name for jurisdiction ${r.code}`);
+for (const r of PROTOCOL_ROWS) if (!PROTOCOL_RU[r.what]) throw new Error(`No Russian label for protocol row "${r.what}"`);
+const ruValue = (v: string) => v.replace(/(\d),(?=\d{3})/g, '$1\u00a0').replace('.', ',').replace('block height', '').trim();
+const tierSummaryRu = (counts: Record<SourceTier, number>) =>
+  (['gov', 'protocol', 'secondary', 'market'] as SourceTier[]).filter((t) => counts[t] > 0).map((t) => `${TIER_RU[t]}: ${counts[t]}`).join(' · ');
 
 const contentByPolicy: Record<PolicyKey, Record<LocalizedLang, PolicyContent>> = {
   privacy: {
     ru: {
       pageTitle: 'Политика конфиденциальности — CryptoCalk',
-      metaDescription: 'Политика конфиденциальности CryptoCalk: как мы обрабатываем персональные данные, локальное хранилище браузера и сторонние источники вроде CoinGecko.',
+      metaDescription: 'Политика конфиденциальности CryptoCalk: что хранится в браузере, когда ставятся cookie аналитики и рекламы и каким сервисам виден ваш IP-адрес.',
       heading: 'Политика конфиденциальности',
       updatedLabel: 'Обновлено',
-      intro:
-        'CryptoCalk — сайт с упором на калькуляторы. Большинство расчетов выполняется в браузере, а сбор данных сведен к минимуму.',
+      intro: 'CryptoCalk — сайт с калькуляторами. Почти все расчёты идут прямо в вашем браузере, а данных мы собираем как можно меньше. Ниже перечислено, что хранится на вашем устройстве и кто что получает.',
       sections: [
         {
-          heading: '1. Какие данные мы собираем',
-          paragraphs: ['Для использования калькуляторов не требуется регистрация и персональные данные.'],
-          bullets: [
-            'Нет обязательного создания аккаунта.',
-            'Нет необходимости подключать кошелек для базового использования.',
-            'Нет сбора KYC-данных внутри калькуляторов.',
+          heading: '1. Какие данные мы получаем',
+          paragraphs: ['Чтобы пользоваться калькуляторами, не нужны ни регистрация, ни личные данные, ни подключение кошелька, ни проверка личности.'],
+          after: [
+            '<strong>Числа в калькуляторах.</strong> Они обрабатываются в браузере и нам не отправляются. Исключение одно: кнопка «Поделиться» записывает введённые значения в ссылку. Тот, кто её откроет (в том числе вы сами), передаст эти значения нашему серверу как часть адреса страницы. В Google Analytics они не попадают.',
+            '<strong>Форма обратной связи.</strong> Если вы нам пишете, мы получаем указанные имя, адрес почты, тему и текст сообщения и используем их, чтобы ответить. От спама форму защищает Cloudflare Turnstile, который проверяет браузер и IP-адрес, а письмо доставляет почтовый сервис Resend.',
           ],
         },
         {
-          heading: '2. Хранение данных в браузере',
-          paragraphs: ['Для скорости и удобства используется ограниченное локальное хранение.'],
+          heading: '2. Что хранится в браузере',
           bullets: [
-            '`localStorage`: тема интерфейса.',
-            '`sessionStorage`: временный кэш рыночных данных.',
+            '<code>localStorage</code>: светлая или тёмная тема, ваш выбор по cookie и отметка о том, что вы закрыли баннер приложения для Android. В приложении там же хранится счётчик, который ограничивает частоту полноэкранной рекламы.',
+            '<code>sessionStorage</code>: рыночные цены, сохранённые на короткое время, пока открыта вкладка.',
           ],
+          after: ['Эти данные можно в любой момент удалить в настройках браузера.'],
         },
         {
-          heading: '3. Внешние провайдеры данных',
-          paragraphs: [
-            'Часть калькуляторов использует рыночные цены из CoinGecko API. Ознакомьтесь с политикой провайдера отдельно.',
+          heading: '3. Внешние источники данных',
+          paragraphs: ['Часть калькуляторов загружает живые данные напрямую из открытых сервисов. Браузер обращается к ним сам, поэтому они видят ваш IP-адрес, как и любой сайт. Введённые вами числа они не получают.'],
+          bullets: [
+            'CoinGecko: цены монет.',
+            'Открытые рыночные данные Binance: история цен в калькуляторах DCA и «Что если».',
+            'mempool.space и blockchain.info: показатели сети биткоина.',
+            'Etherscan: текущая цена газа в Ethereum.',
+            'Google Fonts: шрифт сайта.',
           ],
+          after: ['Данные WhatToMine для майнинга идут через наш сервер, поэтому сам WhatToMine вас не видит.'],
           links: [{ href: 'https://www.coingecko.com/en/privacy', label: 'Политика конфиденциальности CoinGecko' }],
         },
         {
-          heading: '4. Срок хранения и финансовое предупреждение',
+          heading: '4. Cookie и аналитика',
           paragraphs: [
-            'Основные данные ограничены локальным хранилищем браузера и стандартными техническими логами хостинга.',
-            'CryptoCalk — образовательный сервис и не является финансовой, юридической или налоговой консультацией.',
+            'Google Analytics показывает нам, сколько людей заходит на сайт, какие страницы они читают и примерно откуда приходят. Свои cookie (<code>_ga</code> и <code>_ga_*</code>) он ставит, только если вы нажали <strong>«Принять все»</strong>. Пока вы не выбрали или если нажали <strong>«Только необходимые»</strong>, cookie аналитики не ставятся: Google получает лишь сигналы без cookie, например о том, что страница открыта.',
+            'Изменить выбор можно в любой момент:',
+          ],
+          cookieButton: 'Настройки cookie',
+          after: ['Наш хостинг-провайдер Cloudflare измеряет скорость страниц и посещаемость с помощью Web Analytics, которая не использует cookie.'],
+        },
+        {
+          heading: '5. Реклама на сайте',
+          paragraphs: [
+            'На сайте может показываться реклама <strong>Google AdSense</strong>. AdSense использует cookie, чтобы подбирать объявления по посещениям этого и других сайтов. Мы загружаем его только после нажатия «Принять все». Если вы выбрали «Только необходимые» или ещё не сделали выбор, рекламный скрипт не загружается и cookie не ставит.',
+            'Если вы согласились, а потом передумали, нажмите кнопку «Настройки cookie» выше: рекламный скрипт перестанет загружаться, а наши cookie аналитики удалятся. Cookie, которые Google уже поставил на своих доменах, можно удалить в настройках браузера.',
+          ],
+          links: [
+            { href: 'https://adssettings.google.com/', label: 'Настройки рекламы Google' },
+            { href: 'https://policies.google.com/technologies/partner-sites?hl=ru', label: 'Как Google использует данные с сайтов партнёров' },
           ],
         },
         {
-          heading: '5. Реклама и приложение для Android',
+          heading: '6. Реклама в приложении для Android',
           paragraphs: [
-            'На сайте мы показываем рекламу <strong>Google AdSense</strong>, которая использует cookie для персонализации. Баннер согласия позволяет отказаться от необязательных cookie.',
-            'Приложение для Android не использует AdSense — оно показывает рекламу через <strong>Google AdMob</strong>. Для показа, измерения и защиты от мошенничества SDK Google собирает и передаёт Google <strong>рекламный идентификатор</strong> устройства, IP-адрес (из него выводится приблизительное местоположение), ваши взаимодействия с рекламой и диагностическую информацию. Суммы, которые вы вводите в калькулятор, к этому не относятся — они не покидают устройство.',
-            '<strong>В ЕЭЗ, Великобритании и Швейцарии</strong> приложение запрашивает согласие до обращения за рекламой — через платформу сообщений Google. Изменить решение можно в любой момент кнопкой <em>Настройки приватности рекламы</em>. В любой стране рекламный идентификатор можно сбросить или удалить в Android: <em>Настройки → Конфиденциальность → Реклама</em>. Приложение для iOS рекламу не показывает.',
+            'Приложение для Android не использует AdSense. Рекламу в нём показывает <strong>Google AdMob</strong>. Для показа, измерения и защиты от мошенничества Google получает <strong>рекламный идентификатор</strong> устройства, IP-адрес (по нему определяется приблизительное местоположение), ваши действия с рекламой и диагностические данные. Числа, которые вы вводите в калькулятор, туда не входят.',
+            '<strong>В ЕЭЗ, Великобритании и Швейцарии</strong> приложение спрашивает согласие до первого запроса рекламы. Изменить решение можно кнопкой <em>Настройки приватности рекламы</em> внизу любого экрана. В любой стране рекламный идентификатор можно сбросить или удалить в Android: <em>Настройки → Конфиденциальность → Реклама</em>.',
           ],
+        },
+        {
+          heading: '7. Сколько хранятся данные',
+          paragraphs: ['Большая часть данных лежит только в вашем браузере, пока вы их не удалите. На сервере могут вестись обычные технические журналы, нужные для безопасности и стабильной работы; их срок хранения задаёт хостинг.'],
+        },
+        {
+          heading: '8. Ваши права',
+          paragraphs: [
+            'Законы вашей страны могут давать вам право узнать, какие данные о вас есть, исправить их, удалить или ограничить их обработку. У нас таких данных очень мало: письма из формы обратной связи и данные аналитики, если вы на неё согласились. Напишите нам, и мы найдём их и удалим. В ЕЭЗ вы также можете пожаловаться в местный орган по защите данных.',
+            'Сайт не предназначен для детей младше 13 лет, и мы сознательно не собираем их данные.',
+          ],
+        },
+        {
+          heading: '9. Изменения и контакты',
+          paragraphs: ['Если политика меняется, мы обновляем дату в начале страницы. Вопросы о данных можно задать по почте support@cryptocalk.com или через <a href="/ru/contact/">форму обратной связи</a>.'],
         },
       ],
     },
@@ -94,43 +150,54 @@ const contentByPolicy: Record<PolicyKey, Record<LocalizedLang, PolicyContent>> =
   'editorial-policy': {
     ru: {
       pageTitle: 'Редакционная политика — CryptoCalk',
-      metaDescription: 'Редакционная политика CryptoCalk: как пишутся, проверяются, обновляются и исправляются материалы на страницах калькуляторов.',
+      metaDescription: 'Редакционная политика CryptoCalk: откуда берутся ставки и формулы, как проверяются и исправляются материалы и на что живёт сайт.',
       heading: 'Редакционная политика',
       updatedLabel: 'Обновлено',
-      intro:
-        'Эта политика описывает подход CryptoCalk к созданию и проверке материалов, чтобы результаты калькуляторов были понятными и проверяемыми.',
+      intro: 'Здесь описано, как мы пишем и проверяем страницы калькуляторов. Цель простая: до того как действовать по результату, вы должны понимать, что вводите, из чего складывается ответ и чего он не учитывает.',
       sections: [
         {
-          heading: '1. Редакционные принципы',
+          heading: '1. Принципы',
           bullets: [
-            'Сначала простое объяснение, затем формулы.',
-            'Допущения показываются рядом с результатом.',
-            'Образовательный контент отделен от промо-блоков.',
-            'Явный дисклеймер: это не финансовая консультация.',
+            'Сначала простое объяснение, потом формулы.',
+            'Допущения показаны рядом с результатом.',
+            'Обучающие тексты отделены от рекламы.',
+            'Мы прямо говорим, что калькулятор не заменяет финансовую консультацию.',
           ],
         },
         {
-          heading: '2. Ревью и контроль качества',
+          heading: '2. Требования к источникам',
+          paragraphs: ['Рыночные цены загружаются из открытых сервисов, в основном из CoinGecko. Формулы взяты из общепринятой финансовой математики. К тому, что задано законом или протоколом (налоговые ставки, сроки владения, льготы, награды за блок), требования строже:'],
           bullets: [
-            'Проверка формул и единиц измерения.',
-            'Проверка ограничений и валидности полей ввода.',
-            'Базовая проверка SEO-разметки и schema.',
-            'Сборка production перед публикацией.',
+            `<strong>Главный источник — первоисточник.</strong> Это закон, налоговая служба или код протокола. Статья о налогах может подсказать, что правило изменилось, но записать мы стремимся сам закон. Где пока опираемся на вторичный источник, это видно в таблице на <a href="/ru/methodology/">странице методологии</a>.`,
+            `<strong>Проверки датируются.</strong> Мы отслеживаем ${values(LEDGER_STATS.total)}. У налоговых и протокольных записана страница-источник, а у ${LEDGER_STATS.dated} есть дата отдельной перепроверки.`,
+            '<strong>Перепроверка идёт по расписанию.</strong> Программа регулярно перечитывает страницы-источники. Изменения с известной датой, такие как халвинг или начало налогового года, стоят в календаре.',
+            '<strong>Сигнал ещё не означает правку.</strong> Если источник изменился, сначала заново читается первоисточник, и только потом меняется число на сайте.',
           ],
         },
         {
-          heading: '3. Обновления и исправления',
-          paragraphs: [
-            'Мы обновляем материалы при изменении API, предпосылок расчетов или технических требований.',
-            'Существенные исправления фиксируются в changelog проекта.',
+          heading: '3. Проверка перед публикацией',
+          bullets: [
+            'Проверяем формулы и единицы измерения.',
+            'Смотрим, понятны ли поля ввода и результат.',
+            'Проверяем заголовки, описания и разметку страницы.',
+            'Собираем и проверяем рабочую версию сайта.',
           ],
         },
         {
-          heading: '4. Партнерские ссылки и риск',
+          heading: '4. Исправления',
           paragraphs: [
-            'В калькуляторах не используются партнерские ссылки. Монетизация никогда не повлияет на логику расчетов.',
-            'Результаты являются оценочными и требуют самостоятельной проверки перед решениями.',
+            'Найденную ошибку мы сначала исправляем, а затем описываем в <a href="/ru/updates/">журнале обновлений</a>. Старые записи не переписываем: исправление получает новую запись со своей датой.',
+            'Свои ошибки мы публикуем. Например, доход майнера Dash был завышен примерно вчетверо, японский налог на наследство — примерно втрое, а награда за блок Kaspa занижена в десять раз. Подробности есть на <a href="/ru/methodology/">странице методологии</a>.',
+            'Если вы считаете, что число неверно, <a href="/ru/contact/">напишите нам</a> и приложите источник, с которым сравниваете.',
           ],
+        },
+        {
+          heading: '5. На что живёт сайт',
+          paragraphs: ['Сайт бесплатный и финансируется только рекламой. Партнёрских ссылок нет: мы ничего не получаем, если вы откроете счёт на бирже, у брокера или в кошельке. Платных мест в сравнениях тоже нет, а рекламодатели не влияют на формулы, значения по умолчанию и выводы.'],
+        },
+        {
+          heading: '6. Предупреждение о риске',
+          paragraphs: ['Цены криптовалют сильно меняются. Результат калькулятора — это оценка по введённым вами числам и доступным рыночным данным. Перед решением проверьте его самостоятельно.'],
         },
       ],
     },
@@ -138,41 +205,121 @@ const contentByPolicy: Record<PolicyKey, Record<LocalizedLang, PolicyContent>> =
   methodology: {
     ru: {
       pageTitle: 'Методология калькуляторов — CryptoCalk',
-      metaDescription: 'Методология CryptoCalk: как рассчитываются, проверяются и интерпретируются результаты в калькуляторах прибыли, DCA, налогов, майнинга и риска.',
+      metaDescription: 'Как считают калькуляторы CryptoCalk: формулы, живые данные, источники налоговых ставок по 17 странам, опубликованные исправления и ограничения.',
       heading: 'Как мы строим калькуляторы',
       updatedLabel: 'Обновлено',
-      intro:
-        'Калькуляторы CryptoCalk детерминированы: результат строится по заданным формулам на основе явных входных данных.',
+      intro: 'Калькулятор CryptoCalk считает по заданной формуле: одинаковые исходные числа всегда дают одинаковый ответ. На этой странице описано, откуда берутся данные, как мы их проверяем и чего расчёты не учитывают.',
       sections: [
         {
-          heading: '1. Базовый подход',
+          heading: '1. Общий подход',
           bullets: [
-            'Определяем формулу под задачу (прибыль, ROI, ликвидация и т.д.).',
-            'Нормализуем входные значения в согласованные единицы.',
-            'Считаем на клиенте в реальном времени.',
-            'Показываем ключевые допущения рядом с результатами.',
+            'Подбираем формулу под задачу: прибыль, ROI, ликвидация, сложный процент.',
+            'Приводим все введённые значения к единым единицам.',
+            'Считаем прямо в браузере, результат меняется сразу.',
+            'Показываем главные допущения рядом с ответом.',
           ],
         },
         {
-          heading: '2. Источники данных и кэш',
-          paragraphs: [
-            'Основной источник live-цен — CoinGecko API. На клиенте применяется кэширование и дедупликация запросов.',
-          ],
-          links: [{ href: 'https://www.coingecko.com/en/api/documentation', label: 'Документация CoinGecko API' }],
+          id: 'data-sources',
+          heading: '2. Источники данных',
+          paragraphs: ['В калькуляторах есть два вида чисел, и обновляются они по-разному: живые рыночные данные и правила, заданные законом или протоколом.'],
         },
         {
-          heading: '3. Группы формул',
+          heading: 'Живые рыночные данные',
+          sub: true,
           paragraphs: [
-            'Ключевые направления: Прибыль/ROI, DCA/исторические сценарии, инструменты риска и маржи.',
-            'Примеры: Прибыль, ROI, DCA, Что если, Размер позиции и Ликвидация.',
+            'Цены загружаются при открытии страницы, в основном из CoinGecko, и на короткое время сохраняются в браузере. Калькуляторы DCA и «Что если» используют дневные цены, которые хранятся на нашем сайте, а более свежие запрашивают у открытого сервиса данных Binance.',
+            'Калькуляторы ASIC и GPU берут сложность, хешрейт, награду за блок и цены из WhatToMine. Запрос идёт через наш сервер, который хранит копию до десяти минут. Если источник недоступен, калькулятор берёт сохранённый снимок и показывает его дату.',
+            'Калькулятор майнинга биткоина начинает с такого снимка, поэтому результат виден сразу. Затем он загружает цену из CoinGecko и сложность сети из mempool.space (запасной источник — blockchain.info), а если это не удалось, сообщает об этом. Калькулятор комиссий за газ запрашивает текущую цену газа Ethereum у Etherscan.',
+          ],
+          links: [
+            { href: 'https://www.coingecko.com/en/api/documentation', label: 'Документация CoinGecko API' },
+            { href: 'https://whattomine.com/', label: 'WhatToMine' },
+            { href: 'https://mempool.space/docs/api/rest', label: 'mempool.space API' },
           ],
         },
         {
-          heading: '4. Ограничения и корректное использование',
+          heading: 'Налоговые правила и параметры протоколов',
+          sub: true,
           paragraphs: [
-            'Реальные результаты зависят от спреда, проскальзывания, комиссий и тайминга исполнения.',
-            'Используйте результаты как оценку для планирования, а не как гарантию.',
+            `Ставки налогов, сроки владения, льготы и награды за блок нельзя получить из сервиса котировок: их задают закон и правила сети. Мы ведём реестр, в котором сейчас ${values(LEDGER_STATS.total)}: ${plural(LEDGER_STATS.taxRules, 'налоговое правило', 'налоговых правила', 'налоговых правил')} по ${LEDGER_STATS.jurisdictions} странам, а также параметры протоколов, формул и рынка. У налоговых и протокольных значений записана страница, с которой они прочитаны, а у ${LEDGER_STATS.dated} есть дата отдельной перепроверки.`,
+            'Мы стремимся читать сам закон, а не его пересказ. Например:',
           ],
+          bullets: [
+            'Ставка Португалии 28% и освобождение после 365 дней взяты из кодекса о подоходном налоге (Código do IRS, ст. 72 и 10).',
+            'Ставки Австралии опубликованы налоговой службой ATO, а Германии — в текстах законов EStG и ErbStG.',
+            'Канадское правило 50% взято из ст. 38 Income Tax Act, японские ставки на наследство — у налоговой службы NTA, а бразильские 15–22,5% — из закона 8.981.',
+            'Расписание халвингов биткоина взято из исходного кода Bitcoin Core, время и награда блока Zcash — из его официальных предложений ZIP, а награды майнеров сверяются с данными самих сетей.',
+          ],
+        },
+        {
+          heading: 'Какой источник стоит за каждой страной',
+          sub: true,
+          paragraphs: [
+            `Правило «только первоисточник» выполнено не везде, поэтому публикуем сам реестр. «Закон» означает налоговую службу, министерство или базу законов, «вторичный» — статью или справочник о налогах. Значение из вторичного источника может быть верным, но мы ещё не сверили его с текстом закона. Хотя бы одно такое значение есть у ${LEDGER_STATS.secondaryBacked} стран из ${LEDGER_STATS.jurisdictions}, и они стоят в очереди на перепроверку.`,
+          ],
+          table: 'jurisdictions',
+          after: ['В столбце «Проверено» стоит дата последней перепроверки. Прочерк означает, что значение осталось с первого аудита и отдельно не перепроверялось, а не то, что оно устарело.'],
+        },
+        {
+          heading: 'Параметры протоколов',
+          sub: true,
+          paragraphs: ['Эти числа задают правила самой сети, поэтому источником служит её спецификация, код клиента или официальное предложение об изменении.'],
+          table: 'protocol',
+        },
+        {
+          heading: 'Как мы поддерживаем значения в актуальном состоянии',
+          sub: true,
+          paragraphs: [
+            'Программа по расписанию перечитывает страницы-источники и отмечает те, что изменились. Ни одно число не меняется автоматически: сначала заново читается первоисточник. Изменения с известной датой (халвинг, новая эпоха эмиссии, начало налогового года) стоят в календаре.',
+            'Каждое заметное изменение попадает в <a href="/ru/updates/">журнал обновлений</a>.',
+          ],
+        },
+        {
+          heading: 'Ошибки, которые мы нашли у себя',
+          sub: true,
+          bullets: [
+            '<strong>Доход от майнинга Dash был завышен вчетверо.</strong> В расчёт попадала вся награда блока, хотя майнер получает только четверть. После этого мы проверили остальные монеты и нашли такие же ошибки у Zcash и Ethereum Classic.',
+            '<strong>Налог на наследство в Японии был завышен примерно втрое.</strong> Одна ставка применялась ко всему наследству, а по закону его сначала делят на доли наследников. Расчёт переписан и сверен с примером налоговой службы.',
+            '<strong>Награда за блок Kaspa была занижена в десять раз:</strong> выпуск за секунду был записан как награда за блок.',
+          ],
+          after: ['Если вы считаете, что число неверно, <a href="/ru/contact/">напишите нам</a> и укажите источник, с которым сравниваете.'],
+        },
+        {
+          id: 'formula-families',
+          heading: '3. Основные формулы',
+          bullets: [
+            '<strong>Прибыль и ROI:</strong> прибыль = сумма продажи − сумма покупки − комиссии; ROI = прибыль / все затраты × 100%.',
+            '<strong>DCA и исторические сценарии:</strong> покупки моделируются по датам выбранного периода, из них выводятся средняя цена и текущая стоимость.',
+            '<strong>Риск и маржа:</strong> риск на сделку переводится в размер позиции через расстояние до стопа, а плечо и поддерживающая маржа считаются так, как это делают биржи.',
+          ],
+        },
+        {
+          id: 'validation-workflow',
+          heading: '4. Как проверяются расчёты',
+          bullets: [
+            'Сравниваем результат с ручным расчётом.',
+            'Проверяем крайние случаи: нули, убытки, очень большие проценты.',
+            'Проверяем допустимые значения и формат полей.',
+            'Перед публикацией запускаем автоматические тесты и сборку.',
+          ],
+        },
+        {
+          id: 'known-limitations',
+          heading: '5. Ограничения',
+          bullets: [
+            'Реальная сделка отличается от расчёта из-за спреда, проскальзывания и времени списания фандинга.',
+            'Налог зависит от страны, вида счёта и личных обстоятельств.',
+            'Рынок может измениться быстрее, чем обновятся данные.',
+            'Налоговые калькуляторы считают в валюте выбранной страны и ничего не конвертируют: вводите цены и суммы в этой валюте.',
+            'Налог на наследство в Японии предполагает равные доли наследников и не учитывает вычет для супруга, поэтому реальная сумма может быть заметно ниже.',
+            'Объявленные, но ещё не вступившие в силу правила мы заранее не применяем. Где цифры следующего года уже утверждены (США и Нидерланды, 2027), год можно выбрать самому.',
+          ],
+        },
+        {
+          id: 'using-outputs',
+          heading: '6. Как пользоваться результатами',
+          paragraphs: ['Относитесь к результату как к оценке для планирования, а не как к гарантии. Перед важным решением проверьте его ещё одним инструментом: например, прибыль вместе с налогом или размер позиции вместе с ценой ликвидации.'],
         },
       ],
     },
@@ -193,8 +340,9 @@ if (!content) {
 }
 
 const pageUrl = `https://cryptocalk.com/${lang}/${policy}/`;
-// dd/mm/yyyy -> ISO, so the schema date and the visible date can never disagree.
-const [updDay, updMonth, updYear] = (UPDATED_OVERRIDES[policy]?.[lang] ?? LAST_UPDATED).split('/');
+// One date for the page, the schema and the sitemap; it is shared with the English page.
+const isoUpdated = CALCULATOR_UPDATED[policy];
+const updated = isoUpdated.split('-').reverse().join('.');
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -202,7 +350,7 @@ const webPageSchema = {
   url: pageUrl,
   description: content.metaDescription,
   inLanguage: lang,
-  dateModified: `${updYear}-${updMonth}-${updDay}`,
+  dateModified: isoUpdated,
   author: { '@type': 'Person', name: 'Konstantin Iakovlev', url: 'https://cryptocalk.com/about/' },
 };
 ---
@@ -212,13 +360,13 @@ const webPageSchema = {
   <main id="main-content" class="policy-page">
     <article class="policy-card">
       <h1>{content.heading}</h1>
-      <p class="meta">{content.updatedLabel}: {UPDATED_OVERRIDES[policy]?.[lang] ?? LAST_UPDATED}</p>
+      <p class="meta">{content.updatedLabel}: {updated}</p>
 
       <p set:html={renderInline(content.intro)} />
 
       {content.sections.map((section) => (
         <section>
-          <h2>{section.heading}</h2>
+          {section.sub ? <h3 id={section.id}>{section.heading}</h3> : <h2 id={section.id}>{section.heading}</h2>}
           {section.paragraphs?.map((paragraph) => (
             <p set:html={renderInline(paragraph)} />
           ))}
@@ -229,6 +377,77 @@ const webPageSchema = {
               ))}
             </ul>
           )}
+          {section.table === 'jurisdictions' && (
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Источники по странам">
+              <table class="source-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Страна</th>
+                    <th scope="col">Значений</th>
+                    <th scope="col">Источник</th>
+                    <th scope="col">Уровень источников</th>
+                    <th scope="col">Проверено</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {JURISDICTION_ROWS.map((r) => ({ ...r, ru: JURISDICTION_NAMES_RU[r.code] }))
+                    .sort((a, b) => a.ru.localeCompare(b.ru, 'ru'))
+                    .map((r) => (
+                      <tr>
+                        <th scope="row">{r.ru}</th>
+                        <td class="num">{r.tracked}</td>
+                        <td>
+                          {r.sources.length === 0 ? '—' : r.sources.map((src, i) => (
+                            <>
+                              {i > 0 && <span aria-hidden="true">, </span>}
+                              <a href={src.url} target="_blank" rel="nofollow noopener noreferrer">{src.host}</a>
+                            </>
+                          ))}
+                        </td>
+                        <td>{tierSummaryRu(r.tierCounts)}</td>
+                        <td class="num">{r.verified ? r.verified.split('-').reverse().join('.') : '—'}</td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.table === 'protocol' && (
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Параметры протоколов">
+              <table class="source-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Параметр</th>
+                    <th scope="col">Значение на сайте</th>
+                    <th scope="col">Источник</th>
+                    <th scope="col">Проверено</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PROTOCOL_ROWS.map((r) => (
+                    <tr>
+                      <th scope="row">{PROTOCOL_RU[r.what]}</th>
+                      <td class="num">{ruValue(r.value)}</td>
+                      <td>
+                        {r.sourceUrl
+                          ? <a href={r.sourceUrl} target="_blank" rel="nofollow noopener noreferrer">{r.sourceHost}</a>
+                          : '—'}
+                      </td>
+                      <td class="num">{r.verified ? r.verified.split('-').reverse().join('.') : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.cookieButton && (
+            <p class="native-hide">
+              <button type="button" class="cookie-settings" data-cookie-settings>{section.cookieButton}</button>
+            </p>
+          )}
+          {section.after?.map((paragraph) => (
+            <p set:html={renderInline(paragraph)} />
+          ))}
           {section.links && (
             <ul>
               {section.links.map((link) => (
@@ -278,6 +497,69 @@ const webPageSchema = {
     margin-bottom: 8px;
     font-size: 1.2rem;
     line-height: 1.3;
+  }
+
+  p + p,
+  ul + p,
+  .native-hide + p {
+    margin-top: 12px;
+  }
+
+  h3 {
+    margin-top: 20px;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    margin: 18px 0 12px;
+  }
+
+  .source-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .source-table th,
+  .source-table td {
+    border-bottom: 1px solid var(--color-border);
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .source-table thead th {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    border-bottom-width: 2px;
+  }
+
+  .source-table tbody th {
+    font-weight: 600;
+  }
+
+  .source-table .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .cookie-settings {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--color-border-hover);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cookie-settings:hover {
+    border-color: var(--color-primary);
   }
 
   ul {

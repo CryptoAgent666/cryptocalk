@@ -211,7 +211,7 @@ function TaxLossHarvestingCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Positions */}
                     {positions.map((pos, idx) => (
-                        <div key={idx} style={{
+                        <div key={idx} data-share-row style={{
                             padding: '12px', background: 'var(--color-bg-card)', border: '1px solid var(--color-border)',
                             borderRadius: '10px', marginBottom: '8px',
                         }}>
@@ -220,7 +220,7 @@ function TaxLossHarvestingCalculator({ lang = 'en' }: { lang?: string }) {
                                     {getUiString(lang, 'Position')} {idx + 1}
                                 </span>
                                 {positions.length > 1 && (
-                                    <button onClick={() => removePosition(idx)}
+                                    <button data-share-remove onClick={() => removePosition(idx)}
                                         style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-accent-red)', padding: '4px', minWidth: '44px', minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                         <Trash2 size={14} />
                                     </button>
@@ -293,7 +293,7 @@ function TaxLossHarvestingCalculator({ lang = 'en' }: { lang?: string }) {
                     ))}
 
                     {positions.length < 5 && (
-                        <button onClick={addPosition} style={{
+                        <button data-share-add onClick={addPosition} style={{
                             display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px',
                             background: 'var(--color-bg-card)', border: '1px dashed var(--color-border)',
                             borderRadius: '8px', cursor: 'pointer', color: 'var(--color-primary-text)', fontSize: '0.85rem',
