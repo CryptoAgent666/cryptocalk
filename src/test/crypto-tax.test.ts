@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { allocateLots, computeTax, type Lot, type TaxRules } from '../utils/crypto-tax';
 import { COUNTRIES } from '../components/TaxCalculator';
 import { INHERITANCE_COUNTRIES } from '../components/InheritanceTaxCalculator';
-import { blackScholes } from '../components/OptionsCalculator';
+import { blackScholes } from '../utils/black-scholes';
 
 /** 1 coin at 20,000 (held long), then 1 at 60,000 and 1 at 40,000 (both recent). */
 const LOTS: Lot[] = [

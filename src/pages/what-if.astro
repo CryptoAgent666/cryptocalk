@@ -18,7 +18,7 @@ const buildDate = CALCULATOR_UPDATED['what-if'] ?? '2026-03-31';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
-  { q: "Where does the price data come from?", a: "We use CoinGecko's historical price API, which provides daily price data for thousands of cryptocurrencies. Data availability depends on when the coin was first listed on exchanges." },
+  { q: "Where does the price data come from?", a: "Daily closing prices of about 35 large coins are built into the page: mostly from Binance, and from CryptoCompare for the years before a coin was listed there. For other coins and recent dates the page asks Binance and CoinGecko. CoinGecko's free data covers only the last 365 days, so a small coin may have no price for an older date." },
   { q: "How far back can I calculate?", a: "Bitcoin data goes back to 2010. For other coins, data is available from their first listing on major exchanges. If a date is too early, the calculator will let you know." },
   { q: "Does this account for fees and taxes?", a: "No, this is a simplified \"what if\" scenario. Real-world returns would be reduced by exchange fees, network fees, and capital gains taxes. Use our <a href=\"/tax-calculator/\">Tax Calculator</a> to estimate your tax liability." },
   { q: "Should I invest based on past performance?", a: "Never. Past returns are not a guarantee of future results. This calculator is for educational and entertainment purposes. Always do your own research (DYOR) and consult a financial advisor before making investment decisions." },
@@ -126,8 +126,8 @@ const LD_1 = faqPageSchema(FAQ);
         </ol>
 
         <h2>What If I Had Invested in Crypto Earlier?</h2>
-        <p>One of the most common questions in the crypto world: "What if I had bought Bitcoin at $1?" This calculator lets you answer that question with real historical data from CoinGecko. Enter any amount, pick any supported cryptocurrency, and choose a date in the past to see exactly how your investment would have performed.</p>
-        <p>The results can be eye-opening. Early Bitcoin investors who bought in 2010 at $0.08 and held through multiple boom-and-bust cycles have seen returns exceeding 100,000,000%. Ethereum buyers from the 2015 ICO at $0.31 witnessed gains of over 1,000,000% at the 2021 peak. Even more recent opportunities like Solana in 2020 or Cardano in 2017 delivered life-changing returns for those with patience and conviction.</p>
+        <p>One of the most common questions in the crypto world: "What if I had bought Bitcoin at $1?" This calculator lets you answer that question with real daily prices. Enter any amount, pick any supported cryptocurrency, and choose a date in the past to see exactly how your investment would have performed.</p>
+        <p>The results can be eye-opening. Bitcoin bought in July 2010 at $0.08 was up more than 150,000,000% at the peak of October 2025. Ether from the 2014 sale at about $0.31 was up more than 1,500,000% at the peak of August 2025. Even more recent opportunities like Solana in 2020 or Cardano in 2017 delivered life-changing returns for those with patience and conviction.</p>
 
         <h2>Notable Crypto Returns</h2>
         <div class="returns-table-wrap">

@@ -44,6 +44,7 @@ const { lang, slug, title, description, faq = [], pathOverride } = Astro.props;
 
 // Prepare serialized UI strings for client-side hydration (inline script)
 import { DICT_VERSIONS } from "../i18n/client-dict-manifest";
+import { referenceTable } from '../data/reference-tables';
 
 const t = getTranslations(lang);
 const prefix = lang === "en" ? "" : `/${lang}`;
@@ -201,6 +202,7 @@ const hId = Object.fromEntries(
 ) as Record<keyof typeof h, string>;
 
 const activeSections = getActiveSections(slug);
+const refTable = referenceTable(slug, lang);
 const has = (s: string) => activeSections.includes(s as Parameters<typeof activeSections.includes>[0]);
 
 // Per-calculator unique content overrides generic template.
@@ -451,6 +453,20 @@ const howToSchema = howToSteps.length >= 3 ? {
             <Fragment set:html={quickAnswer} />
           </div>
         )}
+        {refTable && <>
+          <h2 id="reference-table">{refTable.title}</h2>
+          <p>{refTable.intro}</p>
+          <div class="table-responsive ref-table">
+            <table>
+              <thead><tr>{refTable.head.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+              <tbody>
+                {refTable.rows.map(([first, ...rest]) => <tr><th scope="row">{first}</th>{rest.map((c) => <td>{c}</td>)}</tr>)}
+              </tbody>
+            </table>
+          </div>
+          <p>{refTable.note}</p>
+        </>}
+
         {has('how') && <>
           <h2 id={hId.how}>{h.how}</h2>
           {txt.how.map((p) => <p set:html={renderProse(p.replace(/{title}/g, localizedTitle))} />)}
@@ -549,6 +565,36 @@ const howToSchema = howToSteps.length >= 3 ? {
 
   .prose p {
     color: var(--color-text-secondary);
+  }
+
+  .ref-table {
+    margin: 0;
+  }
+
+  .ref-table table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ref-table thead th {
+    white-space: normal;
+    vertical-align: bottom;
+    min-width: 84px;
+  }
+
+  .ref-table tbody th,
+  .ref-table td {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .ref-table th,
+    .ref-table td {
+      padding: 9px 8px;
+    }
+
+    .ref-table thead th {
+      min-width: 72px;
+    }
   }
 
   .prose details {

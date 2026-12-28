@@ -1398,7 +1398,9 @@ main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coi
   body.calc-mobile-ux .calculator-section select,
   body.calc-mobile-ux .calculator-section textarea {
     min-height: 48px;
-    font-size: 16px;
+    /* An iPhone zooms the page in when a field under 16px is tapped. !important, because the styles
+       of single calculators ([data-slug] …) are more specific and set 13-15px. */
+    font-size: 16px !important;
   }
 
   body.calc-mobile-ux .calculator-section button:not(.coin-clear):not(.search-clear-btn):not(.input-clear),

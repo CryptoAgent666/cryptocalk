@@ -88,3 +88,12 @@ export const fmtUsdFixed = (n: number, digits: number, lang?: string): string =>
   new Intl.NumberFormat(loc(lang), {
     style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits,
   }).format(n);
+
+/**
+ * A calendar day (UTC) for text that is already in the built HTML. Russian month names are written in
+ * full: Safari shortens them differently from Node ("5 марта" / "5 мар."), and React then rebuilds the block.
+ */
+export const fmtDay = (t: number | string, lang?: string): string =>
+  new Date(t).toLocaleDateString(loc(lang), {
+    day: 'numeric', month: lang === 'ru' ? 'long' : 'short', year: 'numeric', timeZone: 'UTC',
+  });
