@@ -73,6 +73,13 @@ export const TIER_LABEL: Record<SourceTier, string> = {
   market: 'Live market data or model assumption — not a legal or protocol constant',
 };
 
+export const TIER_LABEL_RU: Record<SourceTier, string> = {
+  gov: 'Закон или сайт государственного органа',
+  protocol: 'Спецификация протокола или код клиента',
+  secondary: 'Вторичный источник, ждёт проверки по первичному',
+  market: 'Рыночные данные или допущение модели, а не норма закона или протокола',
+};
+
 function hostOf(url: string | null | undefined): string {
   if (!url) return '\u2014';
   try {

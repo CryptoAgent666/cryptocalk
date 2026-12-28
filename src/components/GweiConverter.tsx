@@ -197,7 +197,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                             {UNITS.map((u) => (
                                 <button
                                     key={u.id}
-                                    className={`pill-btn ${selectedUnit === u.id ? 'active' : ''}`}
+                                    className={`pill-btn ${selectedUnit === u.id ? 'active' : ''}`} aria-pressed={selectedUnit === u.id}
                                     onClick={() => setSelectedUnit(u.id)}
                                 >
                                     {u.label}
@@ -213,7 +213,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                             {QUICK_GWEI.map((g) => (
                                 <button
                                     key={g}
-                                    className={`pill-btn ${selectedUnit === 'gwei' && amount === String(g) ? 'active' : ''}`}
+                                    className={`pill-btn ${selectedUnit === 'gwei' && amount === String(g) ? 'active' : ''}`} aria-pressed={selectedUnit === 'gwei' && amount === String(g)}
                                     onClick={() => handleQuickGwei(g)}
                                 >
                                     {g} Gwei

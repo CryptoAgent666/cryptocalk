@@ -66,7 +66,7 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Quick Scenarios')}</label>
             <div className="pills-row">
               {SCENARIOS.map((s) => (
-                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} onClick={() => applyScenario(s)}>
+                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)} onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
               ))}
@@ -77,7 +77,7 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="dva-budget">{getUiString(lang, 'Total Budget ($)')}</label>
             <div className="pills-row">
               {[3000, 6000, 12000, 24000].map((p) => (
-                <button key={p} className={`pill-btn ${budget === String(p) ? 'active' : ''}`} onClick={() => setBudget(String(p))}>${p >= 1000 ? `${p / 1000}k` : p}</button>
+                <button key={p} className={`pill-btn ${budget === String(p) ? 'active' : ''}`} aria-pressed={budget === String(p)} onClick={() => setBudget(String(p))}>${p >= 1000 ? `${p / 1000}k` : p}</button>
               ))}
             </div>
             <input type="number" inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} min="0" step="any" id="dva-budget" onFocus={(e) => e.target.select()} />
@@ -87,7 +87,7 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="dva-period">{getUiString(lang, 'Investment Period (months)')}</label>
             <div className="pills-row">
               {[6, 12, 18, 24].map((p) => (
-                <button key={p} className={`pill-btn ${period === String(p) ? 'active' : ''}`} onClick={() => setPeriod(String(p))}>{p}mo</button>
+                <button key={p} className={`pill-btn ${period === String(p) ? 'active' : ''}`} aria-pressed={period === String(p)} onClick={() => setPeriod(String(p))}>{p}mo</button>
               ))}
             </div>
             <input type="number" inputMode="decimal" value={period} onChange={(e) => setPeriod(capInput(e.target.value, MAX_MONTHS))} min="1" step="1" id="dva-period" onFocus={(e) => e.target.select()} />
@@ -96,8 +96,8 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
           <div className="input-group">
             <label>{getUiString(lang, 'Target Value Path')}</label>
             <div className="pills-row">
-              <button className={`pill-btn ${targetPath === 'linear' ? 'active' : ''}`} onClick={() => setTargetPath('linear')}>{getUiString(lang, 'Linear')}</button>
-              <button className={`pill-btn ${targetPath === 'aggressive' ? 'active' : ''}`} onClick={() => setTargetPath('aggressive')}>{getUiString(lang, 'Aggressive')}</button>
+              <button className={`pill-btn ${targetPath === 'linear' ? 'active' : ''}`} aria-pressed={targetPath === 'linear'} onClick={() => setTargetPath('linear')}>{getUiString(lang, 'Linear')}</button>
+              <button className={`pill-btn ${targetPath === 'aggressive' ? 'active' : ''}`} aria-pressed={targetPath === 'aggressive'} onClick={() => setTargetPath('aggressive')}>{getUiString(lang, 'Aggressive')}</button>
             </div>
           </div>
 
@@ -109,9 +109,9 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
           <div className="input-group">
             <label>{getUiString(lang, 'Asset Volatility')}</label>
             <div className="pills-row">
-              <button className={`pill-btn ${volatility === 'low' ? 'active' : ''}`} onClick={() => setVolatility('low')}>{getUiString(lang, 'Low')}</button>
-              <button className={`pill-btn ${volatility === 'med' ? 'active' : ''}`} onClick={() => setVolatility('med')}>{getUiString(lang, 'Medium')}</button>
-              <button className={`pill-btn ${volatility === 'high' ? 'active' : ''}`} onClick={() => setVolatility('high')}>{getUiString(lang, 'High')}</button>
+              <button className={`pill-btn ${volatility === 'low' ? 'active' : ''}`} aria-pressed={volatility === 'low'} onClick={() => setVolatility('low')}>{getUiString(lang, 'Low')}</button>
+              <button className={`pill-btn ${volatility === 'med' ? 'active' : ''}`} aria-pressed={volatility === 'med'} onClick={() => setVolatility('med')}>{getUiString(lang, 'Medium')}</button>
+              <button className={`pill-btn ${volatility === 'high' ? 'active' : ''}`} aria-pressed={volatility === 'high'} onClick={() => setVolatility('high')}>{getUiString(lang, 'High')}</button>
             </div>
           </div>
 

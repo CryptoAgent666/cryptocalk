@@ -107,7 +107,7 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Quick Scenarios')}</label>
             <div className="pills-row">
               {SCENARIOS.map((s) => (
-                <button key={s.label} className={`pill-btn ${isActive(s) ? 'active' : ''}`} onClick={() => applyScenario(s)}>
+                <button key={s.label} className={`pill-btn ${isActive(s) ? 'active' : ''}`} aria-pressed={isActive(s)} onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
               ))}
@@ -128,7 +128,7 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="grid-count">{getUiString(lang, 'Number of Grids')}</label>
             <div className="pills-row">
               {GRID_COUNT_PRESETS.map((p) => (
-                <button key={p} className={`pill-btn ${gridCount === String(p) ? 'active' : ''}`} onClick={() => setGridCount(String(p))}>
+                <button key={p} className={`pill-btn ${gridCount === String(p) ? 'active' : ''}`} aria-pressed={gridCount === String(p)} onClick={() => setGridCount(String(p))}>
                   {p}
                 </button>
               ))}
@@ -143,9 +143,9 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Grid Type')}</label>
-            <div className="toggle-group" role="tablist" aria-label={getUiString(lang, 'Grid type')}>
+            <div className="toggle-group" role="group" aria-label={getUiString(lang, 'Grid type')}>
               {(['arithmetic', 'geometric'] as const).map((t) => (
-                <button key={t} type="button" className={`toggle-btn ${gridType === t ? 'active' : ''}`} onClick={() => setGridType(t)}>
+                <button key={t} type="button" className={`toggle-btn ${gridType === t ? 'active' : ''}`} aria-pressed={gridType === t} onClick={() => setGridType(t)}>
                   {getUiString(lang, t === 'arithmetic' ? 'Arithmetic' : 'Geometric')}
                 </button>
               ))}

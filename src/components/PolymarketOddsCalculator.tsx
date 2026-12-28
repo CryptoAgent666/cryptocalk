@@ -111,7 +111,7 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {PM_PRESETS.map((p) => (
                 <button key={p.label}
-                  className={`pill-btn ${isPresetActive(p) ? 'active' : ''}`}
+                  className={`pill-btn ${isPresetActive(p) ? 'active' : ''}`} aria-pressed={isPresetActive(p)}
                   onClick={() => applyPreset(p)}>
                   {getUiString(lang, p.label)}
                 </button>
@@ -122,10 +122,10 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
           <div className="input-group">
             <label>{getUiString(lang, 'Bet Side')}</label>
             <div className="pills-row">
-              <button className={`pill-btn ${side === 'yes' ? 'active' : ''}`} onClick={() => setSide('yes')}>
+              <button className={`pill-btn ${side === 'yes' ? 'active' : ''}`} aria-pressed={side === 'yes'} onClick={() => setSide('yes')}>
                 {getUiString(lang, 'YES')}
               </button>
-              <button className={`pill-btn ${side === 'no' ? 'active' : ''}`} onClick={() => setSide('no')}>
+              <button className={`pill-btn ${side === 'no' ? 'active' : ''}`} aria-pressed={side === 'no'} onClick={() => setSide('no')}>
                 {getUiString(lang, 'NO')}
               </button>
             </div>
@@ -164,7 +164,7 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Order and Taker Fee')}</label>
             <div className="pills-row">
               {FEE_OPTIONS.map((o) => (
-                <button key={o.rate} className={`pill-btn ${feeRate === o.rate ? 'active' : ''}`} onClick={() => setFeeRate(o.rate)}>
+                <button key={o.rate} className={`pill-btn ${feeRate === o.rate ? 'active' : ''}`} aria-pressed={feeRate === o.rate} onClick={() => setFeeRate(o.rate)}>
                   {getUiString(lang, o.label)}
                 </button>
               ))}

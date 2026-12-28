@@ -103,7 +103,7 @@ function RiskOfRuinCalculator({ lang = 'en' }: { lang?: string }) {
               {RISK_OF_RUIN_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -118,7 +118,7 @@ function RiskOfRuinCalculator({ lang = 'en' }: { lang?: string }) {
               {WIN_RATE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${winRate === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${winRate === String(preset) ? 'active' : ''}`} aria-pressed={winRate === String(preset)}
                   onClick={() => setWinRate(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -136,7 +136,7 @@ function RiskOfRuinCalculator({ lang = 'en' }: { lang?: string }) {
               {REWARD_RISK_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${rewardRisk === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${rewardRisk === String(preset) ? 'active' : ''}`} aria-pressed={rewardRisk === String(preset)}
                   onClick={() => setRewardRisk(String(preset))}
                 >
                   {preset}x
@@ -152,7 +152,7 @@ function RiskOfRuinCalculator({ lang = 'en' }: { lang?: string }) {
               {RISK_PER_TRADE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${riskPerTrade === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${riskPerTrade === String(preset) ? 'active' : ''}`} aria-pressed={riskPerTrade === String(preset)}
                   onClick={() => setRiskPerTrade(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -170,7 +170,7 @@ function RiskOfRuinCalculator({ lang = 'en' }: { lang?: string }) {
               {MAX_DRAWDOWN_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${maxDrawdown === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${maxDrawdown === String(preset) ? 'active' : ''}`} aria-pressed={maxDrawdown === String(preset)}
                   onClick={() => setMaxDrawdown(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%

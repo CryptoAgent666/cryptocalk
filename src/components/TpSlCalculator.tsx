@@ -359,7 +359,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                             {TPSL_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -395,10 +395,10 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label>{getUiString(lang, 'Direction')}</label>
                         <div className="toggle-group">
-                            <button className={`toggle-btn ${!isShort ? 'active' : ''}`} onClick={() => setIsShort(false)}>
+                            <button className={`toggle-btn ${!isShort ? 'active' : ''}`} aria-pressed={!isShort} onClick={() => setIsShort(false)}>
                                 <TrendingUp size={14} /> {getUiString(lang, 'Long')}
                             </button>
-                            <button className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} onClick={() => setIsShort(true)}>
+                            <button className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} aria-pressed={isShort} onClick={() => setIsShort(true)}>
                                 <TrendingDown size={14} /> {getUiString(lang, 'Short')}
                             </button>
                         </div>
@@ -411,7 +411,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                             {ENTRY_PRICE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`} aria-pressed={entryPrice === preset}
                                     onClick={() => setEntryPrice(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -451,7 +451,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                             {POSITION_SIZE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`} aria-pressed={positionSize === preset}
                                     onClick={() => setPositionSize(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -469,7 +469,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="tpsl-rr"><Percent size={14} /> {getUiString(lang, 'Risk:Reward Ratio')}</label>
                         <div className="pills-row">
                             {RR_PRESETS.map((r) => (
-                                <button key={r.value} className={`pill-btn ${rrRatio === String(r.value) ? 'active' : ''}`}
+                                <button key={r.value} className={`pill-btn ${rrRatio === String(r.value) ? 'active' : ''}`} aria-pressed={rrRatio === String(r.value)}
                                     onClick={() => { setRrRatio(String(r.value)); setAutoCalcTP(true); }}>
                                     {r.label}
                                 </button>
@@ -486,7 +486,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                         <label><Layers size={14} /> {getUiString(lang, 'Take-Profit Levels')}</label>
                         <div className="pills-row">
                             {TP_LEVEL_CONFIGS.map((c) => (
-                                <button key={c.count} className={`pill-btn ${tpLevelCount === c.count ? 'active' : ''}`}
+                                <button key={c.count} className={`pill-btn ${tpLevelCount === c.count ? 'active' : ''}`} aria-pressed={tpLevelCount === c.count}
                                     onClick={() => { setTpLevelCount(c.count); setAutoCalcTP(true); }}>
                                     {c.count === 1 ? getUiString(lang, 'Single TP') : `${c.count} ${getUiString(lang, 'TPs')}`}
                                 </button>

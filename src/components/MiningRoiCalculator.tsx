@@ -298,7 +298,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {MINING_ROI_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -328,7 +328,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {EQUIPMENT_PILLS.map((pill) => (
                                 <button
                                     key={pill.value}
-                                    className={`pill-btn ${equipmentCost === pill.value ? 'active' : ''}`}
+                                    className={`pill-btn ${equipmentCost === pill.value ? 'active' : ''}`} aria-pressed={equipmentCost === pill.value}
                                     onClick={() => setEquipmentCost(pill.value)}
                                 >
                                     {pill.label}
@@ -347,7 +347,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {MONTHLY_REVENUE_PILLS.map((pill) => (
                                 <button
                                     key={pill}
-                                    className={`pill-btn ${monthlyRevenue === pill ? 'active' : ''}`}
+                                    className={`pill-btn ${monthlyRevenue === pill ? 'active' : ''}`} aria-pressed={monthlyRevenue === pill}
                                     onClick={() => setMonthlyRevenue(pill)}
                                 >
                                     ${pill}
@@ -378,7 +378,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {MONTHLY_EXPENSE_PILLS.map((pill) => (
                                 <button
                                     key={pill}
-                                    className={`pill-btn ${monthlyExpenses === pill ? 'active' : ''}`}
+                                    className={`pill-btn ${monthlyExpenses === pill ? 'active' : ''}`} aria-pressed={monthlyExpenses === pill}
                                     onClick={() => setMonthlyExpenses(pill)}
                                 >
                                     ${pill}
@@ -408,11 +408,11 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {SCENARIO_PILLS.map((pill) => (
                                 <button
                                     key={pill.value}
-                                    className={`pill-btn ${activeScenario === pill.value ? 'active' : ''}`}
+                                    className={`pill-btn ${activeScenario === pill.value ? 'active' : ''}`} aria-pressed={activeScenario === pill.value}
                                     onClick={() => setActiveScenario(pill.value)}
                                 >
                                     {pill.label}
-                                    <span style={{ fontSize: '0.75rem', opacity: 0.7, display: 'block' }}>
+                                    <span style={{ fontSize: '0.75rem', display: 'block' }}>
                                         {pill.hint}
                                     </span>
                                 </button>

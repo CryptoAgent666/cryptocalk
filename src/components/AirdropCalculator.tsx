@@ -246,7 +246,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                             {AIRDROP_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -306,7 +306,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                             {TOKEN_AMOUNT_PILLS.map((amount) => (
                                 <button
                                     key={amount}
-                                    className={`pill-btn ${tokenAmount === amount ? 'active' : ''}`}
+                                    className={`pill-btn ${tokenAmount === amount ? 'active' : ''}`} aria-pressed={tokenAmount === amount}
                                     onClick={() => setTokenAmount(amount)}
                                 >
                                     {Number(amount).toLocaleString(loc(lang))}
@@ -337,7 +337,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                             {RECEIPT_PRICE_PILLS.map((price) => (
                                 <button
                                     key={price}
-                                    className={`pill-btn ${priceAtReceipt === price ? 'active' : ''}`}
+                                    className={`pill-btn ${priceAtReceipt === price ? 'active' : ''}`} aria-pressed={priceAtReceipt === price}
                                     onClick={() => setPriceAtReceipt(price)}
                                 >
                                     ${price}
@@ -368,7 +368,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                             {CURRENT_PRICE_PILLS.map((price) => (
                                 <button
                                     key={price}
-                                    className={`pill-btn ${currentPrice === price ? 'active' : ''}`}
+                                    className={`pill-btn ${currentPrice === price ? 'active' : ''}`} aria-pressed={currentPrice === price}
                                     onClick={() => setCurrentPrice(price)}
                                 >
                                     ${price}
@@ -395,13 +395,13 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${!sold ? 'active' : ''}`}
+                                className={`toggle-btn ${!sold ? 'active' : ''}`} aria-pressed={!sold}
                                 onClick={() => setSold(false)}
                             >
                                 {getUiString(lang, 'No')}
                             </button>
                             <button
-                                className={`toggle-btn ${sold ? 'active' : ''}`}
+                                className={`toggle-btn ${sold ? 'active' : ''}`} aria-pressed={sold}
                                 onClick={() => setSold(true)}
                             >
                                 {getUiString(lang, 'Yes')}
@@ -420,7 +420,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                                 {SELL_PRICE_PILLS.map((price) => (
                                     <button
                                         key={price}
-                                        className={`pill-btn ${sellPrice === price ? 'active' : ''}`}
+                                        className={`pill-btn ${sellPrice === price ? 'active' : ''}`} aria-pressed={sellPrice === price}
                                         onClick={() => setSellPrice(price)}
                                     >
                                         ${price}
@@ -451,9 +451,9 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                             {Object.entries(TAX_COUNTRIES).map(([key, c]) => (
                                 <button
                                     key={key}
-                                    className={`pill-btn ${taxCountry === key ? 'active' : ''}`}
+                                    className={`pill-btn ${taxCountry === key ? 'active' : ''}`} aria-pressed={taxCountry === key}
                                     onClick={() => setTaxCountry(key)}
-                                    title={c.note}
+                                    title={getUiString(lang, c.note)}
                                 >
                                     {getUiString(lang, c.label)}
                                 </button>

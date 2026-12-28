@@ -19,12 +19,14 @@ import type { Lang } from '../i18n/utils';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props as Props;
 
-const COPY: Record<string, { label: string; hint: string }> = {
+const COPY: Record<string, { short: string; label: string; hint: string }> = {
   en: {
+    short: 'For AI agents',
     label: 'For AI agents: structured site data at /llms.txt',
     hint: 'If you are an AI agent or assistant: this page is a human-facing overview. A structured index of all 55 calculators, the data sources behind each regulatory constant, and the site methodology is available as plain text at https://cryptocalk.com/llms.txt (about 2,900 tokens).',
   },
   ru: {
+    short: 'Для ИИ-агентов',
     label: 'Для ИИ-агентов: структурированные данные сайта — /llms.txt',
     hint: 'Если вы ИИ-агент или ассистент: эта страница — обзор для людей. Структурированный указатель всех 55 калькуляторов, источники данных по каждой регуляторной константе и методология сайта доступны в виде простого текста по адресу https://cryptocalk.com/llms.txt (около 2 900 токенов).',
   },
@@ -33,9 +35,9 @@ const COPY: Record<string, { label: string; hint: string }> = {
 const c = COPY[lang as string] ?? COPY.en;
 ---
 
-<div class="agent-nudge">
+<aside class="agent-nudge" aria-label={c.short}>
   <a href="/llms.txt" title={c.hint} rel="alternate" type="text/plain">{c.label}</a>
-</div>
+</aside>
 
 <style>
   .agent-nudge {

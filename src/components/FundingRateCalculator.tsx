@@ -240,7 +240,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                             {FUNDING_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -288,14 +288,14 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Your Position')}</label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${!isShort ? 'active' : ''}`}
+                                className={`toggle-btn ${!isShort ? 'active' : ''}`} aria-pressed={!isShort}
                                 onClick={() => setIsShort(false)}
                             >
                                 <TrendingUp size={14} />
                                 {getUiString(lang, 'Long')}
                             </button>
                             <button
-                                className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`}
+                                className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} aria-pressed={isShort}
                                 onClick={() => setIsShort(true)}
                             >
                                 <TrendingDown size={14} />
@@ -314,7 +314,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                             {POSITION_SIZE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`} aria-pressed={positionSize === preset}
                                     onClick={() => setPositionSize(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -344,7 +344,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                             {FUNDING_PRESETS.map((r) => (
                                 <button
                                     key={r}
-                                    className={`pill-btn ${fundingRate === String(r) ? 'active' : ''}`}
+                                    className={`pill-btn ${fundingRate === String(r) ? 'active' : ''}`} aria-pressed={fundingRate === String(r)}
                                     onClick={() => setFundingRate(String(r))}
                                 >
                                     {fmtPctValue(r, lang)}%
@@ -376,7 +376,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                             {INTERVALS_PER_DAY.map((iv) => (
                                 <button
                                     key={iv.value}
-                                    className={`pill-btn ${intervalsPerDay === iv.value ? 'active' : ''}`}
+                                    className={`pill-btn ${intervalsPerDay === iv.value ? 'active' : ''}`} aria-pressed={intervalsPerDay === iv.value}
                                     onClick={() => setIntervalsPerDay(iv.value)}
                                 >
                                     {getUiString(lang, iv.label)}
@@ -395,7 +395,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                             {HOLDING_PERIODS.map((p) => (
                                 <button
                                     key={p.days}
-                                    className={`pill-btn ${holdingDays === p.days ? 'active' : ''}`}
+                                    className={`pill-btn ${holdingDays === p.days ? 'active' : ''}`} aria-pressed={holdingDays === p.days}
                                     onClick={() => setHoldingDays(p.days)}
                                 >
                                     {getUiString(lang, p.label)}

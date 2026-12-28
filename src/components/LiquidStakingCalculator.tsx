@@ -96,7 +96,7 @@ function LiquidStakingCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Quick Scenarios')}</label>
             <div className="pills-row">
               {SCENARIOS.map((s) => (
-                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} onClick={() => applyScenario(s)}>
+                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)} onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
               ))}
@@ -112,7 +112,7 @@ function LiquidStakingCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="ls-duration">{getUiString(lang, 'Staking Duration (days)')}</label>
             <div className="pills-row">
               {[30, 90, 180, 365].map((d) => (
-                <button key={d} className={`pill-btn ${duration === String(d) ? 'active' : ''}`} onClick={() => setDuration(String(d))}>{d}d</button>
+                <button key={d} className={`pill-btn ${duration === String(d) ? 'active' : ''}`} aria-pressed={duration === String(d)} onClick={() => setDuration(String(d))}>{d}d</button>
               ))}
             </div>
             <input type="number" inputMode="decimal" value={duration} onChange={(e) => setDuration(e.target.value)} min="1" step="1" id="ls-duration" onFocus={(e) => e.target.select()} />
@@ -122,7 +122,7 @@ function LiquidStakingCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Protocol')}</label>
             <div className="pills-row">
               {PROTOCOLS.map((p) => (
-                <button key={p} className={`pill-btn ${protocol === p ? 'active' : ''}`} onClick={() => applyProtocol(p)}>{p}</button>
+                <button key={p} className={`pill-btn ${protocol === p ? 'active' : ''}`} aria-pressed={protocol === p} onClick={() => applyProtocol(p)}>{p}</button>
               ))}
             </div>
           </div>

@@ -207,7 +207,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Quick Scenarios')}</label>
                         <div className="pills-row">
                             {SCENARIOS.map((s) => (
-                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                                     onClick={() => applyScenario(s)}>
                                     {getUiString(lang, s.label)}
                                 </button>
@@ -218,11 +218,11 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label>{getUiString(lang, 'Option Type')}</label>
                         <div className="toggle-group">
-                            <button className={`toggle-btn ${optionType === 'call' ? 'active' : ''}`}
+                            <button className={`toggle-btn ${optionType === 'call' ? 'active' : ''}`} aria-pressed={optionType === 'call'}
                                 onClick={() => setOptionType('call')}>
                                 <TrendingUp size={14} /> {getUiString(lang, 'Call')}
                             </button>
-                            <button className={`toggle-btn toggle-short ${optionType === 'put' ? 'active' : ''}`}
+                            <button className={`toggle-btn toggle-short ${optionType === 'put' ? 'active' : ''}`} aria-pressed={optionType === 'put'}
                                 onClick={() => setOptionType('put')}>
                                 <TrendingDown size={14} /> {getUiString(lang, 'Put')}
                             </button>
@@ -251,7 +251,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="opt-contracts">{getUiString(lang, 'Contracts')}</label>
                         <div className="pills-row">
                             {['1', '2', '5', '10'].map((v) => (
-                                <button key={v} className={`pill-btn ${contracts === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${contracts === v ? 'active' : ''}`} aria-pressed={contracts === v}
                                     onClick={() => setContracts(v)}>{v}</button>
                             ))}
                         </div>
@@ -263,7 +263,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="opt-days"><Calendar size={14} /> {getUiString(lang, 'Days to Expiry')}</label>
                         <div className="pills-row">
                             {['7', '14', '30', '60', '90'].map((v) => (
-                                <button key={v} className={`pill-btn ${daysToExpiry === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${daysToExpiry === v ? 'active' : ''}`} aria-pressed={daysToExpiry === v}
                                     onClick={() => setDaysToExpiry(v)}>{v}d</button>
                             ))}
                         </div>
@@ -275,7 +275,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="opt-iv"><Percent size={14} /> {getUiString(lang, 'Implied Volatility (%)')}</label>
                         <div className="pills-row">
                             {['40', '50', '60', '70', '100'].map((v) => (
-                                <button key={v} className={`pill-btn ${iv === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${iv === v ? 'active' : ''}`} aria-pressed={iv === v}
                                     onClick={() => setIv(v)}>{fmtPctValue(v, lang)}%</button>
                             ))}
                         </div>

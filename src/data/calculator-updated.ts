@@ -11,6 +11,8 @@
 // changed the KAS fallback block reward (2.3125 -> 2.18267645), which is rendered on the GPU mining
 // page both in the calculator and in its "Where these numbers come from" block; /updates/ gained a
 // new entry. Both are real rendered-content changes, not a build stamp.
+// 2026-12-28 (fourth pass): privacy (analytics loads only after consent, own fonts) and updates; both already carried this
+// date. Labels for screen readers, field widths and the removed invisible HowTo schema do not move a page's date.
 // 2026-12-28: tax-calculator (new IRS reporting and cost-basis section, US note under the accounting methods); privacy,
 // methodology, editorial-policy and about rewritten in both languages (consent, data providers, ledger counts, full Russian
 // versions); updates. These trust pages now take the date on the page and in the schema from here, like the calculators.

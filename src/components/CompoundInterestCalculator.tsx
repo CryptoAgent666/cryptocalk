@@ -119,7 +119,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                             {COMPOUND_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -134,7 +134,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                             {INITIAL_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${initialAmount === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${initialAmount === String(preset) ? 'active' : ''}`} aria-pressed={initialAmount === String(preset)}
                                     onClick={() => setInitialAmount(String(preset))}
                                 >
                                     ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -153,7 +153,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                             {MONTHLY_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${monthlyContribution === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${monthlyContribution === String(preset) ? 'active' : ''}`} aria-pressed={monthlyContribution === String(preset)}
                                     onClick={() => setMonthlyContribution(String(preset))}
                                 >
                                     ${preset}
@@ -170,7 +170,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="ci-rate"><Percent size={14} /> {getUiString(lang, 'Annual Interest Rate (APR)')}</label>
                         <div className="pills-row">
                             {APY_PRESETS.map((a) => (
-                                <button key={a} className={`pill-btn ${annualRate === String(a) ? 'active' : ''}`}
+                                <button key={a} className={`pill-btn ${annualRate === String(a) ? 'active' : ''}`} aria-pressed={annualRate === String(a)}
                                     onClick={() => setAnnualRate(String(a))}>
                                     {fmtPctValue(a, lang)}%
                                 </button>
@@ -186,7 +186,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="ci-years"><Calendar size={14} /> {getUiString(lang, 'Investment Period (years)')}</label>
                         <div className="pills-row">
                             {YEAR_PRESETS.map((y) => (
-                                <button key={y} className={`pill-btn ${years === String(y) ? 'active' : ''}`}
+                                <button key={y} className={`pill-btn ${years === String(y) ? 'active' : ''}`} aria-pressed={years === String(y)}
                                     onClick={() => setYears(String(y))}>
                                     {y}y
                                 </button>
@@ -202,7 +202,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                         <label><Layers size={14} /> {getUiString(lang, 'Compound Frequency')}</label>
                         <div className="pills-row">
                             {COMPOUND_FREQUENCIES.map((f) => (
-                                <button key={f.id} className={`pill-btn ${compoundFreq === f.id ? 'active' : ''}`}
+                                <button key={f.id} className={`pill-btn ${compoundFreq === f.id ? 'active' : ''}`} aria-pressed={compoundFreq === f.id}
                                     onClick={() => setCompoundFreq(f.id)}>
                                     {getUiString(lang, f.label)}
                                 </button>

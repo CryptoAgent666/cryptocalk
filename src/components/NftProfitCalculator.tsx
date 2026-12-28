@@ -179,7 +179,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {NFT_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -195,7 +195,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {BUY_PRICE_PILLS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${buyPrice === value ? 'active' : ''}`}
+                                    className={`pill-btn ${buyPrice === value ? 'active' : ''}`} aria-pressed={buyPrice === value}
                                     onClick={() => setBuyPrice(value)}
                                 >
                                     {value} ETH
@@ -223,7 +223,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {SELL_PRICE_PILLS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${sellPrice === value ? 'active' : ''}`}
+                                    className={`pill-btn ${sellPrice === value ? 'active' : ''}`} aria-pressed={sellPrice === value}
                                     onClick={() => setSellPrice(value)}
                                 >
                                     {value} ETH
@@ -251,7 +251,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {MARKETPLACES.map((mp) => (
                                 <button
                                     key={mp.id}
-                                    className={`pill-btn ${marketplace === mp.id ? 'active' : ''}`}
+                                    className={`pill-btn ${marketplace === mp.id ? 'active' : ''}`} aria-pressed={marketplace === mp.id}
                                     onClick={() => handleMarketplaceChange(mp.id)}
                                 >
                                     {mp.label} {mp.id !== 'custom' ? `(${mp.fee}%)` : ''}
@@ -272,7 +272,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {MARKETPLACE_FEE_PILLS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${marketplaceFee === value ? 'active' : ''}`}
+                                    className={`pill-btn ${marketplaceFee === value ? 'active' : ''}`} aria-pressed={marketplaceFee === value}
                                     onClick={() => {
                                         setMarketplace('custom');
                                         setMarketplaceFee(value);
@@ -303,7 +303,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {ROYALTY_PILLS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${royalty === value ? 'active' : ''}`}
+                                    className={`pill-btn ${royalty === value ? 'active' : ''}`} aria-pressed={royalty === value}
                                     onClick={() => setRoyalty(value)}
                                 >
                                     {fmtPctValue(value, lang)}%
@@ -332,7 +332,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {GAS_COST_PILLS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${gasBuy === value ? 'active' : ''}`}
+                                    className={`pill-btn ${gasBuy === value ? 'active' : ''}`} aria-pressed={gasBuy === value}
                                     onClick={() => setGasBuy(value)}
                                 >
                                     ${value}
@@ -360,7 +360,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {GAS_COST_PILLS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${gasSell === value ? 'active' : ''}`}
+                                    className={`pill-btn ${gasSell === value ? 'active' : ''}`} aria-pressed={gasSell === value}
                                     onClick={() => setGasSell(value)}
                                 >
                                     ${value}
@@ -391,7 +391,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {ETH_PRICE_PILLS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${ethPrice === value ? 'active' : ''}`}
+                                    className={`pill-btn ${ethPrice === value ? 'active' : ''}`} aria-pressed={ethPrice === value}
                                     onClick={() => setEthPrice(value)}
                                 >
                                     ${Number(value) / 1000}k

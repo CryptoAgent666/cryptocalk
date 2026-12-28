@@ -1,0 +1,55 @@
+---
+// Two aids for people who do not use a mouse or do not see the screen (every page, no visible change):
+// 1. A table that scrolls inside its box can be reached with Tab and moved with the arrow keys (Safari does not do this
+//    by itself). Marked at the first Tab press, when it is needed and the page has its final width.
+// 2. When a calculator's main result changes, a screen reader announces it: one short phrase, a second after the last
+//    keystroke, and only after the visitor has changed something.
+interface Props { lang?: string }
+const { lang = 'en' } = Astro.props;
+---
+
+<div id="cc-result-status" class="sr-only" role="status" data-table-label={lang === 'ru' ? 'Таблица с прокруткой' : 'Scrollable table'}></div>
+
+<script>
+  const status = document.getElementById('cc-result-status')!;
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    document.querySelectorAll<HTMLElement>('main *').forEach((el) => {
+      const wide = el.scrollWidth > el.clientWidth + 1;
+      const tall = el.scrollHeight > el.clientHeight + 1;
+      if ((!wide && !tall) || el.tabIndex >= 0 || !(el.matches('table') || el.querySelector('table'))) return;
+      const css = getComputedStyle(el);
+      if (!(wide && /auto|scroll/.test(css.overflowX)) && !(tall && /auto|scroll/.test(css.overflowY))) return;
+      el.tabIndex = 0;
+      if (el.matches('table')) return; // a role would hide the table itself from the screen reader
+      el.setAttribute('role', 'group');
+      el.setAttribute('aria-label', status.dataset.tableLabel!);
+    });
+  }, true);
+
+  const scope = document.querySelector('.calc-scope');
+  if (scope) {
+    let touched = false;
+    let timer = 0;
+    let last = '';
+    const read = () => {
+      const seen = (css: string) => [...scope.querySelectorAll<HTMLElement>(css)].find((el) => el.offsetParent);
+      const hero = seen('.result-hero, .dca-hero, .mining-hero, .tax-hero, .whatif-hero, .result-main, [data-result]')
+        ?? seen('.calc-results-panel .result-row');   // leverage has no headline figure
+      return hero ? hero.innerText.replace(/\s*\n\s*/g, ', ').trim() : '';
+    };
+    const later = () => {
+      if (!touched) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const text = read();
+        if (text && text !== last) { status.textContent = text; last = text; }
+      }, 1000);
+    };
+    const start = () => { if (!touched) { last = read(); touched = true; } };
+    scope.addEventListener('pointerdown', start, true);
+    scope.addEventListener('keydown', start, true);
+    new MutationObserver(later).observe(scope, { childList: true, characterData: true, subtree: true });
+  }
+</script>

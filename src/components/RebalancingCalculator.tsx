@@ -185,7 +185,7 @@ function RebalancingCalculator({ lang = 'en' }: { lang?: string }) {
               {REBALANCING_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -203,35 +203,39 @@ function RebalancingCalculator({ lang = 'en' }: { lang?: string }) {
               <span />
             </div>
             <div className="rebal-asset-stack">
-              {assets.map((row) => (
+              {assets.map((row, i) => (
                 <div key={row.id} data-share-row className="rebal-asset-row">
                   <input
                     type="text"
                     value={row.symbol}
                     onChange={(e) => updateAsset(row.id, 'symbol', e.target.value)}
                     placeholder="BTC"
-                    aria-label={`Asset symbol ${row.id}`}
+                    aria-label={`${getUiString(lang, 'Asset')} ${i + 1}`}
                     className="rebal-asset-symbol"
                   />
+                  <div className="rebal-asset-current">
+                  <span className="rebal-unit" aria-hidden="true">$</span>
                   <input
                     type="number" inputMode="decimal"
                     value={String(row.current)}
                     onChange={(e) => updateAsset(row.id, 'current', e.target.value)}
                     min="0"
                     step="any"
-                    aria-label={`Current value ${row.id}`}
-                    className="rebal-asset-current"
+                    aria-label={`${row.symbol || i + 1}: ${getUiString(lang, 'Current $')}`}
                     onFocus={(e) => e.target.select()} />
+                  </div>
+                  <div className="rebal-asset-target">
                   <input
                     type="number" inputMode="decimal"
                     value={String(row.target)}
                     onChange={(e) => updateAsset(row.id, 'target', e.target.value)}
                     min="0"
                     step="any"
-                    aria-label={`Target weight ${row.id}`}
-                    className="rebal-asset-target"
+                    aria-label={`${row.symbol || i + 1}: ${getUiString(lang, 'Target %')}`}
                     onFocus={(e) => e.target.select()} />
-                  <button data-share-remove className="pill-btn rebal-asset-remove" onClick={() => removeAsset(row.id)} aria-label={`Remove ${row.symbol}`}>
+                  <span className="rebal-unit" aria-hidden="true">%</span>
+                  </div>
+                  <button data-share-remove className="pill-btn rebal-asset-remove" onClick={() => removeAsset(row.id)} aria-label={`${getUiString(lang, 'Remove asset')}: ${row.symbol || i + 1}`}>
                     <Trash2 size={14} />
                   </button>
                 </div>
@@ -248,7 +252,7 @@ function RebalancingCalculator({ lang = 'en' }: { lang?: string }) {
               {ADDITIONAL_CASH_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${additionalCash === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${additionalCash === String(preset) ? 'active' : ''}`} aria-pressed={additionalCash === String(preset)}
                   onClick={() => setAdditionalCash(String(preset))}
                 >
                   {preset === 0 ? '$0' : `$${preset >= 1000 ? `${preset / 1000}k` : preset}`}
@@ -270,8 +274,8 @@ function RebalancingCalculator({ lang = 'en' }: { lang?: string }) {
           <div className="input-group">
             <label>{getUiString(lang, 'Rebalance Mode')}</label>
             <div className="toggle-group">
-              <button className={`toggle-btn ${!buyOnly ? 'active' : ''}`} onClick={() => setBuyOnly(false)}>{getUiString(lang, 'Buy + Sell')}</button>
-              <button className={`toggle-btn ${buyOnly ? 'active' : ''}`} onClick={() => setBuyOnly(true)}>{getUiString(lang, 'Buy Only')}</button>
+              <button className={`toggle-btn ${!buyOnly ? 'active' : ''}`} aria-pressed={!buyOnly} onClick={() => setBuyOnly(false)}>{getUiString(lang, 'Buy + Sell')}</button>
+              <button className={`toggle-btn ${buyOnly ? 'active' : ''}`} aria-pressed={buyOnly} onClick={() => setBuyOnly(true)}>{getUiString(lang, 'Buy Only')}</button>
             </div>
           </div>
 

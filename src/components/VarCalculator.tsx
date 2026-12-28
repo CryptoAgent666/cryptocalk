@@ -88,7 +88,7 @@ function VarCalculator({ lang = 'en' }: { lang?: string }) {
               {VAR_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -110,7 +110,7 @@ function VarCalculator({ lang = 'en' }: { lang?: string }) {
               {VOLATILITY_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${dailyVolatility === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${dailyVolatility === String(preset) ? 'active' : ''}`} aria-pressed={dailyVolatility === String(preset)}
                   onClick={() => setDailyVolatility(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -128,7 +128,7 @@ function VarCalculator({ lang = 'en' }: { lang?: string }) {
               {HORIZON_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${timeHorizonDays === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${timeHorizonDays === String(preset) ? 'active' : ''}`} aria-pressed={timeHorizonDays === String(preset)}
                   onClick={() => setTimeHorizonDays(String(preset))}
                 >
                   {preset}d
@@ -140,12 +140,12 @@ function VarCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Confidence Level')}</label>
-            <div className="toggle-group" role="tablist" aria-label={getUiString(lang, 'Confidence level')}>
+            <div className="toggle-group" role="group" aria-label={getUiString(lang, 'Confidence level')}>
               {(['90', '95', '99'] as const).map((level) => (
                 <button
                   type="button"
                   key={level}
-                  className={`toggle-btn ${confidence === level ? 'active' : ''}`}
+                  className={`toggle-btn ${confidence === level ? 'active' : ''}`} aria-pressed={confidence === level}
                   onClick={() => setConfidence(level)}
                 >
                   {fmtPctValue(level, lang)}%

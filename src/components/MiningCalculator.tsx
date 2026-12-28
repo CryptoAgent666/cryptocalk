@@ -280,7 +280,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {MINING_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -323,7 +323,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {HASHRATE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${hashrate === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${hashrate === preset ? 'active' : ''}`} aria-pressed={hashrate === preset}
                                     onClick={() => {
                                         setHashrate(preset);
                                         setSelectedPreset('Custom');
@@ -360,7 +360,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {POWER_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${power === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${power === preset ? 'active' : ''}`} aria-pressed={power === preset}
                                     onClick={() => {
                                         setPower(preset);
                                         setSelectedPreset('Custom');
@@ -397,7 +397,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {ELECTRICITY_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${electricityCost === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${electricityCost === preset ? 'active' : ''}`} aria-pressed={electricityCost === preset}
                                     onClick={() => setElectricityCost(preset)}
                                 >
                                     ${preset}
@@ -428,7 +428,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {POOL_FEE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${poolFee === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${poolFee === preset ? 'active' : ''}`} aria-pressed={poolFee === preset}
                                     onClick={() => setPoolFee(preset)}
                                 >
                                     {fmtPctValue(preset, lang)}%
@@ -460,7 +460,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {HARDWARE_COST_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${hardwareCost === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${hardwareCost === preset ? 'active' : ''}`} aria-pressed={hardwareCost === preset}
                                     onClick={() => setHardwareCost(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}

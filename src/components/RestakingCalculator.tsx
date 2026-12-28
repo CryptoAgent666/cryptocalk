@@ -156,7 +156,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Quick Scenarios')}</label>
                         <div className="pills-row">
                             {SCENARIOS.map((s) => (
-                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                                     onClick={() => applyScenario(s)}>
                                     {getUiString(lang, s.label)}
                                 </button>
@@ -168,7 +168,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="rst-staked"><Layers size={14} /> {getUiString(lang, 'ETH Staked')}</label>
                         <div className="pills-row">
                             {ETH_PILLS.map((v) => (
-                                <button key={v} className={`pill-btn ${ethStaked === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${ethStaked === v ? 'active' : ''}`} aria-pressed={ethStaked === v}
                                     onClick={() => setEthStaked(v)}>{v} ETH</button>
                             ))}
                         </div>
@@ -180,7 +180,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="rst-base-apy"><Percent size={14} /> {getUiString(lang, 'Base Staking APY (%)')}</label>
                         <div className="pills-row">
                             {['2.5', '3.0', '3.2', '3.5', '4.0'].map((v) => (
-                                <button key={v} className={`pill-btn ${baseApy === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${baseApy === v ? 'active' : ''}`} aria-pressed={baseApy === v}
                                     onClick={() => setBaseApy(v)}>{fmtPctValue(v, lang)}%</button>
                             ))}
                         </div>
@@ -192,7 +192,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="rst-restaking-apy"><Percent size={14} /> {getUiString(lang, 'Restaking Boost APY (%)')}</label>
                         <div className="pills-row">
                             {['1', '2', '3', '4', '5'].map((v) => (
-                                <button key={v} className={`pill-btn ${restakingApy === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${restakingApy === v ? 'active' : ''}`} aria-pressed={restakingApy === v}
                                     onClick={() => setRestakingApy(v)}>{fmtPctValue(v, lang)}%</button>
                             ))}
                         </div>
@@ -204,7 +204,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="rst-avs"><Shield size={14} /> {getUiString(lang, 'Number of AVS Secured')}</label>
                         <div className="pills-row">
                             {['1', '2', '3', '5', '10'].map((v) => (
-                                <button key={v} className={`pill-btn ${avsCount === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${avsCount === v ? 'active' : ''}`} aria-pressed={avsCount === v}
                                     onClick={() => setAvsCount(v)}>{v}</button>
                             ))}
                         </div>
@@ -222,7 +222,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="rst-fee"><Percent size={14} /> {getUiString(lang, 'Protocol Fee (%)')}</label>
                         <div className="pills-row">
                             {['5', '10', '15', '20'].map((v) => (
-                                <button key={v} className={`pill-btn ${protocolFee === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${protocolFee === v ? 'active' : ''}`} aria-pressed={protocolFee === v}
                                     onClick={() => setProtocolFee(v)}>{fmtPctValue(v, lang)}%</button>
                             ))}
                         </div>

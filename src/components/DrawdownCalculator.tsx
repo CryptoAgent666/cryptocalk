@@ -82,7 +82,7 @@ function DrawdownCalculator({ lang = 'en' }: { lang?: string }) {
               {DRAWDOWN_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -129,7 +129,7 @@ function DrawdownCalculator({ lang = 'en' }: { lang?: string }) {
               {MONTHLY_RETURN_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${monthlyReturn === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${monthlyReturn === String(preset) ? 'active' : ''}`} aria-pressed={monthlyReturn === String(preset)}
                   onClick={() => setMonthlyReturn(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%

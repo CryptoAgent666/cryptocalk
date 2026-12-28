@@ -337,7 +337,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                             {POSITION_SIZE_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -391,14 +391,14 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Position Type')}</label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${!isShort ? 'active' : ''}`}
+                                className={`toggle-btn ${!isShort ? 'active' : ''}`} aria-pressed={!isShort}
                                 onClick={() => setIsShort(false)}
                             >
                                 <TrendingUp size={14} />
                                 {getUiString(lang, 'Long')}
                             </button>
                             <button
-                                className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`}
+                                className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} aria-pressed={isShort}
                                 onClick={() => setIsShort(true)}
                             >
                                 <TrendingDown size={14} />
@@ -417,7 +417,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                             {ACCOUNT_BALANCE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${accountBalance === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${accountBalance === preset ? 'active' : ''}`} aria-pressed={accountBalance === preset}
                                     onClick={() => setAccountBalance(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -447,7 +447,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                             {RISK_PRESETS.map((r) => (
                                 <button
                                     key={r}
-                                    className={`pill-btn ${riskPercent === String(r) ? 'active' : ''}`}
+                                    className={`pill-btn ${riskPercent === String(r) ? 'active' : ''}`} aria-pressed={riskPercent === String(r)}
                                     onClick={() => setRiskPercent(String(r))}
                                 >
                                     {fmtPctValue(r, lang)}%
@@ -481,7 +481,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                             {ENTRY_PRICE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`} aria-pressed={entryPrice === preset}
                                     onClick={() => setEntryPrice(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -549,7 +549,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                             {LEVERAGE_PRESETS.map((l) => (
                                 <button
                                     key={l}
-                                    className={`pill-btn ${leverage === String(l) ? 'active' : ''} ${l > 20 ? 'pill-danger' : ''}`}
+                                    className={`pill-btn ${leverage === String(l) ? 'active' : ''} ${l > 20 ? 'pill-danger' : ''}`} aria-pressed={leverage === String(l)}
                                     onClick={() => setLeverage(String(l))}
                                 >
                                     {l}x
@@ -577,7 +577,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                             {EXCHANGE_FEE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${exchangeFee === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${exchangeFee === preset ? 'active' : ''}`} aria-pressed={exchangeFee === preset}
                                     onClick={() => setExchangeFee(preset)}
                                 >
                                     {fmtPctValue(preset, lang)}%

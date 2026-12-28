@@ -114,7 +114,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
               {EXPECTANCY_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -129,7 +129,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
               {ACCOUNT_SIZE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${accountSize === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${accountSize === String(preset) ? 'active' : ''}`} aria-pressed={accountSize === String(preset)}
                   onClick={() => setAccountSize(String(preset))}
                 >
                   ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -147,7 +147,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
               {WIN_RATE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${winRate === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${winRate === String(preset) ? 'active' : ''}`} aria-pressed={winRate === String(preset)}
                   onClick={() => setWinRate(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -165,7 +165,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
               {AVG_WIN_R_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${avgWinR === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${avgWinR === String(preset) ? 'active' : ''}`} aria-pressed={avgWinR === String(preset)}
                   onClick={() => setAvgWinR(String(preset))}
                 >
                   {preset}R
@@ -181,7 +181,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
               {AVG_LOSS_R_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${avgLossR === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${avgLossR === String(preset) ? 'active' : ''}`} aria-pressed={avgLossR === String(preset)}
                   onClick={() => setAvgLossR(String(preset))}
                 >
                   {preset}R
@@ -197,7 +197,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
               {RISK_PER_TRADE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${riskPerTrade === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${riskPerTrade === String(preset) ? 'active' : ''}`} aria-pressed={riskPerTrade === String(preset)}
                   onClick={() => setRiskPerTrade(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -215,7 +215,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
               {TRADES_PER_MONTH_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${tradesPerMonth === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${tradesPerMonth === String(preset) ? 'active' : ''}`} aria-pressed={tradesPerMonth === String(preset)}
                   onClick={() => setTradesPerMonth(String(preset))}
                 >
                   {preset}

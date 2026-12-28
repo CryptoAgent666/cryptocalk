@@ -144,7 +144,7 @@ function FlashLoanCalculator({ lang = 'en' }: { lang?: string }) {
                             {SCENARIOS.map((s) => (
                                 <button
                                     key={s.label}
-                                    className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                                     onClick={() => applyScenario(s)}
                                 >
                                     {getUiString(lang, s.label)}

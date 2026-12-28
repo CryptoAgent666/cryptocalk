@@ -296,7 +296,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                             {AMOUNT_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${amount === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${amount === preset ? 'active' : ''}`} aria-pressed={amount === preset}
                                     onClick={() => {
                                         setAmount(preset);
                                         setResult(null);
@@ -371,7 +371,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                                 return (
                                     <button
                                         key={years}
-                                        className={`pill-btn ${date === presetValue ? 'active' : ''}`}
+                                        className={`pill-btn ${date === presetValue ? 'active' : ''}`} aria-pressed={date === presetValue}
                                         onClick={() => setDateYearsAgo(years)}
                                     >
                                         {years}{getUiString(lang, 'Y ago')}

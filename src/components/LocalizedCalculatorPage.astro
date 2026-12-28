@@ -385,7 +385,7 @@ const howToSchema = howToSteps.length >= 3 ? {
         <Calculator size={24} />
         <span class="logo-text">Crypto<b>Calk</b></span>
       </a>
-      <nav class="header-actions" aria-label="Main navigation">
+      <nav class="header-actions" aria-label={lang === 'ru' ? 'Главное меню' : 'Main navigation'}>
         <a href={homePath} class="header-link">
           <ArrowLeft size={14} />
           {t.allCalculators.replace('← ', '')}
@@ -395,13 +395,13 @@ const howToSchema = howToSteps.length >= 3 ? {
           currentLang={lang}
           currentPath={pagePath}
         />
-        <ThemeToggle client:idle />
+        <ThemeToggle client:idle lang={lang} />
       </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+    <nav class="breadcrumb" aria-label={lang === 'ru' ? 'Путь к странице' : 'Breadcrumb'}>
       <div class="section-container">
         <a href={homePath}>{t.home}</a>
         {categoryHubPath && (
@@ -535,6 +535,8 @@ const howToSchema = howToSteps.length >= 3 ? {
 
   .prose {
     display: grid;
+    /* Without a limit the source table (560 px) stretched every paragraph, and a phone first showed the page zoomed out. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     line-height: 1.7;
   }

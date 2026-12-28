@@ -156,7 +156,7 @@ function ValidatorCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Quick Scenarios')}</label>
             <div className="pills-row">
               {SCENARIOS.map((s) => (
-                <button key={s.label} className={`pill-btn ${isActive(s) ? 'active' : ''}`} onClick={() => applyScenario(s)}>
+                <button key={s.label} className={`pill-btn ${isActive(s) ? 'active' : ''}`} aria-pressed={isActive(s)} onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
               ))}

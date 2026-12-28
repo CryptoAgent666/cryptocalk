@@ -157,7 +157,7 @@ function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
                             {SCENARIOS.map((s) => (
                                 <button
                                     key={s.label}
-                                    className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                                     onClick={() => applyScenario(s)}
                                 >
                                     {getUiString(lang, s.label)}
@@ -222,7 +222,7 @@ function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
                             {POSITION_PILLS.map((v) => (
                                 <button
                                     key={v}
-                                    className={`pill-btn ${positionSize === v ? 'active' : ''}`}
+                                    className={`pill-btn ${positionSize === v ? 'active' : ''}`} aria-pressed={positionSize === v}
                                     onClick={() => setPositionSize(v)}
                                 >
                                     ${Number(v).toLocaleString(loc)}

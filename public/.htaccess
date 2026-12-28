@@ -1433,6 +1433,8 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # ── Security Headers ──────────────────────────────────────────────
+AddType font/woff2 .woff2
+
 <IfModule mod_headers.c>
   Header set X-Frame-Options "SAMEORIGIN"
   Header set X-Content-Type-Options "nosniff"
@@ -1441,8 +1443,14 @@ ErrorDocument 404 /404.html
   Header unset X-Powered-By
 
   # ── Caching: immutable for hashed Astro assets ────────────────
-  <FilesMatch "\.[a-zA-Z0-9]{8}\.(js|css)$">
+  # A hash may contain "_" and "-" (ThemeToggle.DMhEb-W-.js); without them a fifth of the files was not cached at all.
+  <FilesMatch "\.[\w-]{8}\.(js|css|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Icons and share images keep their names, so a week.
+  <FilesMatch "\.(svg|png|ico|webp)$">
+    Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 
   # ── Caching: HTML pages (SSG — safe to edge-cache) ───────────

@@ -165,10 +165,10 @@ const privacyHref = lang === 'en' ? '/privacy/' : `/${lang}/privacy/`;
 
   // Consent signals, the ad script and the clean-up of old cookies all live in Layout.astro.
   function applyConsent(value: 'all' | 'essential'): void {
-    const w = window as Window & { ccApplyConsent?: (v: 'all' | 'essential') => void; ccAdsLoaded?: boolean };
+    const w = window as Window & { ccApplyConsent?: (v: 'all' | 'essential') => void; ccTrackersLoaded?: boolean };
     w.ccApplyConsent?.(value);
     // The ad script cannot be unloaded, so withdrawing consent needs a fresh page.
-    if (value === 'essential' && w.ccAdsLoaded) window.location.reload();
+    if (value === 'essential' && w.ccTrackersLoaded) window.location.reload();
   }
 
   // Inside the native app this banner is worse than useless: GA and AdSense are skipped there

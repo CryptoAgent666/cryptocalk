@@ -112,7 +112,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
             <div className="pills-row">
               {FA_SCENARIOS.map((s) => (
                 <button key={s.label}
-                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                   onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
@@ -125,7 +125,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
             <div className="pills-row">
               {['1000', '5000', '10000', '50000'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${positionSize === p ? 'active' : ''}`}
+                  className={`pill-btn ${positionSize === p ? 'active' : ''}`} aria-pressed={positionSize === p}
                   onClick={() => setPositionSize(p)}>
                   ${(parseInt(p) / 1000)}k
                 </button>
@@ -144,7 +144,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
             <div className="pills-row">
               {['-0.03', '0.005', '0.01', '0.05', '0.1'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${fundingRatePct === p ? 'active' : ''}`}
+                  className={`pill-btn ${fundingRatePct === p ? 'active' : ''}`} aria-pressed={fundingRatePct === p}
                   onClick={() => setFundingRatePct(p)}>
                   {fmtPctValue(p, lang)}%
                 </button>
@@ -160,7 +160,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
             <div className="pills-row">
               {['1', '3', '24'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${intervalsPerDay === p ? 'active' : ''}`}
+                  className={`pill-btn ${intervalsPerDay === p ? 'active' : ''}`} aria-pressed={intervalsPerDay === p}
                   onClick={() => setIntervalsPerDay(p)}>
                   {p === '1' ? '24h' : p === '3' ? '8h' : '1h'}
                 </button>
@@ -176,7 +176,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
             <div className="pills-row">
               {['0.02', '0.04', '0.06', '0.1'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${tradingFeePct === p ? 'active' : ''}`}
+                  className={`pill-btn ${tradingFeePct === p ? 'active' : ''}`} aria-pressed={tradingFeePct === p}
                   onClick={() => setTradingFeePct(p)}>
                   {fmtPctValue(p, lang)}%
                 </button>
@@ -192,7 +192,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
             <div className="pills-row">
               {['1', '7', '30', '90', '180'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${daysHeld === p ? 'active' : ''}`}
+                  className={`pill-btn ${daysHeld === p ? 'active' : ''}`} aria-pressed={daysHeld === p}
                   onClick={() => setDaysHeld(p)}>
                   {p}d
                 </button>

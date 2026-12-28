@@ -1,4 +1,5 @@
 ---
+import ReadingAids from '../components/ReadingAids.astro';
 import { SUPPORTED_LANGS, DEFAULT_LANG, getLocalizedPath, getPathWithoutLang, type Lang } from '../i18n/utils';
 import CookieBanner from '../components/CookieBanner.astro';
 import CapgoUpdater from '../components/CapgoUpdater.astro';
@@ -102,38 +103,6 @@ const breadcrumbSchema = pageType === 'calculator' ? {
   ],
 } : null;
 
-// HowTo schema — generic 4-step "use this calculator" instructions for rich-result eligibility on Layout-direct calc pages
-const howToSchema = pageType === 'calculator' ? {
-  '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: `How to use ${calcName}`,
-  description: description,
-  totalTime: 'PT1M',
-  step: [
-    {
-      '@type': 'HowToStep',
-      name: 'Enter your inputs',
-      text: `Enter your values into the ${calcName}'s input fields. Use the quick-scenario presets if you want to load typical assumptions instantly.`,
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Review the live result',
-      text: 'Results update in real time as you type — no submit button needed. Compare scenarios by changing any input and watching the result panel adjust.',
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Interpret the breakdown',
-      text: 'Use the result breakdown and benchmark zones to gauge whether your scenario sits in a healthy, marginal, or risky range. Cross-reference with the FAQ section below for context.',
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Validate before acting',
-      text: 'Before deploying capital, double-check assumptions (price, fees, leverage) against current market data and re-run the calculation with conservative inputs.',
-    },
-  ],
-  inLanguage: lang,
-} : null;
-
 // Per-calculator OG image: use /og/{slug}.png for top-10 calculators, else default
 const OG_IMAGE_SLUGS = new Set(['profit-calculator','dca-calculator','mining-calculator','tax-calculator','staking-calculator','converter','liquidation-calculator','position-size-calculator','impermanent-loss-calculator','gas-calculator']);
 const ogImagePath = OG_IMAGE_SLUGS.has(calcSlug) ? `/og/${calcSlug}.png` : '/og-image.png';
@@ -190,25 +159,8 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
     <meta name="description" content={description} />
     {shouldNoindex && <meta name="robots" content={isPruned ? 'noindex, follow' : 'noindex, nofollow'} />}
 
-    <!-- Preconnect to Google Fonts + CoinGecko API -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://api.coingecko.com" crossorigin />
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-    <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-    <!-- Non-blocking font load: preload + onload swap, subset to used weights -->
-    <link
-      rel="preload"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=JetBrains+Mono:wght@600;700&display=swap"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=JetBrains+Mono:wght@600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <!-- Fonts: src/styles/fonts.css, served by the site itself. No preload on purpose: on a slow phone it held back the
+         first text (0.5 s without, 0.8-1.0 s with), and the fallback faces have the same width, so nothing jumps. -->
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -239,7 +191,7 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
         window.ccChoice = choice;
         var g = choice === 'all' ? 'granted' : 'denied';
         gtag('consent', 'update', { ad_storage: g, analytics_storage: g, ad_personalization: g, ad_user_data: g });
-        if (choice === 'all') { if (window.ccLoadAds) window.ccLoadAds(); return; }
+        if (choice === 'all') { if (window.ccLoadTrackers) window.ccLoadTrackers(); return; }
         var host = location.hostname.replace(/^www\./, '');
         document.cookie.split(';').forEach(function (c) {
           var n = c.split('=')[0].trim();
@@ -255,41 +207,46 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
         if (saved === 'all' || saved === 'essential') window.ccApplyConsent(saved);
       } catch(e) {}
     </script>
-    <!-- GA (gtag.js) + AdSense loaders — active on the public website ONLY, and SKIPPED
-         inside the native app (iOS AND Android): AdSense isn't permitted in app webviews
-         (apps must use AdMob), and we avoid analytics tracking under app-store privacy rules.
-         window.Capacitor is injected by the native runtime before page scripts run, so on
-         the public website (where it's undefined) both still load. -->
+    <!-- GA (gtag.js) + AdSense: on the public website only, and only after "Accept all". Skipped in the native app:
+         AdSense is not permitted in app webviews (apps use AdMob) and app-store privacy rules rule out the analytics.
+         window.Capacitor is injected by the native runtime before page scripts run. -->
     <script is:inline>
       (function () {
         var isNativeApp = !!(window.Capacitor &&
           typeof window.Capacitor.isNativePlatform === 'function' &&
           window.Capacitor.isNativePlatform());
         if (isNativeApp) return; // native app (iOS + Android): no GA, no AdSense
-        var ga = document.createElement('script');
-        ga.async = true;
-        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-BVPMVV27NH';
-        document.head.appendChild(ga);
-        gtag('js', new Date());
-        // Links made with the Share button carry the visitor's inputs in the query string. Analytics gets the
-        // address without them: only campaign tags are kept.
-        var kept = [];
-        location.search.slice(1).split('&').forEach(function (kv) { if (/^(utm_|gclid)/.test(kv)) kept.push(kv); });
-        gtag('config', 'G-BVPMVV27NH', {
-          page_location: location.origin + location.pathname + (kept.length ? '?' + kept.join('&') : ''),
-        });
-        // AdSense does not follow the consent signal above: with ad_storage denied it still set doubleclick cookies,
-        // before any choice and after "Essential only" (checked live 2026-12-27). So the script itself waits for "Accept".
-        window.ccLoadAds = function () {
-          if (window.ccAdsLoaded) return;
-          window.ccAdsLoaded = true;
-          var ad = document.createElement('script');
-          ad.async = true;
-          ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4859241862365215';
-          ad.crossOrigin = 'anonymous';
-          document.head.appendChild(ad);
+        function add(src, anonymous) {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = src;
+          if (anonymous) s.crossOrigin = 'anonymous';
+          document.head.appendChild(s);
+        }
+        // AdSense does not follow the consent signal: with ad_storage denied it still set doubleclick cookies (checked
+        // live 2026-12-27). Google Analytics did follow it, but every visitor downloaded 180 KB of script before choosing,
+        // while the home page says that analytics loads only with consent. So both scripts wait for "Accept all".
+        window.ccLoadTrackers = function () {
+          if (window.ccTrackersLoaded) return;
+          window.ccTrackersLoaded = true;
+          gtag('js', new Date());
+          // Links made with the Share button carry the visitor's inputs in the query string. Analytics gets the
+          // address without them: only campaign tags are kept.
+          var kept = [];
+          location.search.slice(1).split('&').forEach(function (kv) { if (/^(utm_|gclid)/.test(kv)) kept.push(kv); });
+          gtag('config', 'G-BVPMVV27NH', {
+            page_location: location.origin + location.pathname + (kept.length ? '?' + kept.join('&') : ''),
+          });
+          add('https://www.googletagmanager.com/gtag/js?id=G-BVPMVV27NH');
+          add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4859241862365215', true);
         };
-        if (window.ccChoice === 'all') window.ccLoadAds();
+        // A returning visitor who accepted earlier: after the page itself has loaded.
+        if (window.ccChoice === 'all') {
+          window.addEventListener('load', function () {
+            if (window.requestIdleCallback) requestIdleCallback(window.ccLoadTrackers, { timeout: 2000 });
+            else setTimeout(window.ccLoadTrackers, 300);
+          });
+        }
       })();
     </script>
     <meta name="google-adsense-account" content="ca-pub-4859241862365215" />
@@ -335,7 +292,6 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
     <!-- Schema.org: WebPage + BreadcrumbList for EN calculator pages -->
     {webPageSchema && <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />}
     {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
-    {howToSchema && <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />}
 
     <script>
       import { installCoinGeckoFetchInterceptor } from '../utils/coingecko-fetch-client';
@@ -365,6 +321,7 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
     <a href="#main-content" class="skip-to-content">{lang === 'ru' ? 'Перейти к основному содержанию' : 'Skip to main content'}</a>
     <slot />
     <AgentNudge lang={lang} />
+    <ReadingAids lang={lang} />
     <CookieBanner lang={lang} />
     <AppInstallBanner lang={lang} />
     <CapgoUpdater />

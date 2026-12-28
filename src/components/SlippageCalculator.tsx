@@ -95,7 +95,7 @@ function SlippageCalculator({ lang = 'en' }: { lang?: string }) {
               {SLIPPAGE_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -110,7 +110,7 @@ function SlippageCalculator({ lang = 'en' }: { lang?: string }) {
               {TVL_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${poolTvl === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${poolTvl === String(preset) ? 'active' : ''}`} aria-pressed={poolTvl === String(preset)}
                   onClick={() => setPoolTvl(String(preset))}
                 >
                   ${preset >= 1000000 ? `${preset / 1000000}m` : `${preset / 1000}k`}
@@ -128,7 +128,7 @@ function SlippageCalculator({ lang = 'en' }: { lang?: string }) {
               {TRADE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${tradeSize === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${tradeSize === String(preset) ? 'active' : ''}`} aria-pressed={tradeSize === String(preset)}
                   onClick={() => setTradeSize(String(preset))}
                 >
                   ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -146,7 +146,7 @@ function SlippageCalculator({ lang = 'en' }: { lang?: string }) {
               {DEX_FEE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${dexFee === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${dexFee === String(preset) ? 'active' : ''}`} aria-pressed={dexFee === String(preset)}
                   onClick={() => setDexFee(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -164,7 +164,7 @@ function SlippageCalculator({ lang = 'en' }: { lang?: string }) {
               {TOLERANCE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${slippageTolerance === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${slippageTolerance === String(preset) ? 'active' : ''}`} aria-pressed={slippageTolerance === String(preset)}
                   onClick={() => setSlippageTolerance(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%

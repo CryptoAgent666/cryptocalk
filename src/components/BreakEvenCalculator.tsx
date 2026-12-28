@@ -116,7 +116,7 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                             {BREAK_EVEN_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -129,11 +129,11 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label><Target size={14} /> {getUiString(lang, 'Calculator Mode')}</label>
                         <div className="toggle-group">
-                            <button className={`toggle-btn ${mode === 'loss' ? 'active' : ''}`}
+                            <button className={`toggle-btn ${mode === 'loss' ? 'active' : ''}`} aria-pressed={mode === 'loss'}
                                 onClick={() => setMode('loss')}>
                                 <TrendingDown size={14} /> {getUiString(lang, 'Loss Recovery')}
                             </button>
-                            <button className={`toggle-btn ${mode === 'trade' ? 'active' : ''}`}
+                            <button className={`toggle-btn ${mode === 'trade' ? 'active' : ''}`} aria-pressed={mode === 'trade'}
                                 onClick={() => setMode('trade')}>
                                 <TrendingUp size={14} /> {getUiString(lang, 'Trade Break-Even')}
                             </button>
@@ -147,7 +147,7 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                                 <label htmlFor="be-loss-pct"><Percent size={14} /> {getUiString(lang, 'Loss Percentage')}</label>
                                 <div className="pills-row">
                                     {[10, 20, 30, 50, 70, 90].map((v) => (
-                                        <button key={v} className={`pill-btn ${lossPct === String(v) ? 'active' : ''}`}
+                                        <button key={v} className={`pill-btn ${lossPct === String(v) ? 'active' : ''}`} aria-pressed={lossPct === String(v)}
                                             onClick={() => {
                                                 setLossPct(String(v));
                                                 if (origVal > 0) setCurrentValue(String(origVal * (1 - v / 100)));
@@ -184,11 +184,11 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="input-group">
                                 <label>{getUiString(lang, 'Position Direction')}</label>
                                 <div className="toggle-group">
-                                    <button className={`toggle-btn ${!isShort ? 'active long' : ''}`}
+                                    <button className={`toggle-btn ${!isShort ? 'active long' : ''}`} aria-pressed={!isShort}
                                         onClick={() => setIsShort(false)}>
                                         <TrendingUp size={14} /> {getUiString(lang, 'Long')}
                                     </button>
-                                    <button className={`toggle-btn ${isShort ? 'active short' : ''}`}
+                                    <button className={`toggle-btn ${isShort ? 'active short' : ''}`} aria-pressed={isShort}
                                         onClick={() => setIsShort(true)}>
                                         <TrendingDown size={14} /> {getUiString(lang, 'Short')}
                                     </button>

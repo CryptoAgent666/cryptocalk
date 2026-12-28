@@ -143,7 +143,7 @@ function HashrateConverter({ lang = 'en' }: { lang?: string }) {
                             {UNITS.map((unit) => (
                                 <button
                                     key={unit.id}
-                                    className={`pill-btn ${selectedUnit === unit.id ? 'active' : ''}`}
+                                    className={`pill-btn ${selectedUnit === unit.id ? 'active' : ''}`} aria-pressed={selectedUnit === unit.id}
                                     onClick={() => setSelectedUnit(unit.id)}
                                 >
                                     {unit.label}

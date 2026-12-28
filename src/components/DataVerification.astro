@@ -10,7 +10,7 @@
  * which is a real content change — so the page's dateModified may move honestly rather than being
  * stamped with a build date.
  */
-import { verificationFor, JURISDICTION_NAMES_RU, TIER_LABEL, type SourceTier } from '../data/source-ledger';
+import { verificationFor, JURISDICTION_NAMES_RU, TIER_LABEL, TIER_LABEL_RU, type SourceTier } from '../data/source-ledger';
 
 interface Props {
   /** React component name(s) as recorded in the constants ledger, e.g. "TaxCalculator". */
@@ -126,7 +126,7 @@ const shown = v ? v.rows.slice(0, limit) : [];
                 {r.sourceUrl
                   ? <a href={r.sourceUrl} target="_blank" rel="nofollow noopener noreferrer">{r.sourceHost}</a>
                   : '\u2014'}
-                {' '}<span class={`dv-tier dv-tier-${r.tier}`} title={TIER_LABEL[r.tier]}>{c.tierShort[r.tier]}</span>
+                {' '}<span class={`dv-tier dv-tier-${r.tier}`} title={(lang === 'ru' ? TIER_LABEL_RU : TIER_LABEL)[r.tier]}>{c.tierShort[r.tier]}</span>
               </td>
               <td class="dv-num">{r.verified ?? '\u2014'}</td>
             </tr>

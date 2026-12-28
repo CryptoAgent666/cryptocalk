@@ -168,7 +168,7 @@ function TaxLossHarvestingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Quick Scenarios')}</label>
                         <div className="pills-row">
                             {SCENARIOS.map((s) => (
-                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                                     onClick={() => applyScenario(s)}>
                                     {getUiString(lang, s.label)}
                                 </button>
@@ -181,7 +181,7 @@ function TaxLossHarvestingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Filing Status')}</label>
                         <div className="pills-row">
                             {FILING_OPTIONS.map((o) => (
-                                <button key={o.value} className={`pill-btn ${filingStatus === o.value ? 'active' : ''}`}
+                                <button key={o.value} className={`pill-btn ${filingStatus === o.value ? 'active' : ''}`} aria-pressed={filingStatus === o.value}
                                     onClick={() => setFilingStatus(o.value)}>
                                     {getUiString(lang, o.label)}
                                 </button>
@@ -201,7 +201,7 @@ function TaxLossHarvestingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="tlh-bracket"><Percent size={14} /> {getUiString(lang, 'Tax Bracket (%)')}</label>
                         <div className="pills-row">
                             {['10', '12', '22', '24', '32', '35', '37'].map((v) => (
-                                <button key={v} className={`pill-btn ${taxBracket === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${taxBracket === v ? 'active' : ''}`} aria-pressed={taxBracket === v}
                                     onClick={() => setTaxBracket(v)}>{fmtPctValue(v, lang)}%</button>
                             ))}
                         </div>

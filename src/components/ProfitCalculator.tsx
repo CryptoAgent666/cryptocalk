@@ -370,7 +370,7 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {BUY_PRICE_PILLS.map((price) => (
                                 <button
                                     key={price}
-                                    className={`pill-btn ${buyPrice === price ? 'active' : ''}`}
+                                    className={`pill-btn ${buyPrice === price ? 'active' : ''}`} aria-pressed={buyPrice === price}
                                     onClick={() => setBuyPrice(price)}
                                 >
                                     ${Number(price).toLocaleString(loc(lang))}
@@ -404,7 +404,7 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {SELL_PRICE_PILLS.map((price) => (
                                 <button
                                     key={price}
-                                    className={`pill-btn ${sellPrice === price ? 'active' : ''}`}
+                                    className={`pill-btn ${sellPrice === price ? 'active' : ''}`} aria-pressed={sellPrice === price}
                                     onClick={() => setSellPrice(price)}
                                 >
                                     ${Number(price).toLocaleString(loc(lang))}
@@ -430,14 +430,14 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="amount-input">{getUiString(lang, 'Amount')}</label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${inputMode === 'investment' ? 'active' : ''}`}
+                                className={`toggle-btn ${inputMode === 'investment' ? 'active' : ''}`} aria-pressed={inputMode === 'investment'}
                                 onClick={() => setInputMode('investment')}
                             >
                                 <DollarSign size={14} />
                                 {getUiString(lang, 'Investment ($)')}
                             </button>
                             <button
-                                className={`toggle-btn ${inputMode === 'quantity' ? 'active' : ''}`}
+                                className={`toggle-btn ${inputMode === 'quantity' ? 'active' : ''}`} aria-pressed={inputMode === 'quantity'}
                                 onClick={() => setInputMode('quantity')}
                             >
                                 {getUiString(lang, 'Quantity')}
@@ -447,7 +447,7 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
                             {(inputMode === 'investment' ? INVESTMENT_PILLS : QUANTITY_PILLS).map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${(inputMode === 'investment' ? investmentAmount : quantity) === value ? 'active' : ''}`}
+                                    className={`pill-btn ${(inputMode === 'investment' ? investmentAmount : quantity) === value ? 'active' : ''}`} aria-pressed={(inputMode === 'investment' ? investmentAmount : quantity) === value}
                                     onClick={() =>
                                         inputMode === 'investment'
                                             ? setInvestmentAmount(value)
@@ -500,7 +500,7 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                         {FEE_PILLS.map((fee) => (
                                             <button
                                                 key={`entry-${fee}`}
-                                                className={`pill-btn ${entryFee === fee ? 'active' : ''}`}
+                                                className={`pill-btn ${entryFee === fee ? 'active' : ''}`} aria-pressed={entryFee === fee}
                                                 onClick={() => setEntryFee(fee)}
                                             >
                                                 {fmtPctValue(fee, lang)}%
@@ -524,7 +524,7 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                         {FEE_PILLS.map((fee) => (
                                             <button
                                                 key={`exit-${fee}`}
-                                                className={`pill-btn ${exitFee === fee ? 'active' : ''}`}
+                                                className={`pill-btn ${exitFee === fee ? 'active' : ''}`} aria-pressed={exitFee === fee}
                                                 onClick={() => setExitFee(fee)}
                                             >
                                                 {fmtPctValue(fee, lang)}%

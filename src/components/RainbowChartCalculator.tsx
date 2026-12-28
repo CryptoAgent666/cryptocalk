@@ -165,7 +165,7 @@ function RainbowChartCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Quick Scenarios')}</label>
             <div className="pills-row">
               {SCENARIOS.map((s, i) => (
-                <button key={i} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} onClick={() => applyScenario(s)}>
+                <button key={i} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)} onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
               ))}

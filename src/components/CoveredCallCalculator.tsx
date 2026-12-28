@@ -117,7 +117,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {CC_SCENARIOS.map((s) => (
                 <button key={s.label}
-                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                   onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
@@ -158,7 +158,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['7', '14', '30', '45', '60'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${daysToExpiry === p ? 'active' : ''}`}
+                  className={`pill-btn ${daysToExpiry === p ? 'active' : ''}`} aria-pressed={daysToExpiry === p}
                   onClick={() => setDaysToExpiry(p)}>
                   {p}d
                 </button>

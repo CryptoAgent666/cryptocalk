@@ -100,7 +100,7 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {CL_SCENARIOS.map((s) => (
                 <button key={s.label}
-                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                   onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
@@ -145,7 +145,7 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {FEE_TIERS.map((p) => (
                 <button key={p}
-                  className={`pill-btn ${feeTier === p ? 'active' : ''}`}
+                  className={`pill-btn ${feeTier === p ? 'active' : ''}`} aria-pressed={feeTier === p}
                   onClick={() => setFeeTier(p)}>
                   {fmtPctValue(p, lang)}%
                 </button>
@@ -203,7 +203,7 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['7', '30', '90', '180', '365'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${daysHeld === p ? 'active' : ''}`}
+                  className={`pill-btn ${daysHeld === p ? 'active' : ''}`} aria-pressed={daysHeld === p}
                   onClick={() => setDaysHeld(p)}>
                   {p}d
                 </button>

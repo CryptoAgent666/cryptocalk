@@ -265,7 +265,7 @@ const schemas = [
       <nav class="header-actions" aria-label={c.navLabel}>
         <a href="#categories" class="header-link">{c.allTools}</a>
         <LanguageSwitcher client:idle currentLang={lang} currentPath={path('/')} />
-        <ThemeToggle client:idle />
+        <ThemeToggle client:idle lang={lang} />
       </nav>
     </div>
   </header>
@@ -636,7 +636,7 @@ const schemas = [
   .hero { padding: 72px 24px 48px; text-align: center; }
   .hero-inner { max-width: 760px; margin: 0 auto; }
   .hero h1 {
-    font-size: clamp(2rem, 5.4vw, 3.5rem);
+    font-size: clamp(min(8.4vw, 2rem), 5.4vw, 3.5rem);   /* «криптокалькуляторов» has to fit on a 320 px screen */
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.03em;

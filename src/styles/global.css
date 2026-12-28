@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 /* ===== CryptoCalk Design System ===== */
 
@@ -39,8 +40,8 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
-  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', 'Onest', 'DM Sans Fallback', 'Onest Fallback', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Onest', 'Plus Jakarta Sans Fallback', 'Onest Fallback', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
 }
 
@@ -119,6 +120,18 @@
 
   a:hover {
     color: var(--color-primary-hover);
+  }
+
+  /* Links inside running text are underlined: colour alone does not show them to everyone. Buttons, cards and menus
+     carry a class or sit outside these elements. */
+  main :is(p, li, dd, td, figcaption, .quick-answer) a:not([class]) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+    text-underline-offset: 3px;
+  }
+  main :is(p, li, dd, td, figcaption, .quick-answer) a:not([class]):hover {
+    text-decoration-color: currentColor;
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -713,6 +726,10 @@
   margin-bottom: 16px;
 }
 
+input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+
 .portfolio-asset-stack {
   display: flex;
   flex-direction: column;
@@ -757,6 +774,7 @@
   background: var(--color-bg);
   color: var(--color-text);
   font-size: 0.82rem;
+  min-height: 34px;
   padding: 4px 6px;
 }
 
@@ -856,6 +874,11 @@
 .rebal-asset-row input:focus {
   outline: none;
   border-color: var(--color-primary);
+}
+
+/* The column titles are hidden on phones, so the unit stands next to the number there. */
+.rebal-unit {
+  display: none;
 }
 
 .rebal-asset-remove {
@@ -1477,10 +1500,10 @@ main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coi
   }
 
   body.calc-mobile-ux .calculator-section .portfolio-asset-row {
-    grid-template-columns: 12px minmax(0, 1fr) auto;
+    grid-template-columns: 12px minmax(0, 2fr) minmax(0, 1fr) auto;
     grid-template-areas:
-      "dot name remove"
-      "amount target target";
+      "dot name name remove"
+      "amount amount target target";
     gap: 6px;
   }
 
@@ -1515,11 +1538,29 @@ main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coi
   }
 
   body.calc-mobile-ux .calculator-section .rebal-asset-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) auto;
     grid-template-areas:
-      "symbol remove"
-      "current target";
+      "symbol symbol remove"
+      "current target target";
     gap: 6px;
+  }
+
+  body.calc-mobile-ux .calculator-section :is(.rebal-asset-current, .rebal-asset-target) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  body.calc-mobile-ux .calculator-section .rebal-unit {
+    display: inline;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* Two short fields and a button in one row (NFT traits): the usual field padding would leave no room for the text. */
+  body.calc-mobile-ux .calculator-section .input-group > [data-share-row]:not([class]) > input {
+    padding-inline: 10px;
   }
 
   body.calc-mobile-ux .calculator-section .rebal-asset-symbol {

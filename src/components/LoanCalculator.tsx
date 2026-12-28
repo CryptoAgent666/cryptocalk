@@ -150,7 +150,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                             {LOAN_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -164,7 +164,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                         <label><Landmark size={14} /> {getUiString(lang, 'Platform')}</label>
                         <div className="pills-row">
                             {PLATFORMS.map((p) => (
-                                <button key={p.id} className={`pill-btn ${platform === p.id ? 'active' : ''}`}
+                                <button key={p.id} className={`pill-btn ${platform === p.id ? 'active' : ''}`} aria-pressed={platform === p.id}
                                     onClick={() => handlePlatform(p.id)}>
                                     {getUiString(lang, p.label)} {p.apr > 0 ? `${p.apr}%` : ''}
                                 </button>
@@ -179,7 +179,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                             {COLLATERAL_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${collateralValue === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${collateralValue === String(preset) ? 'active' : ''}`} aria-pressed={collateralValue === String(preset)}
                                     onClick={() => setCollateralValue(String(preset))}
                                 >
                                     ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -197,7 +197,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="loan-ltv"><Shield size={14} /> {getUiString(lang, 'Loan-to-Value (LTV %)')}</label>
                         <div className="pills-row">
                             {LTV_PRESETS.map((v) => (
-                                <button key={v} className={`pill-btn ${ltv === String(v) ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${ltv === String(v) ? 'active' : ''}`} aria-pressed={ltv === String(v)}
                                     onClick={() => setLtv(String(v))}>
                                     {fmtPctValue(v, lang)}%
                                 </button>
@@ -214,7 +214,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                             {APR_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${apr === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${apr === String(preset) ? 'active' : ''}`} aria-pressed={apr === String(preset)}
                                     onClick={() => setApr(String(preset))}
                                 >
                                     {fmtPctValue(preset, lang)}%
@@ -232,7 +232,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Loan Term (months)')}</label>
                         <div className="pills-row">
                             {[3, 6, 12, 24, 36].map((m) => (
-                                <button key={m} className={`pill-btn ${loanTerm === String(m) ? 'active' : ''}`}
+                                <button key={m} className={`pill-btn ${loanTerm === String(m) ? 'active' : ''}`} aria-pressed={loanTerm === String(m)}
                                     onClick={() => setLoanTerm(String(m))}>
                                     {m}mo
                                 </button>
@@ -248,7 +248,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                                 {MARGIN_CALL_PRESETS.map((preset) => (
                                     <button
                                         key={preset}
-                                        className={`pill-btn ${marginCallLtv === String(preset) ? 'active' : ''}`}
+                                        className={`pill-btn ${marginCallLtv === String(preset) ? 'active' : ''}`} aria-pressed={marginCallLtv === String(preset)}
                                         onClick={() => setMarginCallLtv(String(preset))}
                                     >
                                         {fmtPctValue(preset, lang)}%
@@ -264,7 +264,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                                 {LIQUIDATION_PRESETS.map((preset) => (
                                     <button
                                         key={preset}
-                                        className={`pill-btn ${liquidationLtv === String(preset) ? 'active' : ''}`}
+                                        className={`pill-btn ${liquidationLtv === String(preset) ? 'active' : ''}`} aria-pressed={liquidationLtv === String(preset)}
                                         onClick={() => setLiquidationLtv(String(preset))}
                                     >
                                         {fmtPctValue(preset, lang)}%

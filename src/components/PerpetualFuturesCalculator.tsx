@@ -78,7 +78,7 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Quick Scenarios')}</label>
             <div className="pills-row">
               {SCENARIOS.map((s) => (
-                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} onClick={() => applyScenario(s)}>
+                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)} onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
               ))}
@@ -88,8 +88,8 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
           <div className="input-group">
             <label>{getUiString(lang, 'Direction')}</label>
             <div className="pills-row">
-              <button className={`pill-btn ${direction === 'long' ? 'active' : ''}`} onClick={() => setDirection('long')}>{getUiString(lang, 'Long')}</button>
-              <button className={`pill-btn ${direction === 'short' ? 'active' : ''}`} onClick={() => setDirection('short')}>{getUiString(lang, 'Short')}</button>
+              <button className={`pill-btn ${direction === 'long' ? 'active' : ''}`} aria-pressed={direction === 'long'} onClick={() => setDirection('long')}>{getUiString(lang, 'Long')}</button>
+              <button className={`pill-btn ${direction === 'short' ? 'active' : ''}`} aria-pressed={direction === 'short'} onClick={() => setDirection('short')}>{getUiString(lang, 'Short')}</button>
             </div>
           </div>
 
@@ -107,7 +107,7 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="pf-size">{getUiString(lang, 'Position Size ($)')}</label>
             <div className="pills-row">
               {[1000, 5000, 10000, 50000].map((p) => (
-                <button key={p} className={`pill-btn ${size === String(p) ? 'active' : ''}`} onClick={() => setSize(String(p))}>${p >= 1000 ? `${p / 1000}k` : p}</button>
+                <button key={p} className={`pill-btn ${size === String(p) ? 'active' : ''}`} aria-pressed={size === String(p)} onClick={() => setSize(String(p))}>${p >= 1000 ? `${p / 1000}k` : p}</button>
               ))}
             </div>
             <input type="number" inputMode="decimal" value={size} onChange={(e) => setSize(e.target.value)} min="0" step="any" id="pf-size" onFocus={(e) => e.target.select()} />
@@ -117,7 +117,7 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="pf-lev">{getUiString(lang, 'Leverage (x)')}</label>
             <div className="pills-row">
               {[2, 5, 10, 20, 50].map((l) => (
-                <button key={l} className={`pill-btn ${leverage === String(l) ? 'active' : ''}`} onClick={() => setLeverage(String(l))}>{l}x</button>
+                <button key={l} className={`pill-btn ${leverage === String(l) ? 'active' : ''}`} aria-pressed={leverage === String(l)} onClick={() => setLeverage(String(l))}>{l}x</button>
               ))}
             </div>
             <input type="number" inputMode="decimal" value={leverage} onChange={(e) => setLeverage(e.target.value)} min="1" step="any" id="pf-lev" onFocus={(e) => e.target.select()} />
@@ -132,7 +132,7 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="pf-hours">{getUiString(lang, 'Holding Period (hours)')}</label>
             <div className="pills-row">
               {[8, 24, 72, 168].map((h) => (
-                <button key={h} className={`pill-btn ${hours === String(h) ? 'active' : ''}`} onClick={() => setHours(String(h))}>{h}h</button>
+                <button key={h} className={`pill-btn ${hours === String(h) ? 'active' : ''}`} aria-pressed={hours === String(h)} onClick={() => setHours(String(h))}>{h}h</button>
               ))}
             </div>
             <input type="number" inputMode="decimal" value={hours} onChange={(e) => setHours(capInput(e.target.value, 17520))} min="1" step="1" id="pf-hours" onFocus={(e) => e.target.select()} />

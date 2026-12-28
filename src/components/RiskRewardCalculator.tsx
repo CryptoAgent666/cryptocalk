@@ -244,7 +244,7 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
                             {RISK_REWARD_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -263,7 +263,7 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
                             {ENTRY_PRICE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`} aria-pressed={entryPrice === preset}
                                     onClick={() => setEntryPrice(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc)}
@@ -366,7 +366,7 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
                             {POSITION_SIZE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`} aria-pressed={positionSize === preset}
                                     onClick={() => setPositionSize(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc)}

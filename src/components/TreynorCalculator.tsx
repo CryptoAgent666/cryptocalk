@@ -103,7 +103,7 @@ function TreynorCalculator({ lang = 'en' }: { lang?: string }) {
               {TREYNOR_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -118,7 +118,7 @@ function TreynorCalculator({ lang = 'en' }: { lang?: string }) {
               {PORTFOLIO_VALUE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${portfolioValue === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${portfolioValue === String(preset) ? 'active' : ''}`} aria-pressed={portfolioValue === String(preset)}
                   onClick={() => setPortfolioValue(String(preset))}
                 >
                   ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -143,7 +143,7 @@ function TreynorCalculator({ lang = 'en' }: { lang?: string }) {
               {EXPECTED_RETURN_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${expectedReturn === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${expectedReturn === String(preset) ? 'active' : ''}`} aria-pressed={expectedReturn === String(preset)}
                   onClick={() => setExpectedReturn(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -167,7 +167,7 @@ function TreynorCalculator({ lang = 'en' }: { lang?: string }) {
               {RISK_FREE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${riskFreeRate === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${riskFreeRate === String(preset) ? 'active' : ''}`} aria-pressed={riskFreeRate === String(preset)}
                   onClick={() => setRiskFreeRate(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -191,7 +191,7 @@ function TreynorCalculator({ lang = 'en' }: { lang?: string }) {
               {BETA_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${beta === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${beta === String(preset) ? 'active' : ''}`} aria-pressed={beta === String(preset)}
                   onClick={() => setBeta(String(preset))}
                 >
                   {preset}
@@ -214,7 +214,7 @@ function TreynorCalculator({ lang = 'en' }: { lang?: string }) {
               {HORIZON_YEAR_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${years === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${years === String(preset) ? 'active' : ''}`} aria-pressed={years === String(preset)}
                   onClick={() => setYears(String(preset))}
                 >
                   {preset}y

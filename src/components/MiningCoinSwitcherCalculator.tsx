@@ -156,7 +156,7 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {HARDWARE.map((h) => (
                 <button key={h.id}
-                  className={`pill-btn ${hardware === h.id ? 'active' : ''}`}
+                  className={`pill-btn ${hardware === h.id ? 'active' : ''}`} aria-pressed={hardware === h.id}
                   onClick={() => applyHardware(h.id)}>
                   {h.label}
                 </button>
@@ -175,7 +175,7 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['0.05', '0.10', '0.12', '0.15', '0.25', '0.40'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${electricityRate === p ? 'active' : ''}`}
+                  className={`pill-btn ${electricityRate === p ? 'active' : ''}`} aria-pressed={electricityRate === p}
                   onClick={() => setElectricityRate(p)}>
                   ${p}
                 </button>

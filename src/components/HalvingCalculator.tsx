@@ -239,7 +239,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                             {HASHRATE_PRESETS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${hashrate === value ? 'active' : ''}`}
+                                    className={`pill-btn ${hashrate === value ? 'active' : ''}`} aria-pressed={hashrate === value}
                                     onClick={() => setHashrate(value)}
                                 >
                                     {value} TH/s
@@ -270,7 +270,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                             {ELECTRICITY_COST_PRESETS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${electricityCost === value ? 'active' : ''}`}
+                                    className={`pill-btn ${electricityCost === value ? 'active' : ''}`} aria-pressed={electricityCost === value}
                                     onClick={() => setElectricityCost(value)}
                                 >
                                     ${value}
@@ -300,7 +300,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                             {POWER_PRESETS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${powerConsumption === value ? 'active' : ''}`}
+                                    className={`pill-btn ${powerConsumption === value ? 'active' : ''}`} aria-pressed={powerConsumption === value}
                                     onClick={() => setPowerConsumption(value)}
                                 >
                                     {Number(value).toLocaleString(loc(lang))}W
@@ -332,7 +332,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                             {BTC_PRICE_PRESETS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${btcPrice === value ? 'active' : ''}`}
+                                    className={`pill-btn ${btcPrice === value ? 'active' : ''}`} aria-pressed={btcPrice === value}
                                     onClick={() => setBtcPrice(value)}
                                 >
                                     ${Number(value).toLocaleString(loc(lang))}
@@ -347,7 +347,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                             {HALVING_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}

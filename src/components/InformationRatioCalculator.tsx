@@ -97,7 +97,7 @@ function InformationRatioCalculator({ lang = 'en' }: { lang?: string }) {
               {IR_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -112,7 +112,7 @@ function InformationRatioCalculator({ lang = 'en' }: { lang?: string }) {
               {PORTFOLIO_VALUE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${portfolioValue === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${portfolioValue === String(preset) ? 'active' : ''}`} aria-pressed={portfolioValue === String(preset)}
                   onClick={() => setPortfolioValue(String(preset))}
                 >
                   ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -137,7 +137,7 @@ function InformationRatioCalculator({ lang = 'en' }: { lang?: string }) {
               {PORTFOLIO_RETURN_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${portfolioReturn === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${portfolioReturn === String(preset) ? 'active' : ''}`} aria-pressed={portfolioReturn === String(preset)}
                   onClick={() => setPortfolioReturn(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -155,7 +155,7 @@ function InformationRatioCalculator({ lang = 'en' }: { lang?: string }) {
               {BENCHMARK_RETURN_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${benchmarkReturn === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${benchmarkReturn === String(preset) ? 'active' : ''}`} aria-pressed={benchmarkReturn === String(preset)}
                   onClick={() => setBenchmarkReturn(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -173,7 +173,7 @@ function InformationRatioCalculator({ lang = 'en' }: { lang?: string }) {
               {TRACKING_ERROR_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${trackingError === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${trackingError === String(preset) ? 'active' : ''}`} aria-pressed={trackingError === String(preset)}
                   onClick={() => setTrackingError(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -191,7 +191,7 @@ function InformationRatioCalculator({ lang = 'en' }: { lang?: string }) {
               {HORIZON_YEAR_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${years === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${years === String(preset) ? 'active' : ''}`} aria-pressed={years === String(preset)}
                   onClick={() => setYears(String(preset))}
                 >
                   {preset}y

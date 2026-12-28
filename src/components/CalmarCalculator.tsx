@@ -89,7 +89,7 @@ function CalmarCalculator({ lang = 'en' }: { lang?: string }) {
               {CALMAR_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -104,7 +104,7 @@ function CalmarCalculator({ lang = 'en' }: { lang?: string }) {
               {PORTFOLIO_VALUE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${portfolioValue === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${portfolioValue === String(preset) ? 'active' : ''}`} aria-pressed={portfolioValue === String(preset)}
                   onClick={() => setPortfolioValue(String(preset))}
                 >
                   ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -122,7 +122,7 @@ function CalmarCalculator({ lang = 'en' }: { lang?: string }) {
               {ANNUAL_RETURN_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${annualReturn === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${annualReturn === String(preset) ? 'active' : ''}`} aria-pressed={annualReturn === String(preset)}
                   onClick={() => setAnnualReturn(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -140,7 +140,7 @@ function CalmarCalculator({ lang = 'en' }: { lang?: string }) {
               {MAX_DRAWDOWN_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${maxDrawdown === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${maxDrawdown === String(preset) ? 'active' : ''}`} aria-pressed={maxDrawdown === String(preset)}
                   onClick={() => setMaxDrawdown(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -158,7 +158,7 @@ function CalmarCalculator({ lang = 'en' }: { lang?: string }) {
               {HORIZON_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${years === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${years === String(preset) ? 'active' : ''}`} aria-pressed={years === String(preset)}
                   onClick={() => setYears(String(preset))}
                 >
                   {preset}y

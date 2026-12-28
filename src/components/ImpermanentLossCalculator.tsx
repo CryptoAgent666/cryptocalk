@@ -189,7 +189,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                             {IL_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -251,7 +251,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                             {LIQUIDITY_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${investmentAmount === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${investmentAmount === String(preset) ? 'active' : ''}`} aria-pressed={investmentAmount === String(preset)}
                                     onClick={() => setInvestmentAmount(String(preset))}
                                 >
                                     ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -269,7 +269,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="il-change-a"><ArrowUpDown size={14} /> {tokenALabel} {getUiString(lang, 'Price Change (%)')}</label>
                         <div className="pills-row">
                             {PRICE_CHANGE_PRESETS.map((p) => (
-                                <button key={p} className={`pill-btn ${priceChangeA === String(p) ? 'active' : ''} ${p < 0 ? 'pill-danger' : ''}`}
+                                <button key={p} className={`pill-btn ${priceChangeA === String(p) ? 'active' : ''} ${p < 0 ? 'pill-danger' : ''}`} aria-pressed={priceChangeA === String(p)}
                                     onClick={() => setPriceChangeA(String(p))}>
                                     {p > 0 ? '+' : ''}{fmtPctValue(p, lang)}%
                                 </button>
@@ -286,7 +286,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="il-change-b"><ArrowUpDown size={14} /> {tokenBLabel} {getUiString(lang, 'Price Change (%)')}</label>
                         <div className="pills-row">
                             {PRICE_CHANGE_PRESETS.map((p) => (
-                                <button key={p} className={`pill-btn ${priceChangeB === String(p) ? 'active' : ''} ${p < 0 ? 'pill-danger' : ''}`}
+                                <button key={p} className={`pill-btn ${priceChangeB === String(p) ? 'active' : ''} ${p < 0 ? 'pill-danger' : ''}`} aria-pressed={priceChangeB === String(p)}
                                     onClick={() => setPriceChangeB(String(p))}>
                                     {p > 0 ? '+' : ''}{fmtPctValue(p, lang)}%
                                 </button>
@@ -303,7 +303,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="il-fee"><Percent size={14} /> {getUiString(lang, 'Pool Fee APR')}</label>
                         <div className="pills-row">
                             {POOL_FEE_PRESETS.map((f) => (
-                                <button key={f} className={`pill-btn ${poolFeeApr === String(f) ? 'active' : ''}`}
+                                <button key={f} className={`pill-btn ${poolFeeApr === String(f) ? 'active' : ''}`} aria-pressed={poolFeeApr === String(f)}
                                     onClick={() => setPoolFeeApr(String(f))}>
                                     {fmtPctValue(f, lang)}%
                                 </button>
@@ -320,7 +320,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="il-days">{getUiString(lang, 'Holding Period (days)')}</label>
                         <div className="pills-row">
                             {HOLDING_DAY_PRESETS.map((d) => (
-                                <button key={d} className={`pill-btn ${holdingDays === String(d) ? 'active' : ''}`}
+                                <button key={d} className={`pill-btn ${holdingDays === String(d) ? 'active' : ''}`} aria-pressed={holdingDays === String(d)}
                                     onClick={() => setHoldingDays(String(d))}>
                                     {d === 365 ? '1yr' : d === 180 ? '6mo' : d === 90 ? '3mo' : d === 30 ? '1mo' : '1w'}
                                 </button>

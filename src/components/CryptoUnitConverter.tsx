@@ -91,7 +91,7 @@ function CryptoUnitConverter({ lang = 'en' }: { lang?: string }) {
               {(Object.keys(UNIT_MAP) as AssetKey[]).map((key) => (
                 <button
                   key={key}
-                  className={`pill-btn ${asset === key ? 'active' : ''}`}
+                  className={`pill-btn ${asset === key ? 'active' : ''}`} aria-pressed={asset === key}
                   onClick={() => {
                     setAsset(key);
                     const next = UNIT_MAP[key];
@@ -120,7 +120,7 @@ function CryptoUnitConverter({ lang = 'en' }: { lang?: string }) {
               {quickAmounts.map((value) => (
                 <button
                   key={value}
-                  className={`pill-btn ${amount === value ? 'active' : ''}`}
+                  className={`pill-btn ${amount === value ? 'active' : ''}`} aria-pressed={amount === value}
                   onClick={() => setAmount(value)}
                 >
                   {value}

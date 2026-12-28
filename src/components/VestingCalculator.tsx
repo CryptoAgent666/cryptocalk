@@ -289,7 +289,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                             {VESTING_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -308,7 +308,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                             {TOTAL_TOKEN_PRESETS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${totalTokens === value ? 'active' : ''}`}
+                                    className={`pill-btn ${totalTokens === value ? 'active' : ''}`} aria-pressed={totalTokens === value}
                                     onClick={() => setTotalTokens(value)}
                                 >
                                     {Number(value) >= 1_000_000
@@ -340,7 +340,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                             {TOKEN_PRICE_PRESETS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${tokenPrice === value ? 'active' : ''}`}
+                                    className={`pill-btn ${tokenPrice === value ? 'active' : ''}`} aria-pressed={tokenPrice === value}
                                     onClick={() => setTokenPrice(value)}
                                 >
                                     ${value}
@@ -371,7 +371,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                             {TGE_PRESETS.map((p) => (
                                 <button
                                     key={p}
-                                    className={`pill-btn ${tgePct === String(p) ? 'active' : ''}`}
+                                    className={`pill-btn ${tgePct === String(p) ? 'active' : ''}`} aria-pressed={tgePct === String(p)}
                                     onClick={() => setTgePct(String(p))}
                                 >
                                     {fmtPctValue(p, lang)}%
@@ -402,7 +402,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                             {CLIFF_PRESETS.map((m) => (
                                 <button
                                     key={m}
-                                    className={`pill-btn ${cliffMonths === String(m) ? 'active' : ''}`}
+                                    className={`pill-btn ${cliffMonths === String(m) ? 'active' : ''}`} aria-pressed={cliffMonths === String(m)}
                                     onClick={() => setCliffMonths(String(m))}
                                 >
                                     {m}
@@ -433,7 +433,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                             {VESTING_PRESETS.map((m) => (
                                 <button
                                     key={m}
-                                    className={`pill-btn ${vestingMonths === String(m) ? 'active' : ''}`}
+                                    className={`pill-btn ${vestingMonths === String(m) ? 'active' : ''}`} aria-pressed={vestingMonths === String(m)}
                                     onClick={() => setVestingMonths(String(m))}
                                 >
                                     {m}
@@ -462,19 +462,19 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${unlockFrequency === 'monthly' ? 'active' : ''}`}
+                                className={`toggle-btn ${unlockFrequency === 'monthly' ? 'active' : ''}`} aria-pressed={unlockFrequency === 'monthly'}
                                 onClick={() => setUnlockFrequency('monthly')}
                             >
                                 {getUiString(lang, 'Monthly')}
                             </button>
                             <button
-                                className={`toggle-btn ${unlockFrequency === 'quarterly' ? 'active' : ''}`}
+                                className={`toggle-btn ${unlockFrequency === 'quarterly' ? 'active' : ''}`} aria-pressed={unlockFrequency === 'quarterly'}
                                 onClick={() => setUnlockFrequency('quarterly')}
                             >
                                 {getUiString(lang, 'Quarterly')}
                             </button>
                             <button
-                                className={`toggle-btn ${unlockFrequency === 'linear' ? 'active' : ''}`}
+                                className={`toggle-btn ${unlockFrequency === 'linear' ? 'active' : ''}`} aria-pressed={unlockFrequency === 'linear'}
                                 onClick={() => setUnlockFrequency('linear')}
                             >
                                 {getUiString(lang, 'Linear (daily)')}

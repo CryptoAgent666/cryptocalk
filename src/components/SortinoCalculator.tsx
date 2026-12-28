@@ -115,7 +115,7 @@ function SortinoCalculator({ lang = 'en' }: { lang?: string }) {
               {SORTINO_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -137,7 +137,7 @@ function SortinoCalculator({ lang = 'en' }: { lang?: string }) {
               {EXPECTED_RETURN_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${expectedReturn === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${expectedReturn === String(preset) ? 'active' : ''}`} aria-pressed={expectedReturn === String(preset)}
                   onClick={() => setExpectedReturn(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -155,7 +155,7 @@ function SortinoCalculator({ lang = 'en' }: { lang?: string }) {
               {RISK_FREE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${riskFreeRate === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${riskFreeRate === String(preset) ? 'active' : ''}`} aria-pressed={riskFreeRate === String(preset)}
                   onClick={() => setRiskFreeRate(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -173,7 +173,7 @@ function SortinoCalculator({ lang = 'en' }: { lang?: string }) {
               {DOWNSIDE_DEV_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${downsideDeviation === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${downsideDeviation === String(preset) ? 'active' : ''}`} aria-pressed={downsideDeviation === String(preset)}
                   onClick={() => setDownsideDeviation(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -191,7 +191,7 @@ function SortinoCalculator({ lang = 'en' }: { lang?: string }) {
               {HORIZON_YEAR_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${years === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${years === String(preset) ? 'active' : ''}`} aria-pressed={years === String(preset)}
                   onClick={() => setYears(String(preset))}
                 >
                   {preset}y

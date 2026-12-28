@@ -260,7 +260,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                             {MARGIN_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -297,10 +297,10 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label>{getUiString(lang, 'Position Type')}</label>
                         <div className="toggle-group">
-                            <button className={`toggle-btn ${!isShort ? 'active' : ''}`} onClick={() => setIsShort(false)}>
+                            <button className={`toggle-btn ${!isShort ? 'active' : ''}`} aria-pressed={!isShort} onClick={() => setIsShort(false)}>
                                 <TrendingUp size={14} /> {getUiString(lang, 'Long')}
                             </button>
-                            <button className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} onClick={() => setIsShort(true)}>
+                            <button className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} aria-pressed={isShort} onClick={() => setIsShort(true)}>
                                 <TrendingDown size={14} /> {getUiString(lang, 'Short')}
                             </button>
                         </div>
@@ -313,7 +313,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                             {ENTRY_PRICE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`} aria-pressed={entryPrice === preset}
                                     onClick={() => setEntryPrice(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -333,7 +333,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                             {POSITION_SIZE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`} aria-pressed={positionSize === preset}
                                     onClick={() => setPositionSize(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -354,7 +354,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <div className="pills-row">
                             {LEVERAGE_PRESETS.map((l) => (
-                                <button key={l} className={`pill-btn ${leverage === String(l) ? 'active' : ''} ${l > 20 ? 'pill-danger' : ''}`}
+                                <button key={l} className={`pill-btn ${leverage === String(l) ? 'active' : ''} ${l > 20 ? 'pill-danger' : ''}`} aria-pressed={leverage === String(l)}
                                     onClick={() => setLeverage(String(l))}>
                                     {l}×
                                 </button>
@@ -371,7 +371,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="margin-wallet"><DollarSign size={14} /> {getUiString(lang, 'Wallet Balance (optional)')}</label>
                         <div className="pills-row">
                             <button
-                                className={`pill-btn ${walletBalance === '' ? 'active' : ''}`}
+                                className={`pill-btn ${walletBalance === '' ? 'active' : ''}`} aria-pressed={walletBalance === ''}
                                 onClick={() => setWalletBalance('')}
                             >
                                 {getUiString(lang, 'Auto')}
@@ -379,7 +379,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                             {WALLET_BALANCE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${walletBalance === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${walletBalance === preset ? 'active' : ''}`} aria-pressed={walletBalance === preset}
                                     onClick={() => setWalletBalance(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -400,7 +400,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="margin-mmr"><Percent size={14} /> {getUiString(lang, 'Maintenance Margin Rate')}</label>
                         <div className="pills-row">
                             {[0.4, 0.5, 1.0].map((r) => (
-                                <button key={r} className={`pill-btn ${maintenanceRate === String(r) ? 'active' : ''}`}
+                                <button key={r} className={`pill-btn ${maintenanceRate === String(r) ? 'active' : ''}`} aria-pressed={maintenanceRate === String(r)}
                                     onClick={() => setMaintenanceRate(String(r))}>
                                     {fmtPctValue(r, lang)}%
                                 </button>

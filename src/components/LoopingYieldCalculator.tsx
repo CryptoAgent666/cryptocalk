@@ -117,7 +117,7 @@ function LoopingYieldCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {LP_SCENARIOS.map((s) => (
                 <button key={s.label}
-                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                   onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
@@ -151,7 +151,7 @@ function LoopingYieldCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['30', '50', '60', '70', '80'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${ltvTarget === p ? 'active' : ''}`}
+                  className={`pill-btn ${ltvTarget === p ? 'active' : ''}`} aria-pressed={ltvTarget === p}
                   onClick={() => setLtvTarget(p)}>
                   {fmtPctValue(p, lang)}%
                 </button>
@@ -174,7 +174,7 @@ function LoopingYieldCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['0', '1', '3', '5', '8'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${loops === p ? 'active' : ''}`}
+                  className={`pill-btn ${loops === p ? 'active' : ''}`} aria-pressed={loops === p}
                   onClick={() => setLoops(p)}>
                   {p}
                 </button>

@@ -351,7 +351,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                             {LIQUIDATION_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -410,7 +410,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                             {EXCHANGES.map((ex) => (
                                 <button
                                     key={ex.id}
-                                    className={`pill-btn ${exchange === ex.id ? 'active' : ''}`}
+                                    className={`pill-btn ${exchange === ex.id ? 'active' : ''}`} aria-pressed={exchange === ex.id}
                                     onClick={() => setExchange(ex.id)}
                                 >
                                     {ex.name}
@@ -427,14 +427,14 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Position Type')}</label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${!isShort ? 'active' : ''}`}
+                                className={`toggle-btn ${!isShort ? 'active' : ''}`} aria-pressed={!isShort}
                                 onClick={() => setIsShort(false)}
                             >
                                 <TrendingUp size={14} />
                                 {getUiString(lang, 'Long')}
                             </button>
                             <button
-                                className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`}
+                                className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} aria-pressed={isShort}
                                 onClick={() => setIsShort(true)}
                             >
                                 <TrendingDown size={14} />
@@ -451,13 +451,13 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${marginType === 'isolated' ? 'active' : ''}`}
+                                className={`toggle-btn ${marginType === 'isolated' ? 'active' : ''}`} aria-pressed={marginType === 'isolated'}
                                 onClick={() => setMarginType('isolated')}
                             >
                                 {getUiString(lang, 'Isolated')}
                             </button>
                             <button
-                                className={`toggle-btn ${marginType === 'cross' ? 'active' : ''}`}
+                                className={`toggle-btn ${marginType === 'cross' ? 'active' : ''}`} aria-pressed={marginType === 'cross'}
                                 onClick={() => setMarginType('cross')}
                             >
                                 {getUiString(lang, 'Cross')}
@@ -475,7 +475,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                             {LEVERAGE_PRESETS.map((l) => (
                                 <button
                                     key={l}
-                                    className={`pill-btn ${leverage === String(l) ? 'active' : ''} ${l > 20 ? 'pill-danger' : ''}`}
+                                    className={`pill-btn ${leverage === String(l) ? 'active' : ''} ${l > 20 ? 'pill-danger' : ''}`} aria-pressed={leverage === String(l)}
                                     onClick={() => setLeverage(String(l))}
                                 >
                                     {l}x
@@ -509,7 +509,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                             {ENTRY_PRICE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`} aria-pressed={entryPrice === preset}
                                     onClick={() => setEntryPrice(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -539,7 +539,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                             {POSITION_SIZE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`} aria-pressed={positionSize === preset}
                                     onClick={() => setPositionSize(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -570,7 +570,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                                 {WALLET_BALANCE_PILLS.map((preset) => (
                                     <button
                                         key={preset}
-                                        className={`pill-btn ${walletBalance === preset ? 'active' : ''}`}
+                                        className={`pill-btn ${walletBalance === preset ? 'active' : ''}`} aria-pressed={walletBalance === preset}
                                         onClick={() => setWalletBalance(preset)}
                                     >
                                         ${Number(preset).toLocaleString(loc(lang))}

@@ -138,7 +138,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                             {(['satoshi', 'btc', 'usd'] as InputMode[]).map((mode) => (
                                 <button
                                     key={mode}
-                                    className={`pill-btn ${inputMode === mode ? 'active' : ''}`}
+                                    className={`pill-btn ${inputMode === mode ? 'active' : ''}`} aria-pressed={inputMode === mode}
                                     onClick={() => { setInputMode(mode); setAmount(''); }}
                                 >
                                     {mode === 'satoshi' ? getUiString(lang, 'Satoshi') : mode === 'btc' ? 'BTC' : 'USD'}
@@ -173,7 +173,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                             {quickAmounts.map((val) => (
                                 <button
                                     key={val}
-                                    className={`pill-btn ${amount === String(val) ? 'active' : ''}`}
+                                    className={`pill-btn ${amount === String(val) ? 'active' : ''}`} aria-pressed={amount === String(val)}
                                     onClick={() => setAmount(String(val))}
                                 >
                                     {inputMode === 'satoshi'
@@ -194,7 +194,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                             {(['usd', 'eur'] as FiatCurrency[]).map((f) => (
                                 <button
                                     key={f}
-                                    className={`toggle-btn ${fiat === f ? 'active' : ''}`}
+                                    className={`toggle-btn ${fiat === f ? 'active' : ''}`} aria-pressed={fiat === f}
                                     onClick={() => setFiat(f)}
                                 >
                                     {FIAT_LABELS[f]}

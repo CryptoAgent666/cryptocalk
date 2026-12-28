@@ -508,10 +508,10 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
 
     const holdingToggle = (isLong: boolean, onChange: (long: boolean) => void) => (
         <div className="holding-pills">
-            <button type="button" className={`holding-pill ${!isLong ? 'active' : ''}`} onClick={() => onChange(false)}>
+            <button type="button" className={`holding-pill ${!isLong ? 'active' : ''}`} aria-pressed={!isLong} onClick={() => onChange(false)}>
                 {getUiString(lang, config.shortTermLabel)}
             </button>
-            <button type="button" className={`holding-pill ${isLong ? 'active' : ''}`} onClick={() => onChange(true)}>
+            <button type="button" className={`holding-pill ${isLong ? 'active' : ''}`} aria-pressed={isLong} onClick={() => onChange(true)}>
                 {getUiString(lang, config.longTermLabel)}
             </button>
         </div>
@@ -542,7 +542,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                             {TAX_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -581,7 +581,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                             </label>
                             <div className="pills-row">
                                 {(['2026', '2027'] as const).map((y) => (
-                                    <button key={y} type="button" className={`pill-btn ${taxYear === y ? 'active' : ''}`} onClick={() => setTaxYear(y)}>
+                                    <button key={y} type="button" className={`pill-btn ${taxYear === y ? 'active' : ''}`} aria-pressed={taxYear === y} onClick={() => setTaxYear(y)}>
                                         {y}
                                     </button>
                                 ))}
@@ -631,10 +631,10 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="input-group">
                             <label className="input-label">{getUiString(lang, config.reliefLabel)}</label>
                             <div className="pills-row">
-                                <button type="button" className={`pill-btn ${reliefAvailable ? 'active' : ''}`} onClick={() => setReliefAvailable(true)}>
+                                <button type="button" className={`pill-btn ${reliefAvailable ? 'active' : ''}`} aria-pressed={reliefAvailable} onClick={() => setReliefAvailable(true)}>
                                     {getUiString(lang, 'Still available')}
                                 </button>
-                                <button type="button" className={`pill-btn ${!reliefAvailable ? 'active' : ''}`} onClick={() => setReliefAvailable(false)}>
+                                <button type="button" className={`pill-btn ${!reliefAvailable ? 'active' : ''}`} aria-pressed={!reliefAvailable} onClick={() => setReliefAvailable(false)}>
                                     {getUiString(lang, 'Already used up')}
                                 </button>
                             </div>
@@ -652,7 +652,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 {BUY_PRICE_PILLS.map((price) => (
                                     <button
                                         key={price}
-                                        className={`pill-btn ${buyPrice === price ? 'active' : ''}`}
+                                        className={`pill-btn ${buyPrice === price ? 'active' : ''}`} aria-pressed={buyPrice === price}
                                         onClick={() => setBuyPrice(price)}
                                     >
                                         {Number(price).toLocaleString(loc(lang))}
@@ -720,7 +720,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                             {SELL_PRICE_PILLS.map((price) => (
                                 <button
                                     key={price}
-                                    className={`pill-btn ${sellPrice === price ? 'active' : ''}`}
+                                    className={`pill-btn ${sellPrice === price ? 'active' : ''}`} aria-pressed={sellPrice === price}
                                     onClick={() => setSellPrice(price)}
                                 >
                                     {Number(price).toLocaleString(loc(lang))}
@@ -749,7 +749,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                             {QUANTITY_PILLS.map((qty) => (
                                 <button
                                     key={qty}
-                                    className={`pill-btn ${quantity === qty ? 'active' : ''}`}
+                                    className={`pill-btn ${quantity === qty ? 'active' : ''}`} aria-pressed={quantity === qty}
                                     onClick={() => setQuantity(qty)}
                                 >
                                     {qty}
@@ -777,7 +777,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 {METHODS.map(m => (
                                     <button
                                         key={m.id}
-                                        className={`method-pill ${method === m.id ? 'active' : ''}`}
+                                        className={`method-pill ${method === m.id ? 'active' : ''}`} aria-pressed={method === m.id}
                                         onClick={() => setMethod(m.id)}
                                     >
                                         {m.label}

@@ -96,7 +96,7 @@ function KellyCalculator({ lang = 'en' }: { lang?: string }) {
               {KELLY_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -111,7 +111,7 @@ function KellyCalculator({ lang = 'en' }: { lang?: string }) {
               {WIN_RATE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${winRate === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${winRate === String(preset) ? 'active' : ''}`} aria-pressed={winRate === String(preset)}
                   onClick={() => setWinRate(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -129,7 +129,7 @@ function KellyCalculator({ lang = 'en' }: { lang?: string }) {
               {AVG_WIN_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${avgWinPct === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${avgWinPct === String(preset) ? 'active' : ''}`} aria-pressed={avgWinPct === String(preset)}
                   onClick={() => setAvgWinPct(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -147,7 +147,7 @@ function KellyCalculator({ lang = 'en' }: { lang?: string }) {
               {AVG_LOSS_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${avgLossPct === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${avgLossPct === String(preset) ? 'active' : ''}`} aria-pressed={avgLossPct === String(preset)}
                   onClick={() => setAvgLossPct(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -165,7 +165,7 @@ function KellyCalculator({ lang = 'en' }: { lang?: string }) {
               {CAPITAL_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${capital === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${capital === String(preset) ? 'active' : ''}`} aria-pressed={capital === String(preset)}
                   onClick={() => setCapital(String(preset))}
                 >
                   ${preset.toLocaleString(loc(lang))}

@@ -169,7 +169,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                             {GAS_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -183,7 +183,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                         <label><Fuel size={14} /> {getUiString(lang, 'Network')}</label>
                         <div className="network-grid">
                             {NETWORKS.map((n) => (
-                                <button key={n.id} onClick={() => handleNetworkChange(n.id)} className={`network-btn ${network === n.id ? 'active' : ''}`}
+                                <button key={n.id} onClick={() => handleNetworkChange(n.id)} className={`network-btn ${network === n.id ? 'active' : ''}`} aria-pressed={network === n.id}
                                     style={{
                                         borderColor: network === n.id ? n.color : undefined,
                                         background: network === n.id ? `${n.color}15` : undefined,
@@ -229,7 +229,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                             {gasPricePresetValues.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${gasPrice === String(value) ? 'active' : ''}`}
+                                    className={`pill-btn ${gasPrice === String(value) ? 'active' : ''}`} aria-pressed={gasPrice === String(value)}
                                     onClick={() => setGasPrice(String(value))}
                                 >
                                     {value} Gwei
@@ -243,7 +243,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Transaction Speed')}</label>
                         <div className="pills-row">
                             {SPEED_MULTIPLIERS.map((s) => (
-                                <button key={s.id} className={`pill-btn ${speed === s.id ? 'active' : ''}`}
+                                <button key={s.id} className={`pill-btn ${speed === s.id ? 'active' : ''}`} aria-pressed={speed === s.id}
                                     onClick={() => setSpeed(s.id)}>
                                     {getUiString(lang, s.label)}
                                 </button>
@@ -265,7 +265,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="gas-tx-count">{getUiString(lang, 'Number of Transactions')}</label>
                         <div className="pills-row">
                             {[1, 5, 10, 50, 100].map((c) => (
-                                <button key={c} className={`pill-btn ${txCount === String(c) ? 'active' : ''}`}
+                                <button key={c} className={`pill-btn ${txCount === String(c) ? 'active' : ''}`} aria-pressed={txCount === String(c)}
                                     onClick={() => setTxCount(String(c))}>
                                     {c}
                                 </button>

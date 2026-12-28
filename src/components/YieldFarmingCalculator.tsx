@@ -164,7 +164,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                             {YIELD_FARMING_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -180,7 +180,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                             {DEPOSIT_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${deposit === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${deposit === String(preset) ? 'active' : ''}`} aria-pressed={deposit === String(preset)}
                                     onClick={() => setDeposit(String(preset))}
                                 >
                                     ${preset / 1000}k
@@ -197,11 +197,11 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="yf-rate"><Percent size={14} /> {getUiString(lang, 'Pool')} {rateType}</label>
                         <div className="toggle-group">
-                            <button className={`toggle-btn ${rateType === 'APY' ? 'active' : ''}`}
+                            <button className={`toggle-btn ${rateType === 'APY' ? 'active' : ''}`} aria-pressed={rateType === 'APY'}
                                 onClick={() => setRateType('APY')}>
                                 {getUiString(lang, 'APY')}
                             </button>
-                            <button className={`toggle-btn ${rateType === 'APR' ? 'active' : ''}`}
+                            <button className={`toggle-btn ${rateType === 'APR' ? 'active' : ''}`} aria-pressed={rateType === 'APR'}
                                 onClick={() => setRateType('APR')}>
                                 {getUiString(lang, 'APR')}
                             </button>
@@ -210,7 +210,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                             {RATE_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${poolRate === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${poolRate === String(preset) ? 'active' : ''}`} aria-pressed={poolRate === String(preset)}
                                     onClick={() => setPoolRate(String(preset))}
                                 >
                                     {fmtPctValue(preset, lang)}%
@@ -230,7 +230,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                             {GAS_PRESETS.map((preset) => (
                                 <button
                                     key={`entry-${preset}`}
-                                    className={`pill-btn ${gasEntry === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${gasEntry === String(preset) ? 'active' : ''}`} aria-pressed={gasEntry === String(preset)}
                                     onClick={() => setGasEntry(String(preset))}
                                 >
                                     ${preset}
@@ -249,7 +249,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                             {GAS_PRESETS.map((preset) => (
                                 <button
                                     key={`exit-${preset}`}
-                                    className={`pill-btn ${gasExit === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${gasExit === String(preset) ? 'active' : ''}`} aria-pressed={gasExit === String(preset)}
                                     onClick={() => setGasExit(String(preset))}
                                 >
                                     ${preset}
@@ -268,7 +268,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                             {GAS_PRESETS.map((preset) => (
                                 <button
                                     key={`harvest-${preset}`}
-                                    className={`pill-btn ${gasHarvest === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${gasHarvest === String(preset) ? 'active' : ''}`} aria-pressed={gasHarvest === String(preset)}
                                     onClick={() => setGasHarvest(String(preset))}
                                 >
                                     ${preset}
@@ -287,7 +287,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="pills-row">
                             {HARVEST_FREQUENCIES.map((f) => (
                                 <button key={f.id}
-                                    className={`pill-btn ${harvestFreq === f.id ? 'active' : ''}`}
+                                    className={`pill-btn ${harvestFreq === f.id ? 'active' : ''}`} aria-pressed={harvestFreq === f.id}
                                     onClick={() => setHarvestFreq(f.id)}>
                                     {getUiString(lang, f.label)}
                                 </button>
@@ -302,7 +302,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                             {IL_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${ilPercent === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${ilPercent === String(preset) ? 'active' : ''}`} aria-pressed={ilPercent === String(preset)}
                                     onClick={() => setIlPercent(String(preset))}
                                 >
                                     {fmtPctValue(preset, lang)}%
@@ -321,7 +321,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="pills-row">
                             {PERIOD_PRESETS.map((p) => (
                                 <button key={p.days}
-                                    className={`pill-btn ${farmingDays === String(p.days) ? 'active' : ''}`}
+                                    className={`pill-btn ${farmingDays === String(p.days) ? 'active' : ''}`} aria-pressed={farmingDays === String(p.days)}
                                     onClick={() => setFarmingDays(String(p.days))}>
                                     {getUiString(lang, p.label)}
                                 </button>

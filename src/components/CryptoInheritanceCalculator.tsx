@@ -131,7 +131,7 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Quick Scenarios')}</label>
                         <div className="pills-row">
                             {SCENARIOS.map((s) => (
-                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                                     onClick={() => applyScenario(s)}>
                                     {getUiString(lang, s.label)}
                                 </button>
@@ -167,11 +167,11 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label>{getUiString(lang, 'Has Will / Estate Plan')}</label>
                         <div className="pills-row">
-                            <button className={`pill-btn ${hasWill ? 'active' : ''}`}
+                            <button className={`pill-btn ${hasWill ? 'active' : ''}`} aria-pressed={hasWill}
                                 onClick={() => setHasWill(true)}>
                                 {getUiString(lang, 'Yes')}
                             </button>
-                            <button className={`pill-btn ${!hasWill ? 'active' : ''}`}
+                            <button className={`pill-btn ${!hasWill ? 'active' : ''}`} aria-pressed={!hasWill}
                                 onClick={() => setHasWill(false)}>
                                 {getUiString(lang, 'No')}
                             </button>

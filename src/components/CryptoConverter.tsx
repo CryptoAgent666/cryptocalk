@@ -196,7 +196,7 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                     <button
                         key={`${pair.from}-${pair.to}`}
                         className={`quick-pair-btn ${fromCoin.id === pair.from && toCurrency.id === pair.to ? 'active' : ''
-                            }`}
+                            }`} aria-pressed={fromCoin.id === pair.from && toCurrency.id === pair.to}
                         onClick={() => selectQuickPair(pair)}
                     >
                         {pair.label}

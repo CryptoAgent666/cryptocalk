@@ -244,7 +244,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                             {STAKING_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -259,7 +259,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="pills-row">
                             {POPULAR_STAKES.map((s) => (
                                 <button key={s.id}
-                                    className={`pill-btn ${selectedCoin?.id === s.id ? 'active' : ''}`}
+                                    className={`pill-btn ${selectedCoin?.id === s.id ? 'active' : ''}`} aria-pressed={selectedCoin?.id === s.id}
                                     onClick={() => selectCoin({ id: s.id, name: s.name, symbol: s.symbol })}>
                                     {s.symbol} ({fmtPctValue(s.apy, lang)}%)
                                 </button>
@@ -301,7 +301,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                             {STAKING_AMOUNT_PRESETS.map((value) => (
                                 <button
                                     key={value}
-                                    className={`pill-btn ${stakingAmount === value ? 'active' : ''}`}
+                                    className={`pill-btn ${stakingAmount === value ? 'active' : ''}`} aria-pressed={stakingAmount === value}
                                     onClick={() => setStakingAmount(value)}
                                 >
                                     ${Number(value).toLocaleString(loc(lang))}
@@ -331,7 +331,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="stk-apy"><Percent size={14} /> {getUiString(lang, 'Annual Reward Rate (APR)')}</label>
                         <div className="pills-row">
                             {[3, 5, 7, 10, 15, 20].map((a) => (
-                                <button key={a} className={`pill-btn ${stakingApy === String(a) ? 'active' : ''}`}
+                                <button key={a} className={`pill-btn ${stakingApy === String(a) ? 'active' : ''}`} aria-pressed={stakingApy === String(a)}
                                     onClick={() => setStakingApy(String(a))}>
                                     {fmtPctValue(a, lang)}%
                                 </button>
@@ -348,7 +348,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="stk-fee"><Lock size={14} /> {getUiString(lang, 'Validator Commission')}</label>
                         <div className="pills-row">
                             {[0, 2, 5, 8, 10].map((f) => (
-                                <button key={f} className={`pill-btn ${validatorFee === String(f) ? 'active' : ''}`}
+                                <button key={f} className={`pill-btn ${validatorFee === String(f) ? 'active' : ''}`} aria-pressed={validatorFee === String(f)}
                                     onClick={() => setValidatorFee(String(f))}>
                                     {fmtPctValue(f, lang)}%
                                 </button>
@@ -365,7 +365,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="stk-days"><Calendar size={14} /> {getUiString(lang, 'Staking Period')}</label>
                         <div className="pills-row">
                             {PERIOD_PRESETS.map((d) => (
-                                <button key={d} className={`pill-btn ${stakingDays === String(d) ? 'active' : ''}`}
+                                <button key={d} className={`pill-btn ${stakingDays === String(d) ? 'active' : ''}`} aria-pressed={stakingDays === String(d)}
                                     onClick={() => setStakingDays(String(d))}>
                                     {d >= 365 ? `${(d / 365).toFixed(0)}y` : `${d}d`}
                                 </button>
@@ -381,10 +381,10 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label>{getUiString(lang, 'Auto-Compound')}</label>
                         <div className="toggle-group">
-                            <button className={`toggle-btn ${autoCompound ? 'active' : ''}`} onClick={() => setAutoCompound(true)}>
+                            <button className={`toggle-btn ${autoCompound ? 'active' : ''}`} aria-pressed={autoCompound} onClick={() => setAutoCompound(true)}>
                                 <TrendingUp size={14} /> {getUiString(lang, 'Yes (daily)')}
                             </button>
-                            <button className={`toggle-btn ${!autoCompound ? 'active' : ''}`} onClick={() => setAutoCompound(false)}>
+                            <button className={`toggle-btn ${!autoCompound ? 'active' : ''}`} aria-pressed={!autoCompound} onClick={() => setAutoCompound(false)}>
                                 {getUiString(lang, 'No (simple)')}
                             </button>
                         </div>

@@ -198,7 +198,7 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
                             {SCENARIOS.map((s) => (
                                 <button
                                     key={s.label}
-                                    className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                                     onClick={() => applyScenario(s)}
                                 >
                                     {getUiString(lang, s.label)}
@@ -228,14 +228,14 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
                             <Gem size={14} /> {getUiString(lang, 'Traits')}
                         </label>
                         {traits.map((t) => (
-                            <div key={t.id} style={{ display: 'flex', gap: '8px', marginBottom: '8px', alignItems: 'center' }}>
+                            <div key={t.id} data-share-row style={{ display: 'flex', gap: '8px', marginBottom: '8px', alignItems: 'center' }}>
                                 <input
                                     type="text"
                                     value={t.name}
                                     onChange={(e) => updateTrait(t.id, 'name', e.target.value)}
                                     placeholder={getUiString(lang, 'Trait Name')}
                                     aria-label={getUiString(lang, 'Trait Name')}
-                                    style={{ flex: 1 }}
+                                    style={{ flex: 1, minWidth: 0 }}
                                 />
                                 <input
                                     type="number"
@@ -244,12 +244,13 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
                                     onChange={(e) => updateTrait(t.id, 'count', e.target.value)}
                                     placeholder={getUiString(lang, 'Items with trait')}
                                     aria-label={getUiString(lang, 'Items with trait')}
-                                    style={{ width: '120px' }}
+                                    style={{ width: 'clamp(84px, 28vw, 120px)' }}
                                     min="0"
                                     onFocus={(e) => e.target.select()}
                                 />
                                 {traits.length > 1 && (
                                     <button
+                                        data-share-remove
                                         className="pill-btn"
                                         onClick={() => removeTrait(t.id)}
                                         style={{ padding: '6px', minWidth: '36px' }}
@@ -260,7 +261,7 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
                                 )}
                             </div>
                         ))}
-                        <button className="pill-btn" onClick={addTrait} style={{ marginTop: '4px' }}>
+                        <button data-share-add className="pill-btn" onClick={addTrait} style={{ marginTop: '4px' }}>
                             <Plus size={14} /> {getUiString(lang, 'Add Trait')}
                         </button>
                     </div>

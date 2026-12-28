@@ -88,7 +88,7 @@ function DifficultyEstimatorCalculator({ lang = 'en' }: { lang?: string }) {
               {DIFFICULTY_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -105,7 +105,7 @@ function DifficultyEstimatorCalculator({ lang = 'en' }: { lang?: string }) {
               {DIFFICULTY_PILLS.map((pill) => (
                 <button
                   key={pill}
-                  className={`pill-btn ${currentDifficulty === pill ? 'active' : ''}`}
+                  className={`pill-btn ${currentDifficulty === pill ? 'active' : ''}`} aria-pressed={currentDifficulty === pill}
                   onClick={() => setCurrentDifficulty(pill)}
                 >
                   {pill}T
@@ -125,7 +125,7 @@ function DifficultyEstimatorCalculator({ lang = 'en' }: { lang?: string }) {
               {CHANGE_PILLS.map((pill) => (
                 <button
                   key={pill}
-                  className={`pill-btn ${expectedChange === pill ? 'active' : ''}`}
+                  className={`pill-btn ${expectedChange === pill ? 'active' : ''}`} aria-pressed={expectedChange === pill}
                   onClick={() => setExpectedChange(pill)}
                 >
                   {fmtPctValue(pill, lang)}%
@@ -145,7 +145,7 @@ function DifficultyEstimatorCalculator({ lang = 'en' }: { lang?: string }) {
               {REVENUE_PILLS.map((pill) => (
                 <button
                   key={pill}
-                  className={`pill-btn ${dailyRevenue === pill ? 'active' : ''}`}
+                  className={`pill-btn ${dailyRevenue === pill ? 'active' : ''}`} aria-pressed={dailyRevenue === pill}
                   onClick={() => setDailyRevenue(pill)}
                 >
                   ${pill}
@@ -165,7 +165,7 @@ function DifficultyEstimatorCalculator({ lang = 'en' }: { lang?: string }) {
               {SHARE_PILLS.map((pill) => (
                 <button
                   key={pill}
-                  className={`pill-btn ${hashrateShare === pill ? 'active' : ''}`}
+                  className={`pill-btn ${hashrateShare === pill ? 'active' : ''}`} aria-pressed={hashrateShare === pill}
                   onClick={() => setHashrateShare(pill)}
                 >
                   {pill}

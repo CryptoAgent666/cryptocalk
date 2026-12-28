@@ -105,7 +105,7 @@ function LpValueCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {LP_PRESETS.map((p) => (
                 <button key={p.label}
-                  className={`pill-btn ${isPresetActive(p) ? 'active' : ''}`}
+                  className={`pill-btn ${isPresetActive(p) ? 'active' : ''}`} aria-pressed={isPresetActive(p)}
                   onClick={() => applyPreset(p)}>
                   {getUiString(lang, p.label)}
                 </button>

@@ -85,13 +85,13 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
                         <label><BarChart3 size={14} /> {getUiString(lang, 'Trade Type')}</label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${tradeType === 'spot' ? 'active' : ''}`}
+                                className={`toggle-btn ${tradeType === 'spot' ? 'active' : ''}`} aria-pressed={tradeType === 'spot'}
                                 onClick={() => setTradeType('spot')}
                             >
                                 {getUiString(lang, 'Spot')}
                             </button>
                             <button
-                                className={`toggle-btn ${tradeType === 'futures' ? 'active' : ''}`}
+                                className={`toggle-btn ${tradeType === 'futures' ? 'active' : ''}`} aria-pressed={tradeType === 'futures'}
                                 onClick={() => setTradeType('futures')}
                             >
                                 {getUiString(lang, 'Futures')}
@@ -104,13 +104,13 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
                         <label><ArrowRight size={14} /> {getUiString(lang, 'Order Type')}</label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${orderType === 'maker' ? 'active' : ''}`}
+                                className={`toggle-btn ${orderType === 'maker' ? 'active' : ''}`} aria-pressed={orderType === 'maker'}
                                 onClick={() => setOrderType('maker')}
                             >
                                 {getUiString(lang, 'Maker')}
                             </button>
                             <button
-                                className={`toggle-btn ${orderType === 'taker' ? 'active' : ''}`}
+                                className={`toggle-btn ${orderType === 'taker' ? 'active' : ''}`} aria-pressed={orderType === 'taker'}
                                 onClick={() => setOrderType('taker')}
                             >
                                 {getUiString(lang, 'Taker')}
@@ -125,7 +125,7 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
                             {VOLUME_TIERS.map((tier) => (
                                 <button
                                     key={tier.id}
-                                    className={`pill-btn ${volumeTier === tier.id ? 'active' : ''}`}
+                                    className={`pill-btn ${volumeTier === tier.id ? 'active' : ''}`} aria-pressed={volumeTier === tier.id}
                                     onClick={() => setVolumeTier(tier.id)}
                                 >
                                     {getUiString(lang, tier.label)}
@@ -152,7 +152,7 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
                             {AMOUNT_PRESETS.map((a) => (
                                 <button
                                     key={a}
-                                    className={`pill-btn ${tradeAmount === String(a) ? 'active' : ''}`}
+                                    className={`pill-btn ${tradeAmount === String(a) ? 'active' : ''}`} aria-pressed={tradeAmount === String(a)}
                                     onClick={() => setTradeAmount(String(a))}
                                 >
                                     ${a >= 1000 ? `${(a / 1000).toFixed(0)}K` : a}

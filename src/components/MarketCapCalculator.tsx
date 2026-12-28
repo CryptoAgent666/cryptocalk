@@ -402,7 +402,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                             {MARKET_CAP_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -482,14 +482,14 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${mode === 'price' ? 'active' : ''}`}
+                                className={`toggle-btn ${mode === 'price' ? 'active' : ''}`} aria-pressed={mode === 'price'}
                                 onClick={() => setMode('price')}
                             >
                                 <DollarSign size={14} />
                                 {getUiString(lang, 'What price?')}
                             </button>
                             <button
-                                className={`toggle-btn ${mode === 'marketcap' ? 'active' : ''}`}
+                                className={`toggle-btn ${mode === 'marketcap' ? 'active' : ''}`} aria-pressed={mode === 'marketcap'}
                                 onClick={() => setMode('marketcap')}
                             >
                                 <BarChart3 size={14} />
@@ -509,7 +509,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                                 {TARGET_MARKET_CAP_PRESETS.map((preset) => (
                                     <button
                                         key={preset}
-                                        className={`pill-btn ${targetMarketCap === String(preset) ? 'active' : ''}`}
+                                        className={`pill-btn ${targetMarketCap === String(preset) ? 'active' : ''}`} aria-pressed={targetMarketCap === String(preset)}
                                         onClick={() => setTargetMarketCap(String(preset))}
                                     >
                                         {formatBigNumber(preset)}
@@ -538,7 +538,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                                 {TARGET_PRICE_PRESETS.map((preset) => (
                                     <button
                                         key={preset}
-                                        className={`pill-btn ${targetPrice === String(preset) ? 'active' : ''}`}
+                                        className={`pill-btn ${targetPrice === String(preset) ? 'active' : ''}`} aria-pressed={targetPrice === String(preset)}
                                         onClick={() => setTargetPrice(String(preset))}
                                     >
                                         ${preset}
@@ -591,7 +591,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                             {SUPPLY_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${circulatingSupply === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${circulatingSupply === String(preset) ? 'active' : ''}`} aria-pressed={circulatingSupply === String(preset)}
                                     onClick={() => setCirculatingSupply(String(preset))}
                                 >
                                     {formatSupply(preset)}

@@ -63,7 +63,7 @@ function ProfitFactorCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {PF_SCENARIOS.map((s) => (
                 <button key={s.label}
-                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                   onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
@@ -76,7 +76,7 @@ function ProfitFactorCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {[40, 50, 55, 60, 70].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${winRate === String(p) ? 'active' : ''}`}
+                  className={`pill-btn ${winRate === String(p) ? 'active' : ''}`} aria-pressed={winRate === String(p)}
                   onClick={() => setWinRate(String(p))}>
                   {fmtPctValue(p, lang)}%
                 </button>
@@ -92,7 +92,7 @@ function ProfitFactorCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {[1, 1.5, 2, 3].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${avgWin === String(p) ? 'active' : ''}`}
+                  className={`pill-btn ${avgWin === String(p) ? 'active' : ''}`} aria-pressed={avgWin === String(p)}
                   onClick={() => setAvgWin(String(p))}>
                   {p}R
                 </button>
@@ -108,7 +108,7 @@ function ProfitFactorCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {[0.5, 1, 1.5, 2].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${avgLoss === String(p) ? 'active' : ''}`}
+                  className={`pill-btn ${avgLoss === String(p) ? 'active' : ''}`} aria-pressed={avgLoss === String(p)}
                   onClick={() => setAvgLoss(String(p))}>
                   {p}R
                 </button>
@@ -124,7 +124,7 @@ function ProfitFactorCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {[50, 100, 250, 500].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${totalTrades === String(p) ? 'active' : ''}`}
+                  className={`pill-btn ${totalTrades === String(p) ? 'active' : ''}`} aria-pressed={totalTrades === String(p)}
                   onClick={() => setTotalTrades(String(p))}>
                   {p}
                 </button>

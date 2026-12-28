@@ -401,7 +401,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {ASIC_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -533,7 +533,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {ELECTRICITY_PILLS.map((c) => (
                                 <button
                                     key={c}
-                                    className={`pill-btn ${electricityCost === String(c) ? 'active' : ''}`}
+                                    className={`pill-btn ${electricityCost === String(c) ? 'active' : ''}`} aria-pressed={electricityCost === String(c)}
                                     onClick={() => setElectricityCost(String(c))}
                                 >
                                     ${c}
@@ -563,7 +563,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {POOL_FEE_PILLS.map((fee) => (
                                 <button
                                     key={fee}
-                                    className={`pill-btn ${poolFee === String(fee) ? 'active' : ''}`}
+                                    className={`pill-btn ${poolFee === String(fee) ? 'active' : ''}`} aria-pressed={poolFee === String(fee)}
                                     onClick={() => setPoolFee(String(fee))}
                                 >
                                     {fmtPctValue(fee, lang)}%
@@ -595,7 +595,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {ASIC_PRICE_PILLS.map((price) => (
                                 <button
                                     key={price}
-                                    className={`pill-btn ${asicPrice === String(price) ? 'active' : ''}`}
+                                    className={`pill-btn ${asicPrice === String(price) ? 'active' : ''}`} aria-pressed={asicPrice === String(price)}
                                     onClick={() => setAsicPrice(String(price))}
                                 >
                                     ${price >= 1000 ? `${Math.round(price / 1000)}k` : price}

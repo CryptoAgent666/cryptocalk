@@ -183,7 +183,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                             {PORTFOLIO_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -199,7 +199,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                             {PRESET_PORTFOLIOS.map((p) => (
                                 <button
                                     key={p.name}
-                                    className={`pill-btn ${isPresetActive(p) ? 'active' : ''}`}
+                                    className={`pill-btn ${isPresetActive(p) ? 'active' : ''}`} aria-pressed={isPresetActive(p)}
                                     onClick={() => applyPreset(p)}
                                 >
                                     {getUiString(lang, p.name)}
@@ -215,7 +215,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                             {TOTAL_INVESTMENT_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${totalInvestment === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${totalInvestment === String(preset) ? 'active' : ''}`} aria-pressed={totalInvestment === String(preset)}
                                     onClick={() => changeTotal(String(preset))}
                                 >
                                     ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -310,8 +310,8 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                             </div>
 
-                            {/* Legend */}
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '16px' }}>
+                            {/* Legend: the shares are the result that ReadingAids.astro reads out */}
+                            <div data-result style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '16px' }}>
                                 {assetData.map((a) => (
                                     <div key={a.id} style={{
                                         display: 'flex', alignItems: 'center', gap: '6px',

@@ -343,7 +343,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {REVERSE_ROI_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -409,7 +409,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {CURRENT_PRICE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${currentPrice === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${currentPrice === preset ? 'active' : ''}`} aria-pressed={currentPrice === preset}
                                     onClick={() => setCurrentPrice(preset)}
                                 >
                                     ${preset}
@@ -439,7 +439,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {INVESTMENT_PILLS.map((p) => (
                                 <button
                                     key={p.label}
-                                    className={`pill-btn ${selectedInvestmentPill === p.label ? 'active' : ''}`}
+                                    className={`pill-btn ${selectedInvestmentPill === p.label ? 'active' : ''}`} aria-pressed={selectedInvestmentPill === p.label}
                                     onClick={() => handleInvestmentPill(p.label, p.value)}
                                 >
                                     {getUiString(lang, p.label)}
@@ -469,7 +469,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             {PROFIT_PILLS.map((p) => (
                                 <button
                                     key={p.label}
-                                    className={`pill-btn ${selectedProfitPill === p.label ? 'active' : ''}`}
+                                    className={`pill-btn ${selectedProfitPill === p.label ? 'active' : ''}`} aria-pressed={selectedProfitPill === p.label}
                                     onClick={() => handleProfitPill(p.label, p.value)}
                                 >
                                     {getUiString(lang, p.label)}

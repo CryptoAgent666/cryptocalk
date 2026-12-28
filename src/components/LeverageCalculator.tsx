@@ -195,7 +195,7 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                             {LEVERAGE_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -231,10 +231,10 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label>{getUiString(lang, 'Direction')}</label>
                         <div className="toggle-group">
-                            <button className={`toggle-btn ${!isShort ? 'active' : ''}`} onClick={() => setIsShort(false)}>
+                            <button className={`toggle-btn ${!isShort ? 'active' : ''}`} aria-pressed={!isShort} onClick={() => setIsShort(false)}>
                                 <TrendingUp size={14} /> {getUiString(lang, 'Long')}
                             </button>
-                            <button className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} onClick={() => setIsShort(true)}>
+                            <button className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} aria-pressed={isShort} onClick={() => setIsShort(true)}>
                                 <TrendingDown size={14} /> {getUiString(lang, 'Short')}
                             </button>
                         </div>
@@ -247,7 +247,7 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                             {ENTRY_PRICE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${entryPrice === preset ? 'active' : ''}`} aria-pressed={entryPrice === preset}
                                     onClick={() => setEntryPrice(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -267,7 +267,7 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                             {POSITION_SIZE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`}
+                                    className={`pill-btn ${positionSize === preset ? 'active' : ''}`} aria-pressed={positionSize === preset}
                                     onClick={() => setPositionSize(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
@@ -288,7 +288,7 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <div className="pills-row">
                             {LEVERAGE_PRESETS.map((l) => (
-                                <button key={l} className={`pill-btn ${leverage === String(l) ? 'active' : ''} ${l > 20 ? 'pill-danger' : ''}`}
+                                <button key={l} className={`pill-btn ${leverage === String(l) ? 'active' : ''} ${l > 20 ? 'pill-danger' : ''}`} aria-pressed={leverage === String(l)}
                                     onClick={() => setLeverage(String(l))}>
                                     {l}×
                                 </button>
@@ -305,7 +305,7 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="lev-change"><ArrowUpDown size={14} /> {getUiString(lang, 'Price Change (%)')}</label>
                         <div className="pills-row">
                             {PRICE_CHANGE_PRESETS.map((p) => (
-                                <button key={p} className={`pill-btn ${priceChange === String(p) ? 'active' : ''} ${p < 0 ? 'pill-danger' : ''}`}
+                                <button key={p} className={`pill-btn ${priceChange === String(p) ? 'active' : ''} ${p < 0 ? 'pill-danger' : ''}`} aria-pressed={priceChange === String(p)}
                                     onClick={() => setPriceChange(String(p))}>
                                     {p > 0 ? '+' : ''}{fmtPctValue(p, lang)}%
                                 </button>

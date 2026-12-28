@@ -444,7 +444,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                             {DCA_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -515,7 +515,13 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                                         const today = new Date();
                                         const diff = today.getFullYear() - selected.getFullYear();
                                         return diff === years;
-                                    })() ? 'active' : ''}`}
+                                    })() ? 'active' : ''}`} aria-pressed={(() => {
+                                        if (!startDate) return false;
+                                        const selected = new Date(startDate);
+                                        const today = new Date();
+                                        const diff = today.getFullYear() - selected.getFullYear();
+                                        return diff === years;
+                                    })()}
                                     onClick={() => setDateYearsAgo(years)}
                                 >
                                     {years}{getUiString(lang, 'Y ago')}
@@ -543,7 +549,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                             {FREQUENCIES.map(f => (
                                 <button
                                     key={f.id}
-                                    className={`freq-pill ${frequency === f.id ? 'active' : ''}`}
+                                    className={`freq-pill ${frequency === f.id ? 'active' : ''}`} aria-pressed={frequency === f.id}
                                     onClick={() => setFrequency(f.id)}
                                 >
                                     {getUiString(lang, f.label)}
@@ -577,7 +583,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                         {['50', '100', '250', '500', '1000'].map(a => (
                             <button
                                 key={a}
-                                className={`quick-amount ${amount === a ? 'active' : ''}`}
+                                className={`quick-amount ${amount === a ? 'active' : ''}`} aria-pressed={amount === a}
                                 onClick={() => setAmount(a)}
                             >
                                 ${a}

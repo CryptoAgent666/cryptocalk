@@ -68,7 +68,7 @@ function MayerMultipleCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {MAYER_SCENARIOS.map((s) => (
                 <button key={s.label}
-                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                   onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
@@ -81,7 +81,7 @@ function MayerMultipleCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {PRICE_PRESETS.map((p) => (
                 <button key={p}
-                  className={`pill-btn ${currentPrice === p ? 'active' : ''}`}
+                  className={`pill-btn ${currentPrice === p ? 'active' : ''}`} aria-pressed={currentPrice === p}
                   onClick={() => setCurrentPrice(p)}>
                   ${(parseInt(p) / 1000)}K
                 </button>
@@ -97,7 +97,7 @@ function MayerMultipleCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {MA_PRESETS.map((p) => (
                 <button key={p}
-                  className={`pill-btn ${ma200 === p ? 'active' : ''}`}
+                  className={`pill-btn ${ma200 === p ? 'active' : ''}`} aria-pressed={ma200 === p}
                   onClick={() => setMa200(p)}>
                   ${(parseInt(p) / 1000)}K
                 </button>

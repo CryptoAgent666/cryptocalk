@@ -299,7 +299,7 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                             {PIP_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -318,7 +318,7 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                             {POPULAR_PAIRS.map((pair) => (
                                 <button
                                     key={pair.id}
-                                    className={`pill-btn ${selectedCoin?.id === pair.id ? 'active' : ''}`}
+                                    className={`pill-btn ${selectedCoin?.id === pair.id ? 'active' : ''}`} aria-pressed={selectedCoin?.id === pair.id}
                                     onClick={() => selectQuickPair(pair)}
                                 >
                                     {pair.label}
@@ -393,14 +393,14 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Direction')}</label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${!isShort ? 'active' : ''}`}
+                                className={`toggle-btn ${!isShort ? 'active' : ''}`} aria-pressed={!isShort}
                                 onClick={() => setIsShort(false)}
                             >
                                 <TrendingUp size={14} />
                                 {getUiString(lang, 'Long')}
                             </button>
                             <button
-                                className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`}
+                                className={`toggle-btn toggle-short ${isShort ? 'active' : ''}`} aria-pressed={isShort}
                                 onClick={() => setIsShort(true)}
                             >
                                 <TrendingDown size={14} />
@@ -417,14 +417,14 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <div className="toggle-group" style={{ marginBottom: '8px' }}>
                             <button
-                                className={`toggle-btn ${sizeMode === 'usd' ? 'active' : ''}`}
+                                className={`toggle-btn ${sizeMode === 'usd' ? 'active' : ''}`} aria-pressed={sizeMode === 'usd'}
                                 onClick={() => setSizeMode('usd')}
                             >
                                 <DollarSign size={14} />
                                 {getUiString(lang, 'USD')}
                             </button>
                             <button
-                                className={`toggle-btn ${sizeMode === 'coins' ? 'active' : ''}`}
+                                className={`toggle-btn ${sizeMode === 'coins' ? 'active' : ''}`} aria-pressed={sizeMode === 'coins'}
                                 onClick={() => setSizeMode('coins')}
                             >
                                 <Hash size={14} />
@@ -454,7 +454,7 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                             {getTickPresets().map((t) => (
                                 <button
                                     key={t}
-                                    className={`pill-btn ${tickSize === String(t) ? 'active' : ''}`}
+                                    className={`pill-btn ${tickSize === String(t) ? 'active' : ''}`} aria-pressed={tickSize === String(t)}
                                     onClick={() => setTickSize(String(t))}
                                 >
                                     {formatTick(t)}

@@ -111,7 +111,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
               {LENDING_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -126,7 +126,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
               {DEPOSIT_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${principal === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${principal === String(preset) ? 'active' : ''}`} aria-pressed={principal === String(preset)}
                   onClick={() => setPrincipal(String(preset))}
                 >
                   ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -144,7 +144,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
               {APY_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${apy === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${apy === String(preset) ? 'active' : ''}`} aria-pressed={apy === String(preset)}
                   onClick={() => setApy(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -162,7 +162,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
               {TERM_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${termMonths === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${termMonths === String(preset) ? 'active' : ''}`} aria-pressed={termMonths === String(preset)}
                   onClick={() => setTermMonths(String(preset))}
                 >
                   {preset}mo
@@ -178,7 +178,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
               {FEE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${platformFee === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${platformFee === String(preset) ? 'active' : ''}`} aria-pressed={platformFee === String(preset)}
                   onClick={() => setPlatformFee(String(preset))}
                 >
                   {fmtPctValue(preset, lang)}%
@@ -192,14 +192,14 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Compounding Model')}</label>
-            <div className="toggle-group" role="tablist" aria-label={getUiString(lang, 'Compounding model')}>
-              <button type="button" className={`toggle-btn ${compounding === 'simple' ? 'active' : ''}`} onClick={() => setCompounding('simple')}>
+            <div className="toggle-group" role="group" aria-label={getUiString(lang, 'Compounding model')}>
+              <button type="button" className={`toggle-btn ${compounding === 'simple' ? 'active' : ''}`} aria-pressed={compounding === 'simple'} onClick={() => setCompounding('simple')}>
                 {getUiString(lang, 'Simple')}
               </button>
-              <button type="button" className={`toggle-btn ${compounding === 'monthly' ? 'active' : ''}`} onClick={() => setCompounding('monthly')}>
+              <button type="button" className={`toggle-btn ${compounding === 'monthly' ? 'active' : ''}`} aria-pressed={compounding === 'monthly'} onClick={() => setCompounding('monthly')}>
                 {getUiString(lang, 'Monthly')}
               </button>
-              <button type="button" className={`toggle-btn ${compounding === 'daily' ? 'active' : ''}`} onClick={() => setCompounding('daily')}>
+              <button type="button" className={`toggle-btn ${compounding === 'daily' ? 'active' : ''}`} aria-pressed={compounding === 'daily'} onClick={() => setCompounding('daily')}>
                 {getUiString(lang, 'Daily')}
               </button>
             </div>

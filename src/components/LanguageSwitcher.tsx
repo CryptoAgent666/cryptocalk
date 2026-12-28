@@ -97,7 +97,7 @@ export default function LanguageSwitcher({ currentLang, currentPath }: Props) {
                 className="lang-btn"
                 onClick={() => setOpen(!open)}
                 onKeyDown={onTriggerKeyDown}
-                aria-label="Switch language"
+                aria-label={currentLang === 'ru' ? 'Выбрать язык' : 'Switch language'}
                 aria-haspopup="menu"
                 aria-controls={dropdownId}
                 aria-expanded={open}
@@ -108,7 +108,7 @@ export default function LanguageSwitcher({ currentLang, currentPath }: Props) {
             </button>
 
             {open && (
-                <div className="lang-dropdown" id={dropdownId} role="menu" aria-label="Language options">
+                <div className="lang-dropdown" id={dropdownId} role="menu" aria-label={currentLang === 'ru' ? 'Языки' : 'Language options'}>
                     {languageEntries.map(([code, meta], index) => (
                         <a
                             key={code}

@@ -128,7 +128,7 @@ function ArbitrageCalculator({ lang = 'en' }: { lang?: string }) {
                         <label>{getUiString(lang, 'Quick Scenarios')}</label>
                         <div className="pills-row">
                             {SCENARIOS.map((s) => (
-                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                                <button key={s.label} className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                                     onClick={() => applyScenario(s)}>
                                     {getUiString(lang, s.label)}
                                 </button>
@@ -170,7 +170,7 @@ function ArbitrageCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="arb-amount"><DollarSign size={14} /> {getUiString(lang, 'Trade Amount ($)')}</label>
                         <div className="pills-row">
                             {AMOUNT_PILLS.map((v) => (
-                                <button key={v} className={`pill-btn ${tradeAmount === v ? 'active' : ''}`}
+                                <button key={v} className={`pill-btn ${tradeAmount === v ? 'active' : ''}`} aria-pressed={tradeAmount === v}
                                     onClick={() => setTradeAmount(v)}>
                                     ${Number(v).toLocaleString(loc(lang))}
                                 </button>

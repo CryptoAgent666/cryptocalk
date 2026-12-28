@@ -88,7 +88,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {LN_SCENARIOS.map((s) => (
                 <button key={s.label}
-                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(s) ? 'active' : ''}`} aria-pressed={isScenarioActive(s)}
                   onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
@@ -101,7 +101,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['1000', '10000', '100000', '1000000'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${amountSat === p ? 'active' : ''}`}
+                  className={`pill-btn ${amountSat === p ? 'active' : ''}`} aria-pressed={amountSat === p}
                   onClick={() => setAmountSat(p)}>
                   {parseInt(p).toLocaleString(loc(lang))} sat
                 </button>
@@ -117,7 +117,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['0', '1000', '5000'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${baseFeeMsat === p ? 'active' : ''}`}
+                  className={`pill-btn ${baseFeeMsat === p ? 'active' : ''}`} aria-pressed={baseFeeMsat === p}
                   onClick={() => setBaseFeeMsat(p)}>
                   {p === '0' ? 'Zero' : `${parseInt(p) / 1000} sat`}
                 </button>
@@ -133,7 +133,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['10', '100', '500', '1000'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${ppm === p ? 'active' : ''}`}
+                  className={`pill-btn ${ppm === p ? 'active' : ''}`} aria-pressed={ppm === p}
                   onClick={() => setPpm(p)}>
                   {p} ppm
                 </button>
@@ -149,7 +149,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['1', '2', '3', '4', '5'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${hops === p ? 'active' : ''}`}
+                  className={`pill-btn ${hops === p ? 'active' : ''}`} aria-pressed={hops === p}
                   onClick={() => setHops(p)}>
                   {p} hop{p === '1' ? '' : 's'}
                 </button>

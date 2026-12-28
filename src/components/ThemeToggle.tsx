@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ lang = 'en' }: { lang?: string }) {
     // Always initialise to 'light' so SSR HTML matches the first client render.
     // useEffect corrects to the real stored/system value after hydration — this
     // eliminates React Error #418 (hydration mismatch).
@@ -26,7 +26,9 @@ export default function ThemeToggle() {
         <button
             type="button"
             onClick={toggle}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            aria-label={lang === 'ru'
+                ? (theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему')
+                : `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
             className="theme-toggle-btn"
         >
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}

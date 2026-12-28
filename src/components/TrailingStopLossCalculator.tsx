@@ -90,7 +90,7 @@ function TrailingStopLossCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {TS_PRESETS.map((p) => (
                 <button key={p.label}
-                  className={`pill-btn ${isPresetActive(p) ? 'active' : ''}`}
+                  className={`pill-btn ${isPresetActive(p) ? 'active' : ''}`} aria-pressed={isPresetActive(p)}
                   onClick={() => applyPreset(p)}>
                   {getUiString(lang, p.label)}
                 </button>
@@ -101,10 +101,10 @@ function TrailingStopLossCalculator({ lang = 'en' }: { lang?: string }) {
           <div className="input-group">
             <label>{getUiString(lang, 'Position Side')}</label>
             <div className="pills-row">
-              <button className={`pill-btn ${side === 'long' ? 'active' : ''}`} onClick={() => setSide('long')}>
+              <button className={`pill-btn ${side === 'long' ? 'active' : ''}`} aria-pressed={side === 'long'} onClick={() => setSide('long')}>
                 {getUiString(lang, 'Long')}
               </button>
-              <button className={`pill-btn ${side === 'short' ? 'active' : ''}`} onClick={() => setSide('short')}>
+              <button className={`pill-btn ${side === 'short' ? 'active' : ''}`} aria-pressed={side === 'short'} onClick={() => setSide('short')}>
                 {getUiString(lang, 'Short')}
               </button>
             </div>
@@ -129,7 +129,7 @@ function TrailingStopLossCalculator({ lang = 'en' }: { lang?: string }) {
             <div className="pills-row">
               {['1', '2', '5', '8', '10', '15'].map((p) => (
                 <button key={p}
-                  className={`pill-btn ${trailingPct === p ? 'active' : ''}`}
+                  className={`pill-btn ${trailingPct === p ? 'active' : ''}`} aria-pressed={trailingPct === p}
                   onClick={() => setTrailingPct(p)}>
                   {fmtPctValue(p, lang)}%
                 </button>

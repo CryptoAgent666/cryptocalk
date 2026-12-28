@@ -238,7 +238,7 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Quick Scenarios')}</label>
             <div className="pills-row">
               {SCENARIOS.map((s) => (
-                <button key={s.label} className={`pill-btn ${isActive(s) ? 'active' : ''}`} onClick={() => applyScenario(s)}>
+                <button key={s.label} className={`pill-btn ${isActive(s) ? 'active' : ''}`} aria-pressed={isActive(s)} onClick={() => applyScenario(s)}>
                   {getUiString(lang, s.label)}
                 </button>
               ))}
@@ -264,9 +264,9 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
 
           <div className="input-group">
             <label>{getUiString(lang, 'Relationship to Decedent')}</label>
-            <div className="toggle-group" role="tablist" aria-label={getUiString(lang, 'Relationship')}>
+            <div className="toggle-group" role="group" aria-label={getUiString(lang, 'Relationship')}>
               {(['spouse', 'child', 'other'] as const).map((r) => (
-                <button key={r} type="button" className={`toggle-btn ${relationship === r ? 'active' : ''}`} onClick={() => setRelationship(r)}>
+                <button key={r} type="button" className={`toggle-btn ${relationship === r ? 'active' : ''}`} aria-pressed={relationship === r} onClick={() => setRelationship(r)}>
                   {getUiString(lang, r === 'spouse' ? 'Spouse' : r === 'child' ? 'Child' : 'Other')}
                 </button>
               ))}
@@ -291,7 +291,7 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
               <label>{getUiString(lang, 'Year of Death')}</label>
               <div className="pills-row">
                 {(['2026', '2027'] as const).map((y) => (
-                  <button key={y} type="button" className={`pill-btn ${deathYear === y ? 'active' : ''}`} onClick={() => setDeathYear(y)}>{y}</button>
+                  <button key={y} type="button" className={`pill-btn ${deathYear === y ? 'active' : ''}`} aria-pressed={deathYear === y} onClick={() => setDeathYear(y)}>{y}</button>
                 ))}
               </div>
             </div>

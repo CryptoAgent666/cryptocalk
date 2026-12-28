@@ -165,7 +165,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                             {APY_APR_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -179,13 +179,13 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                         <label><ArrowRightLeft size={14} /> {getUiString(lang, 'Conversion Mode')}</label>
                         <div className="toggle-group">
                             <button
-                                className={`toggle-btn ${mode === 'apr-to-apy' ? 'active' : ''}`}
+                                className={`toggle-btn ${mode === 'apr-to-apy' ? 'active' : ''}`} aria-pressed={mode === 'apr-to-apy'}
                                 onClick={() => setMode('apr-to-apy')}
                             >
                                 APR &rarr; APY
                             </button>
                             <button
-                                className={`toggle-btn ${mode === 'apy-to-apr' ? 'active' : ''}`}
+                                className={`toggle-btn ${mode === 'apy-to-apr' ? 'active' : ''}`} aria-pressed={mode === 'apy-to-apr'}
                                 onClick={() => setMode('apy-to-apr')}
                             >
                                 APY &rarr; APR
@@ -198,7 +198,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="apy-rate"><Percent size={14} /> {mode === 'apr-to-apy' ? getUiString(lang, 'APR (Annual Percentage Rate)') : getUiString(lang, 'APY (Annual Percentage Yield)')}</label>
                         <div className="pills-row">
                             {RATE_PRESETS.map((r) => (
-                                <button key={r} className={`pill-btn ${rateInput === String(r) ? 'active' : ''}`}
+                                <button key={r} className={`pill-btn ${rateInput === String(r) ? 'active' : ''}`} aria-pressed={rateInput === String(r)}
                                     onClick={() => setRateInput(String(r))}>
                                     {fmtPctValue(r, lang)}%
                                 </button>
@@ -215,7 +215,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                         <label><Layers size={14} /> {getUiString(lang, 'Compounding Frequency')}</label>
                         <div className="pills-row">
                             {COMPOUND_FREQUENCIES.map((f) => (
-                                <button key={f.id} className={`pill-btn ${compoundFreq === f.id ? 'active' : ''}`}
+                                <button key={f.id} className={`pill-btn ${compoundFreq === f.id ? 'active' : ''}`} aria-pressed={compoundFreq === f.id}
                                     onClick={() => setCompoundFreq(f.id)}>
                                     {getUiString(lang, f.label)}
                                 </button>
@@ -230,7 +230,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                             {PRINCIPAL_PRESETS.map((preset) => (
                                 <button
                                     key={preset}
-                                    className={`pill-btn ${principal === String(preset) ? 'active' : ''}`}
+                                    className={`pill-btn ${principal === String(preset) ? 'active' : ''}`} aria-pressed={principal === String(preset)}
                                     onClick={() => setPrincipal(String(preset))}
                                 >
                                     ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -248,7 +248,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="apy-years"><Calendar size={14} /> {getUiString(lang, 'Investment Period (years)')}</label>
                         <div className="pills-row">
                             {YEAR_PRESETS.map((y) => (
-                                <button key={y} className={`pill-btn ${years === String(y) ? 'active' : ''}`}
+                                <button key={y} className={`pill-btn ${years === String(y) ? 'active' : ''}`} aria-pressed={years === String(y)}
                                     onClick={() => setYears(String(y))}>
                                     {y}y
                                 </button>

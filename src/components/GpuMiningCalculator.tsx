@@ -323,7 +323,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {GPU_SCENARIOS.map((scenario) => (
                                 <button
                                     key={scenario.label}
-                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                                    className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
                                     {getUiString(lang, scenario.label)}
@@ -365,7 +365,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {GPU_COUNT_PILLS.map((n) => (
                                 <button
                                     key={n}
-                                    className={`pill-btn ${numGpus === String(n) ? 'active' : ''}`}
+                                    className={`pill-btn ${numGpus === String(n) ? 'active' : ''}`} aria-pressed={numGpus === String(n)}
                                     onClick={() => setNumGpus(String(n))}
                                 >
                                     {n}
@@ -441,7 +441,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {ELECTRICITY_PILLS.map((c) => (
                                 <button
                                     key={c}
-                                    className={`pill-btn ${electricityCost === String(c) ? 'active' : ''}`}
+                                    className={`pill-btn ${electricityCost === String(c) ? 'active' : ''}`} aria-pressed={electricityCost === String(c)}
                                     onClick={() => setElectricityCost(String(c))}
                                 >
                                     ${c}
@@ -471,7 +471,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {POOL_FEE_PILLS.map((fee) => (
                                 <button
                                     key={fee}
-                                    className={`pill-btn ${poolFee === String(fee) ? 'active' : ''}`}
+                                    className={`pill-btn ${poolFee === String(fee) ? 'active' : ''}`} aria-pressed={poolFee === String(fee)}
                                     onClick={() => setPoolFee(String(fee))}
                                 >
                                     {fmtPctValue(fee, lang)}%
@@ -525,7 +525,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {HARDWARE_COST_PILLS.map((cost) => (
                                 <button
                                     key={cost}
-                                    className={`pill-btn ${hardwareCost === String(cost) ? 'active' : ''}`}
+                                    className={`pill-btn ${hardwareCost === String(cost) ? 'active' : ''}`} aria-pressed={hardwareCost === String(cost)}
                                     onClick={() => setHardwareCost(String(cost))}
                                 >
                                     ${cost >= 1000 ? `${Math.round(cost / 1000)}k` : cost}

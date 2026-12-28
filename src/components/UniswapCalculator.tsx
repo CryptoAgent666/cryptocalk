@@ -110,7 +110,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
               {UNISWAP_SCENARIOS.map((scenario) => (
                 <button
                   key={scenario.label}
-                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`}
+                  className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                   onClick={() => applyScenario(scenario)}
                 >
                   {getUiString(lang, scenario.label)}
@@ -125,7 +125,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
               {DEPOSIT_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${deposit === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${deposit === String(preset) ? 'active' : ''}`} aria-pressed={deposit === String(preset)}
                   onClick={() => setDeposit(String(preset))}
                 >
                   ${preset >= 1000 ? `${preset / 1000}k` : preset}
@@ -143,7 +143,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
               {POOL_TVL_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${poolTvl === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${poolTvl === String(preset) ? 'active' : ''}`} aria-pressed={poolTvl === String(preset)}
                   onClick={() => setPoolTvl(String(preset))}
                 >
                   ${preset >= 1000000 ? `${preset / 1000000}m` : `${preset / 1000}k`}
@@ -161,7 +161,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
               {DAILY_VOLUME_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${dailyVolume === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${dailyVolume === String(preset) ? 'active' : ''}`} aria-pressed={dailyVolume === String(preset)}
                   onClick={() => setDailyVolume(String(preset))}
                 >
                   ${preset >= 1000000 ? `${preset / 1000000}m` : `${preset / 1000}k`}
@@ -177,7 +177,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
             <label>{getUiString(lang, 'Fee Tier')}</label>
             <div className="pills-row">
               {['0.01', '0.05', '0.3', '1'].map((tier) => (
-                <button key={tier} className={`pill-btn ${feeTier === tier ? 'active' : ''}`} onClick={() => setFeeTier(tier)}>
+                <button key={tier} className={`pill-btn ${feeTier === tier ? 'active' : ''}`} aria-pressed={feeTier === tier} onClick={() => setFeeTier(tier)}>
                   {fmtPctValue(tier, lang)}%
                 </button>
               ))}
@@ -198,7 +198,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
               {PRICE_MOVE_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${priceMovePct === String(preset) ? 'active' : ''} ${preset < 0 ? 'pill-danger' : ''}`}
+                  className={`pill-btn ${priceMovePct === String(preset) ? 'active' : ''} ${preset < 0 ? 'pill-danger' : ''}`} aria-pressed={priceMovePct === String(preset)}
                   onClick={() => setPriceMovePct(String(preset))}
                 >
                   {preset > 0 ? '+' : ''}
@@ -217,7 +217,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
               {FARMING_DAY_PRESETS.map((preset) => (
                 <button
                   key={preset}
-                  className={`pill-btn ${days === String(preset) ? 'active' : ''}`}
+                  className={`pill-btn ${days === String(preset) ? 'active' : ''}`} aria-pressed={days === String(preset)}
                   onClick={() => setDays(String(preset))}
                 >
                   {preset}d
