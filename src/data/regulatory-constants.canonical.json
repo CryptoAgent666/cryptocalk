@@ -1954,7 +1954,7 @@
       "calculator": "HalvingCalculator",
       "key": "NETWORK_HASHRATE_THS",
       "value": 907000000,
-      "unit": "TH/s (=1,000 EH/s)",
+      "unit": "TH/s (= 907 EH/s)",
       "jurisdiction": "",
       "law": "Bitcoin network hashrate (market/live)",
       "theme": "network",
@@ -1965,11 +1965,11 @@
         "src/components/HalvingCalculator.tsx:541"
       ],
       "last_updated_hint": "2026-10-13",
-      "source_hint": "blockchain.com / mempool.space network hashrate (live). Refresh periodically.",
+      "source_hint": "Difficulty from the latest block header (blockstream.info, mempool.space) x 2^32 / 600 s.",
       "conflict": false,
       "status": "current",
       "notes": "Derived in code from the difficulty in src/data/market-snapshot.ts (126.67T x 2^32 / 600 s = 907 EH/s). Moves with every market pass.",
-      "official_value": "1000000000",
+      "official_value": 907000000,
       "verified_date": "2026-12-28"
     },
     {
