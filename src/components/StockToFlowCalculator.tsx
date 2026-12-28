@@ -10,13 +10,15 @@ import {
     Activity,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtFixed } from '../i18n/format';
+import { s2fModelPrice } from '../utils/stock-to-flow';
 
 const BLOCKS_PER_DAY = 144;
 const CURRENT_REWARD = 3.125;
-const DEFAULT_SUPPLY = '20110000'; // ~20.11M circulating, 17 Nov 2026 (height ~975,500)
+const DEFAULT_SUPPLY = '20130000'; // height 981,878 on 27 Dec 2026: 19,687,500 + 141,878 x 3.125
 const DEFAULT_FLOW = String(Math.round(CURRENT_REWARD * BLOCKS_PER_DAY * 365)); // 164,250
 
+// The halving supplies follow from the block schedule: 20,343,750 at block 1,050,000 and 20,671,875 at 1,260,000.
 const SCENARIOS = [
     {
         label: 'Current',
@@ -25,12 +27,12 @@ const SCENARIOS = [
     },
     {
         label: 'Post-Halving 2028',
-        supply: '20200000',
+        supply: '20343750',
         annualFlow: String(Math.round(1.5625 * BLOCKS_PER_DAY * 365)), // 82,125
     },
     {
         label: 'Post-Halving 2032',
-        supply: '20500000',
+        supply: '20671875',
         annualFlow: String(Math.round(0.78125 * BLOCKS_PER_DAY * 365)), // 41,063
     },
 ] as const;
@@ -76,14 +78,13 @@ function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
     const price = parseFloat(btcPrice) || 0;
 
     const s2fRatio = flowNum > 0 ? supplyNum / flowNum : 0;
-    // PlanB S2F model: price = e^(3.21 * ln(S2F) - 1.71)
-    const modelPrice = s2fRatio > 0 ? Math.exp(3.21 * Math.log(s2fRatio) - 1.71) : 0;
+    const modelPrice = s2fRatio > 0 ? s2fModelPrice(s2fRatio) : 0;
     const deviation = modelPrice > 0 && price > 0 ? ((price - modelPrice) / modelPrice) * 100 : 0;
 
     // Post-halving projection (flow halved)
     const halvingFlow = flowNum / 2;
     const halvingS2f = halvingFlow > 0 ? supplyNum / halvingFlow : 0;
-    const halvingModelPrice = halvingS2f > 0 ? Math.exp(3.21 * Math.log(halvingS2f) - 1.71) : 0;
+    const halvingModelPrice = halvingS2f > 0 ? s2fModelPrice(halvingS2f) : 0;
     const halvingUplift = modelPrice > 0 ? ((halvingModelPrice - modelPrice) / modelPrice) * 100 : 0;
 
     const hasInputs = supplyNum > 0 && flowNum > 0;
@@ -168,7 +169,7 @@ function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
                                 <span className="result-hero-label">{getUiString(lang, 'Stock-to-Flow Ratio')}</span>
                                 <span className="result-hero-value" style={{ color: 'var(--color-primary-text)' }}>
                                     <Layers size={28} />
-                                    {s2fRatio.toFixed(1)}
+                                    {fmtFixed(s2fRatio, 1, lang)}
                                 </span>
                                 <span className="result-hero-roi" style={{ color: 'var(--color-text-muted)' }}>
                                     {getUiString(lang, 'Supply')} / {getUiString(lang, 'Flow')} = {formatNumber(supplyNum)} / {formatNumber(flowNum)}
@@ -178,7 +179,7 @@ function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="result-breakdown">
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'S2F Ratio')}</span>
-                                    <span className="result-value">{s2fRatio.toFixed(2)}</span>
+                                    <span className="result-value">{fmtFixed(s2fRatio, 2, lang)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label"><strong>{getUiString(lang, 'Model Price')}</strong></span>
@@ -208,7 +209,7 @@ function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Post-Halving S2F')}</span>
-                                    <span className="result-value">{halvingS2f.toFixed(1)}</span>
+                                    <span className="result-value">{fmtFixed(halvingS2f, 1, lang)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label"><strong>{getUiString(lang, 'Post-Halving Model Price')}</strong></span>

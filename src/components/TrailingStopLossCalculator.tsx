@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { TrendingDown, Info, RotateCcw, Target } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 const TS_PRESETS = [
   { label: 'BTC Conservative', entry: '95000', current: '105000', trailingPct: '5', positionSize: '10000' },
@@ -192,7 +192,7 @@ function TrailingStopLossCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="result-divider" />
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Position quantity')}</span>
-                  <span className="result-value">{result.qty.toFixed(6)}</span>
+                  <span className="result-value">{fmtFixed(result.qty, 6, lang)}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Current unrealized P&L')}</span>

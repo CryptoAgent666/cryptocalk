@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Vote, Info, RotateCcw, Percent } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtFixed, fmtUsdFixed } from '../i18n/format';
 
 const PM_PRESETS = [
   { label: 'Trump 2024 Final', priceYes: '0.65', betSize: '500', side: 'yes' as const },
@@ -11,12 +11,20 @@ const PM_PRESETS = [
   { label: 'Heavy Favorite 90%', priceYes: '0.90', betSize: '900', side: 'yes' as const },
 ] as const;
 
+/** Taker fee rates by market type: docs.polymarket.com/trading/fees, read 2026-12-28. Makers pay nothing. */
+const FEE_OPTIONS = [
+  { rate: 0, label: 'Limit order: no fee' },
+  { rate: 0.01, label: 'Market order, 1% rate' },
+  { rate: 0.05, label: 'Market order, 5% rate' },
+] as const;
+
 function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
   const [priceYes, setPriceYes] = useState('0.65');
   const [betSize, setBetSize] = useState('500');
   const [side, setSide] = useState<'yes' | 'no'>('yes');
   const [trueProbability, setTrueProbability] = useState('70');
   const [hedgePrice, setHedgePrice] = useState('');
+  const [feeRate, setFeeRate] = useState<number>(0);
 
   const applyPreset = (p: typeof PM_PRESETS[number]) => {
     setPriceYes(p.priceYes); setBetSize(p.betSize); setSide(p.side);
@@ -37,7 +45,10 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
     const sidePrice = side === 'yes' ? py : priceNo;
     const oppositePrice = side === 'yes' ? priceNo : py;
 
-    const sharesPurchased = bs / sidePrice;
+    // Polymarket's taker fee is shares x rate x p x (1 - p); limit orders that wait in the book pay nothing.
+    const costPerShare = sidePrice * (1 + feeRate * (1 - sidePrice));
+    const sharesPurchased = bs / costPerShare;
+    const takerFee = bs - sharesPurchased * sidePrice;
     const payoutIfWin = sharesPurchased; // each share pays $1
     const profitIfWin = payoutIfWin - bs;
     const lossIfLose = bs;
@@ -47,24 +58,23 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
     const americanOdds = sidePrice >= 0.5
       ? -100 * sidePrice / (1 - sidePrice)
       : 100 * (1 - sidePrice) / sidePrice;
-    const fractionalOdds = `${(1 - sidePrice).toFixed(2)} / ${sidePrice.toFixed(2)}`;
+    const fractionalOdds = `${fmtFixed(1 - sidePrice, 2, lang)} / ${fmtFixed(sidePrice, 2, lang)}`;
 
     const sideTrueProb = side === 'yes' ? tp : 1 - tp;
     const expectedValue = (sideTrueProb * profitIfWin) - ((1 - sideTrueProb) * lossIfLose);
     const evPct = (expectedValue / bs) * 100;
-    const edge = sideTrueProb - sidePrice;
+    const edge = sideTrueProb - costPerShare;
     const edgePct = edge * 100;
 
     // Kelly criterion: f = (bp - q) / b where b = decimal_odds - 1, p = true prob, q = 1 - p
-    const b = decimalOdds - 1;
+    const b = 1 / costPerShare - 1;
     const kellyFraction = b > 0 ? (b * sideTrueProb - (1 - sideTrueProb)) / b : 0;
     const kellyBetSize = Math.max(0, kellyFraction);
 
     // Hedge: bet on opposite side at hedgePrice to lock profit
     const hpOpp = side === 'yes' ? 1 - hp : hp;
-    const hedgeBet = hpOpp > 0 ? payoutIfWin * hpOpp : 0;
-    const hedgeShares = hedgeBet / hpOpp;
-    const lockedProfit = hedgeShares - bs - hedgeBet;
+    const hedgeBet = hpOpp > 0 ? payoutIfWin * hpOpp * (1 + feeRate * (1 - hpOpp)) : 0;
+    const lockedProfit = payoutIfWin - bs - hedgeBet;
 
     let zone: 'profit' | 'neutral' | 'loss' = 'neutral';
     let rating = '';
@@ -77,12 +87,12 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
       priceNo, sidePrice, oppositePrice, sharesPurchased, payoutIfWin, profitIfWin, lossIfLose,
       impliedProb, decimalOdds, americanOdds, fractionalOdds,
       expectedValue, evPct, edge, edgePct, kellyFraction: kellyFraction * 100, kellyBetSize: kellyBetSize * 100,
-      hedgeBet, lockedProfit, zone, rating,
+      hedgeBet, lockedProfit, takerFee, zone, rating,
     };
-  }, [priceYes, betSize, side, trueProbability, hedgePrice]);
+  }, [priceYes, betSize, side, trueProbability, hedgePrice, feeRate]);
 
   const reset = () => {
-    setPriceYes('0.65'); setBetSize('500'); setSide('yes'); setTrueProbability('70'); setHedgePrice('');
+    setPriceYes('0.65'); setBetSize('500'); setSide('yes'); setTrueProbability('70'); setHedgePrice(''); setFeeRate(0);
   };
 
   const formatUSD = (v: number) => {
@@ -150,6 +160,18 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
               placeholder={getUiString(lang, 'Leave blank to skip hedge')} />
           </div>
 
+          <div className="input-group">
+            <label>{getUiString(lang, 'Order and Taker Fee')}</label>
+            <div className="pills-row">
+              {FEE_OPTIONS.map((o) => (
+                <button key={o.rate} className={`pill-btn ${feeRate === o.rate ? 'active' : ''}`} onClick={() => setFeeRate(o.rate)}>
+                  {getUiString(lang, o.label)}
+                </button>
+              ))}
+            </div>
+            <span className="input-hint">{getUiString(lang, 'A market order pays shares × rate × price × (1 − price). The rate is 5% for sports, elections, finance and tech, 1% for most crypto, economics and culture markets, 0 for geopolitics.')}</span>
+          </div>
+
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>
           <span className="input-hint">
             {getUiString(lang, 'Polymarket prices in USDC: $0.65 means market thinks YES is 65% likely. NO price = 1 − YES.')}
@@ -165,18 +187,18 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
                   {formatUSD(result.profitIfWin)}
                 </span>
                 <span className={`result-hero-roi ${result.zone}`}>
-                  {result.decimalOdds.toFixed(2)}× · EV {result.evPct >= 0 ? '+' : ''}{result.evPct.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% · {getUiString(lang, result.rating)}
+                  {fmtFixed(result.payoutIfWin / (result.payoutIfWin - result.profitIfWin), 2, lang)}× · EV {result.evPct >= 0 ? '+' : ''}{result.evPct.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% · {getUiString(lang, result.rating)}
                 </span>
               </div>
 
               <div className="result-breakdown">
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'YES price')}</span>
-                  <span className="result-value">${Number(priceYes).toFixed(2)}</span>
+                  <span className="result-value">{fmtUsdFixed(Number(priceYes), 2, lang)}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'NO price')}</span>
-                  <span className="result-value">${result.priceNo.toFixed(2)}</span>
+                  <span className="result-value">{fmtUsdFixed(result.priceNo, 2, lang)}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Implied probability')}</span>
@@ -185,7 +207,7 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="result-divider" />
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Shares purchased')}</span>
-                  <span className="result-value">{result.sharesPurchased.toFixed(2)}</span>
+                  <span className="result-value">{fmtFixed(result.sharesPurchased, 2, lang)}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Payout if win')}</span>
@@ -199,10 +221,16 @@ function PolymarketOddsCalculator({ lang = 'en' }: { lang?: string }) {
                   <span className="result-label">{getUiString(lang, 'Loss if lose')}</span>
                   <span className="result-value loss">−{formatUSD(result.lossIfLose)}</span>
                 </div>
+                {result.takerFee > 0 && (
+                  <div className="result-row">
+                    <span className="result-label">{getUiString(lang, 'Taker fee (part of the bet)')}</span>
+                    <span className="result-value fee">{formatUSD(result.takerFee)}</span>
+                  </div>
+                )}
                 <div className="result-divider" />
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Decimal odds')}</span>
-                  <span className="result-value">{result.decimalOdds.toFixed(3)}</span>
+                  <span className="result-value">{result.decimalOdds.toLocaleString(loc(lang), { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'American odds')}</span>

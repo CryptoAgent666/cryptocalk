@@ -14,7 +14,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { fmtCoinPrice, fmtCompact, fmtCompactUsd, loc, fmtFixed } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -261,32 +261,20 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
         clearRefCoin();
     };
 
-    const formatPrice = (n: number) => {
-        if (n >= 1) return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        if (n >= 0.01) return '$' + n.toFixed(4);
-        if (n >= 0.0001) return '$' + n.toFixed(6);
-        return '$' + n.toFixed(8);
-    };
+    const formatPrice = (n: number) => fmtCoinPrice(n, lang);
 
-    const formatBigNumber = (n: number) => {
-        if (n >= 1_000_000_000_000) return '$' + (n / 1_000_000_000_000).toFixed(2) + 'T';
-        if (n >= 1_000_000_000) return '$' + (n / 1_000_000_000).toFixed(2) + 'B';
-        if (n >= 1_000_000) return '$' + (n / 1_000_000).toFixed(2) + 'M';
-        if (n >= 1_000) return '$' + (n / 1_000).toFixed(2) + 'K';
-        return '$' + n.toFixed(2);
-    };
+    const formatBigNumber = (n: number) => fmtCompactUsd(n, lang);
 
-    const formatSupply = (n: number) => {
-        if (n >= 1_000_000_000_000) return (n / 1_000_000_000_000).toFixed(2) + 'T';
-        if (n >= 1_000_000_000) return (n / 1_000_000_000).toFixed(2) + 'B';
-        if (n >= 1_000_000) return (n / 1_000_000).toFixed(2) + 'M';
-        if (n >= 1_000) return (n / 1_000).toFixed(2) + 'K';
-        return n.toLocaleString(loc(lang));
-    };
+    const formatSupply = (n: number) => fmtCompact(n, lang);
 
     const shareOnX = () => {
         if (!targetData || !refData || !hypotheticalPrice || !growthMultiplier) return;
-        const text = `If ${targetData.symbol.toUpperCase()} had ${refData.symbol.toUpperCase()}'s market cap, its price would be ${formatPrice(hypotheticalPrice)} — that's a ${growthMultiplier.toFixed(1)}x growth!\n\nCheck yours at CryptoCalk.com`;
+        const text = getUiString(lang, "If {target} had {ref}'s market cap, its price would be {price}: {n} times today's.")
+            .replace('{target}', targetData.symbol.toUpperCase())
+            .replace('{ref}', refData.symbol.toUpperCase())
+            .replace('{price}', formatPrice(hypotheticalPrice))
+            .replace('{n}', growthMultiplier.toLocaleString(loc(lang), { maximumFractionDigits: 1 }))
+            + '\n\nCryptoCalk.com';
         try { window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_system'); } catch { window.location.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`; }
     };
 
@@ -455,12 +443,11 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                                         .replace('{ref}', refData.symbol.toUpperCase())}
                                 </span>
                                 <span className="result-hero-value">
-                                    <DollarSign size={28} />
-                                    {formatPrice(hypotheticalPrice).replace('$', '')}
+                                    {formatPrice(hypotheticalPrice)}
                                 </span>
                                 <span className={`result-hero-roi ${growthMultiplier >= 1 ? 'profit' : 'fee'}`}>
                                     <TrendingUp size={16} />
-                                    {growthMultiplier.toFixed(2)}x {getUiString(lang, 'from current price')}
+                                    {fmtFixed(growthMultiplier, 2, lang)}x {getUiString(lang, 'from current price')}
                                 </span>
                             </div>
 
@@ -477,7 +464,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-divider" />
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Growth Multiplier')}</span>
-                                    <span className="result-value profit"><strong>{growthMultiplier.toFixed(2)}x</strong></span>
+                                    <span className="result-value profit"><strong>{fmtFixed(growthMultiplier, 2, lang)}x</strong></span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Price Change')}</span>
@@ -520,7 +507,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                                             <span className="result-value">
                                                 {formatPrice(row.hypotheticalPrice)}
                                                 <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginLeft: '4px' }}>
-                                                    ({row.multiplier.toFixed(1)}x)
+                                                    ({fmtFixed(row.multiplier, 1, lang)}x)
                                                 </span>
                                             </span>
                                         </div>

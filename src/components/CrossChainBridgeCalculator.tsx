@@ -23,27 +23,17 @@ type ChainName = 'Ethereum' | 'Arbitrum' | 'Optimism' | 'Polygon' | 'BSC' | 'Sol
 
 const CHAINS: ChainName[] = ['Ethereum', 'Arbitrum', 'Optimism', 'Polygon', 'BSC', 'Solana', 'Base', 'Avalanche'];
 
-const TRANSFER_TIMES: Record<string, string> = {
-    'Ethereum-Arbitrum': '~10 min',
-    'Ethereum-Optimism': '~10 min',
-    'Ethereum-Polygon': '~15 min',
-    'Ethereum-BSC': '~15 min',
-    'Ethereum-Solana': '~20 min',
-    'Ethereum-Base': '~10 min',
-    'Ethereum-Avalanche': '~10 min',
-    'Arbitrum-Optimism': '~5 min',
-    'Arbitrum-Polygon': '~10 min',
-    'Arbitrum-BSC': '~10 min',
-    'Arbitrum-Solana': '~15 min',
-    'BSC-Polygon': '~5 min',
-    'Solana-BSC': '~15 min',
-    'default': '~15 min',
-};
+/**
+ * How long a bridge that waits for final settlement on the source chain needs, from Circle's CCTP attestation table
+ * (developers.circle.com/cctp/required-block-confirmations, read 2026-12-28). Chains that settle in seconds have no entry.
+ */
+const SLOW_FINALITY: readonly ChainName[] = ['Ethereum', 'Arbitrum', 'Optimism', 'Base'];
+/** Their own bridges hold a withdrawal to Ethereum for a week. */
+const ROLLUPS: readonly ChainName[] = ['Arbitrum', 'Optimism', 'Base'];
 
 function getTransferTime(from: ChainName, to: ChainName): string {
-    const key1 = `${from}-${to}`;
-    const key2 = `${to}-${from}`;
-    return TRANSFER_TIMES[key1] || TRANSFER_TIMES[key2] || TRANSFER_TIMES['default'];
+    if (ROLLUPS.includes(from) && to === 'Ethereum') return "1–2 min with a fast bridge, 15–19 min if it waits for finality, about 7 days through the chain's own bridge";
+    return SLOW_FINALITY.includes(from) ? '1–2 min with a fast bridge, 15–19 min if it waits for finality' : '1–2 min';
 }
 
 const SCENARIOS = [
@@ -218,7 +208,7 @@ function CrossChainBridgeCalculator({ lang = 'en' }: { lang?: string }) {
                                         <Clock size={14} style={{ marginRight: 4, verticalAlign: 'text-bottom' }} />
                                         {getUiString(lang, 'Estimated Transfer Time')}
                                     </span>
-                                    <span className="result-value">{results.estimatedTime}</span>
+                                    <span className="result-value">{getUiString(lang, results.estimatedTime)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Route')}</span>

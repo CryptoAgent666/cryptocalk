@@ -9,7 +9,7 @@ import {
     Layers,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent } from '../i18n/format';
+import { fmtPercent, fmtFixed } from '../i18n/format';
 
 interface Results {
     individualTotalCost: number;
@@ -120,7 +120,7 @@ function GasOptimizationCalculator({ lang = 'en' }: { lang?: string }) {
         } else if (thresholdGwei > 1000) {
             optimalGasThreshold = '>1000 Gwei';
         } else {
-            optimalGasThreshold = `${thresholdGwei.toFixed(1)} Gwei`;
+            optimalGasThreshold = `${fmtFixed(thresholdGwei, 1, lang)} Gwei`;
         }
 
         return {

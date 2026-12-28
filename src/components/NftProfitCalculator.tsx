@@ -12,7 +12,7 @@ import {
     Fuel,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtUsdFixed } from '../i18n/format';
 import { ethx } from '../data/market-snapshot';
 
 // Marketplace fees updated 2026-04-18.
@@ -156,13 +156,13 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
     };
 
     const formatETH = (n: number) => {
-        if (Math.abs(n) < 0.0001 && n !== 0) return `${n.toFixed(6)} ETH`;
-        if (Math.abs(n) < 0.01) return `${n.toFixed(4)} ETH`;
-        return `${n.toFixed(4)} ETH`;
+        if (Math.abs(n) < 0.0001 && n !== 0) return `${fmtFixed(n, 6, lang)} ETH`;
+        if (Math.abs(n) < 0.01) return `${fmtFixed(n, 4, lang)} ETH`;
+        return `${fmtFixed(n, 4, lang)} ETH`;
     };
 
     const formatUSD = (n: number) => {
-        if (Math.abs(n) < 0.01 && n !== 0) return `$${n.toFixed(4)}`;
+        if (Math.abs(n) < 0.01 && n !== 0) return fmtUsdFixed(n, 4, lang);
         return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
             style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
         }).format(n);

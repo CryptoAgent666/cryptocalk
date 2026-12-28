@@ -1,4 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
+import { loc } from '../i18n/format';
 import { useMemo, useState } from 'react';
 import { ArrowRightLeft, Info, Layers, RotateCcw } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
@@ -34,11 +35,11 @@ const UNIT_MAP: Record<AssetKey, UnitDef[]> = {
   ],
 };
 
-function formatNum(value: number): string {
+function formatNum(value: number, lang: string): string {
   if (!Number.isFinite(value)) return '0';
-  if (Math.abs(value) >= 1_000_000) return value.toLocaleString('en-US', { maximumFractionDigits: 2 });
-  if (Math.abs(value) >= 1) return value.toLocaleString('en-US', { maximumFractionDigits: 8 });
-  return value.toLocaleString('en-US', { maximumFractionDigits: 12 });
+  if (Math.abs(value) >= 1_000_000) return value.toLocaleString(loc(lang), { maximumFractionDigits: 2 });
+  if (Math.abs(value) >= 1) return value.toLocaleString(loc(lang), { maximumFractionDigits: 8 });
+  return value.toLocaleString(loc(lang), { maximumFractionDigits: 12 });
 }
 
 function CryptoUnitConverter({ lang = 'en' }: { lang?: string }) {
@@ -162,10 +163,10 @@ function CryptoUnitConverter({ lang = 'en' }: { lang?: string }) {
                 <span className="result-hero-label">{getUiString(lang, 'Conversion Result')}</span>
                 <span className="result-hero-value">
                   <ArrowRightLeft size={28} />
-                  {formatNum(conversion.converted)} {conversion.to.label}
+                  {formatNum(conversion.converted, lang)} {conversion.to.label}
                 </span>
                 <span className="result-hero-roi">
-                  {formatNum(Number(amount))} {conversion.from.label}
+                  {formatNum(Number(amount), lang)} {conversion.from.label}
                 </span>
               </div>
 
@@ -173,7 +174,7 @@ function CryptoUnitConverter({ lang = 'en' }: { lang?: string }) {
                 {conversion.allUnits.map((unit) => (
                   <div className="result-row" key={unit.id}>
                     <span className="result-label">{unit.label}</span>
-                    <span className="result-value">{formatNum(unit.value)}</span>
+                    <span className="result-value">{formatNum(unit.value, lang)}</span>
                   </div>
                 ))}
               </div>

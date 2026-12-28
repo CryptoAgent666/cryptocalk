@@ -105,7 +105,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
       `Цена входа — это цена открытия позиции. Кратность плеча определяет степень усиления вашей экспозиции. При кросс-марже цена ликвидации рассчитывается от всего баланса счёта, при изолированной марже — только от маржи, выделенной на эту позицию.`,
-      `Ставка поддерживающей маржи варьируется в зависимости от биржи и инструмента. Если не знаете точную ставку, проверьте страницу спецификации контракта на своей бирже.`
+      "Поддерживающая маржа зависит от биржи, монеты и размера позиции. Калькулятор берёт ставки контракта BTC, прочитанные у бирж 28 декабря 2026: при позиции $10 000 это 0,40% на Binance и OKX и 0,33% на Bybit, при $2 млн — 0,57%, 0,50% и 0,47%. У большинства других монет ставка выше."
       ],
     },
   },
@@ -126,22 +126,22 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
     en: {
       quickAnswer: 'Estimate your staking rewards based on APY, duration, and validator fees. In December 2026 ETH staking yields about 2.8% APY (about 2.3% through Lido after its fee), SOL about 5% and ATOM about 14–15%. At these rates compounding adds little: 2.8% APR compounded daily is 2.84% APY.',
       how: [
-      `The Staking Rewards Calculator shows how much passive income your staked cryptocurrency will generate over time based on the current annual percentage yield (APY). Enter your staking amount, the APY offered by your validator or staking pool, and your intended staking duration to see projected rewards in both coin quantity and USD value.`,
+      "The Staking Rewards Calculator shows how much your staked coins will earn over time. Enter the amount, the yearly reward rate of your validator or pool, the commission and the number of days to see the projected rewards in coins and in dollars.",
       `Use it to compare different staking options: enter the same amount with different APY rates from various validators or platforms to find the most rewarding option. Run scenarios with a higher APY that compounds daily versus a simpler annual reward structure to understand how compounding frequency affects your final return.`
       ],
       inputs: [
-      `Staking Amount is entered in US dollars, not tokens; pick a coin from Quick Select or the search and its live price fills the Token Price field, so the amount and the rewards are also shown in tokens. APY (Annual Percentage Yield) already accounts for compounding, while APR (Annual Percentage Rate) does not, if your platform quotes APR, use the APY/APR converter to get the compounded equivalent. Staking Period is entered in days, with quick buttons from 30 days to 3 years.`,
-      `There is no end-of-period price field: rewards are projected in US dollars at today's value, and the Token Price only converts them into a token count. Validator Commission is subtracted from the APY to give the Effective APY, and what it costs you appears as Fees Paid to Validator. For Ethereum staking, note that the APY varies dynamically based on total ETH staked on the network, validator-specific rates may differ from the network average.`
+        "Staking Amount is entered in US dollars, not tokens; pick a coin from Quick Select or the search and its live price fills the Token Price field, so the amount and the rewards are also shown in tokens. The rate is an APR, a yearly rate without compounding, which is what networks and most validators quote. If your platform shows an APY, convert it first with the <a href=\"/apy-apr-calculator/\">APY/APR calculator</a>, otherwise compounding is counted twice. Staking Period is entered in days, with quick buttons from 30 days to 3 years.",
+        "There is no end-of-period price field: rewards are projected in US dollars at today's value, and the Token Price only converts them into a token count. Validator Commission is taken from the rate to give the Rate After Commission; with auto-compounding on, the APY line shows what that rate becomes when rewards are re-staked every day. What the commission costs you appears as Fees Paid to Validator.",
       ],
     },
     ru: {
       quickAnswer: 'Рассчитайте награды за стейкинг по APY, сроку и комиссии валидатора. В декабре 2026 ETH даёт около 2,8% APY (около 2,3% через Lido после комиссии), SOL — около 5%, ATOM — около 14–15%. При таких ставках реинвестирование добавляет немного: 2,8% APR с ежедневной капитализацией — это 2,84% APY.',
       how: [
-      `Калькулятор вознаграждений за стейкинг показывает, сколько пассивного дохода принесут ваши застейканные токены на основе текущей годовой доходности (APY). Введите сумму стейкинга, APY вашего валидатора или пула и планируемый срок.`,
+      "Калькулятор показывает, сколько принесут ваши застейканные монеты за выбранный срок. Введите сумму, годовую ставку валидатора или пула, комиссию и число дней — награды будут показаны в монетах и в долларах.",
       `Используйте для сравнения различных вариантов стейкинга: введите одинаковую сумму с разными APY от различных валидаторов, чтобы найти наиболее выгодный вариант.`
       ],
       inputs: [
-      `Сумма стейкинга вводится в долларах, а не в токенах; если выбрать монету в «Быстром выборе» или через поиск, её текущая цена подставится в поле «Цена токена», и сумма с наградами будут показаны ещё и в токенах. APY (Годовая процентная доходность) уже учитывает реинвестирование, тогда как APR — нет. Если платформа указывает APR, используйте конвертер APY/APR.`,
+      "Сумма стейкинга вводится в долларах, а не в токенах; если выбрать монету в «Быстром выборе» или через поиск, её текущая цена подставится в поле «Цена токена», и сумма с наградами будут показаны ещё и в токенах. Ставка — это APR, годовая ставка без реинвестирования: именно её указывают сети и большинство валидаторов. Если платформа показывает APY, сначала переведите его через <a href=\"/apy-apr-calculator/\">калькулятор APY и APR</a>, иначе реинвестирование будет учтено дважды.",
       `Поля «цена на конец периода» нет: награды прогнозируются в долларах по сегодняшней стоимости, а «Цена токена» лишь пересчитывает их в токены, так что рост или падение цены не моделируется.`
       ],
     },
@@ -353,7 +353,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
       `Объём сделки — общая стоимость ордера в USD. Выберите комиссии мейкера для лимитных ордеров, добавляющих ликвидность, и комиссии тейкера для рыночных ордеров.`,
-      `Некоторые биржи предлагают фиксированные тарифы, уровневые скидки за объём или скидки при оплате нативным токеном (например, BNB снижает комиссии на Binance на 25%).`
+      "Комиссия зависит от оборота за 30 дней: калькулятор берёт опубликованные ставки Kraken, Bybit и HTX, а остальные биржи показывает по начальному тарифу. Отдельный столбец показывает скидку при оплате токеном биржи, например BNB: 25% на споте Binance."
       ],
     },
   },
@@ -633,14 +633,20 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       quickAnswer: 'Value at Risk (95%) estimates your maximum expected loss in normal markets. A $100,000 portfolio with 5% daily VaR means a 95% chance of losing no more than $5,000 in a single day.',
       how: [
         `The Value at Risk (VaR) Calculator estimates the maximum expected loss over a specific time period at a given confidence level. For example, a 1-day 95% VaR of $5,000 means there is a 95% probability that your portfolio will not lose more than $5,000 in a single day. The remaining 5% of the time, losses could exceed this threshold — VaR does not tell you how bad things can get in that tail.`,
-        `This calculator supports parametric (variance-covariance) VaR, which assumes returns are normally distributed. In crypto, returns are fat-tailed and often non-normal, so VaR tends to underestimate extreme loss scenarios. Use it as a floor estimate, not a ceiling, and complement it with the Drawdown Calculator and Risk of Ruin Calculator for a complete risk assessment.`
+        "The calculation is parametric: it assumes that daily percentage moves follow a normal distribution in log returns, with no trend. The loss therefore never passes 100% of the portfolio, even over long periods. Real crypto returns have more extreme days than this model, so treat the 99% figure and the Expected Shortfall as a floor. The <a href=\"/sharpe-calculator/#drawdown-calculator\">drawdown calculator</a> shows how hard a deep loss is to recover from."
       ],
       inputs: [
         `Portfolio value is your total position size in USD. Daily volatility (the standard deviation of daily returns, in %) should be based on historical data for the same asset over a representative period; there is no expected-return input, the model assumes a zero mean. The confidence level, typically 95% or 99%, determines how extreme the loss scenario you are modeling.`,
-        `Holding period defines the time horizon: 1-day VaR for active traders, 10-day for swing traders, 30-day for position holders. Longer periods amplify VaR proportionally to the square root of time. The calculator takes a single daily volatility for the whole portfolio, so for a multi-asset portfolio enter the portfolio's combined volatility; next to VaR it also reports Expected Shortfall (CVaR), the average loss beyond the VaR threshold.`
+        "Holding period is the time you cannot or will not react: 1 day for active traders, 7 or 30 days for holders. Crypto trades every day, so the risk grows with the square root of calendar days. The calculator takes one daily volatility for the whole portfolio; for several coins enter the volatility of the portfolio as a whole. Next to VaR it reports the Expected Shortfall (CVaR), the average loss on the days that break the VaR limit."
       ],
     },
-    ru: { quickAnswer: 'Стоимость под риском (95%) оценивает максимальный ожидаемый убыток в нормальных условиях. Портфель $100 000 с дневным VaR 5% означает 95% вероятность потерять не более $5 000 за один день.', how: [`VaR оценивает максимальный ожидаемый убыток за определённый период при заданном уровне доверия.`, `В крипто доходности имеют толстые хвосты, поэтому VaR склонен занижать экстремальные сценарии.`], inputs: [`Стоимость портфеля — ваша общая позиция в USD.`, `Период определяет горизонт: 1 день для активных трейдеров, 30 дней для холдеров.`] },
+    ru: { quickAnswer: 'Стоимость под риском (95%) оценивает максимальный ожидаемый убыток в нормальных условиях. Портфель $100 000 с дневным VaR 5% означает 95% вероятность потерять не более $5 000 за один день.', how: [
+      "VaR показывает убыток, который за выбранный срок не должен быть превышен с заданной вероятностью. Дневной VaR 95% в $5 000 значит, что примерно в один день из двадцати портфель теряет больше $5 000.",
+      "Расчёт параметрический: дневные изменения считаются нормально распределёнными (в логарифмах) и без тренда. Поэтому убыток никогда не превышает 100% портфеля, даже на длинном сроке. В крипте резких дней больше, чем в этой модели, так что цифру для 99% и ожидаемый дефицит воспринимайте как нижнюю границу.",
+    ], inputs: [
+      "Стоимость портфеля — вся позиция в долларах. Дневная волатильность — стандартное отклонение дневных изменений в процентах; для нескольких монет нужна волатильность портфеля целиком. Ожидаемой доходности в расчёте нет.",
+      "Срок — время, в течение которого вы не сможете или не станете реагировать: 1 день для активной торговли, 7 или 30 дней для держателей. Крипта торгуется без выходных, поэтому риск растёт как корень из календарных дней. Рядом с VaR калькулятор показывает ожидаемый дефицит (CVaR) — средний убыток в те дни, когда граница VaR пробита.",
+    ] },
   },
   'slippage-calculator': {
     en: {
@@ -699,10 +705,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
   'flash-loan-calculator': {
     en: {
-      quickAnswer: 'Model flash loan arbitrage profitability. Flash loans let you borrow without collateral in a single transaction. A 0.09% Aave fee on a $1M flash loan costs $900, profit must exceed this plus gas.',
+      quickAnswer: "A flash loan borrows without collateral and repays in the same transaction. Aave V3 charges 0.05%, so $1M costs $500; Balancer charges nothing. An arbitrage pays only if the price difference between two exchanges covers that fee, the trading fees of the pools and the gas.",
       how: [
-        `The Flash Loan Calculator estimates the profitability of atomic flash loan arbitrage opportunities across DeFi protocols. Enter the loan amount, the price spread between two DEXes (e.g., Uniswap vs. SushiSwap), and the gas cost, the tool calculates whether the arbitrage profit exceeds the flash loan fee (typically 0.05-0.09% on Aave) plus gas costs.`,
-        `A flash loan borrows and repays within a single transaction, requiring zero collateral. For example, borrowing $100,000 USDC to exploit a 0.3% price difference on ETH between two DEXes yields $300 gross profit minus a $90 flash loan fee (0.09%) minus ~$0.20 of gas on an ordinary December 2026 day = ~$210 net. The calculator helps you determine the minimum spread needed for profitability at different loan sizes.`
+        "The Flash Loan Calculator estimates the profit of a flash-loan arbitrage. Enter the loan amount, the price spread between two DEXes, the lender's fee and the gas cost, and it shows whether the spread covers the costs, the smallest spread that would, and the smallest loan at which the trade pays.",
+        "Example: you borrow $100,000 USDC to use a 0.3% price difference on ETH between two DEXes. That is $300 gross, minus a $50 loan fee (0.05%) and about $0.20 of gas on an ordinary December 2026 day, so about $250 is left. Two swaps in 0.05% pools would take another $100, which you have to subtract from the spread yourself.",
       ],
       inputs: [
         `Loan amount sets the borrowed capital, flash loans on Aave V3 support up to the full liquidity pool size, often $100M+. The price spread percentage is the difference between buy and sell prices across the two venues. Gas Cost per Hop is entered directly in dollars and multiplied by the Number of Hops in your route to give the Total Gas Cost, so convert your gas estimate to USD before typing it in.`,
@@ -710,11 +716,11 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Моделируйте прибыльность арбитража через флеш-займы. Флеш-займы позволяют заимствовать без залога в одной транзакции. Комиссия Aave 0,09% на флеш-займ $1M = $900 — прибыль должна превышать это плюс газ.',
+      quickAnswer: "Флеш-займ берут без залога и возвращают в той же транзакции. Aave V3 берёт 0,05%, то есть $500 за $1 млн, Balancer не берёт ничего. Арбитраж окупается, только если разница цен на двух биржах покрывает эту комиссию, торговые комиссии пулов и газ.",
 
       how: [
-        `Калькулятор флеш-займа оценивает прибыльность атомарного арбитража через флеш-займы между DeFi-протоколами. Введите сумму займа, ценовой спред между двумя DEX и стоимость газа — инструмент рассчитает, превышает ли прибыль комиссию флеш-займа (0,05-0,09% на Aave) плюс расходы на газ.`,
-        `Флеш-займ берётся и возвращается в одной транзакции без залога. Например, заём $100 000 USDC для использования 0,3% разницы в цене ETH даёт $300 валовой прибыли минус $90 комиссии (0,09%) минус ~$0,20 газа в обычный день декабря 2026 = ~$210 чистыми.`
+        "Калькулятор оценивает прибыль арбитража на флеш-займе. Введите сумму займа, разницу цен между двумя DEX, комиссию кредитора и стоимость газа — он покажет, покрывает ли спред расходы, какой спред нужен как минимум и с какой суммы займа сделка окупается.",
+        "Пример: вы занимаете $100 000 USDC, чтобы использовать разницу цен ETH в 0,3% между двумя DEX. Это $300 до расходов, минус $50 комиссии за займ (0,05%) и около $0,20 газа в обычный день декабря 2026, остаётся около $250. Два обмена в пулах с комиссией 0,05% заберут ещё $100 — их нужно вычесть из спреда самостоятельно.",
       ],
       inputs: [
         `Сумма займа определяет капитал — Aave V3 поддерживает до полного размера пула ликвидности. Ценовой спред — разница между ценами на двух площадках. Стоимость газа за хоп вводится сразу в долларах и умножается на количество хопов в маршруте — так получается общая стоимость газа, поэтому заранее переведите оценку газа в USD.`,
@@ -725,26 +731,26 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
   'nft-rarity-calculator': {
     en: {
-      quickAnswer: 'Estimate NFT rarity score based on trait frequency. A trait found in only 1% of a 10,000-item collection contributes a rarity score of 100, rarer traits correlate with higher floor prices.',
+      quickAnswer: "The rarity score adds up 1 ÷ frequency for every trait of the NFT. A trait found on 1% of a 10,000-item collection adds 100 points, one found on half of it adds 2.",
       how: [
-        `The NFT Rarity Calculator scores individual NFTs based on the statistical rarity of their combined traits within a collection. Enter the collection size and, for each trait of the NFT, how many items in the collection share it; the tool computes a rarity score by analyzing how uncommon each trait is relative to the total supply. A CryptoPunk with the "Alien" skin type (9 out of 10,000) scores far higher than one with "Male" skin (6,039 out of 10,000).`,
-        `Rarity scoring uses the inverse-frequency method: each trait's rarity contribution = 1 / trait frequency, so a trait held by 1% of the collection adds 100 points. The total rarity score is the sum across all trait categories. This penalizes common traits more heavily than simple percentage ranking. Use it before bidding on NFTs to verify that the listed "rare" traits genuinely make the item uncommon within its collection.`
+        "The NFT Rarity Calculator scores one NFT by how uncommon each of its traits is inside the collection. Enter the collection size and, for each trait, how many items share it. In CryptoPunks, for example, the Alien type is on 9 of 10,000 items and scores 1,111 points, while the Male type is on 6,039 and scores 1.7.",
+        "The score is the sum of 1 ÷ frequency over all traits. It is dominated by the rarest trait: one trait at 1% (100 points) outweighs ten traits at 20% (5 points each). The calculator also shows the information content in bits, the measure behind the OpenRarity standard, which spreads the weight more evenly. Use both before bidding on an NFT that is advertised as rare."
       ],
       inputs: [
         `Collection Size is the total number of items in the collection (10,000 by default). Under Traits, add one row per trait of the NFT you are checking, with its Trait Name and Items with trait (how many items in the collection share it); Add Trait and the remove button edit the list, and three Quick Scenarios (Common, Rare, Legendary) load example trait sets. Nothing is fetched automatically, so copy the trait counts from the collection's marketplace page; a row whose count is zero or larger than the collection size is ignored. For collections with unrevealed metadata, there are no trait counts to enter until the reveal.`,
-        `The output shows the total Rarity Score with a Rarity Tier (Common, Uncommon, Rare, Epic or Legendary), an Estimated Rank such as #200 / 10,000, the Statistical Rarity (all trait frequencies multiplied together) and a Trait Breakdown with each trait's frequency and points. The rank is estimated from score bands rather than looked up in the real collection, so compare it yourself with the floor price and recent sales of similarly-ranked items to judge whether the rarity premium is priced in or represents an opportunity.`
+        "The output shows the total Rarity Score with a Rarity Tier, the Information Content in bits (the sum of −log2 of each frequency), the Statistical Rarity (all frequencies multiplied together), how many items of the collection would be expected to carry the same set of traits, and a Trait Breakdown with each trait's frequency and points. The exact rank is not shown, because it depends on the traits of every other item: look it up on the marketplace."
       ],
     },
     ru: {
-      quickAnswer: 'Оценивайте редкость NFT по частоте свойств. Свойство, встречающееся только у 1% коллекции из 10 000 предметов, даёт 100 очков редкости — более редкие свойства коррелируют с более высоким минимальным ценником.',
+      quickAnswer: "Оценка редкости складывает 1 ÷ частота по всем свойствам NFT. Свойство, которое есть у 1% коллекции из 10 000 предметов, добавляет 100 баллов, а свойство у половины коллекции — 2.",
 
       how: [
-        `Калькулятор редкости NFT оценивает отдельные токены по статистической редкости их комбинированных свойств внутри коллекции. Введите размер коллекции и для каждого свойства NFT — сколько предметов коллекции им обладают; инструмент рассчитает балл, анализируя частоту каждого свойства относительно общего выпуска.`,
-        `Используется метод обратной частоты: вклад каждого свойства = 1 / частота, так что свойство, которое есть у 1% коллекции, добавляет 100 очков. Итоговый балл — сумма по всем категориям. Используйте перед ставкой, чтобы убедиться, что указанные «редкие» свойства действительно необычны в коллекции.`
+        "Калькулятор оценивает один NFT по тому, насколько редко каждое его свойство встречается внутри коллекции. Введите размер коллекции и для каждого свойства — сколько предметов им обладают. Например, в CryptoPunks тип Alien есть у 9 из 10 000 предметов и даёт 1 111 баллов, а тип Male — у 6 039 и даёт 1,7.",
+        "Балл — это сумма 1 ÷ частота по всем свойствам. Решает самое редкое из них: одно свойство с частотой 1% (100 баллов) перевешивает десять свойств по 20% (по 5 баллов). Калькулятор показывает и информационное содержание в битах — меру, на которой построен стандарт OpenRarity: она распределяет вес ровнее. Посмотрите на оба числа, прежде чем делать ставку на «редкий» NFT."
       ],
       inputs: [
         `Размер коллекции — общее число предметов в ней (по умолчанию 10 000). В блоке «Свойства» добавьте по строке на каждое свойство проверяемого NFT: название и число элементов со свойством, то есть сколько предметов коллекции его имеют; кнопка «Добавить свойство» и кнопка удаления меняют список, а три быстрых сценария (обычный, редкий, легендарный) загружают примеры наборов свойств. Автоматически ничего не загружается, поэтому переносите счётчики со страницы коллекции на маркетплейсе; строки с нулём или числом больше размера коллекции не учитываются. У нераскрытых коллекций до reveal просто нет счётчиков свойств, которые можно ввести.`,
-        `На выходе: общая оценка редкости с уровнем редкости (от Common до Legendary), оценочный ранг вроде #200 / 10 000, статистическая редкость (произведение частот всех свойств) и разбивка свойств с частотой и баллами каждого. Ранг не ищется в реальной коллекции, а оценивается по диапазонам балла, поэтому сами сравните его с ценой пола и недавними продажами аналогичных по рангу предметов, чтобы понять, заложена ли премия за редкость в цену.`
+        "На выходе: общая оценка редкости с уровнем, информационное содержание в битах (сумма −log2 каждой частоты), статистическая редкость (произведение всех частот), ожидаемое число предметов коллекции с тем же набором свойств и разбивка по свойствам с частотой и баллами. Точного места в коллекции здесь нет: оно зависит от свойств всех остальных предметов, его показывает маркетплейс."
       ],
     },
   },
@@ -775,24 +781,24 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'stock-to-flow-calculator': {
     en: {
-      quickAnswer: 'The Stock-to-Flow model divides existing supply (stock) by annual production (flow) to quantify scarcity. Bitcoin\'s S2F ratio after the 2024 halving is ~120, about twice that of gold (~62). The model reads a higher ratio as a higher price.',
+      quickAnswer: "The Stock-to-Flow model divides the existing supply (stock) by yearly production (flow). Bitcoin's ratio is about 122 after the 2024 halving, twice that of gold (about 60). PlanB's published formula turns that into a price of about $1.65 million, while Bitcoin trades at {{btc|usd}} ({{asof}}): the model has stopped describing the market.",
       how: [
         `The Stock-to-Flow Calculator applies PlanB's scarcity model to Bitcoin. Enter the circulating supply and the annual new issuance (flow), the calculator computes the S2F ratio, derives a model price from a power-law fit, and shows the percentage by which the live market price sits above or below that model line. It also projects the next halving's effect by halving the flow and recomputing the ratio and model price.`,
         `S2F quantifies how many years of current production it would take to double the existing supply. Higher ratios mean greater scarcity. After each Bitcoin halving, the flow is cut in half while stock continues to grow, mechanically doubling the ratio. The model has historically tracked BTC's macro price trajectory, though short-term deviations are common and expected.`
       ],
       inputs: [
-        `Circulating supply is the total number of tokens currently in existence, for Bitcoin this is approximately 20.1 million as of November 2026. Annual production (flow) is the number of new coins mined per year: at 3.125 BTC per block and ~144 blocks/day, flow is approximately 164,250 BTC/year post-halving.`,
+        "Circulating supply is the number of coins that exist: about 20.13 million BTC in late December 2026. Annual production (flow) is the number of new coins mined per year: at 3.125 BTC per block and about 144 blocks a day it is roughly 164,250 BTC. The 2028 and 2032 scenarios use the supply and the reward that follow from the block schedule.",
         `The calculator auto-fills Bitcoin's parameters but allows custom overrides for modeling other scarce assets (e.g., Litecoin, gold). The output includes the raw S2F ratio, the model price derived from the regression formula, the current market price, and the deviation percentage showing whether the asset trades above or below the model prediction.`
       ],
     },
     ru: {
-      quickAnswer: 'Модель Stock-to-Flow делит существующее предложение (запас) на годовое производство (поток) для оценки дефицитности. После халвинга 2024 коэффициент S2F биткоина составляет ~120, примерно вдвое больше, чем у золота (~62). Чем выше коэффициент, тем выше цена, которую даёт модель.',
+      quickAnswer: "Модель Stock-to-Flow делит существующее предложение (запас) на добычу за год (поток). После халвинга 2024 у биткоина это около 122 — вдвое больше, чем у золота (около 60). Опубликованная формула PlanB превращает это в цену около $1,65 млн, а биткоин стоит {{btc|rusd}} ({{asof_ru}}): модель перестала описывать рынок.",
       how: [
         `Калькулятор Stock-to-Flow применяет модель дефицитности PlanB к биткоину. Введите циркулирующее предложение и годовую эмиссию (поток) — калькулятор вычисляет коэффициент S2F, выводит модельную цену по степенной аппроксимации и показывает, на сколько процентов текущая рыночная цена выше или ниже этой модельной линии. Он также прогнозирует эффект следующего халвинга, уменьшая поток вдвое и пересчитывая.`,
         `S2F показывает, сколько лет текущего производства потребуется для удвоения существующего предложения. Чем выше коэффициент, тем больше дефицитность. После каждого халвинга поток сокращается вдвое, а запас продолжает расти, механически удваивая коэффициент.`
       ],
       inputs: [
-        `Циркулирующее предложение — общее число существующих токенов: для биткоина это примерно 20,1 млн по состоянию на ноябрь 2026 года. Годовое производство (поток) — количество новых монет в год: при 3,125 BTC за блок и ~144 блоках в сутки поток после халвинга составляет ~164 250 BTC/год.`,
+        "Предложение в обращении — число существующих монет: в конце декабря 2026 это около 20,13 млн BTC. Добыча за год (поток) — число новых монет: при 3,125 BTC за блок и примерно 144 блоках в день это около 164 250 BTC. Сценарии 2028 и 2032 берут предложение и награду, которые следуют из расписания блоков.",
         `Калькулятор автоматически заполняет параметры биткоина, но допускает настройку для моделирования других дефицитных активов (Litecoin, золото). Результат включает коэффициент S2F, модельную цену по регрессии, текущую рыночную цену и процент отклонения.`
       ],
     },
@@ -847,49 +853,49 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'perpetual-futures-calculator': {
     en: {
-      quickAnswer: 'Calculate P&L, liquidation price, and funding costs for perpetual futures positions. A 10x long BTC at {{btc|usd}} with $5,000 margin has a liquidation at ~{{btc*(1-1/10+(0.02+0.05)/100)|usd}} and pays/receives funding every 8 hours based on the current rate.',
+      quickAnswer: "A perpetual future's result is the price move times the position size, minus funding and fees. A 10x long on BTC at {{btc|usd}} with $5,000 of margin controls $50,000 and is liquidated near {{btc*(1-1/10+0.005)|usd}} at a 0.5% maintenance margin. Funding changes hands every 8 hours on most exchanges: longs pay shorts when the rate is positive.",
       how: [
-        `The Perpetual Futures Calculator models the complete economics of a perp position including entry, leverage, liquidation price, and cumulative funding rate costs. Enter the direction, entry and exit price, position size in dollars, leverage, funding rate, holding period and maker/taker fees, and the tool computes your net P&L and return on equity, the liquidation price and the total funding cost over your expected holding period.`,
-        `Perps have no expiry date but charge a funding rate every 8 hours that can significantly erode profits on longer holds. The calculator shows the total funding cost over your holding period and, for holds longer than a day, a Funding Cost by Day table with a running total, so you can see how fast funding eats into your margin.`
+        "Enter the direction, entry and exit price, position size in dollars, leverage, funding rate, holding time and the fees for entry and exit. The calculator shows the net result, the return on your margin (ROE), the liquidation price and what funding costs you or brings you over the holding time.",
+        "Perpetuals never expire. To keep their price close to the spot market, traders pay each other funding, usually every 8 hours. On a position held for days this can matter more than the trading fees, so for holds longer than a day a table shows funding day by day with a running total.",
       ],
       inputs: [
-        `Position Size ($) is the notional value of the trade, not your collateral: the margin is position size divided by leverage, and ROE is measured against that margin. Leverage ranges from 1x to 125x depending on the exchange and asset. Entry price is where you open the position. Direction (long/short) sets which price move makes money; longs pay shorts when funding is positive, and vice versa, but the calculator always counts funding as a cost to you, which is the worst case for either side.`,
-        `The funding rate field accepts a percentage per 8-hour period (typically 0.01% in neutral markets, but can spike to 0.1%+ during volatile moves). Holding period in hours (with 8h, 24h, 72h and 168h buttons) lets the calculator project cumulative funding costs. The output shows net P&L and ROE at your exit price, unrealized P&L before costs, total funding paid, total trading fees (the taker fee on both entry and exit), the liquidation price and effective leverage.`
+        "Position size is the full value of the trade, not your collateral. The margin is the size divided by the leverage, and ROE is measured against that margin. The funding rate is a percentage for 8 hours. If it is positive, a long pays it and a short receives it; if it is negative, the other way round. For exchanges that settle every hour or every 4 hours, enter the total for 8 hours.",
+        "The entry fee is charged on the value at entry and the exit fee on the value at exit. Use the taker fee for market orders and the maker fee for limit orders that wait in the book. The maintenance margin moves the liquidation price: the higher it is, the earlier the exchange closes the position.",
       ],
     },
     ru: {
-      quickAnswer: 'Рассчитайте P&L, цену ликвидации и затраты на фандинг для бессрочных фьючерсных позиций. Лонг 10x BTC по {{btc|rusd}} с маржой $5 000 ликвидируется при ~{{btc*(1-1/10+(0.02+0.05)/100)|rusd}} и платит/получает фандинг каждые 8 часов по текущей ставке.',
+      quickAnswer: "Результат бессрочного фьючерса — движение цены, умноженное на размер позиции, минус финансирование и комиссии. Лонг BTC по {{btc|rusd}} с плечом 10x и маржой $5 000 управляет позицией $50 000 и ликвидируется около {{btc*(1-1/10+0.005)|rusd}} при поддерживающей марже 0,5%. Финансирование на большинстве бирж платится каждые 8 часов: при положительной ставке лонги платят шортам.",
       how: [
-        `Калькулятор бессрочных фьючерсов моделирует полную экономику перп-позиции: вход, плечо, цену ликвидации и кумулятивные затраты на ставку фандинга. Введите направление, цены входа и выхода, размер позиции в долларах, плечо, ставку фандинга, период удержания и комиссии мейкера/тейкера — инструмент рассчитает чистый P&L и ROE, цену ликвидации и спрогнозирует суммарные затраты на фандинг за период удержания.`,
-        `Бессрочные фьючерсы не имеют даты экспирации, но каждые 8 часов взимают ставку фандинга, которая может существенно съесть прибыль при длительном удержании. Калькулятор показывает общие затраты на фандинг за период удержания, а при удержании дольше суток — таблицу стоимости фандинга по дням с накопленным итогом, чтобы было видно, как быстро фандинг съедает маржу.`
+        "Введите направление, цены входа и выхода, размер позиции в долларах, плечо, ставку финансирования, срок удержания и комиссии на входе и выходе. Калькулятор покажет чистый результат, доходность на маржу (ROE), цену ликвидации и сколько вы заплатите или получите финансирования за это время.",
+        "У бессрочных фьючерсов нет даты экспирации. Чтобы их цена держалась около спота, трейдеры платят друг другу финансирование, обычно каждые 8 часов. Если держать позицию несколько дней, оно может весить больше торговых комиссий, поэтому для срока длиннее суток есть таблица по дням с накопленным итогом.",
       ],
       inputs: [
-        `Размер позиции ($) — номинальная стоимость сделки, а не ваш залог: маржа равна размеру позиции, делённому на плечо, и ROE считается именно от неё. Плечо от 1x до 125x. Цена входа — уровень открытия позиции. Направление (лонг/шорт) определяет, какое движение цены приносит прибыль; при положительной ставке лонги платят шортам, и наоборот, но калькулятор всегда считает фандинг вашим расходом — это худший случай для любой стороны.`,
-        `Поле ставки фандинга принимает процент за 8-часовой период (обычно 0,01% в нейтральных рынках, может достигать 0,1%+ при волатильности). Период удержания в часах (с кнопками 8, 24, 72 и 168 ч) проецирует кумулятивные затраты. Результат: чистый P&L и ROE при вашей цене выхода, нереализованный P&L до затрат, весь уплаченный фандинг, все торговые комиссии (комиссия тейкера на входе и на выходе), цена ликвидации и эффективное плечо.`
+        "Размер позиции — полная стоимость сделки, а не ваш залог. Маржа равна размеру, делённому на плечо, и ROE считается от неё. Ставка финансирования — процент за 8 часов. Если она положительная, лонг платит, а шорт получает; если отрицательная — наоборот. Для бирж, где расчёт каждый час или каждые 4 часа, введите сумму за 8 часов.",
+        "Комиссия на входе берётся со стоимости при входе, комиссия на выходе — со стоимости при выходе. Для рыночных ордеров указывайте ставку тейкера, для лимитных, которые ждут в стакане, — мейкера. Поддерживающая маржа сдвигает цену ликвидации: чем она выше, тем раньше биржа закроет позицию.",
       ],
     },
   },
   'grid-trading-calculator': {
     en: {
-      quickAnswer: 'Configure grid trading bot parameters: price range, grid count, and investment amount. A 20-grid bot on BTC between {{btc*(1-0.1)|usd}} and {{btc*(1+0.1)|usd}} (around the {{asof}} price of ~{{btc|usd}}) with $10,000 capital places orders {{(btc*(1+0.1)-btc*(1-0.1))/20|usd}} apart; each completed grid earns about {{(btc*(1+0.1)-btc*(1-0.1))/20*(10000/20/(((btc*(1+0.1))+(btc*(1-0.1)))/2))*(1-2*0.1/100)|usd:2}} after 0.1% fees, or about 1% of the $500 behind it, and all 20 grids together about {{20*(btc*(1+0.1)-btc*(1-0.1))/20*(10000/20/(((btc*(1+0.1))+(btc*(1-0.1)))/2))*(1-2*0.1/100)|usd}}.',
+      quickAnswer: "A 20-grid bot on BTC between {{btc*0.9|usd}} and {{btc*1.1|usd}} (around the {{asof}} price of ~{{btc|usd}}) with $10,000 places its lines {{gridStep|usd}} apart. Each completed buy and sell earns about {{gridNet|usd:2}} after 0.1% fees, roughly 0.8% of the $500 behind it. If the price instead falls straight to {{btc*0.9|usd}}, the bot is down about {{gridFall|usd}}, as much as {{gridCover|num}} completed grids earn.",
       how: [
-        `The Grid Trading Calculator helps you configure an automated grid bot by computing order spacing, capital per grid level, and projected returns in a range-bound market. Enter the upper and lower price bounds, number of grid levels, and total capital, the tool lists the grid price levels (the first ten, plus a count of the rest), the investment per grid and the profit per grid when a buy-then-sell cycle completes.`,
-        `Grid trading profits from sideways volatility by placing staggered buy and sell orders across a price range. Each completed grid cycle captures the price difference as profit. The calculator models arithmetic (equal spacing) and geometric (percentage spacing) grids, and projects annualized returns based on historical volatility and fill frequency estimates.`
+        "Enter the lower and upper price, the number of grids, the money you put in and your trading fee. The calculator splits the range into equal steps, works out how many coins one grid can buy and shows what one completed grid earns: the price difference between two neighbouring lines minus the fee for the purchase and the fee for the sale.",
+        "It then answers the two questions a bot screen usually leaves out: how often the grids should complete at the volatility you enter, and what happens when the price leaves the range. Both an arithmetic grid (equal distance in dollars) and a geometric one (equal distance in percent) are supported; every grid trades the same number of coins.",
       ],
       inputs: [
-        `Upper price and lower price define the trading range, set these around the expected support and resistance levels. Grid count determines how many orders are placed (more grids = smaller profit per fill but higher fill frequency). Total investment is split equally across all grid levels.`,
-        `Grid type (arithmetic vs. geometric) affects spacing: arithmetic places equal dollar gaps, geometric places equal percentage gaps (better for volatile assets). The output shows the Estimated Annual Return and Max Profit, then Price per Grid, Profit per Grid, Investment per Grid, Required Movement (1 grid), Estimated Daily Grid Fills (projected from the Historical Volatility you enter) and Total Fee Cost (round-trip) at your Trading Fee, followed by the first ten Grid Levels.`
+        "Lower and upper price are the borders of the range. The number of grids sets the step: more grids mean more frequent but smaller trades, while the two fees per grid stay the same percentage. The current price decides how the money is divided at the start: grids above it are filled with coins bought right away, grids below it wait with cash.",
+        "The trading fee is charged twice per completed grid, on the full amount bought and sold and not on the profit. Volatility is yearly, in percent: about 40–60% for BTC and 60–80% for ETH in ordinary years. It only affects the pace estimate; the profit per grid and the result at the borders do not depend on it.",
       ],
     },
     ru: {
-      quickAnswer: 'Настройте параметры грид-бота: ценовой диапазон, количество уровней и сумму инвестиции. 20-уровневый бот на BTC от {{btc*(1-0.1)|rusd}} до {{btc*(1+0.1)|rusd}} (вокруг цены ~{{btc|rusd}} в {{asof_ru_prep}}) с капиталом $10 000 размещает ордера каждые {{(btc*(1+0.1)-btc*(1-0.1))/20|rusd}}; каждый отработавший грид приносит около {{(btc*(1+0.1)-btc*(1-0.1))/20*(10000/20/(((btc*(1+0.1))+(btc*(1-0.1)))/2))*(1-2*0.1/100)|rusd:2}} после комиссий 0,1%, то есть около 1% от выделенных на него $500, а все 20 гридов вместе — около {{20*(btc*(1+0.1)-btc*(1-0.1))/20*(10000/20/(((btc*(1+0.1))+(btc*(1-0.1)))/2))*(1-2*0.1/100)|rusd}}.',
+      quickAnswer: "Бот на 20 сеток по BTC от {{btc*0.9|rusd}} до {{btc*1.1|rusd}} (вокруг цены ~{{btc|rusd}} в {{asof_ru_prep}}) с суммой $10 000 ставит линии через {{gridStep|rusd}}. Один цикл «купил — продал» приносит около {{gridNet|rusd:2}} после комиссий 0,1%, примерно 0,8% от вложенных в эту сетку $500. Если же цена без отката упадёт до {{btc*0.9|rusd}}, бот окажется в минусе примерно на {{gridFall|rusd}}: столько приносят {{gridCover|rnum}} завершённых циклов.",
       how: [
-        `Калькулятор грид-трейдинга помогает настроить автоматического бота, рассчитывая интервал ордеров, капитал на каждый уровень и прогнозируемую доходность в боковом рынке. Введите верхнюю и нижнюю границы цены, количество уровней и общий капитал — инструмент покажет ценовые уровни сетки (первые десять и сколько осталось), инвестицию на сетку и прибыль за завершённый цикл.`,
-        `Грид-трейдинг извлекает прибыль из бокового движения, размещая ступенчатые ордера на покупку и продажу. Каждый завершённый цикл фиксирует ценовую разницу как прибыль. Калькулятор моделирует арифметические и геометрические сетки и проецирует годовую доходность на основе исторической волатильности.`
+        "Введите нижнюю и верхнюю цену, число сеток, сумму и торговую комиссию. Калькулятор разделит диапазон на шаги, посчитает, сколько монет приходится на одну сетку, и покажет, что даёт один завершённый цикл: разница цен между соседними линиями минус комиссия за покупку и комиссия за продажу.",
+        "Затем он отвечает на два вопроса, которых обычно нет на экране бота: как часто циклы будут завершаться при введённой волатильности и что произойдёт, когда цена выйдет из диапазона. Поддерживаются арифметическая сетка (равный шаг в долларах) и геометрическая (равный шаг в процентах); в каждой сетке торгуется одинаковое количество монет.",
       ],
       inputs: [
-        `Верхняя и нижняя цена определяют торговый диапазон — задайте их на уровнях ожидаемых поддержки и сопротивления. Количество уровней определяет число ордеров. Общий капитал делится поровну между всеми уровнями.`,
-        `Тип сетки (арифметический vs. геометрический) влияет на расстояние между ордерами. Результат: ожидаемая годовая доходность и максимальная прибыль, затем цена за сетку, прибыль на сетку, инвестиция на сетку, необходимое движение (1 сетка), расчётное число исполнений в день (по введённой исторической волатильности) и общая стоимость комиссий в обе стороны при вашей торговой комиссии, а ниже — первые десять уровней сетки.`
+        "Нижняя и верхняя цена — границы диапазона. Число сеток задаёт шаг: чем их больше, тем чаще и мельче сделки, а две комиссии за цикл остаются тем же процентом. Текущая цена определяет, как деньги распределены на старте: для сеток выше неё монеты покупаются сразу, для сеток ниже остаются доллары.",
+        "Торговая комиссия берётся дважды за цикл, причём со всей суммы покупки и продажи, а не с прибыли. Волатильность — годовая, в процентах: в обычные годы около 40–60% у BTC и 60–80% у ETH. Она влияет только на оценку темпа; прибыль за цикл и результат на границах от неё не зависят.",
       ],
     },
   },
@@ -919,25 +925,25 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'validator-calculator': {
     en: {
-      quickAnswer: 'Estimate validator node rewards, costs, and ROI for Ethereum and other PoS networks. Running a solo Ethereum validator with 32 ETH earns ~2.7% APY including MEV (about 0.86 ETH, ~{{0.86*eth|usd}}/year at ~{{eth|usd}}/ETH, {{asof}}) minus ~$50–100/month in server costs.',
+      quickAnswer: "A solo Ethereum validator with 32 ETH earns about 2.8% a year including MEV: roughly 0.89 ETH, or {{32*0.028*0.995*eth|usd}} at {{eth|usd}} per ETH ({{asof}}). After a server at $50 a month about {{32*0.028*0.995*eth-600|usd!}} is left, so close to 13.5 ETH of the stake works only to pay for the server.",
       how: [
-        `The Validator Calculator models the economics of running a proof-of-stake validator node. Pick one of five networks (Ethereum, Solana, Polkadot, Cosmos, Avalanche), enter your stake, the token price, the reward APY and your monthly hardware cost, and the tool computes gross annual rewards, net profit after hosting expenses, ROI on the stake value and a break-even period in months.`,
-        `On every network, including Ethereum, rewards come from the single APY you enter (pre-filled with a reference yield for the network), scaled by your uptime and reduced by the commission rate; consensus rewards, MEV tips and the size of the validator set are not modelled separately, so build them into that APY. The tool also shows the network's slashing risk level, a one-year slashing probability and the expected slash loss. Compare running a solo validator versus delegating to a staking pool to see when the infrastructure overhead is justified.`
+        "The calculator works out what a proof-of-stake validator leaves you after a year. Pick one of five networks (Ethereum, Solana, Polkadot, Cosmos, Avalanche), enter your own stake, the token price, the yearly reward rate and the monthly server cost. If other people delegate to you, add their stake and your commission.",
+        "Rewards on your own stake are yours in full. From the delegated stake you keep only the commission. The server and the network charge are the same whatever the stake is, so the result also shows how much of the income they eat and the own stake at which the validator just pays for itself. MEV and tips are not modelled separately; include them in the reward rate.",
       ],
       inputs: [
-        `Network selection pre-fills the token price, reward APY and hardware cost and sets the stake to that network's minimum (Ethereum: 32 ETH, Avalanche: 2,000 AVAX); the reward formula is the same for every network. Staked amount is the token quantity locked in the validator. Monthly hosting cost covers cloud VPS or dedicated server expenses ($50–200/month typical).`,
-        `Uptime (%) scales rewards down in proportion to downtime, and Commission Rate (%) is the share of rewards the operator keeps (set 0% for solo staking); fold any MEV income into the APY and electricity into the monthly hardware cost. The output shows Annual Net Profit with ROI, Gross Rewards, Net Rewards (after commission), Operating Costs (annual), Stake Value, Break-Even in months, the slashing rows and a Self-Stake vs Delegate comparison that assumes a 10% pool fee.`
+        "Choosing a network fills in the token price, the reward rate, the server cost and the network charge, and sets your stake to that network's minimum (32 ETH on Ethereum, 2,000 AVAX on Avalanche). The reward rate is the network's rate before any commission. Uptime reduces rewards in proportion to the time you are offline.",
+        "Commission is what you take from the rewards of the people who delegate to you. With no delegated stake it changes nothing, so solo stakers can leave both fields at 0. The network charge is filled in for Solana, where every validator pays an admission ticket of about 0.8 SOL a day, close to 290 SOL a year.",
       ],
     },
     ru: {
-      quickAnswer: 'Оцените вознаграждение, затраты и ROI ноды валидатора для Ethereum и других PoS-сетей. Соло-валидатор Ethereum с 32 ETH приносит ~2,7% APY с учётом MEV (около 0,86 ETH, ~{{0.86*eth|rusd}}/год при ~{{eth|rusd}}/ETH, {{asof_ru}}) минус ~$50–100/мес. на серверные расходы.',
+      quickAnswer: "Соло-валидатор Ethereum с 32 ETH зарабатывает около 2,8% в год вместе с MEV: примерно 0,89 ETH, или {{32*0.028*0.995*eth|rusd}} при {{eth|rusd}} за ETH ({{asof_ru}}). После сервера за $50 в месяц остаётся около {{32*0.028*0.995*eth-600|rusd!}}, то есть почти 13,5 ETH стейка работают только на оплату сервера.",
       how: [
-        `Калькулятор валидатора моделирует экономику запуска PoS-ноды. Выберите одну из пяти сетей (Ethereum, Solana, Polkadot, Cosmos, Avalanche), введите сумму стейка, цену токена, APY вознаграждений и ежемесячную стоимость оборудования — инструмент рассчитает валовое годовое вознаграждение, чистую прибыль после хостинга, ROI от стоимости стейка и срок безубыточности в месяцах.`,
-        `Во всех сетях, включая Ethereum, вознаграждение считается из одной APY, которую вы вводите (для каждой сети подставлена справочная доходность), с поправкой на аптайм и за вычетом комиссии; вознаграждения консенсуса, чаевые MEV и число валидаторов отдельно не моделируются, поэтому заложите их в эту APY. Инструмент также показывает уровень риска слэшинга сети, вероятность слэшинга за год и ожидаемый убыток от него. Сравните соло-валидатор с делегированием в стейкинг-пул.`
+        "Калькулятор показывает, сколько остаётся валидатору после года работы. Выберите одну из пяти сетей (Ethereum, Solana, Polkadot, Cosmos, Avalanche), введите свой стейк, цену токена, доходность в год и стоимость сервера в месяц. Если вам делегируют другие, добавьте их стейк и свою комиссию.",
+        "Награда за собственный стейк целиком ваша. С делегированного стейка вам достаётся только комиссия. Сервер и плата сети не зависят от размера стейка, поэтому калькулятор показывает, какую долю дохода они съедают и при каком собственном стейке валидатор только окупает себя. MEV и чаевые отдельно не считаются: заложите их в доходность.",
       ],
       inputs: [
-        `Выбор сети подставляет цену токена, APY и стоимость оборудования и выставляет сумму стейка на минимум этой сети (Ethereum: 32 ETH); формула вознаграждения для всех сетей одна. Сумма стейка — количество заблокированных токенов. Ежемесячный хостинг покрывает VPS или выделенный сервер ($50–200/мес.).`,
-        `Аптайм (%) уменьшает вознаграждение пропорционально простою, а ставка комиссии (%) — доля, которую забирает оператор (для соло-стейкинга поставьте 0%); доход от MEV заложите в APY, а электричество — в ежемесячную стоимость оборудования. Результат: годовая чистая прибыль с ROI, валовые вознаграждения, чистые вознаграждения после комиссии, годовые операционные расходы, стоимость стейкинга, безубыточность в месяцах, строки по слэшингу и сравнение «Собственный стейкинг vs делегирование» с комиссией пула 10%.`
+        "Выбор сети подставляет цену токена, доходность, стоимость сервера и плату сети и ставит минимальный для этой сети стейк (32 ETH в Ethereum, 2 000 AVAX в Avalanche). Доходность — ставка сети до любых комиссий. Аптайм уменьшает награду пропорционально времени простоя.",
+        "Комиссия — это то, что вы берёте с награды тех, кто вам делегирует. Без делегированного стейка она ничего не меняет, поэтому соло-стейкер может оставить оба поля равными 0. Плата сети заполнена для Solana: каждый валидатор там платит входной билет, около 0,8 SOL в день, почти 290 SOL в год.",
       ],
     },
   },
@@ -950,7 +956,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
         inputs: [
           `Bet Side toggles YES or NO; YES Market Price (USD, 0–1) is the share price you pay; Bet Size (USD) is your stake. Your YES Probability Estimate (%) feeds the EV, edge, and Kelly math, this is your forecast, not the market's. The optional Hedge at Future YES Price field models laying off the bet on the opposite side later: leave it blank to skip hedging entirely. Built for binary Polymarket-style markets where YES and NO shares each settle at $1.`,
-          `The YES price must sit strictly between 0 and 1, the bet size must be above zero and probabilities between 0 and 100%, values outside that show an "enter valid inputs" message. The tool models a single binary market and assumes shares redeem at exactly $1; it does not deduct the taker fee Polymarket charges on most market categories when you buy (there is no fee on winnings), gas, or slippage, so treat profit and EV as gross. For sizing discipline check the suggested stake against our <a href="/trade-expectancy-calculator/#kelly-calculator">Kelly criterion calculator</a>, and spot cross-market mispricings with the <a href="/arbitrage-calculator/">arbitrage calculator</a>.`
+          `The YES price must sit strictly between 0 and 1, the bet size must be above zero and probabilities between 0 and 100%, values outside that show an "enter valid inputs" message. The tool models a single binary market and assumes shares redeem at exactly $1; choose Order and Taker Fee to deduct what Polymarket charges for a market order (shares × rate × price × (1 − price), nothing on winnings). Gas and slippage are not included. For sizing discipline check the suggested stake against our <a href="/trade-expectancy-calculator/#kelly-calculator">Kelly criterion calculator</a>, and spot cross-market mispricings with the <a href="/arbitrage-calculator/">arbitrage calculator</a>.`
         ],
       },
       ru: {
@@ -961,7 +967,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
         ],
         inputs: [
           `Сторона ставки переключает YES или NO; Рыночная цена YES (USD, 0–1) — это цена акции, которую вы платите; Размер ставки (USD) — ваш капитал. Ваша оценка вероятности YES (%) питает расчёт EV, преимущества и Келли; это ваш прогноз, а не рыночный. Необязательное поле Хедж по будущей цене YES моделирует закрытие ставки на противоположной стороне позже: оставьте его пустым, чтобы пропустить хедж. Создан для бинарных рынков в стиле Polymarket, где акции YES и NO погашаются по $1.`,
-          `Цена YES должна быть строго между 0 и 1, размер ставки — больше нуля, а вероятности — между 0 и 100%; значения вне этого диапазона показывают сообщение «введите корректные данные». Инструмент моделирует один бинарный рынок и предполагает погашение акций ровно по $1; он не вычитает тейкерскую комиссию, которую Polymarket берёт при покупке в большинстве категорий (с выигрыша комиссии нет), газ или проскальзывание, поэтому считайте прибыль и EV валовыми. Для дисциплины размера сверьте предложенную ставку с нашим <a href="/trade-expectancy-calculator/#kelly-calculator">калькулятором критерия Келли</a>, а расхождения цен между рынками ловите <a href="/arbitrage-calculator/">калькулятором арбитража</a>.`
+          `Цена YES должна быть строго между 0 и 1, размер ставки — больше нуля, а вероятности — между 0 и 100%; значения вне этого диапазона показывают сообщение «введите корректные данные». Инструмент моделирует один бинарный рынок и предполагает погашение акций ровно по $1; чтобы вычесть комиссию Polymarket за рыночный ордер, выберите ставку в поле «Ордер и комиссия тейкера» (акции × ставка × цена × (1 − цена); с выигрыша комиссии нет). Газ и проскальзывание не учитываются. Для дисциплины размера сверьте предложенную ставку с нашим <a href="/trade-expectancy-calculator/#kelly-calculator">калькулятором критерия Келли</a>, а расхождения цен между рынками ловите <a href="/arbitrage-calculator/">калькулятором арбитража</a>.`
         ],
       },
   },

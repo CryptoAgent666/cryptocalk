@@ -41,6 +41,25 @@ const webPageSchema = {
         <div class="update-date">
           <time datetime="2026-12-28">December 28, 2026</time>
         </div>
+        <h2>We Checked Every Formula on the Site and Corrected More Than 20 Calculators</h2>
+        <p>We went through the maths of all 85 calculators and compared the results with textbooks, exchange documents and blockchain data. Most were right. These were not:</p>
+        <ul>
+          <li><strong>Liquidation price:</strong> the <a href="/liquidation-calculator/">calculator</a> now takes the maintenance margin from the published tables of Binance, Bybit and OKX and raises it with the position size, as the exchanges do. The page lists the same figures for seven exchanges. The <a href="/perpetual-futures-calculator/">perpetual futures</a> calculator used trading fees in its place and now asks for the maintenance margin too.</li>
+          <li><strong>Risk:</strong> the <a href="/trade-expectancy-calculator/#risk-of-ruin-calculator">risk of ruin</a> was too low for every reward-to-risk ratio other than 1:1. At 45% wins and 1.8:1, the chance of losing 15 bets&rsquo; worth is 1.5%, not 0.3%. <a href="/var-calculator/">Value at Risk</a> can no longer exceed the whole portfolio.</li>
+          <li><strong>Grid bots:</strong> the <a href="/grid-trading-calculator/">yearly return</a> did not depend on the price range you entered. It now does, and the page says plainly what the bot loses when the price leaves the range.</li>
+          <li><strong>Staking:</strong> <a href="/staking-calculator/#restaking-calculator">restaking</a> showed about 11% a year where real yields are 2&ndash;3%. <a href="/staking-calculator/#liquid-staking-calculator">Liquid staking</a> now uses each token&rsquo;s own exchange rate, and the <a href="/validator-calculator/">validator</a> calculator separates your own stake from the stake of others who pay you a commission.</li>
+          <li><strong>Exchange fees:</strong> the <a href="/exchange-fees/">comparison</a> cut every exchange&rsquo;s fee by the same made-up percentage for higher volumes. It now uses published rates and marks the exchanges for which we have only the entry rate.</li>
+          <li><strong>Stock-to-Flow:</strong> the <a href="/stock-to-flow-calculator/">model price</a> came from a wrong formula. The published one gives about $1.65 million, which shows how far the model is from the market.</li>
+          <li><strong>Trades:</strong> with several take-profit levels, the <a href="/tp-sl-calculator/">automatic prices</a> now add up to the ratio you asked for, and a stop or target on the wrong side of the entry gets a warning instead of a result. The <a href="/break-even-calculator/">break-even price</a> charges the exit fee on the exit value.</li>
+          <li><strong>DeFi:</strong> the <a href="/impermanent-loss-calculator/#lp-value-calculator">pool position</a> calculator counted Uniswap V2 fees twice, and <a href="/flash-loan-calculator/">flash loans</a> on Aave cost 0.05%, not 0.09%. The <a href="/polymarket-odds-calculator/">Polymarket</a> calculator can now subtract the fee on market orders.</li>
+          <li><strong>Guesses removed:</strong> the <a href="/nft-rarity-calculator/">NFT rarity</a> page estimated a rank that cannot be known from one NFT. It now shows how likely the same set of traits is. <a href="/dca-calculator/#dva-calculator">Value averaging</a> was judged on a single invented price path; now it is 500.</li>
+        </ul>
+      </article>
+
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2026-12-28">December 28, 2026</time>
+        </div>
         <h2>Search That Finds Every Calculator, and Uniswap&rsquo;s Own Fee Counted</h2>
         <ul>
           <li><strong>Search:</strong> the <a href="/">home page</a> search now covers all 85 calculators, including the 30 that open as tabs on other pages. It understands other names (&ldquo;stop loss&rdquo;, &ldquo;p&amp;l&rdquo;) and forgives a one-letter typo. The home page and the category pages describe every calculator in one line.</li>

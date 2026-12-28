@@ -24,7 +24,12 @@ export const MARKET_SNAPSHOT = {
   /** Bitcoin network difficulty in T: 126.67 since block 981,792 (2026-12-27 05:08 UTC, -5.95%; blockstream.info ==
    *  mempool.space block header). It was 145.09 until 12 Dec and 134.68 after that. */
   btcDifficultyT: 126.67,
+  /** Average BTC close of the last 200 days, to $100 (Kraken daily candles, 2026-12-27: $68,326). */
+  btcAvg200d: 68_300,
 } as const;
+
+/** Network hashrate in EH/s that this difficulty stands for: difficulty x 2^32 / 600 s. */
+export const NETWORK_EH = (MARKET_SNAPSHOT.btcDifficultyT * 1e12 * 2 ** 32) / 600 / 1e18;
 
 export type MarketKey = Exclude<keyof typeof MARKET_SNAPSHOT, 'asOf'>;
 

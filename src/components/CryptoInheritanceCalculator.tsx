@@ -26,17 +26,17 @@ const CUSTODY_METHODS: CustodyMethod[] = ['Exchange', 'Hardware Wallet', 'Multi-
 const SCENARIOS = [
     {
         label: 'Small Estate $50K',
-        totalValue: '50000', beneficiaries: '2', taxRate: '0',
+        totalValue: '50000', beneficiaries: '2', taxRate: '0', allowance: '0',
         hasWill: true, custodyMethod: 'Exchange' as CustodyMethod,
     },
     {
         label: 'Medium $500K',
-        totalValue: '500000', beneficiaries: '3', taxRate: '40',
+        totalValue: '500000', beneficiaries: '3', taxRate: '40', allowance: '325000',
         hasWill: true, custodyMethod: 'Hardware Wallet' as CustodyMethod,
     },
     {
         label: 'Large $2M',
-        totalValue: '2000000', beneficiaries: '4', taxRate: '40',
+        totalValue: '2000000', beneficiaries: '4', taxRate: '40', allowance: '325000',
         hasWill: true, custodyMethod: 'Multi-sig' as CustodyMethod,
     },
 ] as const;
@@ -75,6 +75,7 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
     const [totalValue, setTotalValue] = useState('');
     const [beneficiaries, setBeneficiaries] = useState('2');
     const [taxRate, setTaxRate] = useState('40');
+    const [allowance, setAllowance] = useState('15000000');
     const [hasWill, setHasWill] = useState(true);
     const [custodyMethod, setCustodyMethod] = useState<CustodyMethod>('Hardware Wallet');
     const [results, setResults] = useState<Results | null>(null);
@@ -83,12 +84,13 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
         setTotalValue(s.totalValue);
         setBeneficiaries(s.beneficiaries);
         setTaxRate(s.taxRate);
+        setAllowance(s.allowance);
         setHasWill(s.hasWill);
         setCustodyMethod(s.custodyMethod);
     };
     const isScenarioActive = (s: (typeof SCENARIOS)[number]) =>
         totalValue === s.totalValue && beneficiaries === s.beneficiaries &&
-        taxRate === s.taxRate && hasWill === s.hasWill && custodyMethod === s.custodyMethod;
+        taxRate === s.taxRate && allowance === s.allowance && hasWill === s.hasWill && custodyMethod === s.custodyMethod;
 
     const calculate = useCallback(() => {
         const value = parseFloat(totalValue) || 0;
@@ -96,7 +98,8 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
         const rate = parseFloat(taxRate) || 0;
         if (value <= 0) { setResults(null); return; }
 
-        const taxOwed = value * (rate / 100);
+        const taxFree = Math.max(0, parseFloat(allowance) || 0);
+        const taxOwed = Math.max(0, value - taxFree) * (rate / 100);
         const netEstate = value - taxOwed;
         const perBeneficiary = numBeneficiaries > 0 ? netEstate / numBeneficiaries : 0;
         const effectiveTaxRate = value > 0 ? (taxOwed / value) * 100 : 0;
@@ -104,12 +107,12 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
         const multiSigSuggestion = getMultiSigSuggestion(value, numBeneficiaries, lang);
 
         setResults({ taxOwed, netEstate, perBeneficiary, custodyRecommendation, multiSigSuggestion, effectiveTaxRate });
-    }, [totalValue, beneficiaries, taxRate, hasWill, custodyMethod, lang]);
+    }, [totalValue, beneficiaries, taxRate, allowance, hasWill, custodyMethod, lang]);
 
     useEffect(() => { calculate(); }, [calculate]);
 
     const reset = () => {
-        setTotalValue(''); setBeneficiaries('2'); setTaxRate('40');
+        setTotalValue(''); setBeneficiaries('2'); setTaxRate('40'); setAllowance('15000000');
         setHasWill(true); setCustodyMethod('Hardware Wallet'); setResults(null);
     };
 
@@ -152,6 +155,13 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="inherit-tax"><Percent size={14} /> {getUiString(lang, 'Estate Tax Rate (%)')}</label>
                         <input type="number" inputMode="decimal" value={taxRate} onChange={(e) => setTaxRate(e.target.value)}
                             id="inherit-tax" step="0.1" min="0" max="100" onFocus={(e) => e.target.select()} />
+                    </div>
+
+                    <div className="input-group">
+                        <label htmlFor="inherit-allowance"><DollarSign size={14} /> {getUiString(lang, 'Tax-Free Amount ($)')}</label>
+                        <input type="number" inputMode="decimal" value={allowance} onChange={(e) => setAllowance(e.target.value)}
+                            id="inherit-allowance" step="any" min="0" onFocus={(e) => e.target.select()} />
+                        <span className="input-hint">{getUiString(lang, 'Only the part above this amount is taxed: $15M in the US for 2026, £325,000 in the UK. The two larger scenarios use 325,000.')}</span>
                     </div>
 
                     <div className="input-group">

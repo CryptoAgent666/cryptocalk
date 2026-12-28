@@ -1,15 +1,16 @@
 import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Activity, Info, RotateCcw, TrendingUp } from 'lucide-react';
+import { MARKET_SNAPSHOT, btcx } from '../data/market-snapshot';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtFixed } from '../i18n/format';
 
-const PRICE_PRESETS = ['50000', '77000', '100000', '150000'];
-const MA_PRESETS = ['45000', '70000', '85000', '100000'];
+const PRICE_PRESETS = [btcx(1), '75000', '100000', '150000'];
+const MA_PRESETS = ['50000', String(MARKET_SNAPSHOT.btcAvg200d), '85000', '100000'];
 
 const MAYER_SCENARIOS = [
   { label: 'Bear Bottom', currentPrice: '40000', ma200: '60000' },
-  { label: 'Accumulation', currentPrice: '70000', ma200: '70000' },
+  { label: 'Accumulation', currentPrice: '60000', ma200: '60000' },
   { label: 'Bull Cycle', currentPrice: '120000', ma200: '80000' },
   { label: 'Mania Top', currentPrice: '250000', ma200: '90000' },
 ] as const;
@@ -20,8 +21,8 @@ function MayerMultipleCalculator({ lang = 'en' }: { lang?: string }) {
       style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0,
     }).format(v);
 
-  const [currentPrice, setCurrentPrice] = useState('77000');
-  const [ma200, setMa200] = useState('70000');
+  const [currentPrice, setCurrentPrice] = useState(btcx(1));
+  const [ma200, setMa200] = useState(String(MARKET_SNAPSHOT.btcAvg200d));
 
   const applyScenario = (s: (typeof MAYER_SCENARIOS)[number]) => {
     setCurrentPrice(s.currentPrice);
@@ -54,8 +55,8 @@ function MayerMultipleCalculator({ lang = 'en' }: { lang?: string }) {
   }, [currentPrice, ma200]);
 
   const reset = () => {
-    setCurrentPrice('77000');
-    setMa200('70000');
+    setCurrentPrice(btcx(1));
+    setMa200(String(MARKET_SNAPSHOT.btcAvg200d));
   };
 
   return (
@@ -118,7 +119,7 @@ function MayerMultipleCalculator({ lang = 'en' }: { lang?: string }) {
             <>
               <div className={`result-hero ${result.zone === 'undervalued' ? 'profit' : result.zone === 'overheated' ? 'loss' : ''}`}>
                 <span className="result-hero-label">{getUiString(lang, 'Mayer Multiple')}</span>
-                <span className="result-hero-value"><Activity size={28} />{result.multiple.toFixed(3)}</span>
+                <span className="result-hero-value"><Activity size={28} />{fmtFixed(result.multiple, 3, lang)}</span>
                 <span className={`result-hero-roi ${result.zone === 'undervalued' ? 'profit' : result.zone === 'overheated' ? 'loss' : ''}`}>
                   {getUiString(lang, result.zoneLabel)}
                 </span>

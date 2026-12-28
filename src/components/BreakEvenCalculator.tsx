@@ -9,6 +9,7 @@ import {
     Target,
     Percent,
 } from 'lucide-react';
+import { breakEvenPrice as exitBreakEven } from '../utils/trade-levels';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
@@ -52,11 +53,11 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
     const size = parseFloat(positionSize) || 0;
     const eFee = parseFloat(entryFee) || 0;
     const xFee = parseFloat(exitFee) || 0;
-    const totalFeePct = eFee + xFee;
-    const breakEvenPrice = isShort
-        ? entry * (1 - totalFeePct / 100)
-        : entry * (1 + totalFeePct / 100);
-    const feeAmount = size * (totalFeePct / 100);
+    const breakEvenPrice = exitBreakEven(entry, eFee, xFee, isShort);
+    const entryFeeAmount = size * eFee / 100;
+    // The exit fee is charged on the value at the exit price, not at the entry price.
+    const exitFeeAmount = entry > 0 ? size * (breakEvenPrice / entry) * xFee / 100 : 0;
+    const feeAmount = entryFeeAmount + exitFeeAmount;
 
     // Reference table: loss % → required recovery %
     const refData = [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90].map((l) => ({
@@ -358,11 +359,11 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-divider" />
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Entry Fee')} ({fmtPctValue(eFee, lang)}%)</span>
-                                    <span className="result-value fee">{formatUSD(size * eFee / 100)}</span>
+                                    <span className="result-value fee">{formatUSD(entryFeeAmount)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Exit Fee')} ({fmtPctValue(xFee, lang)}%)</span>
-                                    <span className="result-value fee">{formatUSD(size * xFee / 100)}</span>
+                                    <span className="result-value fee">{formatUSD(exitFeeAmount)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label"><strong>{getUiString(lang, 'Total Fees')}</strong></span>

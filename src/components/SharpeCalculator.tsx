@@ -3,7 +3,7 @@ import { capInput, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 const PORTFOLIO_VALUE_PRESETS = [10000, 20000, 50000, 100000];
 const EXPECTED_RETURN_PRESETS = [8, 12, 18, 22, 30];
@@ -55,7 +55,7 @@ function SharpeCalculator({ lang = 'en' }: { lang?: string }) {
     const rf = Number(riskFreeRate);
     const years = Number(horizonYears);
 
-    if ([value, mu, sigma, rf, years].some((v) => !Number.isFinite(v)) || value <= 0 || sigma <= 0 || years <= 0) {
+    if ([value, mu, sigma, rf, years].some((v) => !Number.isFinite(v)) || value <= 0 || sigma <= 0 || years <= 0 || mu <= -100) {
       return null;
     }
 
@@ -63,11 +63,12 @@ function SharpeCalculator({ lang = 'en' }: { lang?: string }) {
     const sharpe = excessReturn / sigma;
 
     const annualExcessUsd = value * (excessReturn / 100);
-    const horizonMeanReturnPct = mu * years;
-    const horizonVolPct = sigma * Math.sqrt(years);
-
-    const lowerBoundValue = value * (1 + (horizonMeanReturnPct - horizonVolPct) / 100);
-    const upperBoundValue = value * (1 + (horizonMeanReturnPct + horizonVolPct) / 100);
+    // Compounded (lognormal) range: the average outcome grows by mu a year, and one standard deviation below the median
+    // stays above zero. Adding up yearly returns instead gave negative portfolio values at long horizons.
+    const s = sigma / 100;
+    const medianLog = (Math.log(1 + mu / 100) - (s * s) / 2) * years;
+    const lowerBoundValue = value * Math.exp(medianLog - s * Math.sqrt(years));
+    const upperBoundValue = value * Math.exp(medianLog + s * Math.sqrt(years));
 
     let rating = 'Weak';
     if (sharpe >= 2) rating = 'Excellent';
@@ -210,7 +211,7 @@ function SharpeCalculator({ lang = 'en' }: { lang?: string }) {
             <>
               <div className={`result-hero ${result.sharpe >= 1 ? 'profit' : result.sharpe >= 0.5 ? '' : 'loss'}`}>
                 <span className="result-hero-label">{getUiString(lang, 'Sharpe Ratio')}</span>
-                <span className="result-hero-value"><BarChart3 size={28} />{result.sharpe.toFixed(3)}</span>
+                <span className="result-hero-value"><BarChart3 size={28} />{fmtFixed(result.sharpe, 3, lang)}</span>
                 <span className={`result-hero-roi ${result.sharpe >= 1 ? 'profit' : result.sharpe >= 0.5 ? '' : 'loss'}`}>{getUiString(lang, result.rating)}</span>
               </div>
 

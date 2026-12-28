@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Cpu, Info, RotateCcw, Pickaxe } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtFixed } from '../i18n/format';
 
 // Model constants re-derived from live network state on 2026-12-27 (first done
 // 2026-09-10). `dailyPerHash` is not a tuned figure: it is (daily network emission
@@ -229,7 +229,7 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Daily power use')}</span>
-                  <span className="result-value">{result.dailyKwh.toFixed(2)} kWh</span>
+                  <span className="result-value">{fmtFixed(result.dailyKwh, 2, lang)} kWh</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Daily electricity cost')}</span>

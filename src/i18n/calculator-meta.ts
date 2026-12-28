@@ -176,7 +176,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'nft-rarity-calculator': {
       title: 'NFT Rarity Calculator',
-      description: 'Free NFT Rarity Calculator. Enter how many NFTs share each trait to get a rarity score, statistical rarity, tier and estimated rank in the collection.'
+      description: "Free NFT Rarity Calculator. Enter how many NFTs share each trait to get a rarity score, tier, information content and the chance of the same trait set."
     },
     'arbitrage-calculator': {
       title: 'Crypto Arbitrage Calculator',
@@ -196,11 +196,11 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'perpetual-futures-calculator': {
       title: 'Perpetual Futures Calculator',
-      description: 'Free Perpetual Futures Calculator. Calculate perp futures P&L with leverage, funding rate costs, and liquidation price.'
+      description: "Free Perpetual Futures Calculator. Net profit or loss of a long or short with leverage, funding paid or received, fees and liquidation price."
     },
     'grid-trading-calculator': {
       title: 'Grid Trading Calculator',
-      description: 'Free Grid Trading Calculator. Plan your grid trading bot strategy — calculate profit per grid and estimated annual return.'
+      description: "Free Grid Trading Calculator. Net profit per completed grid after fees, expected trades per day, and the loss if the price falls out of the range."
     },
     'inheritance-tax-calculator': {
       title: 'Crypto Inheritance Tax Calculator',
@@ -208,7 +208,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'validator-calculator': {
       title: 'Validator Economics Calculator',
-      description: 'Free Validator Economics Calculator. Calculate PoS validator profitability — rewards, operating costs, ROI for Ethereum, Solana, and more.'
+      description: "Free Validator Economics Calculator. Yearly profit of an Ethereum, Solana or other validator after server costs, with commission and break-even stake."
     },
     'lightning-network-fee-calculator': {
       title: 'Lightning Network Fee Calculator',
@@ -398,7 +398,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'nft-rarity-calculator': {
       title: 'Калькулятор редкости NFT',
-      description: 'Бесплатный калькулятор редкости NFT. Укажите, у скольких NFT есть каждое свойство, и получите оценку редкости, уровень и примерное место в коллекции.'
+      description: "Бесплатный калькулятор редкости NFT. Укажите, у скольких NFT есть каждое свойство, и получите оценку, уровень, информационное содержание и шанс такого набора."
     },
     'arbitrage-calculator': {
       title: 'Калькулятор арбитража криптовалют',
@@ -418,11 +418,11 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'perpetual-futures-calculator': {
       title: 'Калькулятор бессрочных фьючерсов',
-      description: 'Рассчитайте P&L бессрочных фьючерсов с плечом, стоимостью фандинга и ценой ликвидации.'
+      description: "Чистая прибыль или убыток лонга и шорта с плечом, уплаченное или полученное финансирование, комиссии и цена ликвидации."
     },
     'grid-trading-calculator': {
       title: 'Калькулятор грид-трейдинга',
-      description: 'Спланируйте стратегию грид-бота — рассчитайте прибыль на сетку и ожидаемую годовую доходность.'
+      description: "Калькулятор сеточного бота: чистая прибыль за цикл после комиссий, примерное число сделок в день и убыток, если цена выйдет из диапазона вниз."
     },
     'inheritance-tax-calculator': {
       title: 'Калькулятор налога на наследство криптовалют',
@@ -430,7 +430,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'validator-calculator': {
       title: 'Калькулятор экономики валидатора',
-      description: 'Рассчитайте прибыльность PoS-валидатора — вознаграждения, операционные расходы, ROI для Ethereum, Solana и др.'
+      description: "Годовая прибыль валидатора Ethereum, Solana и других сетей после расходов на сервер: комиссия с делегаторов и стейк для безубыточности."
     },
     'lightning-network-fee-calculator': {
       title: 'Калькулятор комиссий Lightning Network',

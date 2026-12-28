@@ -147,7 +147,7 @@ const LD_1 = faqPageSchema(FAQ);
         <p>On Layer 2 networks, where gas costs a fraction of a cent, daily harvesting is viable for almost any deposit size, and no spike can make one harvest expensive, which is one of the major advantages of farming on L2s.</p>
 
         <h2>Gas Cost Impact by Deposit Size</h2>
-        <p>The following table illustrates how gas fees affect your net yield at different deposit sizes, assuming a 50% APR pool on Ethereum mainnet with monthly harvesting (12 harvests per year plus deposit and withdrawal, 14 transactions). It assumes 230,000 gas per transaction and ETH at {market('eth','usd')}, and compares an ordinary {marketText('asof')} day (0.2 gwei, about {market('230000*0.2e-9*eth','usd:2')} per transaction) with the worst case where every transaction lands in a 100-gwei sell-off spike (about {market('230000*100e-9*eth','usd')} each).</p>
+        <p>The following table illustrates how gas fees affect your net yield at different deposit sizes, assuming a 50% APR pool on Ethereum mainnet with monthly harvesting (12 harvests per year plus deposit and withdrawal, 14 transactions) and rewards that are not re-invested. It assumes 230,000 gas per transaction and ETH at {market('eth','usd')}, and compares an ordinary {marketText('asof')} day (0.2 gwei, about {market('230000*0.2e-9*eth','usd:2')} per transaction) with the worst case where every transaction lands in a 100-gwei sell-off spike (about {market('230000*100e-9*eth','usd')} each).</p>
         <div class="table-responsive">
           <table>
             <thead>

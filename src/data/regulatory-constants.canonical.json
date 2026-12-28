@@ -656,7 +656,7 @@
       "id": "HalvingCalculator__REFERENCE_BLOCK",
       "calculator": "HalvingCalculator",
       "key": "REFERENCE_BLOCK",
-      "value": "840000",
+      "value": 981878,
       "unit": "block height",
       "jurisdiction": "",
       "law": "Bitcoin consensus / halving schedule",
@@ -670,14 +670,16 @@
       "source_hint": "Bitcoin protocol; 4th halving block height.",
       "conflict": false,
       "status": "current",
-      "notes": "Anchor block for the countdown's current-block extrapolation: the 4th halving height (840,000). Consensus fact paired with REFERENCE_DATE.",
-      "source_url": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/validation.cpp"
+      "notes": "Countdown anchor: block 981,878 was mined 2026-12-27 19:19 UTC (mempool.space and blockstream.info). The old anchor, block 840,000 in April 2024 with 144 blocks a day, had drifted by about 499 blocks.",
+      "source_url": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/validation.cpp",
+      "official_value": 981878,
+      "verified_date": "2026-12-28"
     },
     {
       "id": "HalvingCalculator__REFERENCE_DATE",
       "calculator": "HalvingCalculator",
       "key": "REFERENCE_DATE",
-      "value": "2024-04-20",
+      "value": "2026-12-27T19:19Z",
       "unit": "UTC date (Date.UTC(2024,3,20))",
       "jurisdiction": "",
       "law": "Bitcoin consensus / halving event date",
@@ -691,8 +693,10 @@
       "source_hint": "Bitcoin block 840,000 mined 2024-04-20 (~00:09 UTC).",
       "conflict": false,
       "status": "current",
-      "notes": "Timestamp anchor for block-height extrapolation: the date block 840,000 was mined (Apr 20 2024). The 4th halving is a historical, fixed event date.",
-      "source_url": "https://www.bitcoinblockhalf.com/"
+      "notes": "Time of block 981,878, see REFERENCE_BLOCK.",
+      "source_url": "https://www.bitcoinblockhalf.com/",
+      "official_value": "2026-12-27T19:19Z",
+      "verified_date": "2026-12-28"
     },
     {
       "id": "HalvingCalculator__blockTime_assumed",
@@ -1949,7 +1953,7 @@
       "id": "HalvingCalculator__NETWORK_HASHRATE_THS",
       "calculator": "HalvingCalculator",
       "key": "NETWORK_HASHRATE_THS",
-      "value": "1000000000",
+      "value": 907000000,
       "unit": "TH/s (=1,000 EH/s)",
       "jurisdiction": "",
       "law": "Bitcoin network hashrate (market/live)",
@@ -1964,15 +1968,15 @@
       "source_hint": "blockchain.com / mempool.space network hashrate (live). Refresh periodically.",
       "conflict": false,
       "status": "current",
-      "notes": "Market input for the halving widget revenue estimate. 2026-10-13: 856 EH/s (2026-04-18) -> 1,000 EH/s; mempool.space 3-day average 1,008 EH/s (difficulty 132.7T, +4.9% expected at next retarget). The old value overstated miner revenue ~17%. Assumed total network hashrate (856 EH/s) for revenue-share estimation, 'updated 2026-04-18'. Network hashrate is a constantly-moving market metric, NOT a consensus constant — is_regulatory=false.",
+      "notes": "Derived in code from the difficulty in src/data/market-snapshot.ts (126.67T x 2^32 / 600 s = 907 EH/s). Moves with every market pass.",
       "official_value": "1000000000",
-      "verified_date": "2026-10-13"
+      "verified_date": "2026-12-28"
     },
     {
       "id": "LiquidStakingCalculator__PROTOCOL_DEFAULTS",
       "calculator": "LiquidStakingCalculator",
       "key": "PROTOCOL_DEFAULTS",
-      "value": "Lido apy2.9/fee10, RocketPool apy2.8/fee14, Coinbase apy2.5/fee25, Frax apy3.2/fee10 (+LST premiums)",
+      "value": "Lido 2.6% gross, fee 10%, premium -0.09%, 1 ETH per token; Rocket Pool 2.4%, 14%, -0.7%, 1.1786; Coinbase 3.3%, 25%, -0.24%, 1.1476; Frax 3.1%, 10%, -0.55%, 1.1782",
       "unit": "% APY / % fee / % premium",
       "jurisdiction": "",
       "law": "LST provider parameters (market)",
@@ -1985,7 +1989,8 @@
       "source_hint": "Lido/Rocket Pool/Coinbase/Frax dashboards (live).",
       "conflict": false,
       "status": "unverified",
-      "notes": "Per-protocol ETH staking APY, protocol fee, and LST premium/discount ('updated 2026-05-03'). All are commercial/market parameters set by each provider and fluctuate — NOT consensus. is_regulatory=false. No on-chain protocol constant (e.g. 32 ETH) is encoded here."
+      "notes": "Exchange rates and yields from the protocols' own contracts and APIs, premiums from market prices, read 2026-12-28.",
+      "verified_date": "2026-12-28"
     },
     {
       "id": "MiningCalculator__btcPrice_fallback",
@@ -2098,7 +2103,7 @@
       "id": "StakingRewardsCalculator__POPULAR_STAKES.apy",
       "calculator": "StakingRewardsCalculator",
       "key": "POPULAR_STAKES.apy",
-      "value": "ETH 2.8, SOL 6.8, ADA 3.0, DOT 10.5, ATOM 13.0, AVAX 6.5",
+      "value": "ETH 2.8, SOL 5.2, ADA 2.1, DOT 2.8, ATOM 14.5, AVAX 5.5",
       "unit": "% APY",
       "jurisdiction": "",
       "law": "Staking yields (market)",
@@ -2107,17 +2112,17 @@
       "surfaces": [
         "src/components/StakingRewardsCalculator.tsx:27-34"
       ],
-      "last_updated_hint": null,
+      "last_updated_hint": "2026-12-12",
       "source_hint": "stakingrewards.com / network dashboards (live).",
       "conflict": false,
       "status": "unverified",
-      "notes": "Default staking APYs per coin ('updated 2026-05-03, post-cycle yields normalized'). Market/network-participation driven, not consensus. is_regulatory=false. Also the daily/365 compounding constant (line 173) is calendar math, not protocol."
+      "notes": "Rates after a typical validator commission, re-read 2026-12-12 from chain data. Market values, not consensus."
     },
     {
       "id": "ValidatorCalculator__NETWORKS.*.defaultApy / defaultPrice",
       "calculator": "ValidatorCalculator",
       "key": "NETWORKS.*.defaultApy / defaultPrice",
-      "value": "ETH 2.8%, SOL 6.8%, DOT 13%, ATOM 17%, AVAX 6.5% APY; prices 1815/71.5/0.73/1.32/7.1",
+      "value": "ETH 2.8%, SOL 5.8%, DOT 2.8%, ATOM 15.4%, AVAX 6.0% a year before commission; prices ETH and SOL from the market snapshot, DOT 0.54, ATOM 1.02, AVAX 5.7",
       "unit": "% APY / USD",
       "jurisdiction": "",
       "law": "Staking yields + market price (market)",
@@ -2126,11 +2131,11 @@
       "surfaces": [
         "src/components/ValidatorCalculator.tsx:19-23"
       ],
-      "last_updated_hint": "2026-11-17",
+      "last_updated_hint": "2026-12-12",
       "source_hint": "Live staking dashboards (e.g. stakingrewards.com) + CoinGecko.",
       "conflict": false,
       "status": "unverified",
-      "notes": "Default staking APYs and token prices ('Yields updated 2026-05-03'). Yields float with network participation; prices are market. is_regulatory=false. | 2026-11-17: prices refreshed from CoinGecko (ETH 1,814, SOL 71.47, DOT 0.728, ATOM 1.32, AVAX 7.08); APYs unchanged."
+      "notes": "Rates re-read 2026-12-12 from chain data (see CLAUDE.md, staking pass). Market values, not consensus."
     },
     {
       "id": "ValidatorCalculator__NETWORKS.cosmos.minStake",
@@ -2200,8 +2205,7 @@
       "theme": "staking_protocol",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/ValidatorCalculator.tsx:119",
-        "src/components/ValidatorCalculator.tsx:239"
+        "src/components/ValidatorCalculator.tsx"
       ],
       "last_updated_hint": null,
       "source_hint": "Typical staking-provider commission; assumption.",
@@ -2225,27 +2229,27 @@
       "last_updated_hint": null,
       "source_hint": "Empirical slashing-history estimates; not protocol parameters.",
       "conflict": false,
-      "status": "unverified",
-      "notes": "Estimated annual slashing probabilities per network ('rough estimates, May 2026 data'). While slashing IS a protocol mechanism, these probabilities are empirical/market estimates, not consensus constants. is_regulatory=false."
+      "status": "removed",
+      "notes": "Removed 2026-12-28: invented annual probabilities, no source. The calculator now shows what one double signature costs under the protocol rules."
     },
     {
       "id": "ValidatorCalculator__typicalSlashFractionOfStake",
       "calculator": "ValidatorCalculator",
-      "key": "typicalSlashFractionOfStake",
-      "value": "ethereum 0.0312, cosmos/polkadot 0.05, other 0.005",
+      "key": "singleSlashFraction",
+      "value": "Ethereum 1/4096 + ~36 days of missed-attestation penalties (~0.2%); Cosmos Hub 5%; Polkadot (3/320)^2; Solana, Avalanche 0",
       "unit": "fraction of stake",
       "jurisdiction": "",
-      "law": "Slashing penalty estimates (model)",
+      "law": "Protocol slashing rules, one validator acting alone",
       "theme": "staking_protocol",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/ValidatorCalculator.tsx:137"
+        "src/utils/validator.ts"
       ],
-      "last_updated_hint": null,
-      "source_hint": "Ethereum initial slash ~1 ETH + correlation penalty; cosmos/polkadot harder. Estimates.",
+      "last_updated_hint": "2026-12-28",
+      "source_hint": "Ethereum Electra spec MIN_SLASHING_PENALTY_QUOTIENT_ELECTRA; Cosmos Hub slash_fraction_double_sign; Polkadot min((3x/n)^2,1) with 320 active validators.",
       "conflict": false,
       "status": "unverified",
-      "notes": "Estimated slash severity. ETH 0.0312 (~1 ETH on a 32 ETH validator = initial slash) gestures at the protocol's ~1 ETH initial penalty, but is encoded as a stake fraction and is an approximation (correlation penalty can reach 100%). is_regulatory=false (estimate)."
+      "notes": "Read 2026-12-28 from ethereum/consensus-specs (electra), rest.cosmos.directory slashing params, docs.polkadot.com offenses and the relay chain (Session.Validators = 320). Solana SIMD-0212 (slashing) was closed without being adopted 2026-03-23."
     },
     {
       "id": "MiningCoinSwitcherCalculator__COINS.kaspa (price/dailyPerHash)",

@@ -15,7 +15,7 @@ import {
     Crosshair,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import { fmtPercent, loc, fmtPctValue, fmtFixed } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
 interface CoinSuggestion {
@@ -695,7 +695,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                                                 <strong>{getUiString(lang, 'Risk : Reward')}</strong>
                                             </span>
                                             <span className={`result-value ${rr >= 2 ? 'profit' : rr >= 1 ? '' : 'fee'}`}>
-                                                <strong>1 : {rr.toFixed(2)}</strong>
+                                                <strong>1 : {fmtFixed(rr, 2, lang)}</strong>
                                             </span>
                                         </div>
                                         <div className="rr-bar">
@@ -710,7 +710,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                                         </div>
                                         <div className="rr-labels">
                                             <span className="rr-label-risk">{getUiString(lang, 'Risk')}</span>
-                                            <span className="rr-label-reward">{getUiString(lang, 'Reward')} ({rr.toFixed(1)}x)</span>
+                                            <span className="rr-label-reward">{getUiString(lang, 'Reward')} ({fmtFixed(rr, 1, lang)}x)</span>
                                         </div>
                                     </>
                                 )}

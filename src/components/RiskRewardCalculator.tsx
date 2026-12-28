@@ -11,8 +11,9 @@ import {
     ShieldAlert,
     Crosshair,
 } from 'lucide-react';
+import { levelsMakeSense } from '../utils/trade-levels';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, fmtPctValue } from '../i18n/format';
+import { fmtPercent, fmtPctValue, fmtFixed, fmtUsdFixed } from '../i18n/format';
 
 interface Results {
     rrRatio: number;
@@ -98,6 +99,8 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
 
         // Determine direction automatically
         const direction: 'long' | 'short' = sl < entry ? 'long' : 'short';
+        // A target on the stop's side of the entry would be a second loss, not a reward.
+        if (sl !== entry && !levelsMakeSense(entry, sl, [tp], direction === 'short')) { setResults(null); return; }
 
         const riskAmount = Math.abs(entry - sl);
         const rewardAmount = Math.abs(tp - entry);
@@ -147,6 +150,10 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
         calculate();
     }, [calculate]);
 
+    const [entryN, stopN, targetN] = [entryPrice, stopLoss, takeProfit].map((v) => parseFloat(v) || 0);
+    const wrongSide = entryN > 0 && stopN > 0 && targetN > 0 && entryN !== stopN
+        && !levelsMakeSense(entryN, stopN, [targetN], stopN > entryN);
+
     const reset = () => {
         setEntryPrice('');
         setStopLoss('');
@@ -186,7 +193,7 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
 
     const formatUSD = (n: number) => {
         if (Math.abs(n) < 0.01 && n !== 0) {
-            return '$' + n.toFixed(6);
+            return fmtUsdFixed(n, 6, lang);
         }
         return new Intl.NumberFormat(loc, {
             style: 'currency',
@@ -410,7 +417,7 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
                                     style={{ color: getRRColor(results.rrRatio) }}
                                 >
                                     <Target size={28} />
-                                    1 : {results.rrRatio.toFixed(2)}
+                                    1 : {fmtFixed(results.rrRatio, 2, lang)}
                                 </span>
                                 <span
                                     className="result-hero-roi"
@@ -427,7 +434,7 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
                             </div>
                             <div className="rr-labels">
                                 <span className="rr-label-risk">{getUiString(lang, 'Risk')} ({formatPercent(results.riskPercent)})</span>
-                                <span className="rr-label-reward">{getUiString(lang, 'Reward')} ({results.rrRatio.toFixed(1)}x)</span>
+                                <span className="rr-label-reward">{getUiString(lang, 'Reward')} ({fmtFixed(results.rrRatio, 1, lang)}x)</span>
                             </div>
 
                             {/* Required Win Rate */}
@@ -547,7 +554,9 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
                                 <Target size={40} />
                             </div>
                             <h2>{getUiString(lang, 'Evaluate Your Trade Setup')}</h2>
-                            <p>{getUiString(lang, 'Enter your entry price, stop-loss, and take-profit to calculate the risk-reward ratio, required win rate, and simulated outcomes.')}</p>
+                            <p>{wrongSide
+                                ? getUiString(lang, 'The take-profit must be on the other side of the entry price from the stop-loss.')
+                                : getUiString(lang, 'Enter your entry price, stop-loss, and take-profit to calculate the risk-reward ratio, required win rate, and simulated outcomes.')}</p>
                         </div>
                     )}
                 </div>

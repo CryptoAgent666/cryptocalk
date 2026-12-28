@@ -439,6 +439,10 @@
   align-items: start;
 }
 
+.whatif-results-panel {
+  min-width: 0;
+}
+
 .calc-input-panel,
 .calc-results-panel,
 .whatif-input-panel,

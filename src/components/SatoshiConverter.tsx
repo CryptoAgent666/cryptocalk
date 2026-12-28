@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { loc } from '../i18n/format';
+import { loc, fmtFixed } from '../i18n/format';
 import { useState, useCallback, useEffect } from 'react';
 import {
     DollarSign,
@@ -103,7 +103,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
         }).format(n);
 
     const formatFiat = (n: number) => {
-        if (n < 0.01 && n > 0) return `${FIAT_SYMBOLS[fiat]}${n.toFixed(8)}`;
+        if (n < 0.01 && n > 0) return `${FIAT_SYMBOLS[fiat]}${fmtFixed(n, 8, lang)}`;
         return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
             minimumFractionDigits: 2,
             maximumFractionDigits: n < 1 ? 8 : 2,
@@ -289,7 +289,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, '1 Sat Value')}</span>
-                                    <span className="result-value">{FIAT_SYMBOLS[fiat]}{(currentPrice! / SATS_PER_BTC).toFixed(8)}</span>
+                                    <span className="result-value">{FIAT_SYMBOLS[fiat]}{fmtFixed((currentPrice! / SATS_PER_BTC), 8, lang)}</span>
                                 </div>
                             </div>
 

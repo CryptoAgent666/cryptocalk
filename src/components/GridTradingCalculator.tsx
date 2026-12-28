@@ -1,44 +1,47 @@
 import { getUiString } from '../i18n/ui-strings';
-import { capInput } from '../utils/input-limits';
+import { capInput, finiteOr } from '../utils/input-limits';
+import { gridBot } from '../utils/grid-bot';
+import { btcx, ethx, solx } from '../data/market-snapshot';
 import { useMemo, useState } from 'react';
-import { Grid3x3, Info, RotateCcw, TrendingUp } from 'lucide-react';
+import { AlertTriangle, Grid3x3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPctValue } from '../i18n/format';
 
 const GRID_COUNT_PRESETS = [10, 20, 50, 100];
-// Ranges sit around spot on 10 Dec 2026 (CoinGecko/CoinPaprika): BTC ~$49,750, ETH ~$1,497, SOL ~$61.
-// BTC moved 60–70k -> 45–55k on 10 Dec (spot had fallen below the 17 Nov range); ETH 1,200–2,400 and SOL 40–100 still cover spot.
-// Before 17 Nov they were 80–90k / 2,000–4,000 / 100–250, i.e. every preset sat entirely above the market.
+// Ranges are fractions of the snapshot prices (src/data/market-snapshot.ts), so every preset covers the market.
 const SCENARIOS = [
   {
     label: 'BTC Tight Range',
-    upperPrice: '55000',
-    lowerPrice: '45000',
+    upperPrice: btcx(1.1),
+    lowerPrice: btcx(0.9),
     gridCount: '20',
     investment: '10000',
     gridType: 'arithmetic' as const,
     tradingFee: '0.1',
     volatility: '60',
+    spot: btcx(1),
   },
   {
     label: 'ETH Wide Swing',
-    upperPrice: '2400',
-    lowerPrice: '1200',
+    upperPrice: ethx(1.4),
+    lowerPrice: ethx(0.7),
     gridCount: '50',
     investment: '5000',
     gridType: 'arithmetic' as const,
     tradingFee: '0.1',
     volatility: '80',
+    spot: ethx(1),
   },
   {
     label: 'SOL Volatile',
-    upperPrice: '100',
-    lowerPrice: '40',
+    upperPrice: solx(1.6),
+    lowerPrice: solx(0.65),
     gridCount: '30',
     investment: '3000',
     gridType: 'geometric' as const,
     tradingFee: '0.1',
     volatility: '120',
+    spot: solx(1),
   },
 ] as const;
 
@@ -53,73 +56,48 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
       minimumFractionDigits: digits, maximumFractionDigits: digits,
     }).format(value);
 
-  const [upperPrice, setUpperPrice] = useState('55000');
-  const [lowerPrice, setLowerPrice] = useState('45000');
+  const [upperPrice, setUpperPrice] = useState(btcx(1.1));
+  const [lowerPrice, setLowerPrice] = useState(btcx(0.9));
   const [gridCount, setGridCount] = useState('20');
   const [investment, setInvestment] = useState('10000');
   const [gridType, setGridType] = useState<'arithmetic' | 'geometric'>('arithmetic');
   const [tradingFee, setTradingFee] = useState('0.1');
   const [volatility, setVolatility] = useState('60');
+  const [spotPrice, setSpotPrice] = useState(btcx(1));
 
   const applyScenario = (s: (typeof SCENARIOS)[number]) => {
     setUpperPrice(s.upperPrice); setLowerPrice(s.lowerPrice); setGridCount(s.gridCount);
     setInvestment(s.investment); setGridType(s.gridType); setTradingFee(s.tradingFee);
-    setVolatility(s.volatility);
+    setVolatility(s.volatility); setSpotPrice(s.spot);
   };
 
   const isActive = (s: (typeof SCENARIOS)[number]) =>
     upperPrice === s.upperPrice && lowerPrice === s.lowerPrice && gridCount === s.gridCount &&
-    investment === s.investment && gridType === s.gridType && tradingFee === s.tradingFee && volatility === s.volatility;
+    investment === s.investment && gridType === s.gridType && tradingFee === s.tradingFee && volatility === s.volatility && spotPrice === s.spot;
 
-  const result = useMemo(() => {
-    const upper = parseFloat(upperPrice) || 0;
-    const lower = parseFloat(lowerPrice) || 0;
-    const grids = Math.floor(parseFloat(gridCount) || 0);
-    const invest = parseFloat(investment) || 0;
-    const fee = (parseFloat(tradingFee) || 0) / 100;
-    const vol = (parseFloat(volatility) || 0) / 100;
-
-    if (upper <= lower || grids < 2 || invest <= 0 || lower <= 0) return null;
-
-    const levels: number[] = [];
-    if (gridType === 'arithmetic') {
-      const step = (upper - lower) / grids;
-      for (let i = 0; i <= grids; i++) levels.push(lower + step * i);
-    } else {
-      const ratio = Math.pow(upper / lower, 1 / grids);
-      for (let i = 0; i <= grids; i++) levels.push(lower * Math.pow(ratio, i));
-    }
-
-    const pricePerGrid = gridType === 'arithmetic'
-      ? (upper - lower) / grids
-      : levels[1] - levels[0];
-
-    const profitPerGrid = pricePerGrid * (invest / grids / ((upper + lower) / 2)) * (1 - 2 * fee);
-    const maxProfit = profitPerGrid * grids;
-    const requiredMovement = pricePerGrid;
-    const dailyGrids = vol > 0 ? (vol * ((upper + lower) / 2) / pricePerGrid) / 365 : 0;
-    const dailyProfit = dailyGrids * profitPerGrid;
-    const annualReturn = invest > 0 ? (dailyProfit * 365 / invest) * 100 : 0;
-    const totalFeesCost = fee * 2 * invest;
-
-    return {
-      levels,
-      pricePerGrid,
-      profitPerGrid,
-      maxProfit,
-      requiredMovement,
-      annualReturn,
-      dailyGrids,
-      totalFeesCost,
-      investPerGrid: invest / grids,
-    };
-  }, [upperPrice, lowerPrice, gridCount, investment, gridType, tradingFee, volatility]);
+  const result = useMemo(() => gridBot({
+    lower: parseFloat(lowerPrice) || 0,
+    upper: parseFloat(upperPrice) || 0,
+    grids: parseFloat(gridCount) || 0,
+    invest: parseFloat(investment) || 0,
+    fee: (parseFloat(tradingFee) || 0) / 100,
+    vol: (parseFloat(volatility) || 0) / 100,
+    type: gridType,
+    spot: parseFloat(spotPrice) || 0,
+  }), [upperPrice, lowerPrice, gridCount, investment, gridType, tradingFee, volatility, spotPrice]);
 
   const reset = () => {
-    setUpperPrice('55000'); setLowerPrice('45000'); setGridCount('20');
+    setUpperPrice(btcx(1.1)); setLowerPrice(btcx(0.9)); setGridCount('20');
     setInvestment('10000'); setGridType('arithmetic'); setTradingFee('0.1');
-    setVolatility('60');
+    setVolatility('60'); setSpotPrice(btcx(1));
   };
+
+  const money = (n: number) => finiteOr(n, fmtUSD);
+  const num = (n: number, digits = 1) => finiteOr(n, (v) => fmtNum(v, digits));
+  const pct = (n: number, digits = 2) => finiteOr(n * 100, (v) => `${fmtPctValue(fmtNum(v, digits), lang)}%`);
+  const invested = parseFloat(investment) || 1;
+  const cyclesToCover = result && result.atLower < 0 && result.netPerCycle > 0 ? Math.ceil(-result.atLower / result.netPerCycle) : null;
+  const pctRange = !result ? '' : pct(result.netPctMin) === pct(result.netPctMax) ? pct(result.netPctMin) : `${pct(result.netPctMin)} … ${pct(result.netPctMax)}`;
 
   return (
     <div className="calc-wrapper">
@@ -184,27 +162,56 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
             <input type="number" inputMode="decimal" id="grid-vol" value={volatility} onChange={(e) => setVolatility(e.target.value)} min="0" step="any" onFocus={(e) => e.target.select()} />
           </div>
 
+          <div className="input-group">
+            <label htmlFor="grid-spot">{getUiString(lang, 'Current Price (USD)')}</label>
+            <input type="number" inputMode="decimal" id="grid-spot" value={spotPrice} onChange={(e) => setSpotPrice(e.target.value)} min="0" step="any" onFocus={(e) => e.target.select()} />
+            <span className="input-hint">{getUiString(lang, 'Price when the bot starts. Leave empty to use the middle of the range.')}</span>
+          </div>
+
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>
-          <span className="input-hint">{getUiString(lang, 'Auto-calculates as you type. Annual return estimate uses historical volatility to project grid fills.')}</span>
+          <span className="input-hint">{getUiString(lang, 'Auto-calculates as you type. Volatility sets the pace of the grid: twice the volatility means four times as many completed cycles.')}</span>
         </div>
 
         <div className="calc-results-panel">
           {result ? (
             <>
-              <div className={`result-hero ${result.annualReturn > 0 ? 'profit' : ''}`}>
-                <span className="result-hero-label">{getUiString(lang, 'Estimated Annual Return')}</span>
-                <span className="result-hero-value"><Grid3x3 size={28} />{fmtPctValue(fmtNum(result.annualReturn), lang)}%</span>
-                <span className="result-hero-roi profit">{getUiString(lang, 'Max Profit')}: {fmtUSD(result.maxProfit)}</span>
+              <div className={`result-hero ${result.netPerCycle > 0 ? 'profit' : 'loss'}`}>
+                <span className="result-hero-label">{getUiString(lang, 'Net Profit per Completed Grid')}</span>
+                <span className="result-hero-value"><Grid3x3 size={28} />{money(result.netPerCycle)}</span>
+                <span className={`result-hero-roi ${result.netPerCycle > 0 ? 'profit' : 'loss'}`}>{pctRange}</span>
               </div>
 
+              {result.netPerCycle <= 0 && (
+                <p className="calc-disclaimer"><AlertTriangle size={14} />{getUiString(lang, 'The grid step is too small: two trading fees cost more than the price difference between the lines. Use fewer grids or a wider range.')}</p>
+              )}
+
               <div className="result-breakdown">
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Price per Grid')}</span><span className="result-value">{fmtUSD(result.pricePerGrid)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Profit per Grid')}</span><span className="result-value profit">{fmtUSD(result.profitPerGrid)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Investment per Grid')}</span><span className="result-value">{fmtUSD(result.investPerGrid)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Required Movement (1 grid)')}</span><span className="result-value">{fmtUSD(result.requiredMovement)}</span></div>
-                <div className="result-divider" />
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Estimated Daily Grid Fills')}</span><span className="result-value">{fmtNum(result.dailyGrids, 1)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Total Fee Cost (round-trip)')}</span><span className="result-value fee">{fmtUSD(result.totalFeesCost)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Grid Step')}</span><span className="result-value">{money(result.step)} ({pct(result.stepPct)})</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Investment per Grid')}</span><span className="result-value">{money(result.perGrid)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Profit per Grid before Fees')}</span><span className="result-value">{money(result.grossPerCycle)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Fees per Completed Grid (buy + sell)')}</span><span className="result-value fee">{money(-result.feePerCycle)}</span></div>
+              </div>
+
+              <div className="result-breakdown" style={{ marginTop: '1rem' }}>
+                <h2 style={{ margin: '0 0 0.5rem', fontSize: '0.875rem', fontWeight: 600 }}>{getUiString(lang, 'While the Price Stays in the Range')}</h2>
+                {result.cyclesPerDay > 0 ? (
+                  <>
+                    <div className="result-row"><span className="result-label">{getUiString(lang, 'Completed Grids per Day (estimate)')}</span><span className="result-value">{num(result.cyclesPerDay)}</span></div>
+                    <div className="result-row"><span className="result-label">{getUiString(lang, 'Grid Profit per Day (estimate)')}</span><span className={`result-value ${result.netPerDay > 0 ? 'profit' : 'loss'}`}>{money(result.netPerDay)}</span></div>
+                    <div className="result-row"><span className="result-label">{getUiString(lang, 'Average Days until the Price Leaves the Range')}</span><span className="result-value">{num(result.daysInRange)}</span></div>
+                  </>
+                ) : (
+                  <div className="result-row"><span className="result-label">{getUiString(lang, result.inRange ? 'Enter volatility to estimate the pace of the grid.' : 'The current price is outside the range, so the bot waits and earns nothing.')}</span></div>
+                )}
+              </div>
+
+              <div className="result-breakdown" style={{ marginTop: '1rem' }}>
+                <h2 style={{ margin: '0 0 0.5rem', fontSize: '0.875rem', fontWeight: 600 }}>{getUiString(lang, 'When the Price Leaves the Range')}</h2>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Straight Fall to the Lower Price')}</span><span className={`result-value ${result.atLower < 0 ? 'loss' : 'profit'}`}>{money(result.atLower)} ({pct(result.atLower / invested, 1)})</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Straight Rise to the Upper Price')}</span><span className={`result-value ${result.atUpper < 0 ? 'loss' : 'profit'}`}>{money(result.atUpper)} ({pct(result.atUpper / invested, 1)})</span></div>
+                {cyclesToCover !== null && (
+                  <div className="result-row"><span className="result-label">{getUiString(lang, 'Completed Grids Needed to Cover the Fall')}</span><span className="result-value">{num(cyclesToCover, 0)}</span></div>
+                )}
               </div>
 
               <div className="result-breakdown" style={{ marginTop: '1rem' }}>
@@ -223,7 +230,7 @@ function GridTradingCalculator({ lang = 'en' }: { lang?: string }) {
                 )}
               </div>
 
-              <p className="calc-disclaimer"><Info size={14} />{getUiString(lang, 'Grid trading profits depend on price staying within the range. Breakout moves can result in unrealized losses. Past volatility does not guarantee future fills.')}</p>
+              <p className="calc-disclaimer"><Info size={14} />{getUiString(lang, 'The pace is the average for a price without a trend. For such a price the grid profits and the losses on leaving the range cancel out before fees, so the bot comes out ahead only when the price returns inside the range more often than chance.')}</p>
             </>
           ) : (
             <div className="results-empty">

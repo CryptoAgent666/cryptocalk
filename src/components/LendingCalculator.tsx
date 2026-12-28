@@ -139,7 +139,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
           </div>
 
           <div className="input-group">
-            <label htmlFor="lending-apy">{getUiString(lang, 'Quoted APY (%)')}</label>
+            <label htmlFor="lending-apy">{getUiString(lang, 'Annual Interest Rate, APR (%)')}</label>
             <div className="pills-row">
               {APY_PRESETS.map((preset) => (
                 <button

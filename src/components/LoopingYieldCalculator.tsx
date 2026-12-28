@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, Repeat } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 const LP_SCENARIOS = [
   { label: 'Conservative 2x', deposit: '10000', supplyApy: '5', borrowApr: '3', ltvTarget: '40', liquidationLtv: '85', loops: '1' },
@@ -207,23 +207,23 @@ function LoopingYieldCalculator({ lang = 'en' }: { lang?: string }) {
                   {result.netApr >= 0 ? '+' : ''}{result.netApr.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
                 </span>
                 <span className={`result-hero-roi ${result.zone}`}>
-                  {result.effectiveLeverage.toFixed(2)}× · {getUiString(lang, result.rating)}
+                  {fmtFixed(result.effectiveLeverage, 2, lang)}× · {getUiString(lang, result.rating)}
                 </span>
               </div>
 
               <div className="result-breakdown">
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Effective leverage')}</span>
-                  <span className="result-value">{result.effectiveLeverage.toFixed(3)}×</span>
+                  <span className="result-value">{fmtFixed(result.effectiveLeverage, 3, lang)}×</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Max leverage at this LTV')}</span>
-                  <span className="result-value">{result.maxLeverage.toFixed(2)}×</span>
+                  <span className="result-value">{fmtFixed(result.maxLeverage, 2, lang)}×</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Yield multiplier')}</span>
                   <span className={`result-value ${result.yieldMultiplier > 1 ? 'profit' : 'fee'}`}>
-                    {result.yieldMultiplier.toFixed(2)}×
+                    {fmtFixed(result.yieldMultiplier, 2, lang)}×
                   </span>
                 </div>
                 <div className="result-divider" />
@@ -266,7 +266,7 @@ function LoopingYieldCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Health Factor')}</span>
                   <span className={`result-value ${result.healthFactor >= 1.5 ? 'profit' : result.healthFactor >= 1.2 ? '' : 'loss'}`}>
-                    {Number.isFinite(result.healthFactor) ? result.healthFactor.toFixed(2) : '∞'}
+                    {Number.isFinite(result.healthFactor) ? fmtFixed(result.healthFactor, 2, lang) : '∞'}
                   </span>
                 </div>
                 <div className="result-row">

@@ -7,6 +7,8 @@ import {
     Info,
     ArrowRightLeft,
 } from 'lucide-react';
+import { NETWORK_EH } from '../data/market-snapshot';
+import { loc } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 
 const UNITS = [
@@ -25,7 +27,7 @@ const TYPICAL_HASHRATES = [
     { device: 'GPU on Ethash', hashrate: '30 - 120 MH/s', unitId: 'mh' },
     { device: 'Antminer S21 Hyd (SHA-256)', hashrate: '335 TH/s', unitId: 'th' },
     { device: 'Bitcoin ASIC (SHA-256)', hashrate: '100 - 400 TH/s', unitId: 'th' },
-    { device: 'Bitcoin Network Total', hashrate: '~850 EH/s', unitId: 'eh' },
+    { device: 'Bitcoin Network Total', hashrate: `~${Math.round(NETWORK_EH)} EH/s`, unitId: 'eh' },
 ];
 
 interface ConversionResult {
@@ -58,20 +60,20 @@ function HashrateConverter({ lang = 'en' }: { lang?: string }) {
             const match = str.match(/^-?0\.(0*[1-9]\d{0,5})/);
             if (match) {
                 const decimals = match[1].length;
-                return n.toFixed(Math.min(decimals, 12));
+                return n.toLocaleString(loc(lang), { maximumFractionDigits: Math.min(decimals, 12) });
             }
-            return n.toFixed(6);
+            return n.toLocaleString(loc(lang), { maximumFractionDigits: 6 });
         }
 
         // For large whole numbers, use locale formatting
         if (n >= 1000) {
-            return n.toLocaleString('en-US', {
+            return n.toLocaleString(loc(lang), {
                 maximumFractionDigits: 4,
             });
         }
 
         // Regular numbers
-        return n.toLocaleString('en-US', {
+        return n.toLocaleString(loc(lang), {
             minimumFractionDigits: 0,
             maximumFractionDigits: 6,
         });

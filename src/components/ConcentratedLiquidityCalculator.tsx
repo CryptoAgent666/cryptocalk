@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, Layers } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 import { ethx } from '../data/market-snapshot';
 import { impermanentLoss, rangeEfficiency, rangeForecast } from '../utils/concentrated-liquidity';
 import { activeShare, uniswapProtocolShare } from '../utils/uniswap-fee';
@@ -225,7 +225,7 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
             <>
               <div className="result-hero neutral">
                 <span className="result-hero-label">{getUiString(lang, 'Capital Efficiency')}</span>
-                <span className="result-hero-value"><Layers size={28} />{result.efficiencyMultiplier.toFixed(1)}×</span>
+                <span className="result-hero-value"><Layers size={28} />{fmtFixed(result.efficiencyMultiplier, 1, lang)}×</span>
                 <span className="result-hero-roi neutral">
                   {getUiString(lang, 'vs full range V2')}
                 </span>

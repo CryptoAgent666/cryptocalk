@@ -12,7 +12,7 @@ import {
     Loader2,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { fmtCoinPrice, fmtCompactUsd, loc, fmtFixed } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -312,41 +312,24 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
             maximumFractionDigits: 2,
         }).format(n);
 
-    const formatPrice = (n: number) => {
-        if (n >= 1) return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        if (n >= 0.01) return '$' + n.toFixed(4);
-        if (n >= 0.0001) return '$' + n.toFixed(6);
-        return '$' + n.toFixed(8);
-    };
+    const formatPrice = (n: number) => fmtCoinPrice(n, lang);
 
-    const formatBigNumber = (n: number) => {
-        if (n >= 1_000_000_000_000) return '$' + (n / 1_000_000_000_000).toFixed(2) + 'T';
-        if (n >= 1_000_000_000) return '$' + (n / 1_000_000_000).toFixed(2) + 'B';
-        if (n >= 1_000_000) return '$' + (n / 1_000_000).toFixed(2) + 'M';
-        if (n >= 1_000) return '$' + (n / 1_000).toFixed(2) + 'K';
-        return '$' + n.toFixed(2);
-    };
+    const formatBigNumber = (n: number) => fmtCompactUsd(n, lang);
 
-    const formatCompact = (n: number) => {
-        if (n >= 1_000_000) return '$' + (n / 1_000_000).toFixed(2) + 'M';
-        if (n >= 1_000) return '$' + (n / 1_000).toFixed(1) + 'K';
-        return formatUSD(n);
-    };
+    const formatCompact = (n: number) => (n >= 1_000 ? fmtCompactUsd(n, lang, 1) : formatUSD(n));
 
-    const getMarketCapComparison = (requiredCap: number): string | null => {
-        for (const coin of TOP_COINS_REFERENCE) {
-            if (requiredCap <= coin.cap * 1.2 && requiredCap >= coin.cap * 0.8) {
-                return `roughly equal to ${coin.name}'s current market cap`;
-            }
-        }
-        for (let i = 0; i < TOP_COINS_REFERENCE.length; i++) {
-            if (requiredCap < TOP_COINS_REFERENCE[i].cap) {
-                return `below ${TOP_COINS_REFERENCE[i].name}'s market cap (${formatBigNumber(TOP_COINS_REFERENCE[i].cap)})`;
-            }
-        }
-        const btcCap = TOP_COINS_REFERENCE[0].cap;
-        const multiple = requiredCap / btcCap;
-        return `${multiple.toFixed(1)}x Bitcoin's current market cap`;
+    // The reference list runs from the largest coin down: name the one that is close, else the next larger one.
+    const getMarketCapComparison = (requiredCap: number): string => {
+        const fill = (key: string, name: string, cap: number) =>
+            getUiString(lang, key).replace('{coin}', name).replace('{cap}', formatBigNumber(cap));
+        const near = TOP_COINS_REFERENCE.find((c) => requiredCap >= c.cap * 0.8 && requiredCap <= c.cap * 1.2);
+        if (near) return fill("about the same as {coin}'s market cap ({cap})", near.name, near.cap);
+        const larger = [...TOP_COINS_REFERENCE].reverse().find((c) => requiredCap < c.cap);
+        if (larger) return fill("less than {coin}'s market cap ({cap})", larger.name, larger.cap);
+        const btc = TOP_COINS_REFERENCE[0];
+        return getUiString(lang, "{n} times Bitcoin's market cap ({cap})")
+            .replace('{n}', (requiredCap / btc.cap).toLocaleString(loc(lang), { maximumFractionDigits: 1 }))
+            .replace('{cap}', formatBigNumber(btc.cap));
     };
 
     return (
@@ -530,7 +513,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                     {formatPrice(results.requiredPrice)}
                                 </span>
                                 <span className="result-hero-roi profit">
-                                    {results.growthMultiplier.toFixed(2)}x {getUiString(lang, 'growth needed')}
+                                    {fmtFixed(results.growthMultiplier, 2, lang)}x {getUiString(lang, 'growth needed')}
                                 </span>
                             </div>
 
@@ -562,7 +545,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                     {getUiString(lang, results.probability.label)}
                                 </span>
                                 <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                                    ({results.growthMultiplier.toFixed(1)}x)
+                                    ({fmtFixed(results.growthMultiplier, 1, lang)}x)
                                 </span>
                             </div>
 
@@ -580,15 +563,15 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-row">
                                     <span className="result-label"><strong>{getUiString(lang, 'Growth Needed')}</strong></span>
                                     <span className="result-value profit">
-                                        <strong>{results.growthMultiplier.toFixed(2)}x / +{results.growthPercent.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</strong>
+                                        <strong>{fmtFixed(results.growthMultiplier, 2, lang)}x / +{results.growthPercent.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</strong>
                                     </span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Coins Held')}</span>
                                     <span className="result-value">
                                         {results.coinsHeld < 1
-                                            ? results.coinsHeld.toFixed(6)
-                                            : results.coinsHeld.toLocaleString('en-US', { maximumFractionDigits: 4 })}
+                                            ? fmtFixed(results.coinsHeld, 6, lang)
+                                            : results.coinsHeld.toLocaleString(loc(lang), { maximumFractionDigits: 4 })}
                                         {selectedCoin && ` ${selectedCoin.symbol.toUpperCase()}`}
                                     </span>
                                 </div>

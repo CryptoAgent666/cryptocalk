@@ -15,6 +15,7 @@ import {
     Gauge,
     Building2,
 } from 'lucide-react';
+import { maintenanceFor } from '../data/btc-maintenance-margin';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
@@ -39,9 +40,9 @@ interface Results {
 }
 
 const EXCHANGES = [
-    { id: 'binance', name: 'Binance', mmr: 0.004 },
-    { id: 'bybit', name: 'Bybit', mmr: 0.005 },
-    { id: 'okx', name: 'OKX', mmr: 0.005 },
+    { id: 'binance', name: 'Binance' },
+    { id: 'bybit', name: 'Bybit' },
+    { id: 'okx', name: 'OKX' },
 ] as const;
 
 const LEVERAGE_PRESETS = [1, 2, 3, 5, 10, 20, 25, 50, 75, 100, 125];
@@ -200,7 +201,6 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
         const entry = parseFloat(entryPrice);
         const size = parseFloat(positionSize);
         const lev = parseFloat(leverage) || 1;
-        const mmr = currentExchange.mmr;
 
         if (isNaN(entry) || isNaN(size) || entry <= 0 || size <= 0 || lev < 1) {
             setResults(null);
@@ -209,11 +209,11 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
         }
         setValidationHint('');
 
+        // Maintenance margin of the BTC contract for this position size
+        const { amount: maintenanceMargin, rate: mmr } = maintenanceFor(currentExchange.id, size);
+
         // Initial margin
         const initialMargin = size / lev;
-
-        // Maintenance margin
-        const maintenanceMargin = size * mmr;
 
         let liquidationPrice: number;
 
@@ -276,7 +276,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
             effectiveMMR: mmr * 100,
             riskLevel,
         });
-    }, [entryPrice, positionSize, leverage, exchange, isShort, marginType, walletBalance, currentExchange.mmr]);
+    }, [entryPrice, positionSize, leverage, exchange, isShort, marginType, walletBalance, currentExchange.id]);
 
     useEffect(() => {
         calculate();
@@ -418,7 +418,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
                             ))}
                         </div>
                         <span className="input-hint" style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginTop: '4px' }}>
-                            MMR: {(currentExchange.mmr * 100).toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
+                            {getUiString(lang, 'Maintenance margin of the BTC contract at this size')}: {(maintenanceFor(currentExchange.id, parseFloat(positionSize) || 0).rate * 100).toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%. {getUiString(lang, 'Read from the exchange on 28 December 2026; most other coins have higher rates.')}
                         </span>
                     </div>
 

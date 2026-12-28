@@ -13,8 +13,9 @@ import {
     Crosshair,
     Layers,
 } from 'lucide-react';
+import { TP_LEVEL_MULTIPLES, levelsMakeSense } from '../utils/trade-levels';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import { fmtPercent, loc, fmtPctValue, fmtFixed } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
 interface CoinSuggestion {
@@ -201,8 +202,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
         const slDist = Math.abs(entry - sl);
 
         const newLevels = tpLevels.map((level, i) => {
-            const multiplier = tpLevelCount === 1 ? rr : rr * (0.5 + (i + 1) * 0.5 / tpLevelCount * 2);
-            const tpDist = slDist * multiplier;
+            const tpDist = slDist * rr * (TP_LEVEL_MULTIPLES[tpLevelCount]?.[i] ?? 1);
             const tpPrice = isShort ? entry - tpDist : entry + tpDist;
             return { ...level, price: tpPrice > 0 ? tpPrice.toFixed(2) : '' };
         });
@@ -228,7 +228,10 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
     const totalTpPnl = tpResults.reduce((sum, r) => sum + r.tpPnl, 0);
     const overallRR = slPnl > 0 ? totalTpPnl / slPnl : 0;
 
-    const hasResults = entry > 0 && sl > 0 && tpLevels.some(l => parseFloat(l.price) > 0);
+    const targets = tpResults.map((t) => t.tp).filter((p) => p > 0);
+    const hasLevels = entry > 0 && sl > 0 && targets.length > 0;
+    const wrongSide = hasLevels && !levelsMakeSense(entry, sl, targets, isShort);
+    const hasResults = hasLevels && !wrongSide;
 
     const reset = () => {
         setEntryPrice(''); setPositionSize(''); setStopLoss('');
@@ -302,7 +305,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                     <span style={{
                         position: 'absolute', right: 0, top: '-10px',
                         fontSize: '0.7rem', fontWeight: 500, color: 'var(--color-text-secondary)',
-                    }}>${entry.toLocaleString()}</span>
+                    }}>{formatUSD(entry)}</span>
                 </div>
 
                 {/* SL line */}
@@ -320,7 +323,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                     <span style={{
                         position: 'absolute', right: 0, top: '-10px',
                         fontSize: '0.7rem', fontWeight: 500, color: 'var(--color-accent-red)',
-                    }}>${sl.toLocaleString()} (−{formatPercent(slDistPercent)})</span>
+                    }}>{formatUSD(sl)} (−{formatPercent(slDistPercent)})</span>
                 </div>
 
                 {/* TP lines */}
@@ -338,7 +341,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                         <span style={{
                             position: 'absolute', right: 0, top: '-10px',
                             fontSize: '0.7rem', fontWeight: 500, color: 'var(--color-accent-green)',
-                        }}>${tp.tp.toLocaleString()} (+{formatPercent(tp.tpDistPercent)}) {tpLevelCount > 1 ? `[${tp.percent}%]` : ''}</span>
+                        }}>{formatUSD(tp.tp)} (+{formatPercent(tp.tpDistPercent)}) {tpLevelCount > 1 ? `[${tp.percent}%]` : ''}</span>
                     </div>
                 ))}
             </div>
@@ -531,7 +534,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                                     color: overallRR >= 2 ? 'var(--color-accent-green)' : overallRR >= 1 ? 'var(--color-accent-amber)' : 'var(--color-accent-red)'
                                 }}>
                                     <Target size={28} />
-                                    1 : {overallRR.toFixed(2)}
+                                    1 : {fmtFixed(overallRR, 2, lang)}
                                 </span>
                                 <span className="result-hero-roi" style={{
                                     color: overallRR >= 2 ? 'var(--color-accent-green)' : overallRR >= 1 ? 'var(--color-accent-amber)' : 'var(--color-accent-red)'
@@ -547,7 +550,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                             </div>
                             <div className="rr-labels">
                                 <span className="rr-label-risk">{getUiString(lang, 'Risk')}</span>
-                                <span className="rr-label-reward">{getUiString(lang, 'Reward')} ({overallRR.toFixed(1)}x)</span>
+                                <span className="rr-label-reward">{getUiString(lang, 'Reward')} ({fmtFixed(overallRR, 1, lang)}x)</span>
                             </div>
 
                             {/* Visual Price Scale */}
@@ -622,7 +625,11 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="results-empty">
                             <div className="results-empty-icon"><Target size={40} /></div>
                             <h2>{getUiString(lang, 'Plan Your Trade')}</h2>
-                            <p>{getUiString(lang, 'Enter entry price, stop-loss, and R:R ratio to calculate optimal take-profit levels with a visual price scale.')}</p>
+                            <p>{wrongSide
+                                ? (isShort
+                                    ? getUiString(lang, 'For a short, the stop-loss must be above the entry price and every take-profit below it.')
+                                    : getUiString(lang, 'For a long, the stop-loss must be below the entry price and every take-profit above it.'))
+                                : getUiString(lang, 'Enter entry price, stop-loss, and R:R ratio to calculate optimal take-profit levels with a visual price scale.')}</p>
                         </div>
                     )}
                 </div>

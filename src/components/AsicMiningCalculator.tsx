@@ -13,7 +13,7 @@ import {
     Server,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue } from '../i18n/format';
+import { fmtPctValue, fmtFixed } from '../i18n/format';
 import { fetchWhattomine, formatSnapshotDate } from '../utils/whattomine';
 
 interface AsicPreset {
@@ -387,7 +387,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
     const mergeCoins = MERGE_MINED[activeCoin] ?? [];
     const minedCoins = (mergeMining ? [activeCoin, ...mergeCoins] : [activeCoin]).join(' + ');
     const efficiency = currentPreset && currentPreset.hashrate > 0
-        ? (currentPreset.power / currentPreset.hashrate).toFixed(1)
+        ? fmtFixed((currentPreset.power / currentPreset.hashrate), 1, lang)
         : '—';
 
     return (
@@ -733,7 +733,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                             <span className="result-label"><strong>{getUiString(lang, 'Break-Even')}</strong></span>
                                             <span className="result-value">
                                                 {roiDays > 0 ? (
-                                                    <strong>{(roiDays / 30.44).toFixed(1)} {getUiString(lang, 'months')} ({roiDays} {getUiString(lang, 'days')})</strong>
+                                                    <strong>{fmtFixed((roiDays / 30.44), 1, lang)} {getUiString(lang, 'months')} ({roiDays} {getUiString(lang, 'days')})</strong>
                                                 ) : (
                                                     <strong style={{ color: 'var(--color-accent-red)' }}>
                                                         {getUiString(lang, 'Never (unprofitable)')}

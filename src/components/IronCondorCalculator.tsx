@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, BarChart3 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
 const IC_SCENARIOS = [
@@ -249,7 +249,7 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Risk:Reward')}</span>
-                  <span className="result-value">{Number.isFinite(result.riskReward) ? `${result.riskReward.toFixed(2)}:1` : '—'}</span>
+                  <span className="result-value">{Number.isFinite(result.riskReward) ? `${fmtFixed(result.riskReward, 2, lang)}:1` : '—'}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Return on Capital')}</span>

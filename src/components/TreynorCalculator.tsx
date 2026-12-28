@@ -3,7 +3,7 @@ import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { Info, RotateCcw, ShieldCheck, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 const EXPECTED_RETURN_PRESETS = [12, 18, 24, 30];
 const RISK_FREE_PRESETS = [3, 4, 5];
@@ -239,7 +239,7 @@ function TreynorCalculator({ lang = 'en' }: { lang?: string }) {
                 <span className="result-hero-label">{getUiString(lang, 'Treynor Ratio')}</span>
                 <span className="result-hero-value">
                   <ShieldCheck size={28} />
-                  {result.treynor.toFixed(3)}
+                  {fmtFixed(result.treynor, 3, lang)}
                 </span>
                 <span className={`result-hero-roi ${result.treynor >= 6 ? 'profit' : result.treynor >= 2 ? '' : 'loss'}`}>{getUiString(lang, result.rating)}</span>
               </div>

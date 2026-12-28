@@ -3,7 +3,7 @@ import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 const PORTFOLIO_RETURN_PRESETS = [10, 12, 16, 20];
 const BENCHMARK_RETURN_PRESETS = [6, 8, 10, 12];
@@ -216,7 +216,7 @@ function InformationRatioCalculator({ lang = 'en' }: { lang?: string }) {
                 <span className="result-hero-label">{getUiString(lang, 'Information Ratio')}</span>
                 <span className="result-hero-value">
                   <BarChart3 size={28} />
-                  {result.informationRatio.toFixed(3)}
+                  {fmtFixed(result.informationRatio, 3, lang)}
                 </span>
                 <span className={`result-hero-roi ${result.informationRatio >= 0.5 ? 'profit' : result.informationRatio >= 0.2 ? '' : 'loss'}`}>{getUiString(lang, result.rating)}</span>
               </div>

@@ -2,6 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { capInput, MAX_MONTHS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
+import { compareAveraging } from '../utils/value-averaging';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
@@ -15,24 +16,13 @@ const SCENARIOS = [
 type Volatility = 'low' | 'med' | 'high';
 type TargetPath = 'linear' | 'aggressive';
 
-// Deterministic pseudo-random price path based on volatility
-function simulatePricePath(startPrice: number, months: number, vol: Volatility): number[] {
-  const volMap: Record<Volatility, number> = { low: 0.05, med: 0.12, high: 0.25 };
-  const sigma = volMap[vol];
-  // Use a fixed seed-like sequence for reproducibility
-  const noise = [0.3, -0.7, 0.5, -0.2, 0.8, -0.5, 0.1, -0.9, 0.6, -0.3, 0.4, -0.6,
-    0.2, -0.8, 0.7, -0.1, 0.9, -0.4, 0.3, -0.7, 0.5, -0.2, 0.8, -0.5];
-  const prices = [startPrice];
-  for (let i = 1; i <= months; i++) {
-    const n = noise[i % noise.length];
-    const change = 1 + sigma * n;
-    prices.push(prices[i - 1] * Math.max(0.5, change));
-  }
-  return prices;
-}
+/** Monthly volatility. Bitcoin moved about 14% a month over 2026, close to the middle setting. */
+const MONTHLY_VOLATILITY: Record<Volatility, number> = { low: 0.05, med: 0.12, high: 0.25 };
 
 function DvaCalculator({ lang = 'en' }: { lang?: string }) {
   const fmtUSD = (v: number) => new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+  const fmtNum = (v: number) => v.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const fmtShare = (v: number) => `${Math.round(v * 100).toLocaleString(loc(lang))}%`;
   const fmtPct = (v: number) => `${v >= 0 ? '+' : ''}${v.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 
   const [budget, setBudget] = useState('12000');
@@ -57,66 +47,10 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
     const sp = parseFloat(startPrice) || 0;
     if (b <= 0 || m <= 0 || base <= 0 || sp <= 0) return null;
 
-    const prices = simulatePricePath(sp, m, volatility);
-
-    // Target value path
-    const targetValues: number[] = [];
-    for (let i = 0; i <= m; i++) {
-      if (targetPath === 'aggressive') {
-        targetValues.push(b * Math.pow(i / m, 1.5));
-      } else {
-        targetValues.push((b / m) * i);
-      }
-    }
-
-    // DVA simulation
-    let dvaUnits = 0;
-    let dvaTotalInvested = 0;
-    let dvaInvestMore = 0;
-    let dvaInvestLess = 0;
-    const dvaMonthly: { month: number; invested: number; value: number; units: number }[] = [];
-
-    for (let i = 1; i <= m; i++) {
-      const currentValue = dvaUnits * prices[i];
-      const targetValue = targetValues[i];
-      const gap = targetValue - currentValue;
-      const investAmount = Math.max(0, Math.min(gap, base * 2));
-      const actualInvest = Math.min(investAmount, b - dvaTotalInvested);
-
-      if (actualInvest > base) dvaInvestMore++;
-      else if (actualInvest < base) dvaInvestLess++;
-
-      const unitsBought = prices[i] > 0 ? actualInvest / prices[i] : 0;
-      dvaUnits += unitsBought;
-      dvaTotalInvested += actualInvest;
-      dvaMonthly.push({ month: i, invested: actualInvest, value: dvaUnits * prices[i], units: dvaUnits });
-    }
-
-    // DCA simulation
-    let dcaUnits = 0;
-    let dcaTotalInvested = 0;
-    const dcaMonthly: { month: number; invested: number; value: number; units: number }[] = [];
-
-    for (let i = 1; i <= m; i++) {
-      const investAmount = Math.min(base, b - dcaTotalInvested);
-      const unitsBought = prices[i] > 0 ? investAmount / prices[i] : 0;
-      dcaUnits += unitsBought;
-      dcaTotalInvested += investAmount;
-      dcaMonthly.push({ month: i, invested: investAmount, value: dcaUnits * prices[i], units: dcaUnits });
-    }
-
-    const dvaFinal = dvaUnits * prices[m];
-    const dcaFinal = dcaUnits * prices[m];
-    const dvaAvgCost = dvaUnits > 0 ? dvaTotalInvested / dvaUnits : 0;
-    const dcaAvgCost = dcaUnits > 0 ? dcaTotalInvested / dcaUnits : 0;
-    const outperformance = dcaFinal > 0 ? ((dvaFinal - dcaFinal) / dcaFinal) * 100 : 0;
-
-    return {
-      dvaTotalInvested, dcaTotalInvested, dvaFinal, dcaFinal,
-      dvaAvgCost, dcaAvgCost, outperformance,
-      dvaInvestMore, dvaInvestLess,
-      dvaMonthly, dcaMonthly,
-    };
+    return compareAveraging({
+      budget: b, months: m, monthly: base, startPrice: sp,
+      volatility: MONTHLY_VOLATILITY[volatility], backLoaded: targetPath === 'aggressive',
+    });
   }, [budget, period, baseMo, volatility, startPrice, targetPath]);
 
   const reset = () => {
@@ -193,29 +127,31 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
         <div className="calc-results-panel">
           {result ? (
             <>
-              <div className={`result-hero ${result.outperformance >= 0 ? 'profit' : 'loss'}`}>
-                <span className="result-hero-label">{getUiString(lang, 'DVA vs DCA')}</span>
-                <span className="result-hero-value"><BarChart3 size={28} />{fmtPct(result.outperformance)}</span>
-                <span className={`result-hero-roi ${result.outperformance >= 0 ? 'profit' : 'loss'}`}>
-                  {result.outperformance >= 0 ? getUiString(lang, 'DVA outperforms') : getUiString(lang, 'DCA outperforms')}
+              <div className={`result-hero ${result.medianGapPct >= 0 ? 'profit' : 'loss'}`}>
+                <span className="result-hero-label">{getUiString(lang, 'DVA ended ahead of DCA')}</span>
+                <span className="result-hero-value"><BarChart3 size={28} />{fmtShare(result.dvaAhead)}</span>
+                <span className={`result-hero-roi ${result.medianGapPct >= 0 ? 'profit' : 'loss'}`}>
+                  {getUiString(lang, 'of {n} simulated price paths').replace('{n}', String(result.paths))}
                 </span>
               </div>
 
               <div className="result-breakdown">
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'DVA Total Invested')}</span><span className="result-value">{fmtUSD(result.dvaTotalInvested)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'DCA Total Invested')}</span><span className="result-value">{fmtUSD(result.dcaTotalInvested)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Typical Difference (% of budget)')}</span><span className="result-value">{fmtPct(result.medianGapPct)}</span></div>
                 <div className="result-divider" />
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'DVA Final Value')}</span><span className="result-value profit">{fmtUSD(result.dvaFinal)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'DCA Final Value')}</span><span className="result-value">{fmtUSD(result.dcaFinal)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'DVA Total Invested')}</span><span className="result-value">{fmtUSD(result.dva.invested)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'DCA Total Invested')}</span><span className="result-value">{fmtUSD(result.dca.invested)}</span></div>
                 <div className="result-divider" />
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'DVA Avg Cost')}</span><span className="result-value">{fmtUSD(result.dvaAvgCost)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'DCA Avg Cost')}</span><span className="result-value">{fmtUSD(result.dcaAvgCost)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'DVA Final Value with Unspent Cash')}</span><span className="result-value">{fmtUSD(result.dva.wealth)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'DCA Final Value with Unspent Cash')}</span><span className="result-value">{fmtUSD(result.dca.wealth)}</span></div>
                 <div className="result-divider" />
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Months DVA invested more')}</span><span className="result-value">{result.dvaInvestMore}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Months DVA invested less')}</span><span className="result-value">{result.dvaInvestLess}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'DVA Avg Cost')}</span><span className="result-value">{fmtUSD(result.dva.averageCost)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'DCA Avg Cost')}</span><span className="result-value">{fmtUSD(result.dca.averageCost)}</span></div>
+                <div className="result-divider" />
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Months DVA invested more')}</span><span className="result-value">{fmtNum(result.monthsMore)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Months DVA invested less')}</span><span className="result-value">{fmtNum(result.monthsLess)}</span></div>
               </div>
 
-              <p className="calc-disclaimer"><Info size={14} />{getUiString(lang, 'Uses a simulated price path based on volatility setting. Real results depend on actual market conditions. Not financial advice.')}</p>
+              <p className="calc-disclaimer"><Info size={14} />{getUiString(lang, 'Medians over simulated price paths without a trend: 5%, 12% or 25% volatility a month. In a steadily rising market DCA usually wins, because DVA buys less. Not financial advice.')}</p>
             </>
           ) : (
             <div className="results-empty">

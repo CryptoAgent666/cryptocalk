@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { ArrowRightLeft, Info, RotateCcw, Shield } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtFixed } from '../i18n/format';
 
 interface BridgeDef {
   name: string;
@@ -148,7 +148,7 @@ function BridgeComparator({ lang = 'en' }: { lang?: string }) {
                     </div>
                     <div className="result-row">
                       <span className="result-label">{getUiString(lang, 'Security score')}</span>
-                      <span className="result-value">{row.securityScore.toFixed(1)} / 5</span>
+                      <span className="result-value">{fmtFixed(row.securityScore, 1, lang)} / 5</span>
                     </div>
                   </div>
                 ))}

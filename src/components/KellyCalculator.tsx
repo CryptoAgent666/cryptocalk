@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Dice5, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { finiteOr } from '../utils/input-limits';
 
 
 
@@ -60,6 +61,9 @@ function KellyCalculator({ lang = 'en' }: { lang?: string }) {
       fullKellyUsd: totalCapital * fullKelly,
       halfKellyUsd: totalCapital * halfKelly,
       quarterKellyUsd: totalCapital * quarterKelly,
+      // Risking R when the average losing trade costs avgLoss% of the position means a position of R / avgLoss%.
+      positionUsd: (totalCapital * halfKelly) / (avgLoss / 100),
+      positionShare: halfKelly / (avgLoss / 100),
     };
   }, [winRate, avgWinPct, avgLossPct, capital]);
 
@@ -183,7 +187,7 @@ function KellyCalculator({ lang = 'en' }: { lang?: string }) {
           {result ? (
             <>
               <div className={`result-hero ${result.halfKelly > 0 ? 'profit' : 'loss'}`}>
-                <span className="result-hero-label">{getUiString(lang, 'Suggested Position Size (Half Kelly)')}</span>
+                <span className="result-hero-label">{getUiString(lang, 'Amount to Risk per Trade (Half Kelly)')}</span>
                 <span className="result-hero-value"><Dice5 size={28} />{(result.halfKelly * 100).toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
                 <span className={`result-hero-roi ${result.halfKelly > 0 ? 'profit' : 'loss'}`}>
                   {formatUSD(result.halfKellyUsd)} {getUiString(lang, 'per trade')}
@@ -195,10 +199,14 @@ function KellyCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="result-row"><span className="result-label">{getUiString(lang, 'Half Kelly')}</span><span className={`result-value ${result.halfKelly > 0 ? 'profit' : 'loss'}`}>{(result.halfKelly * 100).toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ({formatUSD(result.halfKellyUsd)})</span></div>
                 <div className="result-row"><span className="result-label">{getUiString(lang, 'Quarter Kelly')}</span><span className={`result-value ${result.quarterKelly > 0 ? 'profit' : 'loss'}`}>{(result.quarterKelly * 100).toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ({formatUSD(result.quarterKellyUsd)})</span></div>
                 <div className="result-divider" />
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Position Size for That Risk (Half Kelly)')}</span><span className="result-value">{finiteOr(result.positionUsd, formatUSD)} ({finiteOr(result.positionShare, (n) => n.toLocaleString(loc(lang), { maximumFractionDigits: 2 }))}×)</span></div>
                 <div className="result-row"><span className="result-label">{getUiString(lang, 'Expected edge per trade')}</span><span className={`result-value ${result.edgePerTradePct >= 0 ? 'profit' : 'loss'}`}>{result.edgePerTradePct >= 0 ? '+' : ''}{result.edgePerTradePct.toLocaleString(loc(lang), { minimumFractionDigits: 3, maximumFractionDigits: 3 })}%</span></div>
                 <div className="result-row"><span className="result-label">{getUiString(lang, 'Chance of 5-loss streak')}</span><span className="result-value">{result.lossStreak5Prob.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span></div>
               </div>
 
+              {result.positionShare > 1 && (
+                <p className="calc-disclaimer"><Info size={14} />{getUiString(lang, 'This position is larger than the account, so it needs leverage. With a small average loss Kelly allows sizes that one bad gap in the price can wipe out.')}</p>
+              )}
               <p className="calc-disclaimer"><Info size={14} />{getUiString(lang, 'Kelly assumes stable edge and independent outcomes. For volatile markets, fractional Kelly is typically safer than full Kelly.')}</p>
             </>
           ) : (

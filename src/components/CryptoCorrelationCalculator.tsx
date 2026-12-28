@@ -7,7 +7,7 @@ import {
     BarChart3,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtFixed } from '../i18n/format';
 
 interface Results {
     correlation: number;
@@ -180,7 +180,7 @@ function CryptoCorrelationCalculator({ lang = 'en' }: { lang?: string }) {
                                 </span>
                                 <span className="result-hero-value" style={{ color: getCorrelationColor(results.correlation) }}>
                                     <TrendingUp size={28} />
-                                    {results.correlation.toFixed(4)}
+                                    {fmtFixed(results.correlation, 4, lang)}
                                 </span>
                                 <span className="result-hero-roi profit">
                                     {results.interpretation}
@@ -190,7 +190,7 @@ function CryptoCorrelationCalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="result-breakdown">
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Correlation (r)')}</span>
-                                    <span className="result-value">{results.correlation.toFixed(4)}</span>
+                                    <span className="result-value">{fmtFixed(results.correlation, 4, lang)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'R-Squared (R\u00B2)')}</span>

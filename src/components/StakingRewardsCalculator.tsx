@@ -16,7 +16,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -226,9 +226,9 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
     }).format(n));
 
     const formatTokens = (n: number) => {
-        if (n >= 1000) return n.toFixed(2);
-        if (n >= 1) return n.toFixed(4);
-        return n.toFixed(6);
+        if (n >= 1000) return fmtFixed(n, 2, lang);
+        if (n >= 1) return fmtFixed(n, 4, lang);
+        return fmtFixed(n, 6, lang);
     };
 
     const sym = selectedCoin ? selectedCoin.symbol.toUpperCase() : '';
@@ -328,7 +328,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* APY */}
                     <div className="input-group">
-                        <label htmlFor="stk-apy"><Percent size={14} /> {getUiString(lang, 'Staking APY')}</label>
+                        <label htmlFor="stk-apy"><Percent size={14} /> {getUiString(lang, 'Annual Reward Rate (APR)')}</label>
                         <div className="pills-row">
                             {[3, 5, 7, 10, 15, 20].map((a) => (
                                 <button key={a} className={`pill-btn ${stakingApy === String(a) ? 'active' : ''}`}
@@ -404,7 +404,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                         <>
                             {/* Hero */}
                             <div className="result-hero" style={{ borderColor: 'var(--color-accent-green)' }}>
-                                <span className="result-hero-label">{getUiString(lang, 'Total After')} {days >= 365 ? `${(days / 365).toFixed(1)} ${getUiString(lang, 'Years')}` : `${days} ${getUiString(lang, 'Days')}`}</span>
+                                <span className="result-hero-label">{getUiString(lang, 'Total After')} {days >= 365 ? `${fmtFixed((days / 365), 1, lang)} ${getUiString(lang, 'Years')}` : `${days} ${getUiString(lang, 'Days')}`}</span>
                                 <span className="result-hero-value" style={{ color: 'var(--color-accent-green)' }}>
                                     <Coins size={28} />
                                     {formatUSD(finalValueCompound)}
@@ -441,7 +441,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-value">{formatUSD(amount)}</span>
                                 </div>
                                 <div className="result-row">
-                                    <span className="result-label">{getUiString(lang, 'Staking APY')}</span>
+                                    <span className="result-label">{getUiString(lang, 'Annual Reward Rate (APR)')}</span>
                                     <span className="result-value">{fmtPctValue(stakingApy, lang)}%</span>
                                 </div>
                                 <div className="result-row">
@@ -449,7 +449,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-value fee">{fmtPctValue(validatorFee, lang)}%</span>
                                 </div>
                                 <div className="result-row">
-                                    <span className="result-label">{getUiString(lang, 'Effective APY')}</span>
+                                    <span className="result-label">{getUiString(lang, 'Rate After Commission')}</span>
                                     <span className="result-value profit">{(effectiveApy * 100).toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
                                 </div>
                                 <div className="result-divider" />
@@ -457,9 +457,15 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-label">{getUiString(lang, 'Compounding')}</span>
                                     <span className="result-value">{autoCompound ? getUiString(lang, 'Daily (365×/yr)') : getUiString(lang, 'None (simple)')}</span>
                                 </div>
+                                {autoCompound && (
+                                    <div className="result-row">
+                                        <span className="result-label">{getUiString(lang, 'APY with Daily Compounding')}</span>
+                                        <span className="result-value profit">{finiteOr((Math.pow(1 + effectiveApy / 365, 365) - 1) * 100, (n) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`)}</span>
+                                    </div>
+                                )}
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Staking Period')}</span>
-                                    <span className="result-value">{days} {getUiString(lang, 'days')} ({years.toFixed(1)} {getUiString(lang, 'years')})</span>
+                                    <span className="result-value">{days} {getUiString(lang, 'days')} ({fmtFixed(years, 1, lang)} {getUiString(lang, 'years')})</span>
                                 </div>
                                 <div className="result-divider" />
                                 <div className="result-row">

@@ -8,6 +8,7 @@ import {
     Zap,
     ArrowRight,
 } from 'lucide-react';
+import { loc, fmtFixed } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 import { MARKET_SNAPSHOT, ethx } from '../data/market-snapshot';
 
@@ -152,9 +153,9 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
     };
 
     const formatETH = (n: number) => {
-        if (n < 0.000001) return `${(n * 1e9).toFixed(4)} Gwei`;
-        if (n < 0.001) return `${n.toFixed(8)} ${currentNetwork.symbol}`;
-        return `${n.toFixed(6)} ${currentNetwork.symbol}`;
+        if (n < 0.000001) return `${fmtFixed((n * 1e9), 4, lang)} Gwei`;
+        if (n < 0.001) return `${fmtFixed(n, 8, lang)} ${currentNetwork.symbol}`;
+        return `${fmtFixed(n, 6, lang)} ${currentNetwork.symbol}`;
     };
 
     return (
@@ -201,7 +202,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                             <select value={txType} onChange={(e) => setTxType(e.target.value)} id="gas-tx-type" className="input-select">
                                 {TX_TYPES.map((t) => (
                                     <option key={t.id} value={t.id}>
-                                        {getUiString(lang, t.label)} {t.gas > 0 ? `(${t.gas.toLocaleString()} gas)` : ''}
+                                        {getUiString(lang, t.label)} {t.gas > 0 ? `(${t.gas.toLocaleString(loc(lang))} gas)` : ''}
                                     </option>
                                 ))}
                             </select>
@@ -340,7 +341,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Gas Limit')}</span>
-                                    <span className="result-value">{gasLimit.toLocaleString()} gas</span>
+                                    <span className="result-value">{gasLimit.toLocaleString(loc(lang))} gas</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Gas Price')}</span>
@@ -386,7 +387,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                                     background: row.label === currentTx.label ? `${currentNetwork.color}08` : 'transparent',
                                                 }}>
                                                     <td style={{ padding: '8px', fontWeight: row.label === currentTx.label ? 600 : 400 }}>{getUiString(lang, row.label)}</td>
-                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>{row.gas.toLocaleString()}</td>
+                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>{row.gas.toLocaleString(loc(lang))}</td>
                                                     <td style={{ padding: '8px', textAlign: 'right', fontWeight: 600, color: row.cost > 10 ? 'var(--color-accent-red)' : row.cost > 1 ? 'var(--color-text)' : 'var(--color-accent-green)' }}>
                                                         {formatUSD(row.cost)}
                                                     </td>

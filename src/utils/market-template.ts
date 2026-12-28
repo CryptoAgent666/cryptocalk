@@ -10,7 +10,7 @@
  *   {{btc/1000|num}}k        → 50k             (the "$", "k", "T" etc. stay literal around the token)
  *   {{asof}} / {{asof_ru_gen}} → December 2026 / декабря 2026
  *
- * Expressions: numbers (incl. 1e5, 50_000), snapshot keys, + - * / ( ), unary minus. Formats:
+ * Expressions: numbers (incl. 1e5, 50_000), snapshot keys, results from ./market-derived (gridNet…), + - * / ( ), unary minus. Formats:
  * num[:d], rnum[:d] (regular space), rnumnb[:d] (no-break space), usd[:d] ($50,000), rusd[:d] ($50 000),
  * susd[:d] / rsusd[:d] (signed: +$0.81, −$0.26). Append "!" to the name (num!, usd!:2) when the sentence only makes
  * sense for a positive value: the build then fails instead of printing "pays back in -5,000 days".
@@ -19,12 +19,14 @@
  * fails the build instead of shipping "{{btc|nmu}}" to readers.
  */
 import { MARKET_SNAPSHOT, MARKET_TEXT } from '../data/market-snapshot';
+import { MARKET_DERIVED } from './market-derived';
 
 type Vars = Record<string, number>;
 
-const DEFAULT_VARS: Vars = Object.fromEntries(
-  Object.entries(MARKET_SNAPSHOT).filter(([, v]) => typeof v === 'number'),
-) as Vars;
+const DEFAULT_VARS: Vars = {
+  ...(Object.fromEntries(Object.entries(MARKET_SNAPSHOT).filter(([, v]) => typeof v === 'number')) as Vars),
+  ...MARKET_DERIVED,
+};
 
 function evaluate(expr: string, vars: Vars): number {
   const src = expr.replace(/\s+/g, '');

@@ -16,7 +16,7 @@ import {
     XCircle,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { fmtCoinPrice, fmtCompact, fmtCompactUsd, loc, fmtFixed, fmtUsdFixed } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -367,7 +367,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
 
     const formatUSD = (n: number) => {
         if (Math.abs(n) < 0.01 && n !== 0) {
-            return '$' + n.toFixed(8);
+            return fmtUsdFixed(n, 8, lang);
         }
         return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
             style: 'currency',
@@ -377,28 +377,11 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
         }).format(n);
     };
 
-    const formatPrice = (n: number) => {
-        if (n >= 1) return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        if (n >= 0.01) return '$' + n.toFixed(4);
-        if (n >= 0.0001) return '$' + n.toFixed(6);
-        return '$' + n.toFixed(8);
-    };
+    const formatPrice = (n: number) => fmtCoinPrice(n, lang);
 
-    const formatBigNumber = (n: number) => {
-        if (n >= 1_000_000_000_000) return '$' + (n / 1_000_000_000_000).toFixed(2) + 'T';
-        if (n >= 1_000_000_000) return '$' + (n / 1_000_000_000).toFixed(2) + 'B';
-        if (n >= 1_000_000) return '$' + (n / 1_000_000).toFixed(2) + 'M';
-        if (n >= 1_000) return '$' + (n / 1_000).toFixed(2) + 'K';
-        return '$' + n.toFixed(2);
-    };
+    const formatBigNumber = (n: number) => fmtCompactUsd(n, lang);
 
-    const formatSupply = (n: number) => {
-        if (n >= 1_000_000_000_000) return (n / 1_000_000_000_000).toFixed(2) + 'T';
-        if (n >= 1_000_000_000) return (n / 1_000_000_000).toFixed(2) + 'B';
-        if (n >= 1_000_000) return (n / 1_000_000).toFixed(2) + 'M';
-        if (n >= 1_000) return (n / 1_000).toFixed(2) + 'K';
-        return n.toLocaleString(loc(lang));
-    };
+    const formatSupply = (n: number) => fmtCompact(n, lang);
 
     const getRealismIcon = (realism: 'green' | 'yellow' | 'red') => {
         switch (realism) {
@@ -649,13 +632,13 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                                 </span>
                                 <span className="result-hero-value">
                                     {results.mode === 'price'
-                                        ? <><DollarSign size={28} />{results.calculatedPrice !== undefined ? formatPrice(results.calculatedPrice).replace('$', '') : '—'}</>
+                                        ? <>{results.calculatedPrice !== undefined ? formatPrice(results.calculatedPrice) : '—'}</>
                                         : <><BarChart3 size={28} />{results.calculatedMarketCap !== undefined ? formatBigNumber(results.calculatedMarketCap) : '—'}</>
                                     }
                                 </span>
                                 <span className={`result-hero-roi ${results.growthMultiplier >= 1 ? 'profit' : 'fee'}`}>
                                     {results.growthMultiplier > 0
-                                        ? `${results.growthMultiplier >= 1 ? '+' : ''}${results.growthMultiplier.toFixed(2)}x ${getUiString(lang, 'from current')}`
+                                        ? `${results.growthMultiplier >= 1 ? '+' : ''}${fmtFixed(results.growthMultiplier, 2, lang)}x ${getUiString(lang, 'from current')}`
                                         : getUiString(lang, 'Select a coin to see multiplier')}
                                 </span>
                             </div>
@@ -666,7 +649,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-label">{getUiString(lang, 'Growth Multiplier')}</span>
                                     <span className={`result-value ${results.growthMultiplier >= 1 ? 'profit' : 'fee'}`}>
                                         {results.growthMultiplier > 0
-                                            ? `${results.growthMultiplier.toFixed(2)}x`
+                                            ? `${fmtFixed(results.growthMultiplier, 2, lang)}x`
                                             : getUiString(lang, 'N/A')}
                                     </span>
                                 </div>
@@ -720,7 +703,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                                             <span className="result-value">
                                                 {formatPrice(comp.impliedPrice)}
                                                 <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginLeft: '4px' }}>
-                                                    ({comp.multiplier.toFixed(1)}x)
+                                                    ({fmtFixed(comp.multiplier, 1, lang)}x)
                                                 </span>
                                             </span>
                                         </div>

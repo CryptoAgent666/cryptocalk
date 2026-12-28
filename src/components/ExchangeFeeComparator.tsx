@@ -9,41 +9,12 @@ import {
     TrendingDown,
     BarChart3,
 } from 'lucide-react';
+import { EXCHANGES, ratesFor, type VolumeTier } from '../data/exchange-fees';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtUsdFixed } from '../i18n/format';
 
 type TradeType = 'spot' | 'futures';
 type OrderType = 'maker' | 'taker';
-type VolumeTier = '<10K' | '10K-50K' | '50K-1M' | '>1M';
-
-interface ExchangeData {
-    name: string;
-    spot: { maker: number; taker: number };
-    futures: { maker: number; taker: number };
-    discount?: { token: string; percent: number };
-}
-
-const EXCHANGES: ExchangeData[] = [
-    { name: 'Binance', spot: { maker: 0.10, taker: 0.10 }, futures: { maker: 0.02, taker: 0.05 }, discount: { token: 'BNB', percent: 25 } },
-    { name: 'Bybit', spot: { maker: 0.10, taker: 0.10 }, futures: { maker: 0.02, taker: 0.055 } },
-    { name: 'OKX', spot: { maker: 0.08, taker: 0.10 }, futures: { maker: 0.02, taker: 0.05 }, discount: { token: 'OKB', percent: 25 } },
-    // Coinbase Advanced US entry pricing from 16 Sep 2026 (0.25/0.50 in EU/UK); Kraken Pro $0+ tier, falls to 0.22/0.38 from $10K/month. Checked 2026-10-13.
-    { name: 'Coinbase', spot: { maker: 0.50, taker: 0.90 }, futures: { maker: 0.02, taker: 0.05 } },
-    { name: 'Kraken', spot: { maker: 0.40, taker: 0.80 }, futures: { maker: 0.02, taker: 0.05 } },
-    { name: 'KuCoin', spot: { maker: 0.10, taker: 0.10 }, futures: { maker: 0.02, taker: 0.06 }, discount: { token: 'KCS', percent: 20 } },
-    { name: 'Gate.io', spot: { maker: 0.20, taker: 0.20 }, futures: { maker: 0.015, taker: 0.05 }, discount: { token: 'GT', percent: 25 } },
-    { name: 'Bitget', spot: { maker: 0.10, taker: 0.10 }, futures: { maker: 0.02, taker: 0.06 }, discount: { token: 'BGB', percent: 20 } },
-    { name: 'MEXC', spot: { maker: 0.00, taker: 0.10 }, futures: { maker: 0.00, taker: 0.03 } },
-    { name: 'HTX', spot: { maker: 0.20, taker: 0.20 }, futures: { maker: 0.02, taker: 0.05 }, discount: { token: 'HT', percent: 25 } },
-];
-
-const VOLUME_MULTIPLIERS: Record<VolumeTier, number> = {
-    '<10K': 1.0,
-    '10K-50K': 0.9,
-    '50K-1M': 0.8,
-    '>1M': 0.6,
-};
-
 const VOLUME_TIERS: { id: VolumeTier; label: string }[] = [
     { id: '<10K', label: '<$10K' },
     { id: '10K-50K', label: '$10K-$50K' },
@@ -61,26 +32,21 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
 
     const amount = parseFloat(tradeAmount) || 0;
     const hasInputs = amount > 0;
-    const tierMultiplier = VOLUME_MULTIPLIERS[volumeTier];
 
     // Calculate fees for each exchange
     const results = EXCHANGES.map((exchange) => {
-        const baseFees = tradeType === 'spot' ? exchange.spot : exchange.futures;
-        const baseRate = orderType === 'maker' ? baseFees.maker : baseFees.taker;
-        const effectiveRate = baseRate * tierMultiplier;
+        const rates = ratesFor(exchange, tradeType, volumeTier);
+        const effectiveRate = orderType === 'maker' ? rates.maker : rates.taker;
         const feeAmount = amount * (effectiveRate / 100);
-
-        let discountedFee: number | null = null;
-        let discountedRate: number | null = null;
-        if (exchange.discount) {
-            const discountMult = 1 - exchange.discount.percent / 100;
-            discountedRate = effectiveRate * discountMult;
-            discountedFee = amount * (discountedRate / 100);
-        }
+        const discountPct = exchange.discount?.[tradeType] ?? 0;
+        const discountedRate = discountPct > 0 && effectiveRate > 0 ? effectiveRate * (1 - discountPct / 100) : null;
+        const discountedFee = discountedRate !== null ? amount * (discountedRate / 100) : null;
 
         return {
             ...exchange,
             effectiveRate,
+            published: rates.published,
+            discountPct,
             feeAmount,
             discountedRate,
             discountedFee,
@@ -100,8 +66,8 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
     };
 
     const formatUSD = (n: number) => {
-        if (n < 0.01 && n > 0) return `$${n.toFixed(6)}`;
-        if (n < 1) return `$${n.toFixed(4)}`;
+        if (n < 0.01 && n > 0) return fmtUsdFixed(n, 6, lang);
+        if (n < 1 && n > 0) return fmtUsdFixed(n, 4, lang);
         return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
             style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
         }).format(n);
@@ -243,7 +209,7 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Volume Tier')}</span>
-                                    <span className="result-value">{getUiString(lang, VOLUME_TIERS.find(t => t.id === volumeTier)?.label || '')} ({tierMultiplier}x)</span>
+                                    <span className="result-value">{getUiString(lang, VOLUME_TIERS.find(t => t.id === volumeTier)?.label || '')}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Trade Amount')}</span>
@@ -292,7 +258,7 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
                                                         padding: '8px', textAlign: 'right',
                                                         color: 'var(--color-text-secondary)',
                                                     }}>
-                                                        {formatRate(row.effectiveRate)}
+                                                        {formatRate(row.effectiveRate)}{row.published ? '' : '*'}
                                                     </td>
                                                     <td style={{
                                                         padding: '8px', textAlign: 'right', fontWeight: 600,
@@ -306,7 +272,7 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
                                                         fontSize: '0.78rem',
                                                     }}>
                                                         {row.discountedFee !== null
-                                                            ? `${formatUSD(row.discountedFee)} (${row.discount!.token} -${row.discount!.percent}%)`
+                                                            ? `${formatUSD(row.discountedFee)} (${row.discount!.token} −${row.discountPct}%)`
                                                             : '—'
                                                         }
                                                     </td>
@@ -319,7 +285,8 @@ function ExchangeFeeComparator({ lang = 'en' }: { lang?: string }) {
 
                             <p className="calc-disclaimer">
                                 <Info size={12} />
-                                {getUiString(lang, 'Fee rates may change. Check each exchange for current rates.')}
+                                {volumeTier !== '<10K' && getUiString(lang, '* Entry rate: no published rate for this volume, so an active account may pay less.') + ' '}
+                                {getUiString(lang, 'Rates checked in December 2026 (Coinbase in October, US accounts). They change and depend on your country, so check the exchange before trading.')}
                             </p>
                         </>
                     ) : (

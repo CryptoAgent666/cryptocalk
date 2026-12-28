@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 const WIN_RATE_PRESETS = [40, 45, 50, 55];
 const AVG_WIN_R_PRESETS = [1, 1.5, 2, 3];
@@ -241,7 +241,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
                 <span className="result-hero-value">
                   <BarChart3 size={28} />
                   {result.expectancyR >= 0 ? '+' : ''}
-                  {result.expectancyR.toFixed(3)}R
+                  {fmtFixed(result.expectancyR, 3, lang)}R
                 </span>
                 <span className={`result-hero-roi ${result.expectancyR > 0 ? 'profit' : 'loss'}`}>{getUiString(lang, result.rating)}</span>
               </div>
@@ -279,7 +279,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Profit factor')}</span>
-                  <span className={`result-value ${result.profitFactor >= 1 ? 'profit' : 'loss'}`}>{result.profitFactor.toFixed(2)}</span>
+                  <span className={`result-value ${result.profitFactor >= 1 ? 'profit' : 'loss'}`}>{fmtFixed(result.profitFactor, 2, lang)}</span>
                 </div>
               </div>
 

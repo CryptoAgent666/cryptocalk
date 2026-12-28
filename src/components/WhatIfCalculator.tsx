@@ -14,7 +14,7 @@ import {
     Sparkles,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { fmtCoinPrice, fmtCompactUsd, loc, fmtFixed } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -148,7 +148,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                 priceHistory = chartPrices
                     .filter((_: [number, number], i: number) => i % step === 0 || i === chartPrices.length - 1)
                     .map(([ts, price]: [number, number]) => ({
-                        date: new Date(ts).toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
+                        date: new Date(ts).toLocaleDateString(loc(lang), { month: 'short', year: '2-digit' }),
                         value: (amt / priceThen) * price,
                     }));
             }
@@ -204,21 +204,23 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
 
     const shareOnX = () => {
         if (!result) return;
-        const text = `If I had invested $${result.investedAmount.toLocaleString()} in ${result.coinName} on ${new Date(result.datePurchased).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}, it would be worth $${result.currentValue.toLocaleString('en-US', { maximumFractionDigits: 0 })} today! 🚀 (${result.roi >= 0 ? '+' : ''}${result.roi.toLocaleString(loc(lang), { minimumFractionDigits: 0, maximumFractionDigits: 0 })}% ROI)\n\nCheck yours at CryptoCalk.com`;
+        const text = getUiString(lang, 'If I had invested {amount} in {coin} on {date}, it would be worth {value} today ({roi}).')
+            .replace('{amount}', formatBig(result.investedAmount))
+            .replace('{coin}', result.coinName)
+            .replace('{date}', new Date(result.datePurchased).toLocaleDateString(loc(lang), { month: 'long', day: 'numeric', year: 'numeric' }))
+            .replace('{value}', formatBig(result.currentValue))
+            .replace('{roi}', `${result.roi >= 0 ? '+' : ''}${result.roi.toLocaleString(loc(lang), { maximumFractionDigits: 0 })}%`)
+            + '\n\nCryptoCalk.com';
         try { window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_system'); } catch { window.location.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`; }
     };
 
-    const formatPrice = (n: number) => {
-        if (n >= 1) return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        if (n >= 0.01) return `$${n.toFixed(4)}`;
-        return `$${n.toFixed(8)}`;
-    };
+    const formatPrice = (n: number) => fmtCoinPrice(n, lang);
 
     const formatBig = (n: number) => {
-        if (n >= 1_000_000_000) return `$${(n / 1_000_000_000).toFixed(2)}B`;
-        if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(2)}M`;
-        if (n >= 1000) return `$${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-        return `$${n.toFixed(2)}`;
+        if (n >= 1_000_000) return fmtCompactUsd(n, lang);
+        return new Intl.NumberFormat(loc(lang), {
+            style: 'currency', currency: 'USD', minimumFractionDigits: n >= 1000 ? 0 : 2, maximumFractionDigits: n >= 1000 ? 0 : 2,
+        }).format(n);
     };
 
     // SVG Chart
@@ -430,7 +432,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                         <>
                             {/* Hero */}
                             <div className={`whatif-hero ${result.roi >= 0 ? 'gain' : 'loss'}`}>
-                                <span className="whatif-hero-label">{getUiString(lang, 'Your $') + result.investedAmount.toLocaleString() + getUiString(lang, ' would be worth')}</span>
+                                <span className="whatif-hero-label">{getUiString(lang, 'Your {amount} would be worth').replace('{amount}', formatBig(result.investedAmount))}</span>
                                 <span className="whatif-hero-value">{formatBig(result.currentValue)}</span>
                                 <span className={`whatif-hero-roi ${result.roi >= 0 ? 'positive' : 'negative'}`}>
                                     {result.roi >= 0 ? <TrendingUp size={16} /> : null}
@@ -445,11 +447,11 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="whatif-stats">
                                 <div className="whatif-stat">
                                     <span className="stat-label">{getUiString(lang, 'Invested')}</span>
-                                    <span className="stat-value">${result.investedAmount.toLocaleString()}</span>
+                                    <span className="stat-value">{formatBig(result.investedAmount)}</span>
                                 </div>
                                 <div className="whatif-stat">
                                     <span className="stat-label">{getUiString(lang, 'Coins Bought')}</span>
-                                    <span className="stat-value">{result.coinsBought < 1 ? result.coinsBought.toFixed(6) : result.coinsBought.toFixed(4)} {result.coinSymbol}</span>
+                                    <span className="stat-value">{result.coinsBought < 1 ? fmtFixed(result.coinsBought, 6, lang) : fmtFixed(result.coinsBought, 4, lang)} {result.coinSymbol}</span>
                                 </div>
                                 <div className="whatif-stat">
                                     <span className="stat-label">{getUiString(lang, 'Price Then')}</span>
@@ -467,7 +469,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="whatif-stat">
                                     <span className="stat-label">{getUiString(lang, 'Purchased On')}</span>
-                                    <span className="stat-value">{new Date(result.datePurchased).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                                    <span className="stat-value">{new Date(result.datePurchased).toLocaleDateString(loc(lang), { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                                 </div>
                             </div>
 

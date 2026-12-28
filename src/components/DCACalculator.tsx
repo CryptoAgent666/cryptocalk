@@ -14,7 +14,7 @@ import {
     X,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent } from '../i18n/format';
+import { fmtPercent, loc, fmtFixed } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -247,7 +247,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                 // Record chart point (sample to keep chart manageable)
                 if (i % Math.max(1, Math.floor(prices.length / 60)) === 0 || i === prices.length - 1) {
                     chart.push({
-                        date: new Date(timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: '2-digit' }),
+                        date: new Date(timestamp).toLocaleDateString(loc(lang), { month: 'short', day: 'numeric', year: '2-digit' }),
                         value: totalCoins * price,
                         invested: totalInvested,
                         price: price,
@@ -682,7 +682,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Total')} {selectedCoin?.symbol.toUpperCase() ?? 'COIN'}</span>
-                                    <span className="breakdown-value">{result.totalCoins.toFixed(6)}</span>
+                                    <span className="breakdown-value">{fmtFixed(result.totalCoins, 6, lang)}</span>
                                 </div>
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Number of Purchases')}</span>

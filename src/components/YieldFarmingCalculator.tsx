@@ -12,6 +12,7 @@ import {
     Calendar,
     Clock,
 } from 'lucide-react';
+import { bestInterval, daysToCoverGas, farmResult, nominalRate, type FarmInput } from '../utils/farm-yield';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
 
@@ -119,71 +120,27 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
 
     const hasInputs = depositVal > 0 && rate > 0;
 
-    // Growth over `d` days for the entered rate.
-    //   APR is a NOMINAL rate — compounding it (daily, as rewards are re-deposited) is what turns
-    //   it into an effective yield.
-    //   APY is ALREADY the effective annual yield — compounding it again would double-count the
-    //   compounding, so it is only converted pro-rata to the holding period.
-    // These two were swapped until 2026-08-24: "APY" compounded daily (50% in → 64.8% out, a ~30%
-    // overstatement of every gross-yield figure on the page) while "APR" stayed flat.
-    const growth = (principal: number, d: number) =>
-        rateType === 'APR'
-            ? principal * (Math.pow(1 + rate / 365, d) - 1)
-            : principal * (Math.pow(1 + rate, d / 365) - 1);
-
-    // Gross yield calculation
-    const grossYield = growth(depositVal, days);
-
-    // Harvest count & gas
-    const numHarvests = Math.floor(days / currentFreq.days);
-    const totalGas = entryGas + exitGas + (harvestGas * numHarvests);
-
-    // Impermanent loss
+    // The yield grows with every harvest that is re-deposited, so the harvest interval changes it (src/utils/farm-yield.ts).
+    const farm: FarmInput = {
+        deposit: depositVal,
+        nominal: nominalRate(rate, rateType),
+        days,
+        gasEntry: entryGas,
+        gasExit: exitGas,
+        gasHarvest: harvestGas,
+        il: ilPct / 100,
+    };
+    const { harvests: numHarvests, gross: grossYield, gas: totalGas, net: netYield } = farmResult(farm, currentFreq.days);
     const ilLoss = depositVal * (ilPct / 100);
 
-    // Net yield
-    const netYield = grossYield - totalGas - ilLoss;
-
-    // Optimal harvest frequency
-    const findOptimalHarvest = () => {
-        let optimal = HARVEST_FREQUENCIES[HARVEST_FREQUENCIES.length - 1]; // default Monthly
-        for (const freq of HARVEST_FREQUENCIES) {
-            const harvests = Math.floor(days / freq.days);
-            if (harvests === 0) continue;
-            // Reward per harvest with this frequency
-            const rewardPerHarvest = growth(depositVal, freq.days);
-            // If gas doesn't eat > 50% of reward per harvest, this is viable
-            if (harvestGas <= rewardPerHarvest * 0.5) {
-                optimal = freq;
-                break; // First viable (most frequent) wins
-            }
-        }
-        return optimal;
-    };
-
-    const optimalHarvest = hasInputs ? findOptimalHarvest() : null;
-
-    // Break-even period: days until cumulative yield > total gas (entry + exit + harvests up to that point)
-    const findBreakEven = () => {
-        const fixedGas = entryGas + exitGas;
-        for (let d = 1; d <= days * 2 && d <= 3650; d++) {
-            const yieldAtDay = growth(depositVal, d);
-            const harvestsAtDay = Math.floor(d / currentFreq.days);
-            const gasAtDay = fixedGas + (harvestGas * harvestsAtDay);
-            if (yieldAtDay >= gasAtDay) return d;
-        }
-        return null; // never breaks even
-    };
-
-    const breakEvenDays = hasInputs ? findBreakEven() : null;
+    const bestDays = hasInputs ? bestInterval(farm, HARVEST_FREQUENCIES.map((f) => f.days)) : null;
+    const optimalHarvest = HARVEST_FREQUENCIES.find((f) => f.days === bestDays) ?? null;
+    const breakEvenDays = hasInputs ? daysToCoverGas(farm, currentFreq.days) : null;
 
     // Reference table: gas impact at different deposit sizes
-    const referenceRows = REFERENCE_DEPOSITS.map(dep => {
-        const gross = growth(dep, days);
-        const gas = entryGas + exitGas + (harvestGas * numHarvests);
-        const gasPctOfYield = gross > 0 ? (gas / gross) * 100 : 100;
-        const net = gross - gas - (dep * (ilPct / 100));
-        return { deposit: dep, gross, gas, gasPct: gasPctOfYield, net };
+    const referenceRows = REFERENCE_DEPOSITS.map((dep) => {
+        const r = farmResult({ ...farm, deposit: dep }, currentFreq.days);
+        return { deposit: dep, gross: r.gross, gas: r.gas, gasPct: r.gross > 0 ? (r.gas / r.gross) * 100 : 100, net: r.net };
     });
 
     const reset = () => {

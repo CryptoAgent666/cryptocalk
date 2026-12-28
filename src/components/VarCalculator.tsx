@@ -3,12 +3,7 @@ import { useMemo, useState } from 'react';
 import { AlertTriangle, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
-
-const Z_SCORE: Record<string, number> = {
-  '90': 1.2816,
-  '95': 1.6449,
-  '99': 2.3263,
-};
+import { valueAtRisk, type Confidence } from '../utils/value-at-risk';
 
 const VOLATILITY_PRESETS = [2, 4, 6, 8, 10];
 const HORIZON_PRESETS = [1, 7, 30, 90];
@@ -49,7 +44,7 @@ function VarCalculator({ lang = 'en' }: { lang?: string }) {
   const [portfolioValue, setPortfolioValue] = useState('25000');
   const [dailyVolatility, setDailyVolatility] = useState('4');
   const [timeHorizonDays, setTimeHorizonDays] = useState('1');
-  const [confidence, setConfidence] = useState<'90' | '95' | '99'>('95');
+  const [confidence, setConfidence] = useState<Confidence>('95');
   const applyScenario = (scenario: (typeof VAR_SCENARIOS)[number]) => {
     setPortfolioValue(scenario.portfolioValue);
     setDailyVolatility(scenario.dailyVolatility);
@@ -65,29 +60,14 @@ function VarCalculator({ lang = 'en' }: { lang?: string }) {
 
   const result = useMemo(() => {
     const value = Number(portfolioValue);
-    const vol = Number(dailyVolatility) / 100;
-    const days = Number(timeHorizonDays);
-    const c = Number(confidence) / 100;
-    const z = Z_SCORE[confidence];
-
-    if ([value, vol, days, c, z].some((v) => !Number.isFinite(v)) || value <= 0 || vol <= 0 || days <= 0) {
-      return null;
-    }
-
-    const sigmaHorizon = vol * Math.sqrt(days);
-    const varAmount = value * z * sigmaHorizon;
-    const varPct = (varAmount / value) * 100;
-
-    const pdf = (1 / Math.sqrt(2 * Math.PI)) * Math.exp((-0.5) * z * z);
-    const tailProb = 1 - c;
-    const expectedShortfall = value * sigmaHorizon * (pdf / tailProb);
-    const expectedShortfallPct = (expectedShortfall / value) * 100;
-
+    if (!(value > 0) || !Number.isFinite(value)) return null;
+    const r = valueAtRisk(Number(dailyVolatility) / 100, Number(timeHorizonDays), confidence);
+    if (!r) return null;
     return {
-      varAmount,
-      varPct,
-      expectedShortfall,
-      expectedShortfallPct,
+      varAmount: value * r.varPct,
+      varPct: r.varPct * 100,
+      expectedShortfall: value * r.esPct,
+      expectedShortfallPct: r.esPct * 100,
     };
   }, [portfolioValue, dailyVolatility, timeHorizonDays, confidence]);
 

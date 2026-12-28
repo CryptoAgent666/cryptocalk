@@ -124,11 +124,13 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
     const priceRatioA = Math.max(0, 1 + changeA / 100);
     const priceRatioB = Math.max(0, 1 + changeB / 100);
     // For IL calculation, what matters is the relative price change
-    const relativeRatio = priceRatioB > 0 ? priceRatioA / priceRatioB : priceRatioA;
+    const relativeRatio = priceRatioB > 0 ? priceRatioA / priceRatioB : Infinity;
 
     // IL formula: IL = 2 * sqrt(r) / (1 + r) - 1, where r = price ratio
     const sqrtR = Math.sqrt(relativeRatio);
-    const ilPercent = (1 + relativeRatio) > 0 ? (2 * sqrtR / (1 + relativeRatio) - 1) * 100 : -100;
+    // If one token falls to zero, the pool is left with only that token: everything a holder would still have is lost.
+    const ilPercent = priceRatioA === 0 && priceRatioB === 0 ? 0
+        : Number.isFinite(relativeRatio) ? (2 * sqrtR / (1 + relativeRatio) - 1) * 100 : -100;
     // HODL value: half in token A, half in token B
     const hodlValue = investment * (priceRatioA * 0.5 + priceRatioB * 0.5);
 

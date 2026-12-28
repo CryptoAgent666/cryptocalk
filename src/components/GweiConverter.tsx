@@ -8,6 +8,7 @@ import {
     Fuel,
     Zap,
 } from 'lucide-react';
+import { loc, fmtUsdFixed } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 import { ethx } from '../data/market-snapshot';
 
@@ -148,8 +149,8 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
     const formatUSD = (n: number) => {
         if (n === 0) return '$0.00';
         if (n < 0.0001 && n > 0) return `$${n.toExponential(2)}`;
-        if (n < 0.01 && n > 0) return `$${n.toFixed(6)}`;
-        if (n < 1) return `$${n.toFixed(4)}`;
+        if (n < 0.01 && n > 0) return fmtUsdFixed(n, 6, lang);
+        if (n < 1) return fmtUsdFixed(n, 4, lang);
         return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
             style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
         }).format(n);
@@ -321,7 +322,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                                                 <tr key={op.label} style={{ borderBottom: '1px solid var(--color-border)' }}>
                                                     <td style={{ padding: '8px', fontWeight: 500 }}>{getUiString(lang, op.label)}</td>
                                                     <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>
-                                                        {op.gas.toLocaleString()}
+                                                        {op.gas.toLocaleString(loc(lang))}
                                                     </td>
                                                     {gweiLevels.map((g) => {
                                                         const costEth = (op.gas * g) / 1e9;

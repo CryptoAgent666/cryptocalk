@@ -231,7 +231,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
     };
 
     const formatUSD = (n: number) =>
-        '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        new Intl.NumberFormat(loc(lang), { style: 'currency', currency: 'USD' }).format(Math.abs(n));
 
     const isProfit = results ? results.profitLoss >= 0 : true;
 

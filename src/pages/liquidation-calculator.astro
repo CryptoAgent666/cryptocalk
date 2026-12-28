@@ -3,6 +3,7 @@ import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import { market } from '../utils/market-template';
+import { BTC_MAINTENANCE, maintenanceFor, type VenueId } from '../data/btc-maintenance-margin';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -14,6 +15,9 @@ import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
 // Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
 const buildDate = CALCULATOR_UPDATED['liquidation-calculator'] ?? '2026-07-03';
+
+const VENUES = Object.keys(BTC_MAINTENANCE) as VenueId[];
+const MMR_SIZES = [10_000, 500_000, 2_000_000];
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
@@ -208,54 +212,30 @@ const LD_0 = [
         </div>
 
         <h2>Exchange Maintenance Margin Rates</h2>
-        <p>Each exchange sets its own maintenance margin requirements, which directly impact your liquidation price. These rates represent the minimum equity percentage you must maintain relative to your position size. Lower MMR means you can withstand larger price movements before liquidation.</p>
+        <p>The maintenance margin is the part of the position value the exchange wants to see left before it closes the trade. It grows with the position size, so a large position is liquidated earlier than a small one at the same leverage. The table shows the BTC perpetual, read from the exchanges' public data on 28 December 2026.</p>
 
         <div class="table-responsive">
           <table>
             <thead>
               <tr>
                 <th>Exchange</th>
-                <th>Base MMR</th>
-                <th>Tier System</th>
-                <th>Liquidation Fee</th>
+                {MMR_SIZES.map((size) => <th>${market(String(size))} position</th>)}
+                <th>Max leverage at ${market(String(MMR_SIZES[0]))}</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Binance</td>
-                <td>0.4%</td>
-                <td>Position-based</td>
-                <td>0.02%</td>
-              </tr>
-              <tr>
-                <td>Bybit</td>
-                <td>0.5%</td>
-                <td>Tier-based</td>
-                <td>0.06%</td>
-              </tr>
-              <tr>
-                <td>OKX</td>
-                <td>0.5%</td>
-                <td>Position-based</td>
-                <td>0.02%</td>
-              </tr>
-              <tr>
-                <td>Kraken</td>
-                <td>0.5%</td>
-                <td>Tier-based</td>
-                <td>0.05%</td>
-              </tr>
-              <tr>
-                <td>Bitget</td>
-                <td>0.4%</td>
-                <td>Position-based</td>
-                <td>0.03%</td>
-              </tr>
+              {VENUES.map((id) => (
+                <tr>
+                  <td>{BTC_MAINTENANCE[id].name}</td>
+                  {MMR_SIZES.map((size) => <td>{(maintenanceFor(id, size).rate * 100).toFixed(2)}%</td>)}
+                  <td>{maintenanceFor(id, MMR_SIZES[0]).maxLeverage}x</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
 
-        <p>Note: These are base rates for standard position sizes. Most exchanges implement tiered systems where larger positions face higher maintenance margin requirements. For example, on Binance, a BTC position over 50,000 USDT may have an MMR of 0.5% or higher. Always check your exchange's tier schedule for positions exceeding typical retail sizes.</p>
+        <p>Smaller coins have higher rates and lower leverage limits. On top of that the exchange keeps a fee for closing the position: on Binance it is 1.25% of the position for BTC and ETH and 1.5% for SOL and DOGE futures, so at high leverage nothing of the margin comes back.</p>
 
         <AuthoritativeSources category="trading-tools" />
 

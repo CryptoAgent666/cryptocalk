@@ -8,7 +8,7 @@ import {
   Rainbow,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent } from '../i18n/format';
+import { fmtCompactUsd, fmtPercent } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
 /* ------------------------------------------------------------------ */
@@ -77,8 +77,7 @@ function RainbowChartCalculator({ lang = 'en' }: { lang?: string }) {
 
   const formatUSD = (n: number) => {
     if (!isFinite(n)) return '\u2014';
-    if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
-    if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e6) return fmtCompactUsd(n, lang);
     return new Intl.NumberFormat(loc, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
   };
 
@@ -209,16 +208,16 @@ function RainbowChartCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Price / Model Ratio')}</span>
-                  <span className="result-value">{results.ratio.toFixed(2)}x</span>
+                  <span className="result-value">{results.ratio.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}x</span>
                 </div>
                 <div className="result-divider" />
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'BTC at Current Price')}</span>
-                  <span className="result-value">{results.btcAtCurrent.toFixed(6)} BTC</span>
+                  <span className="result-value">{results.btcAtCurrent.toLocaleString(loc, { minimumFractionDigits: 6, maximumFractionDigits: 6 })} BTC</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'BTC at Model Price')}</span>
-                  <span className="result-value">{results.btcAtModel.toFixed(6)} BTC</span>
+                  <span className="result-value">{results.btcAtModel.toLocaleString(loc, { minimumFractionDigits: 6, maximumFractionDigits: 6 })} BTC</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Days Since Genesis')}</span>

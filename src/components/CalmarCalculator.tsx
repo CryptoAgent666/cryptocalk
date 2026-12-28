@@ -3,7 +3,7 @@ import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { Gauge, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue } from '../i18n/format';
+import { fmtPctValue, fmtFixed } from '../i18n/format';
 
 const PORTFOLIO_VALUE_PRESETS = [10000, 30000, 50000, 100000];
 const ANNUAL_RETURN_PRESETS = [10, 20, 30, 40];
@@ -179,7 +179,7 @@ function CalmarCalculator({ lang = 'en' }: { lang?: string }) {
             <>
               <div className={`result-hero ${result.calmar >= 1 ? 'profit' : result.calmar >= 0.5 ? '' : 'loss'}`}>
                 <span className="result-hero-label">{getUiString(lang, 'Calmar Ratio')}</span>
-                <span className="result-hero-value"><Gauge size={28} />{result.calmar.toFixed(3)}</span>
+                <span className="result-hero-value"><Gauge size={28} />{fmtFixed(result.calmar, 3, lang)}</span>
                 <span className={`result-hero-roi ${result.calmar >= 1 ? 'profit' : result.calmar >= 0.5 ? '' : 'loss'}`}>{getUiString(lang, result.rating)}</span>
               </div>
 

@@ -11,34 +11,36 @@ import {
     AlertTriangle,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
+// Refreshed 2026-12-28. The large restaking tokens paid 2.3-2.85% in total (weETH, rsETH, ezETH; DefiLlama), at most about
+// 0.7 points more than stETH, so the extra yield in the presets is a few tenths of a percent, not several percent.
 const SCENARIOS = [
     {
         label: 'Conservative 1 AVS',
         ethStaked: '10',
         baseApy: '2.7',
-        restakingApy: '2',
+        restakingApy: '0.1',
         avsCount: '1',
-        avsRewardRate: '1.5',
+        avsRewardRate: '0.1',
         protocolFee: '10',
     },
     {
         label: 'Balanced 3 AVS',
         ethStaked: '32',
         baseApy: '2.7',
-        restakingApy: '3.5',
+        restakingApy: '0.2',
         avsCount: '3',
-        avsRewardRate: '2',
+        avsRewardRate: '0.1',
         protocolFee: '10',
     },
     {
         label: 'Aggressive 5 AVS',
         ethStaked: '32',
         baseApy: '2.7',
-        restakingApy: '5',
+        restakingApy: '0.3',
         avsCount: '5',
-        avsRewardRate: '3',
+        avsRewardRate: '0.1',
         protocolFee: '10',
     },
 ] as const;
@@ -48,9 +50,9 @@ const ETH_PILLS = ['1', '5', '10', '32', '100'];
 function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
     const [ethStaked, setEthStaked] = useState('32');
     const [baseApy, setBaseApy] = useState('2.7');
-    const [restakingApy, setRestakingApy] = useState('3.5');
+    const [restakingApy, setRestakingApy] = useState('0.2');
     const [avsCount, setAvsCount] = useState('3');
-    const [avsRewardRate, setAvsRewardRate] = useState('2');
+    const [avsRewardRate, setAvsRewardRate] = useState('0.1');
     const [protocolFee, setProtocolFee] = useState('10');
     const [ethPrice, setEthPrice] = useState('');
     const [fetchingPrice, setFetchingPrice] = useState(false);
@@ -142,8 +144,8 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
 
     const formatEth = (n: number) => {
         if (!isFinite(n)) return '\u2014';
-        if (n >= 1) return n.toFixed(4);
-        return n.toFixed(6);
+        if (n >= 1) return fmtFixed(n, 4, lang);
+        return fmtFixed(n, 6, lang);
     };
 
     return (
@@ -243,7 +245,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
                         <RotateCcw size={14} /> {getUiString(lang, 'Reset')}
                     </button>
                     <span className="input-hint">
-                        {getUiString(lang, 'Auto-calculates as you type. ETH price fetched from CoinGecko. Adjust AVS count to see risk/reward tradeoffs.')}
+                        {getUiString(lang, 'In December 2026 the large restaking tokens (weETH, rsETH, ezETH) paid 2.3–2.9% a year in total, at most about 0.7 points more than stETH. Points and airdrops are not included.')}
                     </span>
                 </div>
 

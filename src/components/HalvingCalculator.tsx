@@ -13,7 +13,8 @@ import {
     Timer,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { NETWORK_EH } from '../data/market-snapshot';
+import { loc, fmtFixed } from '../i18n/format';
 
 /* ------------------------------------------------------------------ */
 /*  Halving history (hardcoded, accurate)                             */
@@ -66,16 +67,16 @@ const NEXT_HALVING_BLOCK = 1_050_000;
 const CURRENT_REWARD = 3.125;
 const POST_HALVING_REWARD = 1.5625;
 const BLOCKS_PER_DAY = 144;
-const REFERENCE_BLOCK = 840_000;
-const REFERENCE_DATE = Date.UTC(2024, 3, 20); // Apr 20 2024
+// Height read from mempool.space and blockstream.info; the countdown runs from here at 144 blocks a day.
+const REFERENCE_BLOCK = 981_878;
+const REFERENCE_DATE = Date.UTC(2026, 11, 27, 19, 19);
 
-// Simplified network hashrate for revenue estimation. 1,000 EH/s ≈ mempool.space 3-day average
-// (1,008 EH/s) on 2026-10-13; was 856 EH/s (2026-04-18), which overstated miner revenue ~17%.
-const NETWORK_HASHRATE_THS = 1_000_000_000; // 1,000 EH/s in TH/s
+/** Network hashrate in TH/s, from the difficulty in the market snapshot. */
+const NETWORK_HASHRATE_THS = NETWORK_EH * 1e6;
 const HASHRATE_PRESETS = ['50', '100', '200', '500', '1000'];
 const ELECTRICITY_COST_PRESETS = ['0.04', '0.06', '0.08', '0.10', '0.15'];
 const POWER_PRESETS = ['1800', '2500', '3000', '4500', '6000'];
-const BTC_PRICE_PRESETS = ['60000', '80000', '100000', '120000'];
+const BTC_PRICE_PRESETS = ['50000', '75000', '100000', '150000'];
 const HALVING_SCENARIOS = [
     { label: 'Home Rig', hashrate: '100', electricity: '0.10', power: '3000' },
     { label: 'ASIC Pro', hashrate: '200', electricity: '0.08', power: '3250' },
@@ -125,7 +126,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
         const hoursRemaining = (daysRemaining % 1) * 24;
 
         const estimatedDate = new Date(now + daysRemaining * 24 * 60 * 60 * 1000);
-        const estimatedDateStr = estimatedDate.toLocaleDateString('en-US', {
+        const estimatedDateStr = estimatedDate.toLocaleDateString(loc(lang), {
             month: 'long', year: 'numeric',
         });
 
@@ -193,7 +194,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
 
     const formatBTC = (n: number) => {
         if (n < 0.00001) return n.toExponential(4) + ' BTC';
-        return n.toFixed(8) + ' BTC';
+        return fmtFixed(n, 8, lang) + ' BTC';
     };
 
     const formatNumber = (n: number) =>
@@ -375,7 +376,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                         </span>
                         <span className="result-hero-value" style={{ color: 'var(--color-accent-orange)' }}>
                             <Clock size={28} />
-                            {countdown ? `${countdown.daysRemaining} ${getUiString(lang, 'Days')}, ${countdown.hoursRemaining} ${getUiString(lang, 'Hours')}` : '…'}
+                            {countdown ? getUiString(lang, '{d} days, {h} hours').replace('{d}', countdown.daysRemaining.toLocaleString(loc(lang))).replace('{h}', String(countdown.hoursRemaining)) : '…'}
                         </span>
                         <span className="result-hero-roi" style={{ color: 'var(--color-text-muted)' }}>
                             {getUiString(lang, 'Est.')} {countdown?.estimatedDate ?? '…'} &middot; {getUiString(lang, 'Block')} {formatNumber(NEXT_HALVING_BLOCK)}
@@ -394,11 +395,11 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                         </div>
                         <div className="result-row">
                             <span className="result-label">{getUiString(lang, 'Current Block Reward')}</span>
-                            <span className="result-value">{CURRENT_REWARD} BTC</span>
+                            <span className="result-value">{CURRENT_REWARD.toLocaleString(loc(lang), { maximumFractionDigits: 8 })} BTC</span>
                         </div>
                         <div className="result-row">
                             <span className="result-label">{getUiString(lang, 'Post-Halving Reward')}</span>
-                            <span className="result-value">{POST_HALVING_REWARD} BTC</span>
+                            <span className="result-value">{POST_HALVING_REWARD.toLocaleString(loc(lang), { maximumFractionDigits: 8 })} BTC</span>
                         </div>
                     </div>
 
@@ -476,7 +477,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                                 }}>
                                     <AlertTriangle size={18} />
                                     <span>
-                                        <strong>{getUiString(lang, 'Warning:')}</strong> {getUiString(lang, 'Mining will be')} <strong>{getUiString(lang, 'unprofitable')}</strong> {getUiString(lang, 'after the halving at current prices and electricity costs. Consider upgrading hardware or finding cheaper power.')}
+                                        <strong>{getUiString(lang, 'Warning:')}</strong> {getUiString(lang, 'at current prices and electricity costs, mining will lose money after the halving. Consider newer hardware or cheaper power.')}
                                     </span>
                                 </div>
                             )}
@@ -512,7 +513,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                                     {HALVINGS.map((h) => (
                                         <tr key={h.number} style={{ borderBottom: '1px solid var(--color-border)' }}>
                                             <td style={{ padding: '8px', fontWeight: 600 }}>#{h.number}</td>
-                                            <td style={{ padding: '8px', color: 'var(--color-text-muted)' }}>{h.date}</td>
+                                            <td style={{ padding: '8px', color: 'var(--color-text-muted)' }}>{new Date(h.timestamp).toLocaleDateString(loc(lang), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</td>
                                             <td style={{ padding: '8px', textAlign: 'right' }}>{formatUSD(h.priceAtHalving)}</td>
                                             <td style={{
                                                 padding: '8px', textAlign: 'right',
@@ -542,7 +543,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                     {/* Disclaimer */}
                     <p className="calc-disclaimer">
                         <Info size={12} />
-                        {getUiString(lang, 'Block estimates assume ~10 min/block (144 blocks/day). Actual halving date may vary. Mining revenue is a simplified estimate based on ~1,000 EH/s network hashrate. Not financial advice.')}
+                        {getUiString(lang, 'The countdown assumes 144 blocks a day, so the real date can differ by weeks. Mining revenue uses a network hashrate of about {n} EH/s and leaves out transaction fees. Not financial advice.').replace('{n}', String(Math.round(NETWORK_EH)))}
                     </p>
                 </div>
             </div>

@@ -19,7 +19,10 @@ interface Trait {
 interface Results {
     rarityScore: number;
     statisticalRarity: number;
-    rarityRankEstimate: number;
+    /** Sum of -log2(frequency): how surprising the whole set of traits is, in bits. */
+    informationBits: number;
+    /** Items expected to carry the same set if traits were handed out independently. */
+    expectedMatches: number;
     rarityTier: string;
     traitBreakdown: { name: string; frequency: number; contribution: number }[];
 }
@@ -138,24 +141,13 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
             });
         }
 
-        // Estimate rank: percentage position in a normal distribution of rarity scores
-        // Higher score = rarer = lower rank number
-        const avgContribution = rarityScore / validTraits.length;
-        let rankPercentile: number;
-        if (avgContribution >= 100) rankPercentile = 0.001;
-        else if (avgContribution >= 50) rankPercentile = 0.005;
-        else if (avgContribution >= 20) rankPercentile = 0.02;
-        else if (avgContribution >= 10) rankPercentile = 0.10;
-        else if (avgContribution >= 5) rankPercentile = 0.30;
-        else rankPercentile = 0.60;
-
-        const rarityRankEstimate = Math.max(1, Math.round(size * rankPercentile));
         const rarityTier = getRarityTier(rarityScore, validTraits.length);
 
         return {
             rarityScore,
             statisticalRarity,
-            rarityRankEstimate,
+            informationBits: -Math.log2(statisticalRarity),
+            expectedMatches: size * statisticalRarity,
             rarityTier,
             traitBreakdown,
         };
@@ -299,10 +291,12 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
 
                             <div className="result-breakdown">
                                 <div className="result-row">
-                                    <span className="result-label">{getUiString(lang, 'Estimated Rank')}</span>
-                                    <span className="result-value">
-                                        #{formatNumber(results.rarityRankEstimate, 0)} / {formatNumber(parseFloat(collectionSize), 0)}
-                                    </span>
+                                    <span className="result-label">{getUiString(lang, 'Information Content (bits)')}</span>
+                                    <span className="result-value">{formatNumber(results.informationBits, 1)}</span>
+                                </div>
+                                <div className="result-row">
+                                    <span className="result-label">{getUiString(lang, 'Items Expected to Match All Traits')}</span>
+                                    <span className="result-value">{results.expectedMatches >= 1 ? formatNumber(results.expectedMatches, 1) : `< 1 (${formatNumber(results.expectedMatches, 3)})`}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Statistical Rarity')}</span>
@@ -333,7 +327,7 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
 
                             <p className="calc-disclaimer">
                                 <Info size={12} />
-                                {getUiString(lang, 'Rarity scores are estimates. Actual marketplace rankings may use different algorithms (weighted traits, rarity.tools methodology, etc.).')}
+                                {getUiString(lang, 'The tier is the average score per trait: 5 or more is Uncommon, 10 Rare, 20 Epic, 100 Legendary. The exact rank depends on every other item in the collection, so look it up on the marketplace.')}
                             </p>
                         </>
                     ) : (

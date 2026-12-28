@@ -1,25 +1,28 @@
 import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Droplets, Info, RotateCcw, Layers } from 'lucide-react';
+import { MARKET_SNAPSHOT, btcx, ethx, solx } from '../data/market-snapshot';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
 
+const { btc, eth, sol } = MARKET_SNAPSHOT;
 const LP_PRESETS = [
-  { label: 'ETH/USDC V2', tokenAQty: '5', tokenAPrice: '3500', tokenBQty: '17500', tokenBPrice: '1', initialAPrice: '3000', initialBPrice: '1', feesEarned: '450', daysHeld: '90' },
-  { label: 'WBTC/ETH V2', tokenAQty: '0.3', tokenAPrice: '95000', tokenBPrice: '3500', tokenBQty: '8.14', initialAPrice: '90000', initialBPrice: '3500', feesEarned: '380', daysHeld: '60' },
+  { label: 'ETH/USDC V2', tokenAQty: '5', tokenAPrice: ethx(1), tokenBQty: String(5 * eth), tokenBPrice: '1', initialAPrice: ethx(0.85), initialBPrice: '1', feesEarned: '300', daysHeld: '90' },
+  { label: 'WBTC/ETH V2', tokenAQty: '0.3', tokenAPrice: btcx(1), tokenBPrice: ethx(1), tokenBQty: String(Number((0.3 * btc / eth).toFixed(3))), initialAPrice: btcx(0.95), initialBPrice: ethx(1), feesEarned: '380', daysHeld: '60' },
   { label: 'Stable Pair', tokenAQty: '5000', tokenAPrice: '1', tokenBQty: '5000', tokenBPrice: '1', initialAPrice: '1', initialBPrice: '1', feesEarned: '120', daysHeld: '180' },
-  { label: 'SOL/USDC', tokenAQty: '50', tokenAPrice: '180', tokenBQty: '9000', tokenBPrice: '1', initialAPrice: '150', initialBPrice: '1', feesEarned: '270', daysHeld: '120' },
+  { label: 'SOL/USDC', tokenAQty: '50', tokenAPrice: solx(1), tokenBQty: String(50 * sol), tokenBPrice: '1', initialAPrice: solx(0.85), initialBPrice: '1', feesEarned: '150', daysHeld: '120' },
 ] as const;
 
 function LpValueCalculator({ lang = 'en' }: { lang?: string }) {
   const [tokenAQty, setTokenAQty] = useState('5');
-  const [tokenAPrice, setTokenAPrice] = useState('3500');
-  const [tokenBQty, setTokenBQty] = useState('17500');
+  const [tokenAPrice, setTokenAPrice] = useState<string>(LP_PRESETS[0].tokenAPrice);
+  const [tokenBQty, setTokenBQty] = useState<string>(LP_PRESETS[0].tokenBQty);
   const [tokenBPrice, setTokenBPrice] = useState('1');
-  const [initialAPrice, setInitialAPrice] = useState('3000');
+  const [initialAPrice, setInitialAPrice] = useState<string>(LP_PRESETS[0].initialAPrice);
   const [initialBPrice, setInitialBPrice] = useState('1');
-  const [feesEarned, setFeesEarned] = useState('450');
+  const [feesEarned, setFeesEarned] = useState<string>(LP_PRESETS[0].feesEarned);
   const [daysHeld, setDaysHeld] = useState('90');
+  const [feesIncluded, setFeesIncluded] = useState(true);
 
   const applyPreset = (p: typeof LP_PRESETS[number]) => {
     setTokenAQty(p.tokenAQty); setTokenAPrice(p.tokenAPrice);
@@ -44,20 +47,14 @@ function LpValueCalculator({ lang = 'en' }: { lang?: string }) {
     if (![aQ, aP, bQ, bP, aPi, bPi, fees, days].every(Number.isFinite)) return null;
     if (aQ < 0 || aP <= 0 || bQ < 0 || bP <= 0 || aPi <= 0 || bPi <= 0 || days <= 0) return null;
 
-    const currentLpValue = aQ * aP + bQ * bP;
-    // Initial LP assumes equal value of both tokens (V2 50/50)
-    const initialLpValue = aQ * aPi + bQ * bPi;
-    // Constant product invariant k = aQ_initial * bQ_initial. To track HODL:
-    // HODL: keep initial token quantities, value at current prices
-    const hodlValue = aQ * aP + bQ * bP;
-    // Wait — in V2, quantities of each token CHANGE as prices move (constant product k).
-    // Let's compute properly using k invariant:
-    // k = aQ × bQ at current state. If prices changed, original quantities were:
-    // aQ_initial × aPi = bQ_initial × bPi (50/50 assumption)
-    // We know current aQ, bQ. Actually for the calc, user enters CURRENT values.
-    // To estimate "original" quantities, we use the price ratio shift.
-    const k = aQ * bQ;
-    // Original price ratio aPi/bPi → original aQ/bQ = sqrt(k * bPi / aPi)
+    // Uniswap V2 adds fees to the pool, so the token amounts a holder sees already contain them. Take them out first:
+    // the price-only part of the position is what impermanent loss is measured on.
+    const amountsValue = aQ * aP + bQ * bP;
+    const currentLpValue = feesIncluded ? amountsValue - fees : amountsValue;
+    if (currentLpValue < 0) return null;
+    const share = amountsValue > 0 ? currentLpValue / amountsValue : 1;
+    // Constant product: k = a x b does not change with the price, which gives the amounts deposited at the initial prices.
+    const k = aQ * share * (bQ * share);
     const aQ0 = Math.sqrt(k * (bPi / aPi));
     const bQ0 = Math.sqrt(k * (aPi / bPi));
     const initialDeposit = aQ0 * aPi + bQ0 * bPi;
@@ -88,9 +85,9 @@ function LpValueCalculator({ lang = 'en' }: { lang?: string }) {
       lpVsHodl, lpVsHodlPct, annualizedReturn, feesApr,
       aQ0, bQ0, zone, rating,
     };
-  }, [tokenAQty, tokenAPrice, tokenBQty, tokenBPrice, initialAPrice, initialBPrice, feesEarned, daysHeld]);
+  }, [tokenAQty, tokenAPrice, tokenBQty, tokenBPrice, initialAPrice, initialBPrice, feesEarned, daysHeld, feesIncluded]);
 
-  const reset = () => applyPreset(LP_PRESETS[0]);
+  const reset = () => { applyPreset(LP_PRESETS[0]); setFeesIncluded(true); };
 
   const formatUSD = (v: number) => {
     if (!Number.isFinite(v)) return '—';
@@ -170,6 +167,14 @@ function LpValueCalculator({ lang = 'en' }: { lang?: string }) {
             <input type="number" inputMode="decimal" id="lp-days" value={daysHeld}
               onChange={(e) => setDaysHeld(e.target.value)} min="1" step="1"
               onFocus={(e) => e.target.select()} />
+          </div>
+
+          <div className="input-group">
+            <label htmlFor="lp-fees-included" style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', cursor: 'pointer' }}>
+              <input type="checkbox" id="lp-fees-included" checked={feesIncluded}
+                onChange={(e) => setFeesIncluded(e.target.checked)} style={{ width: 'auto', marginTop: '3px' }} />
+              <span>{getUiString(lang, 'The token amounts above already include these fees (Uniswap V2 works this way)')}</span>
+            </label>
           </div>
 
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>

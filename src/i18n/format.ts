@@ -51,3 +51,40 @@ export const fmtPctValue = (x: unknown, lang?: string): string => {
   }
   return String(x);
 };
+
+/** Large amounts in the reader's own notation: "$1.25T" / "1,25 трлн $". Plain money below 1,000. */
+export const fmtCompactUsd = (n: number, lang?: string, decimals = 2): string =>
+  Number.isFinite(n)
+    ? new Intl.NumberFormat(loc(lang), {
+        style: 'currency', currency: 'USD', notation: 'compact',
+        minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+      }).format(n)
+    : '—';
+
+/** The same for quantities without a currency: "20.13M" / "20,13 млн". */
+export const fmtCompact = (n: number, lang?: string, decimals = 2): string => {
+  if (!Number.isFinite(n)) return '—';
+  if (Math.abs(n) < 1000) return n.toLocaleString(loc(lang));
+  return new Intl.NumberFormat(loc(lang), {
+    notation: 'compact', minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+  }).format(n);
+};
+
+/** A coin price: two decimals from $1 up, more for cheap coins so that the figure stays readable. */
+export const fmtCoinPrice = (n: number, lang?: string): string => {
+  if (!Number.isFinite(n)) return '—';
+  const d = Math.abs(n) >= 1 || n === 0 ? 2 : Math.abs(n) >= 0.01 ? 4 : Math.abs(n) >= 0.0001 ? 6 : 8;
+  return new Intl.NumberFormat(loc(lang), {
+    style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: d,
+  }).format(n);
+};
+
+/** Like toFixed(), with the decimal mark and digit groups of the page language. */
+export const fmtFixed = (n: number, digits: number, lang?: string): string =>
+  n.toLocaleString(loc(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+/** Dollars with a fixed number of decimals, for amounts too small for cents. */
+export const fmtUsdFixed = (n: number, digits: number, lang?: string): string =>
+  new Intl.NumberFormat(loc(lang), {
+    style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits,
+  }).format(n);

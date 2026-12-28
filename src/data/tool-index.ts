@@ -40,8 +40,8 @@ export const TOOL_INDEX: Record<string, ToolEntry> = {
     ['Калькулятор прибыли NFT', 'Чистая прибыль с перепродажи NFT после комиссии площадки, роялти и газа.'],
     'opensea blur magic eden royalty нфт опенси'),
   'nft-rarity-calculator': tool(
-    ['NFT Rarity Calculator', 'Rarity score and estimated rank of an NFT from how common its traits are.'],
-    ['Калькулятор редкости NFT', 'Оценка редкости и примерное место NFT в коллекции по частоте его свойств.'],
+    ['NFT Rarity Calculator', 'Rarity score and tier of an NFT from how common its traits are.'],
+    ['Калькулятор редкости NFT', 'Оценка и уровень редкости NFT по частоте его свойств в коллекции.'],
     'traits collection rank нфт трейты коллекция'),
   'what-if': tool(
     ['What If Calculator', 'What a past purchase of a coin would be worth today, at historical prices.'],
@@ -198,8 +198,8 @@ export const TOOL_INDEX: Record<string, ToolEntry> = {
     ['DCA-калькулятор', 'Итог регулярных покупок на реальных прошлых ценах и сравнение с разовой покупкой.'],
     'dollar cost averaging bitcoin btc recurring усреднение регулярные покупки биткоин'),
   'dva-calculator': tool(
-    ['DVA Calculator', 'Buying to a target value each month, compared with DCA on a simulated price.'],
-    ['DVA-калькулятор', 'Докупка до целевой стоимости каждый месяц против DCA на смоделированной цене.'],
+    ['DVA Calculator', 'Buying to a target value each month, compared with DCA on 500 simulated price paths.'],
+    ['DVA-калькулятор', 'Докупка до целевой стоимости каждый месяц против DCA на 500 смоделированных траекториях цены.'],
     'value averaging усреднение по стоимости'),
   'portfolio-calculator': tool(
     ['Portfolio Allocation Calculator', 'Share of each coin in your portfolio and how far it is from the target.'],
@@ -292,8 +292,8 @@ export const TOOL_INDEX: Record<string, ToolEntry> = {
     ['Фактор прибыли', 'Сумма прибылей к сумме убытков: зарабатывает ли система.'],
     'win rate strategy винрейт профит фактор'),
   'kelly-calculator': tool(
-    ['Kelly Criterion Calculator', 'Share of capital per trade by the Kelly formula: full, half and quarter.'],
-    ['Критерий Келли', 'Доля капитала на сделку по формуле Келли: полная, половина и четверть.'],
+    ['Kelly Criterion Calculator', 'Share of capital to risk per trade by the Kelly formula, and the position size for it.'],
+    ['Критерий Келли', 'Какой долей капитала рисковать в сделке по формуле Келли и какой нужен размер позиции.'],
     'bet size bankroll размер ставки банкролл'),
   'risk-of-ruin-calculator': tool(
     ['Risk of Ruin Calculator', 'Chance of losing the share of the account you cannot afford to lose.'],
@@ -344,8 +344,8 @@ export const TOOL_INDEX: Record<string, ToolEntry> = {
     ['Железный кондор', 'Максимум прибыли и убытка и зона прибыли опционной сделки из четырёх ног.'],
     'spread option strategy опцион спред'),
   'grid-trading-calculator': tool(
-    ['Grid Trading Calculator', 'Profit per grid level after fees, and an estimated yearly return.'],
-    ['Грид-трейдинг', 'Прибыль на один шаг сетки после комиссий и оценка годовой доходности.'],
+    ['Grid Trading Calculator', 'Net profit per completed grid after fees, and the loss if the price leaves the range.'],
+    ['Грид-трейдинг', 'Чистая прибыль за цикл после комиссий и убыток при выходе цены из диапазона.'],
     'bot range сетка сеточный бот'),
   'polymarket-odds-calculator': tool(
     ['Polymarket Odds Calculator', 'Implied probability, payout and expected value of a Polymarket bet.'],

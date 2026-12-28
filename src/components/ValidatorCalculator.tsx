@@ -2,8 +2,14 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { ChevronDown, Info, RotateCcw, Server, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { fmtPctValue } from '../i18n/format';
 import { MARKET_SNAPSHOT, ethx, solx } from '../data/market-snapshot';
+import { singleSlashFraction, validatorEconomics } from '../utils/validator';
+
+const num = (value: string): number => {
+  const n = parseFloat(value);
+  return Number.isFinite(n) ? n : 0;
+};
 
 interface NetworkConfig {
   name: string;
@@ -12,19 +18,20 @@ interface NetworkConfig {
   defaultPrice: number;
   minStake: number;
   defaultHardware: number;
-  slashRisk: string;
+  /** Flat network charge, tokens a year. */
+  networkFee: number;
 }
 
-// Yields updated 2026-05-03 (post-cycle staking yields normalized).
 const NETWORKS: Record<string, NetworkConfig> = {
   // Prices refreshed 2026-12-10 (CoinGecko/CoinPaprika): ETH ~1,497, SOL 61.1, DOT 0.54, ATOM 1.02, AVAX 5.74.
   // Gross APYs re-read 2026-12-12 (before commission): SOL 5.8 (3.52% inflation / 64.5% staked + fees/tips), DOT 2.8
   // (after the 14 Mar 2026 issuance cut), ATOM 15.4 (10% x 0.98 / 63.5% bonded), AVAX 6.0 (1-year stake, supply 477.2M).
-  ethereum: { name: 'Ethereum', ticker: 'ETH', defaultApy: 2.8, defaultPrice: MARKET_SNAPSHOT.eth, minStake: 32, defaultHardware: 50, slashRisk: 'Medium' },
-  solana: { name: 'Solana', ticker: 'SOL', defaultApy: 5.8, defaultPrice: MARKET_SNAPSHOT.sol, minStake: 1, defaultHardware: 300, slashRisk: 'Low' },
-  polkadot: { name: 'Polkadot', ticker: 'DOT', defaultApy: 2.8, defaultPrice: 0.54, minStake: 250, defaultHardware: 30, slashRisk: 'Medium' },
-  cosmos: { name: 'Cosmos', ticker: 'ATOM', defaultApy: 15.4, defaultPrice: 1.02, minStake: 1, defaultHardware: 20, slashRisk: 'Low' },
-  avalanche: { name: 'Avalanche', ticker: 'AVAX', defaultApy: 6.0, defaultPrice: 5.7, minStake: 2000, defaultHardware: 100, slashRisk: 'Low' },
+  ethereum: { name: 'Ethereum', ticker: 'ETH', defaultApy: 2.8, defaultPrice: MARKET_SNAPSHOT.eth, minStake: 32, defaultHardware: 50, networkFee: 0 },
+  // Solana networkFee: admission ticket ~0.8 SOL a day (SIMD-0357 + SIMD-0525, live since 21 Oct 2026).
+  solana: { name: 'Solana', ticker: 'SOL', defaultApy: 5.8, defaultPrice: MARKET_SNAPSHOT.sol, minStake: 1, defaultHardware: 300, networkFee: 290 },
+  polkadot: { name: 'Polkadot', ticker: 'DOT', defaultApy: 2.8, defaultPrice: 0.54, minStake: 250, defaultHardware: 30, networkFee: 0 },
+  cosmos: { name: 'Cosmos', ticker: 'ATOM', defaultApy: 15.4, defaultPrice: 1.02, minStake: 1, defaultHardware: 20, networkFee: 0 },
+  avalanche: { name: 'Avalanche', ticker: 'AVAX', defaultApy: 6.0, defaultPrice: 5.7, minStake: 2000, defaultHardware: 100, networkFee: 0 },
 };
 
 const SCENARIOS = [
@@ -37,26 +44,32 @@ const SCENARIOS = [
     hardwareCost: '50',
     commission: '0',
     uptime: '99.5',
+    delegated: '0',
+    networkFee: '0',
   },
   {
     label: 'SOL Validator',
     network: 'solana',
-    stakeAmount: '50000',
+    stakeAmount: '1000',
     tokenPrice: solx(1),
     apy: '5.8',
     hardwareCost: '300',
-    commission: '8',
+    commission: '5',
     uptime: '99',
+    delegated: '200000',
+    networkFee: '290',
   },
   {
-    label: 'DOT Nominator',
-    network: 'polkadot',
-    stakeAmount: '5000',
-    tokenPrice: '0.54',
-    apy: '2.8',
-    hardwareCost: '0',
-    commission: '10',
-    uptime: '100',
+    label: 'AVAX Validator',
+    network: 'avalanche',
+    stakeAmount: '2000',
+    tokenPrice: '5.7',
+    apy: '6.0',
+    hardwareCost: '100',
+    commission: '2',
+    uptime: '99',
+    delegated: '0',
+    networkFee: '0',
   },
 ] as const;
 
@@ -78,17 +91,21 @@ function ValidatorCalculator({ lang = 'en' }: { lang?: string }) {
   const [hardwareCost, setHardwareCost] = useState('50');
   const [commission, setCommission] = useState('0');
   const [uptime, setUptime] = useState('99.5');
+  const [delegated, setDelegated] = useState('0');
+  const [networkFee, setNetworkFee] = useState('0');
 
   const config = NETWORKS[network];
 
   const applyScenario = (s: (typeof SCENARIOS)[number]) => {
     setNetwork(s.network); setStakeAmount(s.stakeAmount); setTokenPrice(s.tokenPrice);
     setApy(s.apy); setHardwareCost(s.hardwareCost); setCommission(s.commission); setUptime(s.uptime);
+    setDelegated(s.delegated); setNetworkFee(s.networkFee);
   };
 
   const isActive = (s: (typeof SCENARIOS)[number]) =>
     network === s.network && stakeAmount === s.stakeAmount && tokenPrice === s.tokenPrice &&
-    apy === s.apy && hardwareCost === s.hardwareCost && commission === s.commission && uptime === s.uptime;
+    apy === s.apy && hardwareCost === s.hardwareCost && commission === s.commission && uptime === s.uptime &&
+    delegated === s.delegated && networkFee === s.networkFee;
 
   const handleNetworkChange = (net: string) => {
     setNetwork(net);
@@ -97,62 +114,38 @@ function ValidatorCalculator({ lang = 'en' }: { lang?: string }) {
     setApy(String(c.defaultApy));
     setHardwareCost(String(c.defaultHardware));
     setStakeAmount(String(c.minStake));
+    setNetworkFee(String(c.networkFee));
   };
 
   const result = useMemo(() => {
-    const stake = parseFloat(stakeAmount) || 0;
-    const price = parseFloat(tokenPrice) || 0;
-    const annualRate = (parseFloat(apy) || 0) / 100;
-    const hardware = (parseFloat(hardwareCost) || 0) * 12;
-    const comm = (parseFloat(commission) || 0) / 100;
-    const up = (parseFloat(uptime) || 0) / 100;
+    const stake = num(stakeAmount);
+    const price = num(tokenPrice);
+    const rate = num(apy) / 100;
+    if (stake <= 0 || price <= 0 || rate <= 0) return null;
 
-    if (stake <= 0 || price <= 0 || annualRate <= 0) return null;
-
-    const grossRewardsTokens = stake * annualRate * up;
-    const netRewardsTokens = grossRewardsTokens * (1 - comm);
-    const grossRewardsUSD = grossRewardsTokens * price;
-    const netRewardsUSD = netRewardsTokens * price;
-    const operatingCosts = hardware;
-    const netProfit = netRewardsUSD - operatingCosts;
-    const stakeValueUSD = stake * price;
-    const roi = stakeValueUSD > 0 ? (netProfit / stakeValueUSD) * 100 : 0;
-    const monthlyNetProfit = netProfit / 12;
-    const breakEven = monthlyNetProfit > 0 ? operatingCosts / monthlyNetProfit : Infinity;
-
-    const delegateApy = annualRate * (1 - 0.10) * 100;
-    const delegateRewardsUSD = stake * (delegateApy / 100) * price;
-
-    // Slashing probability over 1 year (rough estimates, May 2026 data):
-    // ETH solo: ~0.04%/yr correlated penalty + 0.0001/yr solo (mostly client diversity issues)
-    // Major operators (Lido, Coinbase): ~0.005%/yr (institutional infra)
-    // Cosmos / Polkadot: ~0.5-2%/yr (more aggressive slashing rules)
-    const slashRiskRates: Record<string, number> = {
-      ethereum: 0.0004,
-      solana: 0.0001,
-      polkadot: 0.015,
-      cosmos: 0.020,
-      avalanche: 0.0001,
-    };
-    const annualSlashRate = slashRiskRates[network] ?? 0.001;
-    // Probability over 1 year = base_rate (assuming Bernoulli)
-    const slashingProbabilityPct = annualSlashRate * 100;
-    // Expected slash amount: typical ETH initial slash = 1 ETH + correlation penalty up to 50% of stake
-    const typicalSlashFractionOfStake = network === 'ethereum' ? 0.0312 : network === 'cosmos' || network === 'polkadot' ? 0.05 : 0.005;
-    const expectedSlashLossTokens = stake * annualSlashRate * typicalSlashFractionOfStake;
-    const expectedSlashLossUSD = expectedSlashLossTokens * price;
-
+    const economics = validatorEconomics({
+      ownStake: stake,
+      delegatedStake: Math.max(0, num(delegated)),
+      price,
+      rate,
+      commission: Math.min(100, Math.max(0, num(commission))) / 100,
+      uptime: Math.min(100, Math.max(0, num(uptime))) / 100,
+      monthlyCost: Math.max(0, num(hardwareCost)),
+      networkFee: Math.max(0, num(networkFee)),
+    });
+    const slashFraction = singleSlashFraction(network, rate);
     return {
-      grossRewardsTokens, netRewardsTokens, grossRewardsUSD, netRewardsUSD,
-      operatingCosts, netProfit, roi, breakEvenMonths: breakEven,
-      stakeValueUSD, delegateApy, delegateRewardsUSD,
-      slashingProbabilityPct, expectedSlashLossTokens, expectedSlashLossUSD,
+      ...economics,
+      delegateUsd: stake * rate * 0.9 * price,
+      slashTokens: stake * slashFraction,
+      slashPct: slashFraction * 100,
     };
-  }, [stakeAmount, tokenPrice, apy, hardwareCost, commission, uptime, network]);
+  }, [stakeAmount, tokenPrice, apy, hardwareCost, commission, uptime, delegated, networkFee, network]);
 
   const reset = () => {
     setNetwork('ethereum'); setStakeAmount('32'); setTokenPrice(ethx(1));
     setApy('2.8'); setHardwareCost('50'); setCommission('0'); setUptime('99.5');
+    setDelegated('0'); setNetworkFee('0');
   };
 
   return (
@@ -183,7 +176,7 @@ function ValidatorCalculator({ lang = 'en' }: { lang?: string }) {
           </div>
 
           <div className="input-group">
-            <label htmlFor="val-stake">{getUiString(lang, 'Stake Amount')} ({config.ticker})</label>
+            <label htmlFor="val-stake">{getUiString(lang, 'Your Own Stake')} ({config.ticker})</label>
             <input type="number" inputMode="decimal" id="val-stake" value={stakeAmount} onChange={(e) => setStakeAmount(e.target.value)} min="0" step="any" onFocus={(e) => e.target.select()} />
           </div>
 
@@ -193,7 +186,7 @@ function ValidatorCalculator({ lang = 'en' }: { lang?: string }) {
           </div>
 
           <div className="input-group">
-            <label htmlFor="val-apy">{getUiString(lang, 'Annual Rewards APY (%)')}</label>
+            <label htmlFor="val-apy">{getUiString(lang, 'Annual Reward Rate (%)')}</label>
             <input type="number" inputMode="decimal" id="val-apy" value={apy} onChange={(e) => setApy(e.target.value)} min="0" step="0.1" onFocus={(e) => e.target.select()} />
           </div>
 
@@ -203,7 +196,7 @@ function ValidatorCalculator({ lang = 'en' }: { lang?: string }) {
           </div>
 
           <div className="input-group">
-            <label htmlFor="val-commission">{getUiString(lang, 'Commission Rate (%)')}</label>
+            <label htmlFor="val-commission">{getUiString(lang, 'Commission You Charge Delegators (%)')}</label>
             <input type="number" inputMode="decimal" id="val-commission" value={commission} onChange={(e) => setCommission(e.target.value)} min="0" max="100" step="0.1" onFocus={(e) => e.target.select()} />
           </div>
 
@@ -212,35 +205,49 @@ function ValidatorCalculator({ lang = 'en' }: { lang?: string }) {
             <input type="number" inputMode="decimal" id="val-uptime" value={uptime} onChange={(e) => setUptime(e.target.value)} min="0" max="100" step="0.1" onFocus={(e) => e.target.select()} />
           </div>
 
+          <div className="input-group">
+            <label htmlFor="val-delegated">{getUiString(lang, 'Stake Delegated to You')} ({config.ticker})</label>
+            <input type="number" inputMode="decimal" id="val-delegated" value={delegated} onChange={(e) => setDelegated(e.target.value)} min="0" step="any" onFocus={(e) => e.target.select()} />
+          </div>
+
+          <div className="input-group">
+            <label htmlFor="val-netfee">{getUiString(lang, 'Network Charge per Year')} ({config.ticker})</label>
+            <input type="number" inputMode="decimal" id="val-netfee" value={networkFee} onChange={(e) => setNetworkFee(e.target.value)} min="0" step="any" onFocus={(e) => e.target.select()} />
+            {network === 'solana' && <span className="input-hint">{getUiString(lang, 'Solana validators pay an admission ticket of about 0.8 SOL a day.')}</span>}
+          </div>
+
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>
-          <span className="input-hint">{getUiString(lang, 'Auto-calculates as you type. Commission rate applies to delegators\' rewards; set 0% for solo staking.')}</span>
+          <span className="input-hint">{getUiString(lang, 'For solo staking leave the delegated stake and the commission at 0.')}</span>
         </div>
 
         <div className="calc-results-panel">
           {result ? (
             <>
-              <div className={`result-hero ${result.netProfit >= 0 ? 'profit' : 'loss'}`}>
+              <div className={`result-hero ${result.profitUsd >= 0 ? 'profit' : 'loss'}`}>
                 <span className="result-hero-label">{getUiString(lang, 'Annual Net Profit')}</span>
-                <span className="result-hero-value"><Server size={28} />{fmtUSD(result.netProfit)}</span>
-                <span className={`result-hero-roi ${result.roi >= 0 ? 'profit' : 'loss'}`}>{result.roi >= 0 ? '+' : ''}{fmtPctValue(fmtNum(result.roi), lang)}% ROI</span>
+                <span className="result-hero-value"><Server size={28} />{fmtUSD(result.profitUsd)}</span>
+                <span className={`result-hero-roi ${result.returnPct >= 0 ? 'profit' : 'loss'}`}>{result.returnPct >= 0 ? '+' : ''}{fmtPctValue(fmtNum(result.returnPct), lang)}% {getUiString(lang, 'a year on your own stake')}</span>
               </div>
 
               <div className="result-breakdown">
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Gross Rewards')}</span><span className="result-value">{fmtNum(result.grossRewardsTokens, 4)} {config.ticker} ({fmtUSD(result.grossRewardsUSD)})</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Net Rewards (after commission)')}</span><span className="result-value">{fmtNum(result.netRewardsTokens, 4)} {config.ticker}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Operating Costs (annual)')}</span><span className="result-value fee">{fmtUSD(result.operatingCosts)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Rewards on Your Own Stake')}</span><span className="result-value">{fmtNum(result.ownRewards, 4)} {config.ticker} ({fmtUSD(result.ownRewards * num(tokenPrice))})</span></div>
+                {result.commissionIncome > 0 && (
+                  <div className="result-row"><span className="result-label">{getUiString(lang, 'Commission from Delegators')}</span><span className="result-value">{fmtNum(result.commissionIncome, 4)} {config.ticker} ({fmtUSD(result.commissionIncome * num(tokenPrice))})</span></div>
+                )}
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Costs per Year')}</span><span className="result-value fee">{fmtUSD(result.costsUsd)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Share of Income That Goes to Costs')}</span><span className="result-value">{Number.isFinite(result.costSharePct) ? `${fmtNum(result.costSharePct, 0)}%` : '—'}</span></div>
                 <div className="result-divider" />
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Stake Value')}</span><span className="result-value">{fmtUSD(result.stakeValueUSD)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Break-Even')}</span><span className="result-value">{Number.isFinite(result.breakEvenMonths) ? `${fmtNum(result.breakEvenMonths, 1)} ${getUiString(lang, 'months')}` : '—'}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Slashing Risk')}</span><span className="result-value">{getUiString(lang, NETWORKS[network].slashRisk)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Slashing Probability (1 yr)')}</span><span className="result-value fee">{result.slashingProbabilityPct.toLocaleString(loc(lang), { minimumFractionDigits: 3, maximumFractionDigits: 3 })}%</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Expected slash loss (1 yr)')}</span><span className="result-value fee">{result.expectedSlashLossTokens.toFixed(6)} {NETWORKS[network].ticker} ({fmtUSD(result.expectedSlashLossUSD)})</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Value of Your Own Stake')}</span><span className="result-value">{fmtUSD(result.stakeUsd)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Own Stake Needed to Break Even')}</span><span className="result-value">{Number.isFinite(result.breakEvenStake) ? `${fmtNum(result.breakEvenStake, 2)} ${config.ticker}` : '—'}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Loss from One Double Signature')}</span><span className="result-value">{result.slashTokens > 0
+                  ? `${fmtNum(result.slashTokens, 4)} ${config.ticker} (${fmtNum(result.slashPct, result.slashPct < 0.1 ? 4 : 2)}%)`
+                  : getUiString(lang, 'Stake is not taken, only rewards are lost')}</span></div>
               </div>
 
               <div className="result-breakdown" style={{ marginTop: '1rem' }}>
-                <h2 style={{ margin: '0 0 0.5rem', fontSize: '0.875rem', fontWeight: 600 }}>{getUiString(lang, 'Self-Stake vs Delegate')}</h2>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Self-Stake Net Profit')}</span><span className="result-value profit">{fmtUSD(result.netProfit)}</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Delegate Rewards (10% fee)')}</span><span className="result-value">{fmtUSD(result.delegateRewardsUSD)}</span></div>
+                <h2 style={{ margin: '0 0 0.5rem', fontSize: '0.875rem', fontWeight: 600 }}>{getUiString(lang, 'Run a Validator or Delegate')}</h2>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Your Own Validator')}</span><span className={`result-value ${result.profitUsd >= 0 ? 'profit' : 'loss'}`}>{fmtUSD(result.profitUsd)}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Delegate the Same Stake (10% fee)')}</span><span className="result-value">{fmtUSD(result.delegateUsd)}</span></div>
               </div>
 
               <p className="calc-disclaimer"><Info size={14} />{getUiString(lang, 'Validator economics depend on network conditions, token price, and uptime. Slashing can result in loss of staked tokens. This is an estimate, not a guarantee.')}</p>

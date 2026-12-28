@@ -13,6 +13,7 @@ import {
     ArrowUpDown,
     Ruler,
 } from 'lucide-react';
+import { fmtFixed, fmtUsdFixed } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 
 interface CoinSuggestion {
@@ -248,7 +249,7 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
 
     const formatUSD = (n: number) => {
         if (Math.abs(n) < 0.01 && n !== 0) {
-            return '$' + n.toFixed(6);
+            return fmtUsdFixed(n, 6, lang);
         }
         return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
             style: 'currency',
@@ -259,9 +260,9 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
     };
 
     const formatCoins = (n: number) => {
-        if (n >= 1) return n.toFixed(4);
-        if (n >= 0.001) return n.toFixed(6);
-        return n.toFixed(8);
+        if (n >= 1) return fmtFixed(n, 4, lang);
+        if (n >= 0.001) return fmtFixed(n, 6, lang);
+        return fmtFixed(n, 8, lang);
     };
 
     // Locale-aware currency formatter for prices/ticks/movements so comma-locales

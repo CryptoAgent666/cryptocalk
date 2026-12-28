@@ -2,7 +2,8 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { AlertTriangle, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { riskOfRuin } from '../utils/risk-of-ruin';
 
 const WIN_RATE_PRESETS = [40, 45, 50, 55];
 const REWARD_RISK_PRESETS = [1, 1.5, 2, 3];
@@ -70,12 +71,7 @@ function RiskOfRuinCalculator({ lang = 'en' }: { lang?: string }) {
     const halfKellyPct = Math.max(0, kelly / 2) * 100;
 
     const unitsToRuin = dd / risk;
-    let ruinProbability = 1;
-    if (expectancyR > 0) {
-      const base = q / (p * rr);
-      ruinProbability = Math.pow(base, unitsToRuin);
-    }
-    ruinProbability = clamp(ruinProbability, 0, 1);
+    const ruinProbability = clamp(riskOfRuin(p, rr, risk, dd), 0, 1);
 
     let riskLabel = 'High';
     if (ruinProbability <= 0.1) riskLabel = 'Low';
@@ -202,12 +198,12 @@ function RiskOfRuinCalculator({ lang = 'en' }: { lang?: string }) {
               </div>
 
               <div className="result-breakdown">
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Expectancy per trade (R)')}</span><span className={`result-value ${result.expectancyR >= 0 ? 'profit' : 'loss'}`}>{result.expectancyR >= 0 ? '+' : ''}{result.expectancyR.toFixed(3)}R</span></div>
-                <div className="result-row"><span className="result-label">{getUiString(lang, 'Loss units to ruin threshold')}</span><span className="result-value">{result.unitsToRuin.toFixed(1)} {getUiString(lang, 'units')}</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Expectancy per trade (R)')}</span><span className={`result-value ${result.expectancyR >= 0 ? 'profit' : 'loss'}`}>{result.expectancyR >= 0 ? '+' : ''}{fmtFixed(result.expectancyR, 3, lang)}R</span></div>
+                <div className="result-row"><span className="result-label">{getUiString(lang, 'Loss units to ruin threshold')}</span><span className="result-value">{fmtFixed(result.unitsToRuin, 1, lang)} {getUiString(lang, 'units')}</span></div>
                 <div className="result-row"><span className="result-label">{getUiString(lang, 'Suggested max risk (Half Kelly)')}</span><span className={`result-value ${result.halfKellyPct >= 0 ? 'profit' : 'loss'}`}>{result.halfKellyPct.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span></div>
               </div>
 
-              <p className="calc-disclaimer"><Info size={14} />{getUiString(lang, 'Model uses simplified fixed-risk assumptions. Real trading outcomes vary due to slippage, regime changes, and non-independent outcomes.')}</p>
+              <p className="calc-disclaimer"><Info size={14} />{getUiString(lang, 'Every trade risks the same amount, a fixed share of the starting balance, and wins and losses do not depend on each other. If you cut the size as the balance falls, the real chance is lower; losing streaks that cluster make it higher.')}</p>
             </>
           ) : (
             <div className="results-empty"><div className="results-empty-icon"><TrendingUp size={40} /></div><h2>{getUiString(lang, 'Enter valid strategy stats')}</h2><p>{getUiString(lang, 'Set win rate, reward/risk, and risk per trade to estimate ruin probability.')}</p></div>

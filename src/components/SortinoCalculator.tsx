@@ -3,7 +3,7 @@ import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 const EXPECTED_RETURN_PRESETS = [12, 18, 24, 36];
 const RISK_FREE_PRESETS = [3, 4, 5];
@@ -212,7 +212,7 @@ function SortinoCalculator({ lang = 'en' }: { lang?: string }) {
             <>
               <div className={`result-hero ${result.sortino >= 1 ? 'profit' : result.sortino >= 0.5 ? '' : 'loss'}`}>
                 <span className="result-hero-label">{getUiString(lang, 'Sortino Ratio')}</span>
-                <span className="result-hero-value"><BarChart3 size={28} />{result.sortino.toFixed(3)}</span>
+                <span className="result-hero-value"><BarChart3 size={28} />{fmtFixed(result.sortino, 3, lang)}</span>
                 <span className={`result-hero-roi ${result.sortino >= 1 ? 'profit' : result.sortino >= 0.5 ? '' : 'loss'}`}>{getUiString(lang, result.rating)}</span>
               </div>
 

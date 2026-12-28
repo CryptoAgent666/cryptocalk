@@ -13,7 +13,7 @@ import {
     Monitor,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue } from '../i18n/format';
+import { fmtPctValue, fmtFixed } from '../i18n/format';
 import { fetchWhattomine, formatSnapshotDate } from '../utils/whattomine';
 
 interface GpuPreset {
@@ -658,7 +658,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     <Calendar size={16} />
                                     {breakEvenDays > 0 ? (
                                         <span>
-                                            {getUiString(lang, 'Break-even in')} <strong>{breakEvenDays} {getUiString(lang, 'days')}</strong> (~{(breakEvenDays / 30).toFixed(1)} {getUiString(lang, 'months')})
+                                            {getUiString(lang, 'Break-even in')} <strong>{breakEvenDays} {getUiString(lang, 'days')}</strong> (~{fmtFixed((breakEvenDays / 30), 1, lang)} {getUiString(lang, 'months')})
                                         </span>
                                     ) : (
                                         <span style={{ color: 'var(--color-accent-red)' }}>
