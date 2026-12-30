@@ -119,7 +119,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
                 <button key={p}
                   className={`pill-btn ${baseFeeMsat === p ? 'active' : ''}`} aria-pressed={baseFeeMsat === p}
                   onClick={() => setBaseFeeMsat(p)}>
-                  {p === '0' ? 'Zero' : `${parseInt(p) / 1000} sat`}
+                  {p === '0' ? (lang === 'ru' ? '0' : 'Zero') : `${parseInt(p) / 1000} sat`}
                 </button>
               ))}
             </div>
@@ -151,7 +151,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
                 <button key={p}
                   className={`pill-btn ${hops === p ? 'active' : ''}`} aria-pressed={hops === p}
                   onClick={() => setHops(p)}>
-                  {p} hop{p === '1' ? '' : 's'}
+                  {lang === 'ru' ? p : `${p} hop${p === '1' ? '' : 's'}`}
                 </button>
               ))}
             </div>

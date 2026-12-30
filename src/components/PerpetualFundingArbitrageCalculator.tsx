@@ -2,18 +2,19 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, ArrowLeftRight } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtSpan } from '../i18n/format';
 
+/** Averages of all 8-hour BTCUSDT payments on Binance in a year (fapi/v1/fundingRate), read 2026-12-29. */
 const FA_SCENARIOS = [
-  { label: 'Bull Funding (0.05%)', positionSize: '10000', fundingRatePct: '0.05', intervalsPerDay: '3', tradingFeePct: '0.04', daysHeld: '30' },
-  { label: 'Calm Market', positionSize: '10000', fundingRatePct: '0.01', intervalsPerDay: '3', tradingFeePct: '0.04', daysHeld: '30' },
-  { label: 'Mania Top (0.15%)', positionSize: '10000', fundingRatePct: '0.15', intervalsPerDay: '3', tradingFeePct: '0.06', daysHeld: '7' },
-  { label: 'Negative Funding', positionSize: '10000', fundingRatePct: '-0.03', intervalsPerDay: '3', tradingFeePct: '0.04', daysHeld: '14' },
+  { label: 'BTC average in 2026', positionSize: '10000', fundingRatePct: '0.0032', intervalsPerDay: '3', tradingFeePct: '0.04', daysHeld: '365' },
+  { label: 'Standard rate (0.01%)', positionSize: '10000', fundingRatePct: '0.01', intervalsPerDay: '3', tradingFeePct: '0.04', daysHeld: '30' },
+  { label: 'BTC average in 2021', positionSize: '10000', fundingRatePct: '0.028', intervalsPerDay: '3', tradingFeePct: '0.04', daysHeld: '365' },
+  { label: 'Negative Funding', positionSize: '10000', fundingRatePct: '-0.01', intervalsPerDay: '3', tradingFeePct: '0.04', daysHeld: '14' },
 ] as const;
 
 function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string }) {
   const [positionSize, setPositionSize] = useState('10000');
-  const [fundingRatePct, setFundingRatePct] = useState('0.05');
+  const [fundingRatePct, setFundingRatePct] = useState('0.01');
   const [intervalsPerDay, setIntervalsPerDay] = useState('3');
   const [tradingFeePct, setTradingFeePct] = useState('0.04');
   const [daysHeld, setDaysHeld] = useState('30');
@@ -94,7 +95,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
   }, [positionSize, fundingRatePct, intervalsPerDay, tradingFeePct, daysHeld]);
 
   const reset = () => {
-    setPositionSize('10000'); setFundingRatePct('0.05');
+    setPositionSize('10000'); setFundingRatePct('0.01');
     setIntervalsPerDay('3'); setTradingFeePct('0.04'); setDaysHeld('30');
   };
 
@@ -162,7 +163,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
                 <button key={p}
                   className={`pill-btn ${intervalsPerDay === p ? 'active' : ''}`} aria-pressed={intervalsPerDay === p}
                   onClick={() => setIntervalsPerDay(p)}>
-                  {p === '1' ? '24h' : p === '3' ? '8h' : '1h'}
+                  {fmtSpan(24 / Number(p), 'h', lang)}
                 </button>
               ))}
             </div>
@@ -194,7 +195,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
                 <button key={p}
                   className={`pill-btn ${daysHeld === p ? 'active' : ''}`} aria-pressed={daysHeld === p}
                   onClick={() => setDaysHeld(p)}>
-                  {p}d
+                  {fmtSpan(p, 'd', lang)}
                 </button>
               ))}
             </div>
@@ -249,7 +250,7 @@ function PerpetualFundingArbitrageCalculator({ lang = 'en' }: { lang?: string })
                 </div>
                 <div className="result-divider" />
                 <div className="result-row">
-                  <span className="result-label">{getUiString(lang, 'Total funding income')} ({daysHeld}d)</span>
+                  <span className="result-label">{getUiString(lang, 'Total funding income')} ({fmtSpan(daysHeld, 'd', lang)})</span>
                   <span className={`result-value ${result.totalFundingIncome >= 0 ? 'profit' : 'fee'}`}>
                     {formatUSD(result.totalFundingIncome)}
                   </span>

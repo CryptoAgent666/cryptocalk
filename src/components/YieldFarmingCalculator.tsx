@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { bestInterval, daysToCoverGas, farmResult, nominalRate, type FarmInput } from '../utils/farm-yield';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtSpan } from '../i18n/format';
 
 const HARVEST_FREQUENCIES = [
     { id: 'daily', label: 'Daily', days: 1 },
@@ -37,11 +37,16 @@ const IL_PRESETS = [0, 1, 2, 5, 10];
 
 const REFERENCE_DEPOSITS = [100, 500, 1000, 5000, 10000, 50000];
 type YieldRateType = 'APY' | 'APR';
+/**
+ * Rates of pools that hold two different coins and at least $1 million, 30-day average, from yields.llama.fi on 29 December
+ * 2026: half of them paid less than 4.8% on Ethereum and 8.3% on Arbitrum, Base, Optimism and Polygon; one in ten on Ethereum
+ * paid more than 29%.
+ */
 const YIELD_FARMING_SCENARIOS = [
     {
         label: 'L2 Passive',
         deposit: '1000',
-        poolRate: '20',
+        poolRate: '8',
         rateType: 'APY',
         gasEntry: '0.01',
         gasExit: '0.01',
@@ -53,7 +58,7 @@ const YIELD_FARMING_SCENARIOS = [
     {
         label: 'Mainnet',
         deposit: '5000',
-        poolRate: '50',
+        poolRate: '5',
         rateType: 'APY',
         gasEntry: '0.1',
         gasExit: '0.1',
@@ -65,7 +70,7 @@ const YIELD_FARMING_SCENARIOS = [
     {
         label: 'High APY',
         deposit: '10000',
-        poolRate: '100',
+        poolRate: '30',
         rateType: 'APR',
         gasEntry: '0.1',
         gasExit: '0.1',
@@ -78,7 +83,7 @@ const YIELD_FARMING_SCENARIOS = [
 
 function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
     const [deposit, setDeposit] = useState('1000');
-    const [poolRate, setPoolRate] = useState('50');
+    const [poolRate, setPoolRate] = useState('5');
     const [rateType, setRateType] = useState<YieldRateType>('APY');
     const [gasEntry, setGasEntry] = useState('0.1');
     const [gasExit, setGasExit] = useState('0.1');
@@ -144,7 +149,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
     });
 
     const reset = () => {
-        setDeposit('1000'); setPoolRate('50'); setRateType('APY');
+        setDeposit('1000'); setPoolRate('5'); setRateType('APY');
         setGasEntry('0.1'); setGasExit('0.1'); setGasHarvest('0.1');
         setHarvestFreq('weekly'); setIlPercent('2'); setFarmingDays('365');
     };
@@ -323,7 +328,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                 <button key={p.days}
                                     className={`pill-btn ${farmingDays === String(p.days) ? 'active' : ''}`} aria-pressed={farmingDays === String(p.days)}
                                     onClick={() => setFarmingDays(String(p.days))}>
-                                    {getUiString(lang, p.label)}
+                                    {fmtSpan(p.days, 'd', lang)}
                                 </button>
                             ))}
                         </div>

@@ -309,13 +309,13 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'nft-profit-calculator': {
     ru: {
-      quickAnswer: 'Прибыль NFT = Цена продажи − (Цена покупки + Газ + Комиссия маркетплейса). Продажа NFT за 2 ETH, купленного за 1,2 ETH, при комиссии 2,5% приносит 0,75 ETH чистой прибыли.',
+      quickAnswer: 'Прибыль NFT = цена продажи − цена покупки − газ − комиссия маркетплейса − роялти. Продажа за 2 ETH того, что куплено за 1,2 ETH, при комиссии OpenSea 1% и без роялти приносит 0,78 ETH.',
       how: [
       `Калькулятор прибыли NFT вычисляет чистый доход или убыток от покупки и продажи NFT с учётом комиссий маркетплейса, стоимости газа и роялти.`,
       `Используйте перед выставлением NFT, чтобы определить минимальную цену продажи для выхода в ноль или достижения целевой прибыли.`
       ],
       inputs: [
-      `Цена покупки — сумма, уплаченная за NFT в ETH, без газа: газ за покупку и за продажу вводится в долларах в два отдельных поля «Стоимость газа». Комиссия маркетплейса варьируется по платформам (OpenSea: ~1%, Blur: 0,5%, Magic Eden: ~2%). Роялти — установлено создателем коллекции.`,
+      `Цена покупки — сумма, уплаченная за NFT в ETH, без газа: газ за покупку и за продажу вводится в долларах в два отдельных поля «Стоимость газа». Комиссия маркетплейса на Ethereum: 1% на OpenSea, 2% на Rarible (декабрь 2026 года). Роялти — установлено создателем коллекции.`,
       `Стоимость газа при продаже зависит от сети. Для коллекций, торгующихся на нескольких маркетплейсах, сравните структуру комиссий, вводя разные процентные значения.`
       ],
     },
@@ -475,25 +475,25 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'crypto-loan-calculator': {
     en: {
-      quickAnswer: 'Crypto-backed loan interest = Principal × APR × (Term/12). Borrowing $20,000 against BTC collateral at 8% APR for 12 months costs $1,600 in interest. Compare LTV ratios across platforms.',
+      quickAnswer: 'Interest = loan × annual rate × months ÷ 12. Borrowing $20,000 for a year costs $900 at 4.5%, about what USDC cost on Aave in December 2026, and $2,198 at 10.99%, the rate of the lender Ledn.',
       how: [
       `The Crypto Loan Calculator computes the interest cost, liquidation price, and LTV (loan-to-value) dynamics for a cryptocurrency-backed loan. Enter your collateral value in USD, the loan-to-value ratio you want, the annual interest rate, the loan term and your platform's margin-call and liquidation LTVs to see the loan amount, monthly and total interest, total repayment, and the collateral value at which a margin call or liquidation would trigger.`,
-      `Use it before taking a crypto loan on platforms like Nexo, Aave, or Compound to understand the true cost and risk of leverage. The liquidation price calculation is especially valuable, it shows how much your collateral can drop before the lender liquidates your position to cover the loan, helping you maintain a safe margin of safety.`
+      `Use it before you borrow on Aave, Binance, Ledn or a similar platform. The liquidation figure matters most: it shows how far your collateral can fall before the lender sells it to cover the loan.`
       ],
       inputs: [
       `Collateral Value (USD) is the dollar value of the crypto you're pledging as security (e.g., 1 BTC at today's price); you type it in, as no price is fetched. Loan-to-Value sets how much you borrow: the loan amount is the collateral value times the LTV, so 50% on $10,000 gives a $5,000 loan. LTV ratio (loan amount / collateral value) typically must stay below 50–80% depending on the platform, the calculator shows your current LTV and the critical liquidation LTV threshold.`,
-      `Annual interest rate varies by platform and collateral type, ranges from 6–18% for major assets on CeFi platforms to 2–5% on DeFi protocols. Loan duration determines total interest. The maintenance LTV field shows at what LTV ratio the lender will liquidate, typically 10–15% above your initial LTV to provide a buffer for market volatility.`
+      `The annual rate differs a lot between lenders. On 29 December 2026 USDC cost 4.5% on Aave, Binance asked 3.9% for USDT, and Ledn 10.99% for loans under $250,000. The platform buttons fill in these rates together with the LTV at which each lender warns you and the LTV at which it sells the collateral. Aave sends no warning, so its first threshold here is only a suggestion for your own alert.`
       ],
     },
     ru: {
-      quickAnswer: 'Проценты по криптозайму = Основная сумма × APR × (Срок/12). Заём $20 000 под залог BTC при 8% APR на 12 месяцев обойдётся в $1 600 процентов. Сравните коэффициенты LTV на разных платформах.',
+      quickAnswer: 'Проценты = заём × годовая ставка × месяцы ÷ 12. Заём $20 000 на год стоит $900 при 4,5% — примерно столько стоил USDC на Aave в декабре 2026 года — и $2 198 при 10,99%, ставке кредитора Ledn.',
       how: [
       `Калькулятор криптозайма рассчитывает стоимость процентов, цену ликвидации и динамику LTV для займа под залог криптовалюты.`,
-      `Используйте перед получением криптозайма на платформах Nexo, Aave или Compound для понимания реальной стоимости и рисков.`
+      `Используйте его до того, как занять на Aave, Binance, Ledn или похожей платформе. Важнее всего цифра ликвидации: она показывает, насколько может упасть залог, прежде чем кредитор продаст его в счёт долга.`
       ],
       inputs: [
       `Стоимость залога (USD) — долларовая стоимость криптовалюты, которую вы закладываете; её вводите вы сами. LTV определяет размер займа: сумма займа равна стоимости залога, умноженной на LTV, так что 50% от $10 000 дают заём $5 000. Коэффициент LTV должен оставаться ниже 50–80% в зависимости от платформы.`,
-      `Годовая процентная ставка варьируется в зависимости от платформы и типа залога. Поле поддерживающего LTV показывает, при каком LTV кредитор проведёт ликвидацию.`
+      `Годовые ставки у кредиторов сильно различаются. 29 декабря 2026 года USDC на Aave стоил 4,5%, Binance просил 3,9% за USDT, Ledn — 10,99% за заём меньше $250 000. Кнопки платформ подставляют эти ставки вместе с LTV, при котором кредитор предупреждает, и LTV, при котором он продаёт залог. Aave не предупреждает, поэтому первый порог для него — лишь подсказка для вашего собственного оповещения.`
       ],
     },
   },
@@ -591,26 +591,26 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'bridge-comparator': {
     en: {
-      quickAnswer: 'Compare the full cost of a cross-chain transfer before you send it. In this model, moving $1,000 from Ethereum to Arbitrum costs from $1.16 (Across) to $2.06 (Synapse, LayerZero OFT): a small percentage, a fixed fee and a few cents of gas. When Ethereum gas spikes, the gas part alone can reach $5–40.',
+      quickAnswer: 'Moving $1,000 of USDC from Ethereum to Arbitrum cost from $0.14 to $1.37 on 29 December 2026, gas included. Circle\'s own bridge was the cheapest, but it takes about 18 minutes; Across delivered in seconds for $0.19. For $10,000 the same bridges cost from $0.14 to $6.76.',
       how: [
-      `The Bridge Comparator calculates and compares the total cost of moving assets between blockchain networks across multiple bridge protocols, helping you identify the cheapest and fastest cross-chain transfer option. Enter your source network, destination network and amount in dollars to see a side-by-side comparison of bridge fees, estimated transfer times, and net amounts received.`,
-      `Use it before every cross-chain move to avoid overpaying on bridge fees, which can range from under 0.05% to over 1% depending on the bridge and network congestion. For large transfers ($10,000+), even a 0.3% fee difference between bridges represents $30 in direct savings, always compare before bridging.`
+      `Choose the source network, the destination network and the amount in USDC. The calculator lists the bridges that serve this direction, cheapest first, with the fee, the gas, the total and the time.`,
+      `The prices are real quotes that we collected on 29 December 2026 for transfers of $1,000 and $10,000 between seven networks. They show which bridge tends to be cheap in your direction; the exact price changes by the minute, so look at the quote on the bridge before you send.`
       ],
       inputs: [
-      `Source network and destination network define the bridge direction (e.g., Ethereum → Arbitrum, Polygon → Optimism). Amount is the dollar value of what you send, whichever token it is; each bridge's protocol fee is modelled as a flat percentage of it plus a small fixed fee, so differences between tokens, minimum amounts and tiered fee structures for larger transfers are not applied.`,
-      `The five bridges listed are Across, Stargate, Hop, Synapse and LayerZero OFT, ranked from cheapest to most expensive. Each shows the amount received, the protocol fee, a network fee covering gas on both the source and destination chains, the estimated transfer time and a security score out of 5. Some bridges use liquidity pools with variable fees while others use canonical bridges with fixed fees; the calculator does not distinguish between these types and applies the same percentage-plus-fixed-fee estimate to every route.`
+      `The amount is a transfer of USDC. For $1,000 and $10,000 you see the measured prices. For other amounts the calculator draws a straight line between the two, because a bridge fee is mostly a share of the transfer with a small fixed part.`,
+      `Six bridges are compared: Across, Relay, Stargate, Mayan, NEAR Intents and Circle CCTP. The fee is what the bridge keeps from the amount. Gas and messages are what you pay separately, in the coin of the source network. Below the table you can read how each bridge works and what losses it has had.`
       ],
     },
     ru: {
-      quickAnswer: 'Сравните полную стоимость перевода между сетями до отправки. В этой модели перевод $1 000 из Ethereum в Arbitrum стоит от $1,16 (Across) до $2,06 (Synapse, LayerZero OFT): небольшой процент, фиксированный сбор и несколько центов газа. Когда газ в Ethereum подскакивает, один только газ может стоить $5–40.',
+      quickAnswer: 'Перевод $1 000 в USDC из Ethereum в Arbitrum стоил 29 декабря 2026 года от $0,14 до $1,37 вместе с газом. Дешевле всего собственный мост Circle, но он идёт около 18 минут; Across доставил за несколько секунд за $0,19. Для $10 000 те же мосты стоили от $0,14 до $6,76.',
 
       how: [
-      `Сравнитель мостов рассчитывает и сравнивает общую стоимость перевода активов между блокчейн-сетями через несколько протоколов мостов, помогая найти самый дешёвый и быстрый вариант кросс-чейн перевода.`,
-      `Используйте перед каждым кросс-чейн перемещением, чтобы не переплачивать комиссии моста.`
+      `Выберите исходную сеть, сеть назначения и сумму в USDC. Калькулятор покажет мосты, которые работают в этом направлении, начиная с самого дешёвого: комиссию, газ, полную стоимость и время.`,
+      `Цены — это настоящие котировки, полученные 29 декабря 2026 года для переводов $1 000 и $10 000 между семью сетями. По ним видно, какой мост обычно дешевле в вашем направлении. Точная цена меняется каждую минуту, поэтому перед отправкой посмотрите котировку на самом мосте.`
       ],
       inputs: [
-      `Исходная и целевая сети определяют направление моста. Сумма — долларовая стоимость перевода, какой бы токен вы ни отправляли. Комиссия каждого моста считается от суммы как фиксированный процент плюс небольшой фиксированный сбор, без различий между токенами, минимумов и ступенчатых тарифов.`,
-      `Сравниваются пять мостов: Across, Stargate, Hop, Synapse и LayerZero OFT; для каждого показаны получаемая сумма, комиссия протокола, комиссия сети (газ на обеих сторонах), ожидаемое время и оценка безопасности по пятибалльной шкале.`
+      `Сумма — это перевод в USDC. Для $1 000 и $10 000 показаны измеренные цены. Для других сумм калькулятор проводит между ними прямую, потому что комиссия моста — это в основном доля перевода с небольшой фиксированной частью.`,
+      `Сравниваются шесть мостов: Across, Relay, Stargate, Mayan, NEAR Intents и Circle CCTP. Комиссия — то, что мост удерживает из суммы. Газ и сообщения вы оплачиваете отдельно, в монете исходной сети. Под таблицей написано, как устроен каждый мост и какие у него были потери.`
       ],
     },
   },
@@ -712,7 +712,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
         `Loan amount sets the borrowed capital, flash loans on Aave V3 support up to the full liquidity pool size, often $100M+. The price spread percentage is the difference between buy and sell prices across the two venues. Gas Cost per Hop is entered directly in dollars and multiplied by the Number of Hops in your route to give the Total Gas Cost, so convert your gas estimate to USD before typing it in.`,
-        `Protocol Fee (%) is an editable field for the lender's fee (Aave: 0.05%, dYdX: 0%); the Quick Scenarios fill it in together with the other fields, so check it against your protocol's current rate. The output shows gross revenue, total costs (fee + gas), net profit, and the breakeven spread. It also shows the Break-Even Loan Amount at your current spread and the ROI on Gas, since gas is the only money you lose if the transaction reverts.`
+        `Protocol Fee (%) is an editable field for the lender's fee (Aave: 0.05%, Balancer: 0%); the Quick Scenarios fill it in together with the other fields, so check it against your protocol's current rate. The output shows gross revenue, total costs (fee + gas), net profit, and the breakeven spread. It also shows the Break-Even Loan Amount at your current spread and the ROI on Gas, since gas is the only money you lose if the transaction reverts.`
       ],
     },
     ru: {
@@ -724,7 +724,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
         `Сумма займа определяет капитал — Aave V3 поддерживает до полного размера пула ликвидности. Ценовой спред — разница между ценами на двух площадках. Стоимость газа за хоп вводится сразу в долларах и умножается на количество хопов в маршруте — так получается общая стоимость газа, поэтому заранее переведите оценку газа в USD.`,
-        `Комиссия протокола (%) — редактируемое поле для ставки кредитора (Aave: 0,05%, dYdX: 0%); быстрые сценарии заполняют его вместе с остальными полями, поэтому сверьте значение с текущей ставкой вашего протокола. На выходе — валовой доход, общие затраты, чистая прибыль и безубыточный спред. Также показываются безубыточная сумма займа при текущем спреде и ROI на газ — ведь при откате транзакции теряется только газ.`
+        `Комиссия протокола (%) — редактируемое поле для ставки кредитора (Aave: 0,05%, Balancer: 0%); быстрые сценарии заполняют его вместе с остальными полями, поэтому сверьте значение с текущей ставкой вашего протокола. На выходе — валовой доход, общие затраты, чистая прибыль и безубыточный спред. Также показываются безубыточная сумма займа при текущем спреде и ROI на газ — ведь при откате транзакции теряется только газ.`
       ],
     },
   },

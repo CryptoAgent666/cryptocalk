@@ -1280,6 +1280,75 @@ input:placeholder-shown {
   margin-top: 2px;
 }
 
+/* Bridge Comparator */
+.bridge-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bridge-table th,
+.bridge-table td {
+  padding: 8px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bridge-table th {
+  vertical-align: bottom;
+}
+
+.bridge-table tbody th {
+  vertical-align: middle;
+}
+
+.bridge-table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.bridge-table thead th {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.bridge-table tbody th {
+  font-weight: 600;
+}
+
+.bridge-table .best th,
+.bridge-table .best td {
+  color: var(--color-accent-green);
+  font-weight: 600;
+}
+
+.bridge-about-title {
+  margin: 20px 0 8px;
+  font-size: 0.95rem;
+}
+
+.bridge-about {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.bridge-about li + li {
+  margin-top: 10px;
+}
+
+.bridge-about strong {
+  color: var(--color-text);
+}
+
+.bridge-losses {
+  color: var(--color-accent-red);
+}
+
 .results-empty {
   text-align: center;
   padding: 60px 20px;
@@ -1600,20 +1669,14 @@ main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coi
     font-size: 0.82rem;
   }
 
-  body.calc-mobile-ux .calculator-section .calc-results-panel table,
-  body.calc-mobile-ux .calculator-section .calc-input-panel table,
+  /* The box around the table scrolls, never the table itself: as "display: block" with a separate table for the
+     head and the body, the headings stood up to 190 px away from their columns (until 2026-12-29). */
   body.calc-mobile-ux .calculator-section table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     font-size: 0.82rem;
   }
 
-  body.calc-mobile-ux .calculator-section table thead,
-  body.calc-mobile-ux .calculator-section table tbody {
-    display: table;
-    width: 100%;
-    min-width: max-content;
+  body.calc-mobile-ux .calculator-section :is(th, td) {
+    padding-inline: 5px !important;
   }
 
   body.calc-mobile-ux .calculator-section .input-hint {

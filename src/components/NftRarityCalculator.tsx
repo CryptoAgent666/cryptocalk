@@ -244,7 +244,7 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
                                     onChange={(e) => updateTrait(t.id, 'count', e.target.value)}
                                     placeholder={getUiString(lang, 'Items with trait')}
                                     aria-label={getUiString(lang, 'Items with trait')}
-                                    style={{ width: 'clamp(84px, 28vw, 120px)' }}
+                                    style={{ width: 'clamp(76px, 24vw, 120px)' }}
                                     min="0"
                                     onFocus={(e) => e.target.select()}
                                 />

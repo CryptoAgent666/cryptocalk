@@ -235,7 +235,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                             {assets.map((asset) => (
                                 <div key={asset.id} data-share-row className="portfolio-asset-row">
                                     <div className="portfolio-asset-dot" style={{ background: asset.color }} />
-                                    <input type="text" value={asset.name}
+                                    <input type="text" value={getUiString(lang, asset.name)}
                                         onChange={(e) => updateAsset(asset.id, 'name', e.target.value)}
                                         placeholder={getUiString(lang, 'Asset name')}
                                         aria-label={getUiString(lang, 'Asset name')}
@@ -320,7 +320,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                                         fontSize: '0.75rem',
                                     }}>
                                         <div style={{ width: 8, height: 8, borderRadius: '50%', background: a.color }} />
-                                        <span style={{ fontWeight: 500 }}>{a.name || getUiString(lang, 'Unnamed')}</span>
+                                        <span style={{ fontWeight: 500 }}>{getUiString(lang, a.name || 'Unnamed')}</span>
                                         <span style={{ color: 'var(--color-text-muted)' }}>{a.actualPct.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
                                     </div>
                                 ))}
@@ -348,7 +348,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                                                     <td style={{ padding: '8px', fontWeight: 500 }}>
                                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                                             <div style={{ width: 8, height: 8, borderRadius: '50%', background: a.color }} />
-                                                            {a.name || getUiString(lang, 'Unnamed')}
+                                                            {getUiString(lang, a.name || 'Unnamed')}
                                                         </div>
                                                     </td>
                                                     <td style={{ padding: '8px', textAlign: 'right' }}>{formatUSD(a.amount)}</td>

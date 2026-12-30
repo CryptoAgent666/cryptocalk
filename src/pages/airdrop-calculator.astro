@@ -3,6 +3,8 @@ import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
 import { market } from '../utils/market-template';
+import { AIRDROPS, AIRDROPS_AS_OF, sinceFirstDay } from '../data/airdrops';
+import { fmtCoinPrice, fmtDay, fmtPercent } from '../i18n/format';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -16,6 +18,8 @@ import DataVerification from '../components/DataVerification.astro';
 
 // Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
 const buildDate = CALCULATOR_UPDATED['airdrop-calculator'] ?? '2026-03-31';
+
+const asOf = fmtDay(AIRDROPS_AS_OF, 'en');
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
@@ -180,61 +184,30 @@ const LD_1 = faqPageSchema(FAQ);
         <p><strong>Important:</strong> Tax laws vary significantly between jurisdictions and change frequently. The rates above are simplified estimates. Always consult a qualified tax professional for advice specific to your situation.</p>
 
         <h2>Notable Historical Airdrops</h2>
-        <p>Some of the most valuable airdrops in cryptocurrency history have created overnight wealth for early protocol users. These events demonstrate the potential value of participating in new protocols and being an early adopter in the crypto ecosystem.</p>
+        <p>Some airdrops were worth thousands of dollars on the day they arrived. Most of the coins were worth far less later: of the six below only UNI costs more today than at the close of its first trading day. Income tax is normally counted from the value on the day you receive the coins, so holding them can leave you with a tax bill larger than what the coins are still worth.</p>
         <div class="table-responsive">
           <table>
             <thead>
               <tr>
                 <th>Project</th>
-                <th>Date</th>
-                <th>Avg Allocation</th>
-                <th>Value at Claim</th>
-                <th>ATH Value</th>
+                <th>First trading day</th>
+                <th>Price that day</th>
+                <th>Highest price</th>
+                <th>{asOf}</th>
+                <th>Change since the first day</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>Uniswap (UNI)</td>
-                <td>Sep 2020</td>
-                <td>400 UNI</td>
-                <td>~$1,200</td>
-                <td>~$17,600</td>
-              </tr>
-              <tr>
-                <td>ENS</td>
-                <td>Nov 2021</td>
-                <td>~200 ENS</td>
-                <td>~$7,000</td>
-                <td>~$16,000</td>
-              </tr>
-              <tr>
-                <td>Optimism (OP)</td>
-                <td>Jun 2022</td>
-                <td>~1,000 OP</td>
-                <td>~$1,400</td>
-                <td>~$4,000</td>
-              </tr>
-              <tr>
-                <td>Arbitrum (ARB)</td>
-                <td>Mar 2023</td>
-                <td>~1,250 ARB</td>
-                <td>~$1,625</td>
-                <td>~$2,500</td>
-              </tr>
-              <tr>
-                <td>Jupiter (JUP)</td>
-                <td>Jan 2024</td>
-                <td>~500 JUP</td>
-                <td>~$350</td>
-                <td>~$1,000</td>
-              </tr>
-              <tr>
-                <td>Starknet (STRK)</td>
-                <td>Feb 2024</td>
-                <td>~800 STRK</td>
-                <td>~$1,500</td>
-                <td>~$2,400</td>
-              </tr>
+              {AIRDROPS.map((a) => (
+                <tr>
+                  <td>{a.name} ({a.symbol})</td>
+                  <td>{fmtDay(a.day, 'en')}</td>
+                  <td>{fmtCoinPrice(a.firstDay, 'en')}</td>
+                  <td>{fmtCoinPrice(a.peak, 'en')}</td>
+                  <td>{fmtCoinPrice(a.now, 'en')}</td>
+                  <td>{fmtPercent(sinceFirstDay(a), 'en', { decimals: 0, signed: true })}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

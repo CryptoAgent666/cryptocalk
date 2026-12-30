@@ -13,7 +13,7 @@ import {
     Layers,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import { fmtPercent, loc, fmtPctValue, fmtSpan } from '../i18n/format';
 
 const COMPOUND_FREQUENCIES = [
     { id: 'daily', label: 'Daily', n: 365 },
@@ -188,7 +188,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                             {YEAR_PRESETS.map((y) => (
                                 <button key={y} className={`pill-btn ${years === String(y) ? 'active' : ''}`} aria-pressed={years === String(y)}
                                     onClick={() => setYears(String(y))}>
-                                    {y}y
+                                    {fmtSpan(y, 'y', lang)}
                                 </button>
                             ))}
                         </div>

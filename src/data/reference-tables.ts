@@ -147,8 +147,8 @@ const both: Record<string, Def> = {
       'The fall in the price of the coin you pledged, counted from the day of the loan. Interest that is added to the debt shortens the distance.',
       'Падение цены заложенной монеты, считая от дня выдачи займа. Проценты, которые прибавляются к долгу, сокращают это расстояние.',
     ),
-    head: [T('Loan ÷ collateral (LTV)', 'Заём ÷ залог (LTV)'), T('Margin call at 75%', 'Маржин-колл при 75%'), T('Liquidation at 83%', 'Ликвидация при 83%'), T('Liquidation at 90%', 'Ликвидация при 90%')],
-    rows: (f) => [20, 25, 33, 50, 60, 67].map((l) => [f.pct(l, 0), ...[75, 83, 90].map((x) => f.pct((1 - l / x) * 100, 1))]),
+    head: [T('Loan ÷ collateral (LTV)', 'Заём ÷ залог (LTV)'), T('Liquidation at 80% (Ledn)', 'Ликвидация при 80% (Ledn)'), T('84% (ETH on Aave)', '84% (ETH на Aave)'), T('91% (Binance)', '91% (Binance)')],
+    rows: (f) => [20, 25, 33, 50, 60, 67].map((l) => [f.pct(l, 0), ...[80, 84, 91].map((x) => f.pct((1 - l / x) * 100, 1))]),
     note: T(
       'At 50% LTV a fall of about 40% closes the loan. Bitcoin fell by more than half from its peak in 2018, 2022 and 2026, so a long loan needs a lower LTV or spare coins to add.',
       'При LTV 50% заём закрывает падение примерно на 40%. В 2018, 2022 и 2026 годах биткоин терял от пика больше половины, поэтому долгому займу нужен меньший LTV или запас монет, который можно добавить.',

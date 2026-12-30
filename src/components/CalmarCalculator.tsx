@@ -3,7 +3,7 @@ import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { Gauge, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue, fmtFixed } from '../i18n/format';
+import { fmtPctValue, fmtFixed, fmtSpan } from '../i18n/format';
 
 const PORTFOLIO_VALUE_PRESETS = [10000, 30000, 50000, 100000];
 const ANNUAL_RETURN_PRESETS = [10, 20, 30, 40];
@@ -161,7 +161,7 @@ function CalmarCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${years === String(preset) ? 'active' : ''}`} aria-pressed={years === String(preset)}
                   onClick={() => setYears(String(preset))}
                 >
-                  {preset}y
+                  {fmtSpan(preset, 'y', lang)}
                 </button>
               ))}
             </div>

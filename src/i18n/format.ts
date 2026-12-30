@@ -96,4 +96,23 @@ export const fmtUsdFixed = (n: number, digits: number, lang?: string): string =>
 export const fmtDay = (t: number | string, lang?: string): string =>
   new Date(t).toLocaleDateString(loc(lang), {
     day: 'numeric', month: lang === 'ru' ? 'long' : 'short', year: 'numeric', timeZone: 'UTC',
-  });
+  }).replace(/\s*г\.$/, ''); // "29 декабря 2026 г." at the end of a sentence gave two full stops
+
+/** The same day for a table column: "17.09.2020" / "Sep 17, 2020". */
+export const fmtDayShort = (t: number | string, lang?: string): string =>
+  lang === 'ru'
+    ? new Date(t).toLocaleDateString('ru', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' })
+    : fmtDay(t, lang);
+
+const RU_SPAN = {
+  h: ['час', 'часа', 'часов'], d: ['день', 'дня', 'дней'], w: ['неделя', 'недели', 'недель'],
+  mo: ['мес', 'мес', 'мес'], y: ['год', 'года', 'лет'],
+} as const;
+
+/** A period on a button or in a label: "30d" / "30 дней", "5y" / "5 лет". */
+export const fmtSpan = (n: number | string, unit: keyof typeof RU_SPAN, lang?: string): string => {
+  if (lang !== 'ru') return `${n}${unit}`;
+  const v = Math.abs(Number(n)), d = v % 10, h = v % 100;
+  const form = !Number.isInteger(v) ? 1 : d === 1 && h !== 11 ? 0 : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 1 : 2;
+  return `${n} ${RU_SPAN[unit][form]}`;
+};

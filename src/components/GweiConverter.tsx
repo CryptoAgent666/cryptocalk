@@ -8,7 +8,7 @@ import {
     Fuel,
     Zap,
 } from 'lucide-react';
-import { loc, fmtUsdFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtUsdFixed } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 import { ethx } from '../data/market-snapshot';
 
@@ -216,7 +216,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${selectedUnit === 'gwei' && amount === String(g) ? 'active' : ''}`} aria-pressed={selectedUnit === 'gwei' && amount === String(g)}
                                     onClick={() => handleQuickGwei(g)}
                                 >
-                                    {g} Gwei
+                                    {fmtPctValue(g, lang)} Gwei
                                 </button>
                             ))}
                         </div>
@@ -312,7 +312,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                                                 <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Gas')}</th>
                                                 {gweiLevels.map((g) => (
                                                     <th key={g} style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500, whiteSpace: 'nowrap' }}>
-                                                        {g} Gwei
+                                                        {fmtPctValue(g, lang)} Gwei
                                                     </th>
                                                 ))}
                                             </tr>

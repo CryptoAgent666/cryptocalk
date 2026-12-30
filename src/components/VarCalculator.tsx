@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { AlertTriangle, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtSpan } from '../i18n/format';
 import { valueAtRisk, type Confidence } from '../utils/value-at-risk';
 
 const VOLATILITY_PRESETS = [2, 4, 6, 8, 10];
@@ -131,7 +131,7 @@ function VarCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${timeHorizonDays === String(preset) ? 'active' : ''}`} aria-pressed={timeHorizonDays === String(preset)}
                   onClick={() => setTimeHorizonDays(String(preset))}
                 >
-                  {preset}d
+                  {fmtSpan(preset, 'd', lang)}
                 </button>
               ))}
             </div>

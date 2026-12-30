@@ -31,6 +31,8 @@ for (const p of files) {
     }
     ts.forEachChild(n, v);
   })(sf);
+  // `rating = 'Thin edge'` returned as `{ rating }`: the variable carries the text under the same name.
+  (function v(n) { if (ts.isShorthandPropertyAssignment(n) && props.has(n.name.text)) vars.add(n.name.text); ts.forEachChild(n, v); })(sf);
   if (!props.size && !vars.size) continue;
   (function v(n) {
     const str = (x) => x && (ts.isStringLiteral(x) || ts.isNoSubstitutionTemplateLiteral(x));

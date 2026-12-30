@@ -3,7 +3,7 @@ import { capInput, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtSpan } from '../i18n/format';
 
 const PORTFOLIO_VALUE_PRESETS = [10000, 20000, 50000, 100000];
 const EXPECTED_RETURN_PRESETS = [8, 12, 18, 22, 30];
@@ -193,7 +193,7 @@ function SharpeCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${horizonYears === String(preset) ? 'active' : ''}`} aria-pressed={horizonYears === String(preset)}
                   onClick={() => setHorizonYears(String(preset))}
                 >
-                  {preset}y
+                  {fmtSpan(preset, 'y', lang)}
                 </button>
               ))}
             </div>

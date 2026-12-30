@@ -11,7 +11,7 @@ import {
     BarChart3,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, fmtPctValue, loc } from '../i18n/format';
+import { fmtPercent, fmtPctValue, loc, fmtSpan } from '../i18n/format';
 import { btcx, ethx } from '../data/market-snapshot';
 import { blackScholes } from '../utils/black-scholes';
 
@@ -230,7 +230,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="pills-row">
                             {['7', '14', '30', '60', '90'].map((v) => (
                                 <button key={v} className={`pill-btn ${daysToExpiry === v ? 'active' : ''}`} aria-pressed={daysToExpiry === v}
-                                    onClick={() => setDaysToExpiry(v)}>{v}d</button>
+                                    onClick={() => setDaysToExpiry(v)}>{fmtSpan(v, 'd', lang)}</button>
                             ))}
                         </div>
                         <input type="number" inputMode="decimal" value={daysToExpiry} onChange={(e) => setDaysToExpiry(e.target.value)}

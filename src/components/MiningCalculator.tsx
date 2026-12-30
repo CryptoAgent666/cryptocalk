@@ -304,7 +304,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                             >
                                 {ASIC_PRESETS.map((p) => (
                                     <option key={p.name} value={p.name}>
-                                        {p.name}
+                                        {p.name === 'Custom' ? getUiString(lang, 'Custom') : p.name}
                                         {p.hashrate > 0 ? ` — ${p.hashrate} TH/s` : ''}
                                     </option>
                                 ))}
@@ -414,7 +414,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 step="0.01"
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
-                            <span className="input-unit">per kWh</span>
+                            <span className="input-unit">{getUiString(lang, 'per kWh')}</span>
                         </div>
                     </div>
 

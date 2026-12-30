@@ -14,7 +14,7 @@ import {
     TrendingDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import { fmtPercent, loc, fmtPctValue, fmtSpan } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -322,7 +322,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                             {HOLDING_DAY_PRESETS.map((d) => (
                                 <button key={d} className={`pill-btn ${holdingDays === String(d) ? 'active' : ''}`} aria-pressed={holdingDays === String(d)}
                                     onClick={() => setHoldingDays(String(d))}>
-                                    {d === 365 ? '1yr' : d === 180 ? '6mo' : d === 90 ? '3mo' : d === 30 ? '1mo' : '1w'}
+                                    {d === 365 ? fmtSpan(1, 'y', lang) : d === 7 ? fmtSpan(1, 'w', lang) : fmtSpan(d / 30, 'mo', lang)}
                                 </button>
                             ))}
                         </div>

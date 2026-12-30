@@ -1,70 +1,39 @@
 import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
-import { ArrowRightLeft, Info, RotateCcw, Shield } from 'lucide-react';
+import { ArrowRightLeft, Info, RotateCcw } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtFixed } from '../i18n/format';
+import { fmtDay, fmtPercent, fmtUsdFixed } from '../i18n/format';
+import { BRIDGES, NETWORKS, QUOTES_AS_OF, bridgeCosts } from '../data/bridges';
+import { capInput } from '../utils/input-limits';
 
-interface BridgeDef {
-  name: string;
-  feePercent: number;
-  fixedFee: number;
-  avgMinutes: number;
-  securityScore: number;
-  maxAmount: number;
-}
-
-const BRIDGES: BridgeDef[] = [
-  { name: 'Across', feePercent: 0.04, fixedFee: 0.7, avgMinutes: 3, securityScore: 4.6, maxAmount: 500000 },
-  { name: 'Stargate', feePercent: 0.06, fixedFee: 1.2, avgMinutes: 5, securityScore: 4.5, maxAmount: 750000 },
-  { name: 'Hop', feePercent: 0.08, fixedFee: 0.9, avgMinutes: 8, securityScore: 4.3, maxAmount: 250000 },
-  { name: 'Synapse', feePercent: 0.09, fixedFee: 1.1, avgMinutes: 6, securityScore: 4.2, maxAmount: 200000 },
-  { name: 'LayerZero OFT', feePercent: 0.05, fixedFee: 1.5, avgMinutes: 10, securityScore: 4.7, maxAmount: 1000000 },
-];
-
-// Chains updated 2026-03-18; gas estimates 2026-12-10 (Ethereum ~0.15 gwei on an ordinary day: a ~250k-gas
-// approve+deposit ≈ $0.05 at ETH $1,500; L2/BSC/Polygon/Avalanche well under a cent; spikes not modelled).
-const CHAINS = ['Ethereum', 'Arbitrum', 'Optimism', 'Base', 'Polygon', 'BSC', 'Solana'];
-
+const AMOUNTS = ['100', '1000', '5000', '10000'];
+/** Quotes were taken for $1,000 and $10,000; far above that a bridge may ask more. */
+const FAR_ABOVE_QUOTES = 100_000;
 
 function BridgeComparator({ lang = 'en' }: { lang?: string }) {
-  const formatUSD = (value: number): string => {
-    return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(value);
-  };
   const [fromChain, setFromChain] = useState('Ethereum');
   const [toChain, setToChain] = useState('Arbitrum');
   const [amount, setAmount] = useState('1000');
 
-  const results = useMemo(() => {
-    const amountNum = Number(amount);
-    if (!Number.isFinite(amountNum) || amountNum <= 0 || fromChain === toChain) return [];
+  const amountNum = Number(amount);
+  const results = useMemo(() => bridgeCosts(fromChain, toChain, amountNum), [fromChain, toChain, amountNum]);
 
-    const sourceGas = fromChain === 'Ethereum' ? 0.05 : 0.01;
-    const destinationGas = toChain === 'Ethereum' ? 0.05 : 0.01;
+  const t = (text: string) => getUiString(lang, text);
+  const usd = (value: number) => (value > 0 && value < 0.005 ? `<${fmtUsdFixed(0.01, 2, lang)}` : fmtUsdFixed(value, 2, lang));
+  const time = (seconds: number | null) => {
+    if (seconds === null) return t('15–19 min');
+    if (seconds <= 10) return t('a few seconds');
+    if (seconds <= 90) return t('under a minute');
+    return `~${Math.round(seconds / 60)} ${t('min')}`;
+  };
 
-    return BRIDGES.map((bridge) => {
-      const protocolFee = amountNum * (bridge.feePercent / 100) + bridge.fixedFee;
-      const networkFee = sourceGas + destinationGas;
-      const totalFee = protocolFee + networkFee;
-      const received = Math.max(0, amountNum - totalFee);
+  const cheapest = results[0];
+  const quick = results.find((row) => row.seconds !== null && row.seconds <= 60);
 
-      return {
-        ...bridge,
-        protocolFee,
-        networkFee,
-        totalFee,
-        received,
-        feePercentEffective: (totalFee / amountNum) * 100,
-      };
-    }).sort((a, b) => a.totalFee - b.totalFee);
-  }, [amount, fromChain, toChain]);
-
-  const best = results[0];
-
+  const swap = () => {
+    setFromChain(toChain);
+    setToChain(fromChain);
+  };
   const reset = () => {
     setFromChain('Ethereum');
     setToChain('Arbitrum');
@@ -76,92 +45,138 @@ function BridgeComparator({ lang = 'en' }: { lang?: string }) {
       <div className="calc-grid">
         <div className="calc-input-panel">
           <div className="input-group">
-            <label htmlFor="bridge-from"><ArrowRightLeft size={14} /> {getUiString(lang, 'Source Chain')}</label>
+            <label htmlFor="bridge-from"><ArrowRightLeft size={14} /> {t('Source Chain')}</label>
             <div className="select-wrap">
               <select className="input-select" value={fromChain} onChange={(e) => setFromChain(e.target.value)} id="bridge-from">
-                {CHAINS.map((chain) => <option key={`from-${chain}`} value={chain}>{chain}</option>)}
+                {NETWORKS.map((chain) => <option key={chain} value={chain}>{chain}</option>)}
               </select>
             </div>
           </div>
 
           <div className="input-group">
-            <label htmlFor="bridge-to"><ArrowRightLeft size={14} /> {getUiString(lang, 'Destination Chain')}</label>
+            <label htmlFor="bridge-to"><ArrowRightLeft size={14} /> {t('Destination Chain')}</label>
             <div className="select-wrap">
               <select className="input-select" value={toChain} onChange={(e) => setToChain(e.target.value)} id="bridge-to">
-                {CHAINS.map((chain) => <option key={`to-${chain}`} value={chain}>{chain}</option>)}
+                {NETWORKS.map((chain) => <option key={chain} value={chain}>{chain}</option>)}
               </select>
             </div>
           </div>
 
           <div className="input-group">
-            <label htmlFor="bridge-amount">{getUiString(lang, 'Amount (USD)')}</label>
+            <label htmlFor="bridge-amount">{t('Amount of USDC')}</label>
+            <div className="pills-row">
+              {AMOUNTS.map((preset) => (
+                <button key={preset} type="button" className={`pill-btn ${amount === preset ? 'active' : ''}`}
+                  aria-pressed={amount === preset} onClick={() => setAmount(preset)}>
+                  {fmtUsdFixed(Number(preset), 0, lang)}
+                </button>
+              ))}
+            </div>
             <div className="input-with-prefix">
               <input
                 type="number" inputMode="decimal"
                 min="1"
                 step="any"
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={(e) => setAmount(capInput(e.target.value, 1e9))}
                 id="bridge-amount"
                 onFocus={(e) => e.target.select()} />
               <span className="input-unit">USD</span>
             </div>
+            <span className="input-hint">
+              {t('Quotes for USDC taken on {date}. For amounts other than $1,000 and $10,000 the fee is worked out from these two.')
+                .replace('{date}', fmtDay(QUOTES_AS_OF, lang))}
+            </span>
           </div>
 
+          <button className="reset-btn" onClick={swap}>
+            <ArrowRightLeft size={14} /> {t('Swap direction')}
+          </button>
           <button className="reset-btn" onClick={reset}>
-            <RotateCcw size={14} /> {getUiString(lang, 'Reset')}
+            <RotateCcw size={14} /> {t('Reset')}
           </button>
         </div>
 
         <div className="calc-results-panel">
-          {results.length > 0 ? (
+          {cheapest ? (
             <>
               <div className="result-hero profit">
-                <span className="result-hero-label">{getUiString(lang, 'Best Route')}</span>
-                <span className="result-hero-value">
-                  <Shield size={28} />
-                  {best.name}
-                </span>
+                <span className="result-hero-label">{t('Cheapest')}</span>
+                <span className="result-hero-value">{cheapest.name}</span>
                 <span className="result-hero-roi profit">
-                  {getUiString(lang, 'Total fee')} {formatUSD(best.totalFee)} ({best.feePercentEffective.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%)
+                  {t('Total Cost')} {usd(cheapest.total)} ({fmtPercent((cheapest.total / amountNum) * 100, lang, { decimals: 2 })}), {time(cheapest.seconds)}
                 </span>
               </div>
 
-              <div className="result-breakdown">
-                {results.map((row) => (
-                  <div key={row.name} style={{ borderBottom: '1px solid var(--color-border)', paddingBottom: '10px', marginBottom: '10px' }}>
-                    <div className="result-row">
-                      <span className="result-label"><strong>{row.name}</strong></span>
-                      <span className="result-value">{formatUSD(row.received)}</span>
-                    </div>
-                    <div className="result-row">
-                      <span className="result-label">{getUiString(lang, 'Protocol fee')}</span>
-                      <span className="result-value fee">-{formatUSD(row.protocolFee)}</span>
-                    </div>
-                    <div className="result-row">
-                      <span className="result-label">{getUiString(lang, 'Network fee')}</span>
-                      <span className="result-value fee">-{formatUSD(row.networkFee)}</span>
-                    </div>
-                    <div className="result-row">
-                      <span className="result-label">{getUiString(lang, 'ETA')}</span>
-                      <span className="result-value">~{row.avgMinutes} {getUiString(lang, 'min')}</span>
-                    </div>
-                    <div className="result-row">
-                      <span className="result-label">{getUiString(lang, 'Security score')}</span>
-                      <span className="result-value">{fmtFixed(row.securityScore, 1, lang)} / 5</span>
-                    </div>
-                  </div>
+              {quick && quick !== cheapest && (
+                <p className="input-hint">
+                  {t('Cheapest that arrives within a minute: {bridge}, {cost}.')
+                    .replace('{bridge}', quick.name).replace('{cost}', usd(quick.total))}
+                </p>
+              )}
+
+              <div style={{ overflowX: 'auto', marginTop: '16px' }}>
+                <table className="bridge-table">
+                  <thead>
+                    <tr>
+                      <th>{t('Bridge')}</th>
+                      <th>{t('Total Cost')}</th>
+                      <th>{t('Time')}</th>
+                      <th>{t('Fee')}</th>
+                      <th>{t('Gas and messages')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {results.map((row, i) => (
+                      <tr key={row.id} className={i === 0 ? 'best' : undefined}>
+                        <th scope="row">{row.name}</th>
+                        <td>{usd(row.total)}</td>
+                        <td>{time(row.seconds)}</td>
+                        <td>{usd(row.fee)}</td>
+                        <td>{usd(row.network)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="input-hint">
+                {t('The fee is taken out of the amount. Gas and messages are paid separately in the coin of the source network.')}
+                {amountNum > FAR_ABOVE_QUOTES && ` ${t('This amount is far above the measured ones: a bridge may ask more or split the transfer.')}`}
+              </p>
+
+              <h2 className="bridge-about-title">{t('How they work and what went wrong')}</h2>
+              <ul className="bridge-about">
+                {results.map(({ id, name }) => (
+                  <li key={id}>
+                    <strong>{name}.</strong> {t(BRIDGES[id].how)}{' '}
+                    {BRIDGES[id].losses
+                      ? <span className="bridge-losses">{t(BRIDGES[id].losses)}</span>
+                      : t('No losses on record.')}
+                  </li>
                 ))}
-              </div><p className="calc-disclaimer">
+              </ul>
+
+              <p className="calc-disclaimer">
                 <Info size={14} />
-                {getUiString(lang, 'Fees and speed are estimates for comparison. Always verify current route quotes on the bridge before sending funds.')}
+                {t('Prices change by the minute, and a gas spike on Ethereum can add dollars. Look at the quote on the bridge itself before you send.')}
               </p>
             </>
           ) : (
             <div className="results-empty">
               <div className="results-empty-icon"><ArrowRightLeft size={40} /></div>
-              <h2>{getUiString(lang, 'Select two different networks')}</h2>
-              <p>{getUiString(lang, 'Choose source and destination chains to compare bridge routes.')}</p>
+              {!(amountNum > 0) ? (
+                <h2>{t('Enter an amount to compare the bridges')}</h2>
+              ) : fromChain === toChain ? (
+                <>
+                  <h2>{t('Select two different networks')}</h2>
+                  <p>{t('Choose source and destination chains to compare bridge routes.')}</p>
+                </>
+              ) : (
+                <>
+                  <h2>{t('No quotes for this direction')}</h2>
+                  <p>{t('We have no measured prices for it yet. Pick another direction or look at the bridges themselves.')}</p>
+                </>
+              )}
             </div>
           )}
         </div>

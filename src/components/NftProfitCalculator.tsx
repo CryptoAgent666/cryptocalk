@@ -15,19 +15,15 @@ import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue, fmtFixed, fmtUsdFixed } from '../i18n/format';
 import { ethx } from '../data/market-snapshot';
 
-// Marketplace fees updated 2026-04-18.
+/**
+ * Seller fees on Ethereum, checked 29 December 2026: OpenSea 1% (its developer changelog, and most Seaport sales on chain
+ * that day), Rarible 2% (rarible.com/faq). Blur closed its website on 12 November 2026, Magic Eden left Ethereum on
+ * 9 March 2026, LooksRare and X2Y2 have no trades.
+ */
 const MARKETPLACES = [
-    { id: 'opensea', label: 'OpenSea', fee: 1.0 },
-    { id: 'blur', label: 'Blur', fee: 0.5 },
-    { id: 'magic_eden', label: 'Magic Eden', fee: 2 },
+    { id: 'opensea', label: 'OpenSea', fee: 1 },
+    { id: 'rarible', label: 'Rarible', fee: 2 },
     { id: 'custom', label: 'Custom', fee: 0 },
-];
-
-const FEE_COMPARISON = [
-    { name: 'OpenSea', fee: '1%' },
-    { name: 'Blur', fee: '0.5%' },
-    { name: 'Magic Eden', fee: '2%' },
-    { name: 'LooksRare', fee: '0.5%' },
 ];
 
 const BUY_PRICE_PILLS = ['0.2', '0.5', '1', '2'];
@@ -54,9 +50,9 @@ const NFT_SCENARIOS = [
         label: 'Low Fee',
         buyPrice: '1',
         sellPrice: '2',
-        marketplace: 'blur',
-        marketplaceFee: '0.5',
-        royalty: '2.5',
+        marketplace: 'opensea',
+        marketplaceFee: '1',
+        royalty: '0',
         gasBuy: '0.05',
         gasSell: '0.05',
         ethPrice: ethx(1),
@@ -65,7 +61,7 @@ const NFT_SCENARIOS = [
         label: 'High Gas',
         buyPrice: '0.5',
         sellPrice: '1',
-        marketplace: 'magic_eden',
+        marketplace: 'rarible',
         marketplaceFee: '2',
         royalty: '5',
         gasBuy: '10',
@@ -530,25 +526,23 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {FEE_COMPARISON.map((row) => {
-                                                const feePct = parseFloat(row.fee);
-                                                const feeEth = sell * feePct / 100;
-                                                const currentMp = MARKETPLACES.find(m => m.id === marketplace);
-                                                const isSelected = currentMp && currentMp.label === row.name;
+                                            {MARKETPLACES.filter((m) => m.id !== 'custom').map((row) => {
+                                                const feeEth = sell * row.fee / 100;
+                                                const isSelected = row.id === marketplace;
                                                 return (
-                                                    <tr key={row.name} style={{
+                                                    <tr key={row.id} style={{
                                                         borderBottom: '1px solid var(--color-border)',
                                                         background: isSelected ? 'rgba(99,102,241,0.06)' : 'transparent',
                                                     }}>
                                                         <td style={{ padding: '8px', fontWeight: isSelected ? 600 : 400 }}>
-                                                            {row.name}
+                                                            {row.label}
                                                         </td>
                                                         <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>
-                                                            {row.fee}
+                                                            {row.fee}%
                                                         </td>
                                                         <td style={{
                                                             padding: '8px', textAlign: 'right', fontWeight: 600,
-                                                            color: feePct > 2 ? 'var(--color-accent-red)' : feePct > 1 ? 'var(--color-text)' : 'var(--color-accent-green)',
+                                                            color: row.fee > 2 ? 'var(--color-accent-red)' : row.fee > 1 ? 'var(--color-text)' : 'var(--color-accent-green)',
                                                         }}>
                                                             {formatETH(feeEth)} ({formatUSD(feeEth * ethPriceUsd)})
                                                         </td>

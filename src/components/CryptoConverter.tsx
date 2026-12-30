@@ -289,7 +289,7 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                         id="to-selector"
                     >
                         <span className="selector-flag">{toCurrency.flag}</span>
-                        <span className="selector-name">{toCurrency.name}</span>
+                        <span className="selector-name">{getUiString(lang, toCurrency.name)}</span>
                         <span className="selector-symbol">{toCurrency.symbol}</span>
                     </button>
                     {showToDropdown && (
@@ -305,7 +305,7 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                                         }}
                                     >
                                         <span className="option-flag">{fiat.flag}</span>
-                                        <span className="option-name">{fiat.name}</span>
+                                        <span className="option-name">{getUiString(lang, fiat.name)}</span>
                                         <span className="option-symbol">{fiat.symbol}</span>
                                     </button>
                                 ))}

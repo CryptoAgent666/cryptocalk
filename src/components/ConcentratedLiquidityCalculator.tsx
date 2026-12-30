@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, Layers } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtSpan } from '../i18n/format';
 import { ethx } from '../data/market-snapshot';
 import { impermanentLoss, rangeEfficiency, rangeForecast } from '../utils/concentrated-liquidity';
 import { activeShare, uniswapProtocolShare } from '../utils/uniswap-fee';
@@ -205,7 +205,7 @@ function ConcentratedLiquidityCalculator({ lang = 'en' }: { lang?: string }) {
                 <button key={p}
                   className={`pill-btn ${daysHeld === p ? 'active' : ''}`} aria-pressed={daysHeld === p}
                   onClick={() => setDaysHeld(p)}>
-                  {p}d
+                  {fmtSpan(p, 'd', lang)}
                 </button>
               ))}
             </div>

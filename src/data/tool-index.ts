@@ -368,7 +368,7 @@ export const TOOL_INDEX: Record<string, ToolEntry> = {
   'bridge-comparator': tool(
     ['Bridge Comparator', 'Cheapest and fastest bridge between two networks for your amount.'],
     ['Сравнение мостов', 'Самый дешёвый и быстрый мост между двумя сетями для вашей суммы.'],
-    'cross chain transfer across stargate l2 бридж мост кроссчейн'),
+    'cross chain transfer usdc across relay stargate mayan near cctp circle l2 бридж мост кроссчейн'),
   'cross-chain-bridge-calculator': tool(
     ['Bridge Route Cost', 'Total cost of one bridge route, with gas on both networks.'],
     ['Стоимость маршрута через мост', 'Полная стоимость одного маршрута с газом в обеих сетях.'],

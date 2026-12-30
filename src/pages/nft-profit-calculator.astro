@@ -22,9 +22,9 @@ const lastReviewed = CALCULATOR_UPDATED['nft-profit-calculator'] ?? '2026-12-10'
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
   { q: "How do I calculate profit from selling an NFT?", a: "Subtract the total cost (buy price + buy gas + sell gas + marketplace fee + creator royalty) from the sell price. The marketplace fee and royalty are percentages of the sell price, so they scale with the sale amount. Our calculator handles this math automatically and shows your net profit in both crypto and USD." },
-  { q: "What are NFT marketplace fees?", a: "Marketplace fees are commissions charged by the platform where you sell your NFT. They differ by platform and change over time; the calculator's presets are 1% for OpenSea, 0.5% for Blur and 2% for Magic Eden, and Custom takes any other figure. These fees are deducted from the seller's proceeds at the time of the sale and go to the marketplace operator." },
+  { q: "What are NFT marketplace fees?", a: "Marketplace fees are commissions charged by the platform where you sell your NFT. They differ by platform and change over time; in December 2026 a sale on Ethereum cost 1% on OpenSea and 2% on Rarible, and these are the calculator's presets. Custom takes any other figure. These fees are deducted from the seller's proceeds at the time of the sale and go to the marketplace operator." },
   { q: "Are creator royalties mandatory?", a: "It depends on the marketplace and the collection's smart contract. Several large marketplaces have made creator royalties optional or set minimums for some collections, and their rules change, so check the royalty shown on the listing screen. Some newer smart contract standards (like ERC-2981) encode royalties on-chain, but enforcement ultimately depends on the marketplace honouring those settings." },
-  { q: "Which NFT marketplace has the lowest fees?", a: "Fees change, so compare the platforms you actually use on the day you sell. Among the calculator's presets, Blur is the lowest at 0.5% and Magic Eden the highest at 2%. Remember that the marketplace fee is only one layer: creator royalty often costs more, and so can gas during network spikes, especially on cheaper NFTs." },
+  { q: "Which NFT marketplace has the lowest fees?", a: "Of the two large marketplaces still open for Ethereum, OpenSea is cheaper: 1% against 2% on Rarible (December 2026). Blur, which charged nothing, closed its website on 12 November 2026, and Magic Eden has worked only with Solana since March 2026. Remember that the marketplace fee is only one layer: creator royalty often costs more, and so can gas during network spikes, especially on cheaper NFTs." },
   { q: "How do gas fees affect NFT trading?", a: "Gas fees are fixed costs per transaction that impact lower-priced NFTs disproportionately. On an ordinary December 2026 day, buying and selling an NFT on Ethereum costs around $0.05&ndash;0.10 in total gas, so even a 0.05 ETH NFT loses only about 0.1% of its value to gas. During sell-off spikes, when the base fee jumps to tens or hundreds of gwei, the same round trip can cost $10&ndash;60, a large share of any NFT priced under 0.1 ETH ({{0.1*eth|usd}}), so avoid trading cheap NFTs on L1 at those moments." },
 ]);
 
@@ -54,8 +54,8 @@ const lastReviewedISO = `${lastReviewed}T00:00:00+00:00`;
 ---
 
 <Layout
-  title="NFT Profit Calculator — OpenSea, Blur, Magic Eden Fees"
-  description="Free NFT profit calculator. See your real profit in ETH and USD after marketplace fees (OpenSea, Blur, Magic Eden presets), creator royalties and gas, plus the break-even price."
+  title="NFT Profit Calculator — OpenSea and Rarible Fees"
+  description="Free NFT profit calculator. See your real profit in ETH and USD after marketplace fees (OpenSea and Rarible presets), creator royalties and gas, plus the break-even price."
   lang="en"
   pageType="calculator"
   dateModified={lastReviewedISO}
@@ -119,7 +119,7 @@ const lastReviewedISO = `${lastReviewed}T00:00:00+00:00`;
         <ol>
           <li><strong>Enter the buy price</strong>: input the price you paid (or plan to pay) for the NFT in ETH.</li>
           <li><strong>Enter the sell price</strong>: input the price at which you sold or plan to sell the NFT.</li>
-          <li><strong>Select the marketplace</strong>: choose OpenSea, Blur or Magic Eden and the calculator fills in that preset's fee, or choose Custom and type any fee. A comparison table below the result also lists LooksRare for reference.</li>
+          <li><strong>Select the marketplace</strong>: choose OpenSea or Rarible and the calculator fills in the fee, or choose Custom and type any fee. The table below the result shows what each of them would take from your sale.</li>
           <li><strong>Set the creator royalty</strong>: enter the collection's creator royalty percentage. This varies by collection and may be optional on some marketplaces.</li>
           <li><strong>Add gas costs</strong>: input the gas paid for the buy and the sell transaction in US dollars. The calculator converts both to ETH at the ETH price field and adds them up.</li>
           <li><strong>Review your profit</strong>: the calculator shows gross profit, total fees deducted, net profit in ETH and USD, the break-even sell price, and the effective fee rate (total fees as a share of your gross profit).</li>
@@ -136,18 +136,18 @@ const lastReviewedISO = `${lastReviewed}T00:00:00+00:00`;
         <div class="table-responsive">
           <table>
             <thead>
-              <tr><th>Marketplace</th><th>Fee in the calculator</th><th>How it appears</th><th>Notes</th></tr>
+              <tr><th>Marketplace</th><th>Seller fee</th><th>State in December 2026</th></tr>
             </thead>
             <tbody>
-              <tr><td>OpenSea</td><td>1%</td><td>Selectable preset</td><td>Raised from 0.5% to 1% on 15 September 2025</td></tr>
-              <tr><td>Blur</td><td>0.5%</td><td>Selectable preset</td><td>Check Blur's current fee and minimum royalty before listing</td></tr>
-              <tr><td>Magic Eden</td><td>2%</td><td>Selectable preset</td><td>Check the fee for the chain you trade on</td></tr>
-              <tr><td>LooksRare</td><td>0.5%</td><td>Comparison table only</td><td>Choose Custom and type the fee to model it</td></tr>
-              <tr><td>Custom</td><td>Any</td><td>Selectable</td><td>For any other marketplace or a changed fee</td></tr>
+              <tr><td>OpenSea</td><td>1%</td><td>Open. The fee was raised from 0.5% on 15 September 2025</td></tr>
+              <tr><td>Rarible</td><td>2%</td><td>Open. 2% on Ethereum, Base and Polygon, 1.5% on Solana (<a href="https://rarible.com/faq" target="_blank" rel="nofollow noopener noreferrer">Rarible FAQ</a>)</td></tr>
+              <tr><td>Magic Eden</td><td>&mdash;</td><td>Solana only since 9 March 2026, when it closed its Ethereum and Bitcoin markets</td></tr>
+              <tr><td>Blur</td><td>&mdash;</td><td>Website closed on 12 November 2026</td></tr>
+              <tr><td>X2Y2</td><td>&mdash;</td><td>Closed on 30 April 2025</td></tr>
             </tbody>
           </table>
         </div>
-        <p>On a 1 ETH sale, the difference between the OpenSea preset (1%) and the Blur preset (0.5%) is 0.005 ETH, about ${market('1*(0.01-0.005)*eth','num:2')} at ${market('eth')} per ETH. For active traders making dozens of trades per month, this fee difference adds up. X2Y2, once a common low-fee choice, closed its marketplace on 30 April 2025.</p>
+        <p>On a 1 ETH sale, the difference between OpenSea (1%) and Rarible (2%) is 0.01 ETH, about ${market('1*(0.02-0.01)*eth')} at ${market('eth')} per ETH. For active traders making dozens of trades per month, this difference adds up. If you still have listings or approvals on a closed marketplace, cancel them: its contracts stay on the blockchain after the website is gone.</p>
 
         <h2>The Hidden Cost of Creator Royalties</h2>
         <p>Creator royalties were designed to provide ongoing revenue to NFT artists and project teams, but they have become one of the most debated topics in the NFT space. A 5% creator royalty on a 1 ETH sale costs the seller 0.05 ETH. Combined with the 1% OpenSea fee, the total deduction reaches 6% before the seller receives their proceeds.</p>

@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getUiString } from '../i18n/ui-strings';
-import { getHistoricalPrice, getCurrentPrice, getPriceChart } from '../utils/cryptoPriceService';
+import { getHistoricalPrice, getCurrentPrice, getDailyCloses, PriceDataError } from '../utils/cryptoPriceService';
 import {
     Search,
     Calendar,
@@ -14,7 +14,7 @@ import {
     Sparkles,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtCoinPrice, fmtCompactUsd, loc, fmtFixed } from '../i18n/format';
+import { fmtCoinPrice, fmtCompactUsd, fmtDay, loc, fmtFixed } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -37,11 +37,11 @@ interface WhatIfResult {
     priceHistory: { date: string; value: number }[];
 }
 
-const QUICK_SCENARIOS = [
+export const QUICK_SCENARIOS = [
     { label: '$100 in BTC (2013)', amount: 100, coinId: 'bitcoin', coinName: 'Bitcoin', coinSymbol: 'BTC', date: '2013-01-01' },
     { label: '$1,000 in ETH (2015)', amount: 1000, coinId: 'ethereum', coinName: 'Ethereum', coinSymbol: 'ETH', date: '2015-08-07' },
     { label: '$500 in SOL (2020)', amount: 500, coinId: 'solana', coinName: 'Solana', coinSymbol: 'SOL', date: '2020-04-10' },
-    { label: '$200 in BNB (2017)', amount: 200, coinId: 'binancecoin', coinName: 'BNB', coinSymbol: 'BNB', date: '2017-07-25' },
+    { label: '$200 in BNB (2017)', amount: 200, coinId: 'binancecoin', coinName: 'BNB', coinSymbol: 'BNB', date: '2017-09-01' },
     { label: '$100 in DOGE (2019)', amount: 100, coinId: 'dogecoin', coinName: 'Dogecoin', coinSymbol: 'DOGE', date: '2019-01-01' },
     { label: '$1,000 in ADA (2017)', amount: 1000, coinId: 'cardano', coinName: 'Cardano', coinSymbol: 'ADA', date: '2017-10-01' },
 ];
@@ -119,9 +119,12 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
         const amt = overrideAmount || parseFloat(amount);
         const cid = overrideCoinId || coinId;
         const dt = overrideDate || date;
+        const scenario = overrideCoinId ? QUICK_SCENARIOS.find((s) => s.coinId === overrideCoinId) : undefined;
+        const finalName = scenario?.coinName ?? coinName;
+        const finalSymbol = scenario?.coinSymbol ?? coinSymbol;
 
         if (!amt || !cid || !dt) {
-            setError('Please fill in all fields.');
+            setError(getUiString(lang, 'Please fill in all fields.'));
             return;
         }
 
@@ -132,14 +135,12 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
         try {
             // Get historical and current price via fallback service
             const [priceThen, priceNow] = await Promise.all([
-                getHistoricalPrice(cid, dt),
-                getCurrentPrice(cid),
+                getHistoricalPrice(cid, dt, finalSymbol),
+                getCurrentPrice(cid, finalSymbol),
             ]);
 
-            // Get price chart via fallback service
-            const startTs = Math.floor(new Date(dt).getTime() / 1000);
-            const endTs = Math.floor(Date.now() / 1000);
-            const chartPrices = await getPriceChart(cid, startTs, endTs);
+            // The chart is an extra: without it the result still stands
+            const chartPrices = await getDailyCloses(cid, Date.parse(dt), Date.now(), finalSymbol).catch(() => []);
 
             // Sample ~60 points for the chart
             let priceHistory: { date: string; value: number }[] = [];
@@ -148,7 +149,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                 priceHistory = chartPrices
                     .filter((_: [number, number], i: number) => i % step === 0 || i === chartPrices.length - 1)
                     .map(([ts, price]: [number, number]) => ({
-                        date: new Date(ts).toLocaleDateString(loc(lang), { month: 'short', year: '2-digit' }),
+                        date: new Date(ts).toLocaleDateString(loc(lang), { month: 'short', year: '2-digit', timeZone: 'UTC' }),
                         value: (amt / priceThen) * price,
                     }));
             }
@@ -157,14 +158,6 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
             const currentValue = coinsBought * priceNow;
             const profit = currentValue - amt;
             const roi = ((currentValue - amt) / amt) * 100;
-
-            // Get name and symbol from the scenario or current state
-            const finalName = overrideCoinId
-                ? QUICK_SCENARIOS.find(s => s.coinId === overrideCoinId)?.coinName || coinName
-                : coinName;
-            const finalSymbol = overrideCoinId
-                ? QUICK_SCENARIOS.find(s => s.coinId === overrideCoinId)?.coinSymbol || coinSymbol
-                : coinSymbol;
 
             setResult({
                 coinsBought,
@@ -180,11 +173,19 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                 priceHistory,
             });
         } catch (e: unknown) {
-            setError(e instanceof Error ? e.message : getUiString(lang, 'Something went wrong.'));
+            if (e instanceof PriceDataError && e.code === 'before-history' && e.firstDay) {
+                setError(getUiString(lang, 'Prices for {coin} start on {date}. Choose that day or a later one.')
+                    .replace('{coin}', finalName)
+                    .replace('{date}', fmtDay(e.firstDay, lang)));
+            } else {
+                setError(getUiString(lang, e instanceof PriceDataError
+                    ? 'Prices could not be loaded. Check your connection and try again.'
+                    : 'Something went wrong.'));
+            }
         } finally {
             setLoading(false);
         }
-    }, [amount, coinId, coinName, coinSymbol, date]);
+    }, [amount, coinId, coinName, coinSymbol, date, lang]);
 
     const handleQuickScenario = (s: typeof QUICK_SCENARIOS[0]) => {
         setAmount(s.amount.toString());
@@ -207,7 +208,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
         const text = getUiString(lang, 'If I had invested {amount} in {coin} on {date}, it would be worth {value} today ({roi}).')
             .replace('{amount}', formatBig(result.investedAmount))
             .replace('{coin}', result.coinName)
-            .replace('{date}', new Date(result.datePurchased).toLocaleDateString(loc(lang), { month: 'long', day: 'numeric', year: 'numeric' }))
+            .replace('{date}', fmtDay(result.datePurchased, lang))
             .replace('{value}', formatBig(result.currentValue))
             .replace('{roi}', `${result.roi >= 0 ? '+' : ''}${result.roi.toLocaleString(loc(lang), { maximumFractionDigits: 0 })}%`)
             + '\n\nCryptoCalk.com';
@@ -469,7 +470,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="whatif-stat">
                                     <span className="stat-label">{getUiString(lang, 'Purchased On')}</span>
-                                    <span className="stat-value">{new Date(result.datePurchased).toLocaleDateString(loc(lang), { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                                    <span className="stat-value">{fmtDay(result.datePurchased, lang)}</span>
                                 </div>
                             </div>
 

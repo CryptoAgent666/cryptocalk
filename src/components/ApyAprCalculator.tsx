@@ -12,7 +12,7 @@ import {
     Layers,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, fmtPctValue } from '../i18n/format';
+import { fmtPercent, fmtPctValue, fmtSpan } from '../i18n/format';
 
 const COMPOUND_FREQUENCIES = [
     { id: 'daily', label: 'Daily', n: 365 },
@@ -250,7 +250,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                             {YEAR_PRESETS.map((y) => (
                                 <button key={y} className={`pill-btn ${years === String(y) ? 'active' : ''}`} aria-pressed={years === String(y)}
                                     onClick={() => setYears(String(y))}>
-                                    {y}y
+                                    {fmtSpan(y, 'y', lang)}
                                 </button>
                             ))}
                         </div>
@@ -384,7 +384,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                                                 <th style={{ padding: '8px', textAlign: 'left', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Frequency')}</th>
                                                 <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'APR')}</th>
                                                 <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'APY')}</th>
-                                                <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Earnings')} ({t}y)</th>
+                                                <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Earnings')} ({fmtSpan(t, 'y', lang)})</th>
                                                 <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Total')}</th>
                                             </tr>
                                         </thead>

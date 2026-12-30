@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Droplets, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtSpan } from '../i18n/format';
 
 const PROTOCOLS = ['Lido', 'Rocket Pool', 'Coinbase', 'Frax'] as const;
 type Protocol = (typeof PROTOCOLS)[number];
@@ -112,7 +112,7 @@ function LiquidStakingCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="ls-duration">{getUiString(lang, 'Staking Duration (days)')}</label>
             <div className="pills-row">
               {[30, 90, 180, 365].map((d) => (
-                <button key={d} className={`pill-btn ${duration === String(d) ? 'active' : ''}`} aria-pressed={duration === String(d)} onClick={() => setDuration(String(d))}>{d}d</button>
+                <button key={d} className={`pill-btn ${duration === String(d) ? 'active' : ''}`} aria-pressed={duration === String(d)} onClick={() => setDuration(String(d))}>{fmtSpan(d, 'd', lang)}</button>
               ))}
             </div>
             <input type="number" inputMode="decimal" value={duration} onChange={(e) => setDuration(e.target.value)} min="1" step="1" id="ls-duration" onFocus={(e) => e.target.select()} />

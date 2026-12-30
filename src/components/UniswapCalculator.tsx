@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { ArrowRightLeft, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtSpan } from '../i18n/format';
 import { uniswapProtocolShare } from '../utils/uniswap-fee';
 
 const DEPOSIT_PRESETS = [1000, 5000, 10000, 25000];
@@ -220,7 +220,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${days === String(preset) ? 'active' : ''}`} aria-pressed={days === String(preset)}
                   onClick={() => setDays(String(preset))}
                 >
-                  {preset}d
+                  {fmtSpan(preset, 'd', lang)}
                 </button>
               ))}
             </div>

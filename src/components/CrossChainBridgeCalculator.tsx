@@ -10,6 +10,7 @@ import {
     ChevronDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { SLOW_FINALITY } from '../data/bridges';
 interface Results {
     bridgeFeeUsd: number;
     gasFeeTotal: number;
@@ -23,11 +24,6 @@ type ChainName = 'Ethereum' | 'Arbitrum' | 'Optimism' | 'Polygon' | 'BSC' | 'Sol
 
 const CHAINS: ChainName[] = ['Ethereum', 'Arbitrum', 'Optimism', 'Polygon', 'BSC', 'Solana', 'Base', 'Avalanche'];
 
-/**
- * How long a bridge that waits for final settlement on the source chain needs, from Circle's CCTP attestation table
- * (developers.circle.com/cctp/required-block-confirmations, read 2026-12-28). Chains that settle in seconds have no entry.
- */
-const SLOW_FINALITY: readonly ChainName[] = ['Ethereum', 'Arbitrum', 'Optimism', 'Base'];
 /** Their own bridges hold a withdrawal to Ethereum for a week. */
 const ROLLUPS: readonly ChainName[] = ['Arbitrum', 'Optimism', 'Base'];
 
@@ -36,21 +32,22 @@ function getTransferTime(from: ChainName, to: ChainName): string {
     return SLOW_FINALITY.includes(from) ? '1–2 min with a fast bridge, 15–19 min if it waits for finality' : '1–2 min';
 }
 
+/** Fee shares of the cheapest instant bridge and gas on 29 December 2026: src/data/bridge-quotes.json */
 const SCENARIOS = [
     {
         label: 'ETH\u2192Arbitrum',
         transferAmount: '5000', sourceChain: 'Ethereum' as ChainName, destChain: 'Arbitrum' as ChainName,
-        bridgeFee: '0.1', gasFeeSource: '0.05', gasFeeDest: '0.01',
+        bridgeFee: '0.01', gasFeeSource: '0.09', gasFeeDest: '0.01',
     },
     {
         label: 'ETH\u2192Solana',
         transferAmount: '10000', sourceChain: 'Ethereum' as ChainName, destChain: 'Solana' as ChainName,
-        bridgeFee: '0.15', gasFeeSource: '0.05', gasFeeDest: '0.01',
+        bridgeFee: '0.03', gasFeeSource: '0.09', gasFeeDest: '0.01',
     },
     {
         label: 'BSC\u2192Polygon',
         transferAmount: '2000', sourceChain: 'BSC' as ChainName, destChain: 'Polygon' as ChainName,
-        bridgeFee: '0.05', gasFeeSource: '0.30', gasFeeDest: '0.01',
+        bridgeFee: '0.02', gasFeeSource: '0.01', gasFeeDest: '0.01',
     },
 ] as const;
 
@@ -59,8 +56,8 @@ function CrossChainBridgeCalculator({ lang = 'en' }: { lang?: string }) {
     const [transferAmount, setTransferAmount] = useState('');
     const [sourceChain, setSourceChain] = useState<ChainName>('Ethereum');
     const [destChain, setDestChain] = useState<ChainName>('Arbitrum');
-    const [bridgeFee, setBridgeFee] = useState('0.1');
-    const [gasFeeSource, setGasFeeSource] = useState('0.05');
+    const [bridgeFee, setBridgeFee] = useState('0.01');
+    const [gasFeeSource, setGasFeeSource] = useState('0.09');
     const [gasFeeDest, setGasFeeDest] = useState('0.01');
     const [results, setResults] = useState<Results | null>(null);
 
@@ -99,7 +96,7 @@ function CrossChainBridgeCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setTransferAmount(''); setSourceChain('Ethereum'); setDestChain('Arbitrum');
-        setBridgeFee('0.1'); setGasFeeSource('0.05'); setGasFeeDest('0.01'); setResults(null);
+        setBridgeFee('0.01'); setGasFeeSource('0.09'); setGasFeeDest('0.01'); setResults(null);
     };
 
     const formatUSD = (n: number) => {

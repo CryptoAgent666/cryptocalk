@@ -80,7 +80,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'bridge-comparator': {
       title: 'Bridge Cost Comparator',
-      description: 'Free Bridge Cost Comparator. Compare crypto bridge routes by estimated total fee, speed, and security score across major L2 and multichain bridges.'
+      description: 'Compare what Across, Relay, Stargate, Mayan, NEAR Intents and Circle CCTP charge to move USDC between 7 networks: fee, gas, time and past losses.'
     },
     'gpu-mining-calculator': {
       title: 'GPU Mining Profitability Calculator — RVN, ERGO, ETC, KAS',
@@ -136,7 +136,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'nft-profit-calculator': {
       title: 'NFT Profit Calculator',
-      description: 'Free NFT Profit Calculator. Calculate true NFT trading profit after marketplace fees, creator royalties, and gas costs across OpenSea, Blur, and more.'
+      description: 'Free NFT Profit Calculator. Calculate true NFT trading profit after marketplace fees, creator royalties and gas on OpenSea, Rarible and others.'
     },
     'halving-calculator': {
       title: 'Bitcoin Halving Calculator',
@@ -302,7 +302,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'bridge-comparator': {
       title: 'Сравнение стоимости криптомостов',
-      description: 'Бесплатное сравнение стоимости мостов. Сравните маршруты криптомостов по общей комиссии, скорости и оценке безопасности среди L2 и мультичейн-мостов.'
+      description: 'Сколько берут Across, Relay, Stargate, Mayan, NEAR Intents и Circle CCTP за перевод USDC между 7 сетями: комиссия, газ, время и прошлые потери.'
     },
     'gpu-mining-calculator': {
       title: 'Калькулятор майнинга на видеокартах (GPU)',

@@ -16,7 +16,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtSpan } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -367,7 +367,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                             {PERIOD_PRESETS.map((d) => (
                                 <button key={d} className={`pill-btn ${stakingDays === String(d) ? 'active' : ''}`} aria-pressed={stakingDays === String(d)}
                                     onClick={() => setStakingDays(String(d))}>
-                                    {d >= 365 ? `${(d / 365).toFixed(0)}y` : `${d}d`}
+                                    {d >= 365 ? fmtSpan(Math.round(d / 365), 'y', lang) : fmtSpan(d, 'd', lang)}
                                 </button>
                             ))}
                         </div>

@@ -64,7 +64,7 @@ describe('reference tables', () => {
     expect(loopLeverage(0.6, 3) / 2.5).toBeCloseTo(0.87, 2);
     expect(cell('sharpe-calculator', 'en', '1.00', 1)).toBe('15.9%');
     expect(cell('sharpe-calculator', 'ru', '2,00', 4)).toBe('<0,1%');
-    expect(cell('crypto-loan-calculator', 'ru', '50%', 2)).toBe('39,8%');
+    expect(cell('crypto-loan-calculator', 'ru', '50%', 2)).toBe('40,5%');
     expect(cell('crypto-correlation-calculator', 'en', '0.9', 2)).toMatch(/^[23]%$/);
     expect(cell('uniswap-calculator', 'en', '±5%', 1)).toBe('40.5x');
     expect(cell('grid-trading-calculator', 'en', '150', 2)).toMatch(/^−\$/);

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { compareAveraging } from '../utils/value-averaging';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtSpan } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
 const SCENARIOS = [
@@ -87,7 +87,7 @@ function DvaCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="dva-period">{getUiString(lang, 'Investment Period (months)')}</label>
             <div className="pills-row">
               {[6, 12, 18, 24].map((p) => (
-                <button key={p} className={`pill-btn ${period === String(p) ? 'active' : ''}`} aria-pressed={period === String(p)} onClick={() => setPeriod(String(p))}>{p}mo</button>
+                <button key={p} className={`pill-btn ${period === String(p) ? 'active' : ''}`} aria-pressed={period === String(p)} onClick={() => setPeriod(String(p))}>{fmtSpan(p, 'mo', lang)}</button>
               ))}
             </div>
             <input type="number" inputMode="decimal" value={period} onChange={(e) => setPeriod(capInput(e.target.value, MAX_MONTHS))} min="1" step="1" id="dva-period" onFocus={(e) => e.target.select()} />

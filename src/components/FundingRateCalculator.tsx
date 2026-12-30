@@ -14,7 +14,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import { fmtPercent, loc, fmtPctValue, fmtSpan } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -434,7 +434,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                                 <span className="result-hero-roi" style={{
                                     color: results.direction === 'pay' ? 'var(--color-accent-orange)' : 'var(--color-accent-green)'
                                 }}>
-                                    {results.direction === 'pay' ? '−' : '+'}{totalAsPercent.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% {getUiString(lang, 'over')} {selectedPeriod?.label || `${holdingDays} ${getUiString(lang, 'days')}`}
+                                    {results.direction === 'pay' ? '−' : '+'}{totalAsPercent.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% {getUiString(lang, 'over')} {selectedPeriod ? getUiString(lang, selectedPeriod.label) : `${holdingDays} ${getUiString(lang, 'days')}`}
                                 </span>
                             </div>
 
@@ -446,7 +446,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Intervals / Day')}</span>
-                                    <span className="result-value">{intervalsPerDay}× ({getUiString(lang, 'every')} {24 / intervalsPerDay}h)</span>
+                                    <span className="result-value">{intervalsPerDay}× ({getUiString(lang, 'every')} {fmtSpan(24 / intervalsPerDay, 'h', lang)})</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Position')}</span>
@@ -492,7 +492,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-divider" />
                                 <div className="result-row">
                                     <span className="result-label">
-                                        <strong>{getUiString(lang, 'Total for')} {selectedPeriod?.label || `${holdingDays}d`}</strong>
+                                        <strong>{getUiString(lang, 'Total for')} {selectedPeriod ? getUiString(lang, selectedPeriod.label) : fmtSpan(holdingDays, 'd', lang)}</strong>
                                     </span>
                                     <span className={`result-value ${results.direction === 'receive' ? 'profit' : 'fee'}`}>
                                         <strong>{results.direction === 'pay' ? '−' : '+'}{formatUSD(totalCost)}</strong>

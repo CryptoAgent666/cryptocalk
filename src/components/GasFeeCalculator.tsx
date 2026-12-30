@@ -8,7 +8,7 @@ import {
     Zap,
     ArrowRight,
 } from 'lucide-react';
-import { loc, fmtFixed } from '../i18n/format';
+import { loc, fmtFixed, fmtPctValue } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 import { MARKET_SNAPSHOT, ethx } from '../data/market-snapshot';
 
@@ -232,7 +232,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${gasPrice === String(value) ? 'active' : ''}`} aria-pressed={gasPrice === String(value)}
                                     onClick={() => setGasPrice(String(value))}
                                 >
-                                    {value} Gwei
+                                    {fmtPctValue(Number(value), lang)} Gwei
                                 </button>
                             ))}
                         </div>
@@ -345,7 +345,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Gas Price')}</span>
-                                    <span className="result-value">{gasPriceGwei} Gwei × {currentSpeed.mult}x = {Number(effectiveGwei.toPrecision(3))} Gwei</span>
+                                    <span className="result-value">{fmtPctValue(Number(gasPriceGwei), lang)} Gwei × {fmtPctValue(currentSpeed.mult, lang)} = {fmtPctValue(Number(effectiveGwei.toPrecision(3)), lang)} Gwei</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Cost in')} {currentNetwork.symbol}</span>
@@ -369,7 +369,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                             {/* All Tx Types Comparison */}
                             <div style={{ marginTop: '20px' }}>
                                 <h2 style={{ fontSize: '0.9rem', fontWeight: 600, marginBottom: '10px', color: 'var(--color-text)' }}>
-                                    {getUiString(lang, 'Fee Comparison')} — {getUiString(lang, currentNetwork.label)} {getUiString(lang, 'at')} {Number(effectiveGwei.toPrecision(3))} Gwei
+                                    {getUiString(lang, 'Fee Comparison')} — {getUiString(lang, currentNetwork.label)} {getUiString(lang, 'at')} {fmtPctValue(Number(effectiveGwei.toPrecision(3)), lang)} Gwei
                                 </h2>
                                 <div style={{ overflowX: 'auto' }}>
                                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>

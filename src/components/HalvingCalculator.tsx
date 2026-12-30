@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { NETWORK_EH } from '../data/market-snapshot';
-import { loc, fmtFixed, fmtDay } from '../i18n/format';
+import { loc, fmtFixed, fmtDayShort } from '../i18n/format';
 
 /* ------------------------------------------------------------------ */
 /*  Halving history (hardcoded, accurate)                             */
@@ -513,7 +513,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                                     {HALVINGS.map((h) => (
                                         <tr key={h.number} style={{ borderBottom: '1px solid var(--color-border)' }}>
                                             <td style={{ padding: '8px', fontWeight: 600 }}>#{h.number}</td>
-                                            <td style={{ padding: '8px', color: 'var(--color-text-muted)' }}>{fmtDay(h.timestamp, lang)}</td>
+                                            <td style={{ padding: '8px', color: 'var(--color-text-muted)', whiteSpace: 'nowrap' }}>{fmtDayShort(h.timestamp, lang)}</td>
                                             <td style={{ padding: '8px', textAlign: 'right' }}>{formatUSD(h.priceAtHalving)}</td>
                                             <td style={{
                                                 padding: '8px', textAlign: 'right',

@@ -14,7 +14,8 @@ import {
     Gift,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { AIRDROPS, AIRDROPS_AS_OF, sinceFirstDay } from '../data/airdrops';
+import { loc, fmtCoinPrice, fmtDay, fmtDayShort, fmtPctValue, fmtPercent } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -38,14 +39,6 @@ const TAX_COUNTRIES: Record<string, TaxCountry> = {
     canada: { label: 'Canada', incomeTaxRate: 33, capitalGainsRate: 16.5, note: '50% inclusion rate on capital gains' },
 };
 
-const HISTORICAL_AIRDROPS = [
-    { name: 'UNI', date: 'Sep 2020', avgTokens: '400 UNI', athValue: '$17,600' },
-    { name: 'ENS', date: 'Nov 2021', avgTokens: '200 ENS', athValue: '$16,000' },
-    { name: 'ARB', date: 'Mar 2023', avgTokens: '1,250 ARB', athValue: '$2,500' },
-    { name: 'OP', date: 'Jun 2022', avgTokens: '1,000 OP', athValue: '$4,000' },
-    { name: 'JUP', date: 'Jan 2024', avgTokens: '500 JUP', athValue: '$1,000' },
-    { name: 'STRK', date: 'Feb 2024', avgTokens: '800 STRK', athValue: '$2,400' },
-];
 
 const TOKEN_AMOUNT_PILLS = ['100', '400', '1000', '2500'];
 const RECEIPT_PRICE_PILLS = ['0.5', '1', '5', '10'];
@@ -495,7 +488,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Tokens Received')}</span>
                                     <span className="result-value">
-                                        {results.amount.toLocaleString(loc(lang))} {selectedCoin ? selectedCoin.symbol.toUpperCase() : 'tokens'}
+                                        {results.amount.toLocaleString(loc(lang))} {selectedCoin ? selectedCoin.symbol.toUpperCase() : getUiString(lang, 'tokens')}
                                     </span>
                                 </div>
                                 <div className="result-row">
@@ -543,7 +536,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-label">
                                         <strong>
                                             <Gift size={14} style={{ verticalAlign: 'middle', marginRight: '4px' }} />
-                                            {getUiString(lang, 'Notable Airdrops')}
+                                            {getUiString(lang, 'What airdropped coins are worth now')}
                                         </strong>
                                     </span>
                                 </div>
@@ -554,22 +547,29 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                                             <tr style={{ borderBottom: '1px solid var(--color-border)' }}>
                                                 <th style={{ padding: '8px', textAlign: 'left', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Airdrop')}</th>
                                                 <th style={{ padding: '8px', textAlign: 'left', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Date')}</th>
-                                                <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Avg Tokens')}</th>
-                                                <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'ATH Value')}</th>
+                                                <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'First day')}</th>
+                                                <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Peak')}</th>
+                                                <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Now')}</th>
+                                                <th style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-muted)', fontWeight: 500 }}>{getUiString(lang, 'Change')}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {HISTORICAL_AIRDROPS.map((a) => (
-                                                <tr key={a.name} style={{ borderBottom: '1px solid var(--color-border)' }}>
-                                                    <td style={{ padding: '8px', fontWeight: 600 }}>{a.name}</td>
-                                                    <td style={{ padding: '8px', color: 'var(--color-text-muted)' }}>{a.date}</td>
-                                                    <td style={{ padding: '8px', textAlign: 'right' }}>{a.avgTokens}</td>
-                                                    <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-accent-green)', fontWeight: 500 }}>{a.athValue}</td>
+                                            {AIRDROPS.map((a) => (
+                                                <tr key={a.symbol} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                                                    <td style={{ padding: '8px', fontWeight: 600 }}>{a.symbol}</td>
+                                                    <td style={{ padding: '8px', color: 'var(--color-text-muted)', whiteSpace: 'nowrap' }}>{fmtDayShort(a.day, lang)}</td>
+                                                    <td style={{ padding: '8px', textAlign: 'right' }}>{fmtCoinPrice(a.firstDay, lang)}</td>
+                                                    <td style={{ padding: '8px', textAlign: 'right' }}>{fmtCoinPrice(a.peak, lang)}</td>
+                                                    <td style={{ padding: '8px', textAlign: 'right' }}>{fmtCoinPrice(a.now, lang)}</td>
+                                                    <td style={{ padding: '8px', textAlign: 'right', color: sinceFirstDay(a) < 0 ? 'var(--color-accent-red)' : 'var(--color-accent-green)', fontWeight: 500 }}>{fmtPercent(sinceFirstDay(a), lang, { decimals: 0, signed: true })}</td>
                                                 </tr>
                                             ))}
                                         </tbody>
                                     </table>
                                 </div>
+                                <p className="input-hint">
+                                    {getUiString(lang, 'Closing price of the first trading day, the highest price ever and the price on {date}.').replace('{date}', fmtDay(AIRDROPS_AS_OF, lang))}
+                                </p>
                             </div>
 
                             {/* Disclaimer */}

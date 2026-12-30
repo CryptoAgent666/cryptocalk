@@ -14,15 +14,21 @@ import { loc, fmtPctValue } from '../i18n/format';
 
 const LTV_PRESETS = [25, 33, 50, 67, 75];
 const COLLATERAL_PRESETS = [5000, 10000, 25000, 50000];
-const APR_PRESETS = [3.9, 6.9, 9.9, 12.9];
-const MARGIN_CALL_PRESETS = [65, 70, 75, 80];
-const LIQUIDATION_PRESETS = [75, 80, 83, 90];
+const APR_PRESETS = [3.9, 4.5, 8, 10.99];
+const MARGIN_CALL_PRESETS = [65, 70, 76, 85];
+const LIQUIDATION_PRESETS = [75, 80, 84, 91];
 
+/**
+ * Read on 29 December 2026; read again with the market update.
+ * Ledn: rate for loans under $250,000, notices at 70% and 75%, liquidation at 80% (ledn.io).
+ * Aave V3 on Ethereum: variable rate for USDC and the threshold for ETH, from the contract. It has no margin call.
+ * Binance Loans: flexible rate for USDT, margin call and liquidation for BTC and ETH.
+ */
 const PLATFORMS = [
-    { id: 'nexo', label: 'Nexo', apr: 6.9, maxLtv: 83 },
-    { id: 'aave', label: 'Aave', apr: 5.0, maxLtv: 80 },
-    { id: 'binance', label: 'Binance', apr: 8.0, maxLtv: 75 },
-    { id: 'custom', label: 'Custom', apr: 0, maxLtv: 100 },
+    { id: 'ledn', label: 'Ledn', apr: 10.99, marginCall: 70, liquidation: 80 },
+    { id: 'aave', label: 'Aave', apr: 4.5, marginCall: 76, liquidation: 84 },
+    { id: 'binance', label: 'Binance', apr: 3.9, marginCall: 85, liquidation: 91 },
+    { id: 'custom', label: 'Custom', apr: 0, marginCall: 0, liquidation: 0 },
 ];
 const LOAN_SCENARIOS = [
     {
@@ -30,49 +36,49 @@ const LOAN_SCENARIOS = [
         platform: 'aave',
         collateralValue: '10000',
         ltv: '33',
-        apr: '5',
+        apr: '4.5',
         loanTerm: '12',
-        marginCallLtv: '72',
-        liquidationLtv: '80',
+        marginCallLtv: '76',
+        liquidationLtv: '84',
     },
     {
         label: 'Balanced 50% LTV',
-        platform: 'nexo',
+        platform: 'ledn',
         collateralValue: '10000',
         ltv: '50',
-        apr: '6.9',
+        apr: '10.99',
         loanTerm: '12',
-        marginCallLtv: '75',
-        liquidationLtv: '83',
+        marginCallLtv: '70',
+        liquidationLtv: '80',
     },
     {
         label: 'Aggressive 67% LTV',
         platform: 'binance',
         collateralValue: '25000',
         ltv: '67',
-        apr: '8',
+        apr: '3.9',
         loanTerm: '24',
-        marginCallLtv: '68',
-        liquidationLtv: '75',
+        marginCallLtv: '85',
+        liquidationLtv: '91',
     },
 ] as const;
 
 function LoanCalculator({ lang = 'en' }: { lang?: string }) {
     const [collateralValue, setCollateralValue] = useState('10000');
     const [ltv, setLtv] = useState('50');
-    const [apr, setApr] = useState('6.9');
+    const [apr, setApr] = useState('4.5');
     const [loanTerm, setLoanTerm] = useState('12');
-    const [platform, setPlatform] = useState('nexo');
-    const [marginCallLtv, setMarginCallLtv] = useState('75');
-    const [liquidationLtv, setLiquidationLtv] = useState('83');
+    const [platform, setPlatform] = useState('aave');
+    const [marginCallLtv, setMarginCallLtv] = useState('76');
+    const [liquidationLtv, setLiquidationLtv] = useState('84');
 
     const handlePlatform = (id: string) => {
         setPlatform(id);
         if (id !== 'custom') {
             const p = PLATFORMS.find(p => p.id === id)!;
             setApr(String(p.apr));
-            setMarginCallLtv(String(Math.round(p.maxLtv * 0.9)));
-            setLiquidationLtv(String(p.maxLtv));
+            setMarginCallLtv(String(p.marginCall));
+            setLiquidationLtv(String(p.liquidation));
         }
     };
     const applyScenario = (scenario: (typeof LOAN_SCENARIOS)[number]) => {
@@ -105,8 +111,8 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
     const monthlyInterest = months > 0 ? totalInterest / months : 0;
     const totalRepayment = loanAmount + totalInterest;
 
-    const mcLtv = parseFloat(marginCallLtv) || 75;
-    const liqLtv = parseFloat(liquidationLtv) || 83;
+    const mcLtv = parseFloat(marginCallLtv) || 76;
+    const liqLtv = parseFloat(liquidationLtv) || 84;
     const marginCallPrice = collateral > 0 ? (loanAmount / (mcLtv / 100)) : 0;
     const liquidationPrice = collateral > 0 ? (loanAmount / (liqLtv / 100)) : 0;
     const marginCallDrop = collateral > 0 ? ((1 - marginCallPrice / collateral) * 100) : 0;
@@ -122,9 +128,9 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
     else if (healthPct >= 50) { healthColor = 'var(--color-accent-amber)'; healthLabel = 'Moderate'; }
 
     const reset = () => {
-        setCollateralValue('10000'); setLtv('50'); setApr('6.9');
-        setLoanTerm('12'); setPlatform('nexo');
-        setMarginCallLtv('75'); setLiquidationLtv('83');
+        setCollateralValue('10000'); setLtv('50'); setApr('4.5');
+        setLoanTerm('12'); setPlatform('aave');
+        setMarginCallLtv('76'); setLiquidationLtv('84');
     };
 
     const formatUSD = (n: number) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
@@ -166,10 +172,13 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                             {PLATFORMS.map((p) => (
                                 <button key={p.id} className={`pill-btn ${platform === p.id ? 'active' : ''}`} aria-pressed={platform === p.id}
                                     onClick={() => handlePlatform(p.id)}>
-                                    {getUiString(lang, p.label)} {p.apr > 0 ? `${p.apr}%` : ''}
+                                    {getUiString(lang, p.label)} {p.apr > 0 ? `${fmtPctValue(p.apr, lang)}%` : ''}
                                 </button>
                             ))}
                         </div>
+                        <span className="input-hint">
+                            {getUiString(lang, 'Rates and thresholds on 29 December 2026: Ledn under $250,000, USDC against ETH on Aave, USDT at Binance. Aave sends no margin call: use the first threshold for your own alert.')}
+                        </span>
                     </div>
 
                     {/* Collateral Value */}
@@ -234,7 +243,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                             {[3, 6, 12, 24, 36].map((m) => (
                                 <button key={m} className={`pill-btn ${loanTerm === String(m) ? 'active' : ''}`} aria-pressed={loanTerm === String(m)}
                                     onClick={() => setLoanTerm(String(m))}>
-                                    {m}mo
+                                    {m} {getUiString(lang, 'mo')}
                                 </button>
                             ))}
                         </div>

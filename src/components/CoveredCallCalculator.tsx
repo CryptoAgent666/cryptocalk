@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, Layers } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { finiteOr } from '../utils/input-limits';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtSpan } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
 const CC_SCENARIOS = [
@@ -160,7 +160,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
                 <button key={p}
                   className={`pill-btn ${daysToExpiry === p ? 'active' : ''}`} aria-pressed={daysToExpiry === p}
                   onClick={() => setDaysToExpiry(p)}>
-                  {p}d
+                  {fmtSpan(p, 'd', lang)}
                 </button>
               ))}
             </div>

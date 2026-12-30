@@ -3,7 +3,7 @@ import { capInput } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { AlertTriangle, ArrowUpDown, Info, RotateCcw, TrendingDown, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtSpan } from '../i18n/format';
 import { btcx, ethx, solx } from '../data/market-snapshot';
 import { perpetual } from '../utils/perpetual';
 
@@ -132,7 +132,7 @@ function PerpetualFuturesCalculator({ lang = 'en' }: { lang?: string }) {
             <label htmlFor="pf-hours">{getUiString(lang, 'Holding Period (hours)')}</label>
             <div className="pills-row">
               {[8, 24, 72, 168].map((h) => (
-                <button key={h} className={`pill-btn ${hours === String(h) ? 'active' : ''}`} aria-pressed={hours === String(h)} onClick={() => setHours(String(h))}>{h}h</button>
+                <button key={h} className={`pill-btn ${hours === String(h) ? 'active' : ''}`} aria-pressed={hours === String(h)} onClick={() => setHours(String(h))}>{fmtSpan(h, 'h', lang)}</button>
               ))}
             </div>
             <input type="number" inputMode="decimal" value={hours} onChange={(e) => setHours(capInput(e.target.value, 17520))} min="1" step="1" id="pf-hours" onFocus={(e) => e.target.select()} />

@@ -8,9 +8,10 @@ import { loc, fmtPctValue } from '../i18n/format';
 type CompoundingMode = 'simple' | 'monthly' | 'daily';
 
 const DEPOSIT_PRESETS = [1000, 5000, 10000, 25000];
-const APY_PRESETS = [4, 8, 12, 20];
+const APY_PRESETS = [2, 3.6, 5, 7.4];
 const TERM_PRESETS = [3, 6, 12, 24];
 const FEE_PRESETS = [0, 5, 10, 20];
+/** Average rate for lending USDC on Aave V3 (Ethereum) in each year, from the contract's interest index, read 2026-12-29. */
 const LENDING_SCENARIOS: Array<{
   label: string;
   principal: string;
@@ -19,9 +20,9 @@ const LENDING_SCENARIOS: Array<{
   platformFee: string;
   compounding: CompoundingMode;
 }> = [
-    { label: 'Conservative', principal: '5000', apy: '4', termMonths: '12', platformFee: '20', compounding: 'simple' },
-    { label: 'Balanced', principal: '10000', apy: '8', termMonths: '12', platformFee: '10', compounding: 'monthly' },
-    { label: 'Growth', principal: '25000', apy: '12', termMonths: '24', platformFee: '5', compounding: 'daily' },
+    { label: 'USDC on Aave, 2026', principal: '5000', apy: '3.6', termMonths: '12', platformFee: '0', compounding: 'daily' },
+    { label: 'USDC on Aave, 2025', principal: '5000', apy: '4.2', termMonths: '12', platformFee: '0', compounding: 'daily' },
+    { label: 'USDC on Aave, 2024', principal: '5000', apy: '7.4', termMonths: '12', platformFee: '0', compounding: 'daily' },
   ];
 
 
@@ -36,10 +37,10 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
     }).format(v));
 
   const [principal, setPrincipal] = useState('5000');
-  const [apy, setApy] = useState('8');
+  const [apy, setApy] = useState('3.6');
   const [termMonths, setTermMonths] = useState('12');
-  const [platformFee, setPlatformFee] = useState('10');
-  const [compounding, setCompounding] = useState<CompoundingMode>('monthly');
+  const [platformFee, setPlatformFee] = useState('0');
+  const [compounding, setCompounding] = useState<CompoundingMode>('daily');
   const applyScenario = (scenario: (typeof LENDING_SCENARIOS)[number]) => {
     setPrincipal(scenario.principal);
     setApy(scenario.apy);
@@ -95,10 +96,10 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
 
   const reset = () => {
     setPrincipal('5000');
-    setApy('8');
+    setApy('3.6');
     setTermMonths('12');
-    setPlatformFee('10');
-    setCompounding('monthly');
+    setPlatformFee('0');
+    setCompounding('daily');
   };
 
   return (
@@ -165,7 +166,7 @@ function LendingCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${termMonths === String(preset) ? 'active' : ''}`} aria-pressed={termMonths === String(preset)}
                   onClick={() => setTermMonths(String(preset))}
                 >
-                  {preset}mo
+                  {preset} {getUiString(lang, 'mo')}
                 </button>
               ))}
             </div>

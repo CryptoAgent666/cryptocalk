@@ -3,7 +3,7 @@ import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtSpan } from '../i18n/format';
 
 const PORTFOLIO_RETURN_PRESETS = [10, 12, 16, 20];
 const BENCHMARK_RETURN_PRESETS = [6, 8, 10, 12];
@@ -194,7 +194,7 @@ function InformationRatioCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${years === String(preset) ? 'active' : ''}`} aria-pressed={years === String(preset)}
                   onClick={() => setYears(String(preset))}
                 >
-                  {preset}y
+                  {fmtSpan(preset, 'y', lang)}
                 </button>
               ))}
             </div>

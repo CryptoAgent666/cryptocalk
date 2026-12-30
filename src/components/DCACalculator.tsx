@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { getPriceChart } from '../utils/cryptoPriceService';
+import { getDailyCloses, PriceDataError, type PricePoint } from '../utils/cryptoPriceService';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import {
     TrendingUp,
@@ -14,7 +14,7 @@ import {
     X,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtFixed } from '../i18n/format';
+import { fmtCoinPrice, fmtDay, fmtFixed, fmtPercent, loc } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -34,6 +34,8 @@ interface DCAResult {
     // Lump sum comparison
     lumpSumValue: number;
     lumpSumRoi: number;
+    /** Set when the coin's prices begin later than the chosen date: the simulation starts there. */
+    pricesFrom: number | null;
 }
 
 const POPULAR_COINS: CoinSuggestion[] = [
@@ -194,15 +196,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                 return;
             }
 
-            const startTs = Math.floor(start.getTime() / 1000);
-            const nowTs = Math.floor(now.getTime() / 1000);
-            const prices: [number, number][] = await getPriceChart(selectedCoin.id, startTs, nowTs);
-
-            if (prices.length === 0) {
-                setError('No price data available for this period');
-                setLoading(false);
-                return;
-            }
+            const prices: PricePoint[] = await getDailyCloses(selectedCoin.id, start.getTime(), now.getTime(), selectedCoin.symbol);
 
             // Determine frequency in days
             const freq = FREQUENCIES.find(f => f.id === frequency);
@@ -247,7 +241,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                 // Record chart point (sample to keep chart manageable)
                 if (i % Math.max(1, Math.floor(prices.length / 60)) === 0 || i === prices.length - 1) {
                     chart.push({
-                        date: new Date(timestamp).toLocaleDateString(loc(lang), { month: 'short', day: 'numeric', year: '2-digit' }),
+                        date: new Date(timestamp).toLocaleDateString(loc(lang), { month: 'short', day: 'numeric', year: '2-digit', timeZone: 'UTC' }),
                         value: totalCoins * price,
                         invested: totalInvested,
                         price: price,
@@ -277,11 +271,14 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                 purchases,
                 lumpSumValue,
                 lumpSumRoi,
+                pricesFrom: prices[0][0] - start.getTime() > 2 * 86_400_000 ? prices[0][0] : null,
             });
 
             setChartData(chart);
         } catch (err: unknown) {
-            setError(err instanceof Error ? err.message : 'Failed to calculate. Try again.');
+            setError(err instanceof PriceDataError
+                ? 'Prices could not be loaded. Check your connection and try again.'
+                : 'Failed to calculate. Try again.');
         }
 
         setLoading(false);
@@ -482,7 +479,8 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="suggestions-dropdown">
                                 {suggestions.length > 0 ? (
                                     suggestions.map((s) => (
-                                        <div
+                                        <button
+                                            type="button"
                                             key={s.id}
                                             className="suggestion-item"
                                             onClick={() => selectCoin(s)}
@@ -490,7 +488,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                                             {s.thumb && <img src={s.thumb} alt={s.name} className="suggestion-thumb" />}
                                             <span className="suggestion-name">{s.name}</span>
                                             <span className="suggestion-symbol">{s.symbol.toUpperCase()}</span>
-                                        </div>
+                                        </button>
                                     ))
                                 ) : (
                                     <div className="suggestion-empty">{getUiString(lang, 'No results')}</div>
@@ -637,6 +635,14 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                                 </span>
                             </div>
 
+                            {result.pricesFrom !== null && selectedCoin && (
+                                <p className="comparison-note">
+                                    {getUiString(lang, 'Prices for {coin} start on {date}, so the purchases begin on that day.')
+                                        .replace('{coin}', selectedCoin.name)
+                                        .replace('{date}', fmtDay(result.pricesFrom, lang))}
+                                </p>
+                            )}
+
                             {/* Chart */}
                             {chartData.length > 1 && (
                                 <div className="dca-chart">
@@ -684,7 +690,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Average Buy Price')}</span>
-                                    <span className="breakdown-value">{formatUSD(result.averagePrice)}</span>
+                                    <span className="breakdown-value">{fmtCoinPrice(result.averagePrice, lang)}</span>
                                 </div>
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Total')} {selectedCoin?.symbol.toUpperCase() ?? 'COIN'}</span>
@@ -724,7 +730,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
 
                             <p className="calc-disclaimer">
                                 <Info size={12} />
-                                {getUiString(lang, 'Historical simulation only. Past performance does not guarantee future results. Data from CoinGecko.')}
+                                {getUiString(lang, 'Historical simulation only. Past performance does not guarantee future results. Prices from Binance, CryptoCompare and CoinGecko.')}
                             </p>
                         </>
                     ) : (
