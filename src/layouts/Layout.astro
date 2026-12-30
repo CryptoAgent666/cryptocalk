@@ -295,7 +295,10 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
 
     <script>
       import { installCoinGeckoFetchInterceptor } from '../utils/coingecko-fetch-client';
+      import { protectDom } from '../utils/domGuard';
 
+      // Ad links and browser translation replace text nodes that React still owns (utils/domGuard.ts).
+      protectDom();
       installCoinGeckoFetchInterceptor();
     </script>
 
