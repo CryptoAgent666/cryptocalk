@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRightLeft, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
+import { capInput } from '../utils/input-limits';
 
 const TVL_PRESETS = [500000, 1000000, 2000000, 5000000];
 const TRADE_PRESETS = [1000, 5000, 10000, 25000];
@@ -56,7 +57,8 @@ function SlippageCalculator({ lang = 'en' }: { lang?: string }) {
     const netInput = trade * (1 - feePct / 100);
     const expectedNoImpact = netInput;
     const expectedOut = (reserve * netInput) / (reserve + netInput);
-    const slippagePct = (1 - expectedOut / expectedNoImpact) * 100;
+    // Same as 1 - expectedOut / expectedNoImpact, but defined when a 100% fee leaves nothing to swap.
+    const slippagePct = (netInput / (reserve + netInput)) * 100;
 
     const priceImpactCost = expectedNoImpact - expectedOut;
     const tradingFeeCost = trade - netInput;
@@ -154,7 +156,7 @@ function SlippageCalculator({ lang = 'en' }: { lang?: string }) {
               ))}
             </div>
             <div className="input-with-prefix">
-              <input type="number" inputMode="decimal" value={dexFee} onChange={(e) => setDexFee(e.target.value)} min="0" step="any" id="slippage-fee" onFocus={(e) => e.target.select()} />
+              <input type="number" inputMode="decimal" value={dexFee} onChange={(e) => setDexFee(capInput(e.target.value, 100))} min="0" max="100" step="any" id="slippage-fee" onFocus={(e) => e.target.select()} />
             </div>
           </div>
 
@@ -172,7 +174,7 @@ function SlippageCalculator({ lang = 'en' }: { lang?: string }) {
               ))}
             </div>
             <div className="input-with-prefix">
-              <input type="number" inputMode="decimal" value={slippageTolerance} onChange={(e) => setSlippageTolerance(e.target.value)} min="0" step="any" id="slippage-tolerance" onFocus={(e) => e.target.select()} />
+              <input type="number" inputMode="decimal" value={slippageTolerance} onChange={(e) => setSlippageTolerance(capInput(e.target.value, 100))} min="0" max="100" step="any" id="slippage-tolerance" onFocus={(e) => e.target.select()} />
             </div>
           </div>
 

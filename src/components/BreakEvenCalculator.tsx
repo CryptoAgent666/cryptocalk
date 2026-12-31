@@ -13,6 +13,7 @@ import { breakEvenPrice as exitBreakEven } from '../utils/trade-levels';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
+import { capInput, finiteOr } from '../utils/input-limits';
 
 const BREAK_EVEN_SCENARIOS = [
     { label: '20% Drawdown', mode: 'loss', lossPct: '20', originalValue: '10000', currentValue: '8000' },
@@ -34,11 +35,12 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
     const [exitFee, setExitFee] = useState('0.1');
     const [isShort, setIsShort] = useState(false);
 
-    const formatUSD = (n: number) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
+    // With a 100% exit fee no price breaks even: a dash, not "$∞".
+    const formatUSD = (value: number) => finiteOr(value, (n) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
         style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
-    }).format(n);
+    }).format(n));
 
-    const formatPct = (n: number) => `${n >= 0 ? '+' : ''}${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+    const formatPct = (value: number) => finiteOr(value, (n) => `${n >= 0 ? '+' : ''}${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`);
 
     // Loss Recovery calculations
     const loss = parseFloat(lossPct) || 0;
@@ -156,7 +158,7 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                                         </button>
                                     ))}
                                 </div>
-                                <input type="number" inputMode="decimal" value={lossPct} onChange={(e) => setLossPct(e.target.value)}
+                                <input type="number" inputMode="decimal" value={lossPct} onChange={(e) => setLossPct(capInput(e.target.value, 100))}
                                     placeholder="" id="be-loss-pct" step="0.1" min="0" max="99.99" onFocus={(e) => e.target.select()} />
                             </div>
 
@@ -217,12 +219,12 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="calc-two-col-grid">
                                 <div className="input-group">
                                     <label htmlFor="be-entry-fee">{getUiString(lang, 'Entry Fee')} (%)</label>
-                                    <input type="number" inputMode="decimal" value={entryFee} onChange={(e) => setEntryFee(e.target.value)}
+                                    <input type="number" inputMode="decimal" value={entryFee} onChange={(e) => setEntryFee(capInput(e.target.value, 100))}
                                         placeholder="" id="be-entry-fee" step="0.01" min="0" onFocus={(e) => e.target.select()} />
                                 </div>
                                 <div className="input-group">
                                     <label htmlFor="be-exit-fee">{getUiString(lang, 'Exit Fee')} (%)</label>
-                                    <input type="number" inputMode="decimal" value={exitFee} onChange={(e) => setExitFee(e.target.value)}
+                                    <input type="number" inputMode="decimal" value={exitFee} onChange={(e) => setExitFee(capInput(e.target.value, 100))}
                                         placeholder="" id="be-exit-fee" step="0.01" min="0" onFocus={(e) => e.target.select()} />
                                 </div>
                             </div>
@@ -248,10 +250,10 @@ function BreakEvenCalculator({ lang = 'en' }: { lang?: string }) {
                                 <span className="result-hero-label">{getUiString(lang, 'Recovery Required')}</span>
                                 <span className="result-hero-value" style={{ color: 'var(--color-accent-green)' }}>
                                     <TrendingUp size={28} />
-                                    {Number.isFinite(recoveryPct) ? `+${recoveryPct.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` : '∞ (unrecoverable)'}
+                                    {Number.isFinite(recoveryPct) ? `+${recoveryPct.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%` : `∞ (${getUiString(lang, 'unrecoverable')})`}
                                 </span>
                                 <span className="result-hero-roi" style={{ color: 'var(--color-text-secondary)' }}>
-                                    {getUiString(lang, 'to recover from a')} {fmtPctValue(loss, lang)}% {getUiString(lang, 'loss')}
+                                    {getUiString(lang, 'to recover from a {pct} loss').replace('{pct}', `${fmtPctValue(loss, lang)}%`)}
                                 </span>
                             </div>
 

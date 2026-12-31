@@ -158,6 +158,8 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
         style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
     }).format(n));
 
+    const signed = (value: number, text: (n: number) => string) => finiteOr(value, (n) => `${n >= 0 ? '+' : ''}${text(n)}`);
+
     return (
         <div className="calc-wrapper">
             <div className="calc-grid">
@@ -352,13 +354,13 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                         <>
                             {/* Hero */}
                             <div className="result-hero" style={{ borderColor: netYield >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
-                                <span className="result-hero-label">{getUiString(lang, 'Net Yield')} — {days} {getUiString(lang, 'Days')}</span>
+                                <span className="result-hero-label">{getUiString(lang, 'Net Yield')} — {lang === 'ru' ? fmtSpan(days, 'd', lang) : `${days} ${getUiString(lang, 'Days')}`}</span>
                                 <span className="result-hero-value" style={{ color: netYield >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                     <Sprout size={28} />
-                                    {netYield >= 0 ? '+' : ''}{formatUSD(netYield)}
+                                    {signed(netYield, formatUSD)}
                                 </span>
                                 <span className="result-hero-roi" style={{ color: netYield >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
-                                    {depositVal > 0 ? `${netYield >= 0 ? '+' : ''}${((netYield / depositVal) * 100).toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ${getUiString(lang, 'net ROI')}` : ''}
+                                    {signed((netYield / depositVal) * 100, (n) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ${getUiString(lang, 'net ROI')}`)}
                                 </span>
                             </div>
 
@@ -375,7 +377,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-divider" />
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Gross Yield')}</span>
-                                    <span className="result-value profit">+{formatUSD(grossYield)}</span>
+                                    <span className="result-value profit">{signed(grossYield, formatUSD)}</span>
                                 </div>
                                 <div className="result-divider" />
                                 <div className="result-row">
@@ -403,7 +405,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-row">
                                     <span className="result-label"><strong>{getUiString(lang, 'Net Yield')}</strong></span>
                                     <span className={`result-value ${netYield >= 0 ? 'profit' : 'fee'}`}>
-                                        <strong>{netYield >= 0 ? '+' : ''}{formatUSD(netYield)}</strong>
+                                        <strong>{signed(netYield, formatUSD)}</strong>
                                     </span>
                                 </div>
                             </div>
@@ -437,7 +439,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                 <Info size={16} style={{ flexShrink: 0, color: breakEvenDays !== null ? 'var(--color-accent-green)' : 'var(--color-accent-orange)' }} />
                                 <span>
                                     {breakEvenDays !== null
-                                        ? `${getUiString(lang, 'Your gas costs are covered after')} ${breakEvenDays} ${breakEvenDays !== 1 ? getUiString(lang, 'days') : getUiString(lang, 'day')}.`
+                                        ? `${getUiString(lang, 'Your gas costs are covered after')} ${lang === 'ru' ? fmtSpan(breakEvenDays, 'd', lang) : `${breakEvenDays} ${breakEvenDays !== 1 ? 'days' : 'day'}`}.`
                                         : getUiString(lang, 'Gas costs may never be recovered at this rate and deposit size.')}
                                 </span>
                             </div>

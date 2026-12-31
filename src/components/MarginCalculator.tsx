@@ -16,6 +16,7 @@ import {
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
+import { finiteOr } from '../utils/input-limits';
 
 interface CoinSuggestion {
     id: string;
@@ -222,9 +223,10 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
         setResults(null); clearCoin();
     };
 
-    const formatUSD = (n: number) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
+    // A cleared maintenance rate leaves the call price unknown: a dash, not "$NaN".
+    const formatUSD = (value: number) => finiteOr(value, (n) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
         style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
-    }).format(n);
+    }).format(n));
 
     const formatPercent = (n: number) => fmtPercent(n, lang, { decimals: 2 });
 
