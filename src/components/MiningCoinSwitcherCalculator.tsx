@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Cpu, Info, RotateCcw, Pickaxe } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtFixed } from '../i18n/format';
+import { loc, fmtFixed, fmtPreset } from '../i18n/format';
 
 // Model constants re-derived from live network state on 2026-12-27 (first done
 // 2026-09-10). `dailyPerHash` is not a tuned figure: it is (daily network emission
@@ -171,13 +171,13 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
           </div>
 
           <div className="input-group">
-            <label htmlFor="ms-rate">{getUiString(lang, 'Electricity Rate')} (USD/kWh)</label>
+            <label htmlFor="ms-rate">{getUiString(lang, 'Electricity Rate')} (USD/{getUiString(lang, 'kWh')})</label>
             <div className="pills-row">
               {['0.05', '0.10', '0.12', '0.15', '0.25', '0.40'].map((p) => (
                 <button key={p}
                   className={`pill-btn ${electricityRate === p ? 'active' : ''}`} aria-pressed={electricityRate === p}
                   onClick={() => setElectricityRate(p)}>
-                  ${p}
+                  ${fmtPreset(p, lang)}
                 </button>
               ))}
             </div>

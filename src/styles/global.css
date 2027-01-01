@@ -1275,8 +1275,31 @@ input:placeholder-shown {
   line-height: 1.5;
 }
 
-.calc-disclaimer svg {
+/* Amounts of ten and more digits (rubles, tenge, won) wrap instead of widening a phone screen. */
+.tax-hero-value,
+.mining-hero-value,
+.mining-period-profit,
+.mining-period-value {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.tax-grid > *,
+.mining-grid > * {
+  min-width: 0;
+}
+
+.tax-breakdown .breakdown-row,
+.mining-period-head {
+  flex-wrap: wrap;
+}
+
+/* An icon next to a long text in a flex row: the text wraps, the icon keeps its size. */
+main svg[width] {
   flex-shrink: 0;
+}
+
+.calc-disclaimer svg {
   margin-top: 2px;
 }
 
@@ -1632,6 +1655,12 @@ main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coi
   /* Two short fields and a button in one row (NFT traits): the usual field padding would leave no room for the text. */
   body.calc-mobile-ux .calculator-section .input-group > [data-share-row]:not([class]) > input {
     padding-inline: 10px;
+    appearance: textfield;
+  }
+
+  /* The up/down arrows of a number field took 15px and cut the last digit. */
+  body.calc-mobile-ux .calculator-section .input-group > [data-share-row]:not([class]) > input::-webkit-inner-spin-button {
+    appearance: none;
   }
 
   body.calc-mobile-ux .calculator-section .rebal-asset-symbol {
@@ -1891,7 +1920,7 @@ main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coi
 
   .mining-period-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 

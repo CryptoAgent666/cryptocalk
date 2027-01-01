@@ -138,7 +138,7 @@ function MayerMultipleCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 {result.priceAtThreshold && (
                   <div className="result-row">
-                    <span className="result-label">{getUiString(lang, 'Next zone at')} {result.nextThreshold?.toFixed(1)}×</span>
+                    <span className="result-label">{getUiString(lang, 'Next zone at')} {result.nextThreshold ? fmtFixed(result.nextThreshold, 1, lang) : ''}×</span>
                     <span className="result-value">{formatUSD(result.priceAtThreshold)}</span>
                   </div>
                 )}

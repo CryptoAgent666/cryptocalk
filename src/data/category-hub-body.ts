@@ -104,7 +104,7 @@ export const CATEGORY_GUIDE: Record<CategorySlug, Record<Lang, CategoryGuide>> =
   'tax-reporting': {
     en: {
       guide: [
-        'The Crypto Tax Calculator has the rates, allowances and holding periods of 17 countries and four ways to decide which coins were sold first. Its page lists where each rate comes from. Tax Loss Harvesting shows what a loss you realise saves in the United States.',
+        'The Crypto Tax Calculator has the rates, allowances and holding periods of 19 countries and four ways to decide which coins were sold first. Its page lists where each rate comes from. Tax Loss Harvesting shows what a loss you realise saves in the United States.',
         'Tokens you did not buy have their own pages. Airdrop counts the tax on receipt and on sale, Vesting shows how many tokens unlock each month, and Inheritance covers eight countries. All results are estimates, not tax advice.',
       ],
       faq: [
@@ -114,7 +114,7 @@ export const CATEGORY_GUIDE: Record<CategorySlug, Record<Lang, CategoryGuide>> =
     },
     ru: {
       guide: [
-        'В налоговом калькуляторе — ставки, льготы и сроки владения 17 стран и четыре способа определить, какие монеты проданы первыми. На странице указано, откуда взята каждая ставка. «Сбор налоговых убытков» показывает, сколько сэкономит зафиксированный убыток в США.',
+        'В налоговом калькуляторе — ставки, льготы и сроки владения 19 стран и четыре способа определить, какие монеты проданы первыми. На странице указано, откуда взята каждая ставка. «Сбор налоговых убытков» показывает, сколько сэкономит зафиксированный убыток в США.',
         'Для токенов, которые вы не покупали, есть свои страницы. Аирдроп считает налог при получении и при продаже, вестинг — сколько токенов разблокируется каждый месяц, наследство — восемь стран. Все результаты — оценка, а не налоговая консультация.',
       ],
       faq: [

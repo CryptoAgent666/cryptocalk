@@ -58,6 +58,13 @@ const SCENARIOS = [
 
 const POSITION_PILLS = ['5000', '10000', '25000', '50000'];
 
+/**
+ * What the same money earns elsewhere, % a year. Read 2027-01-02: Lido API, 7-day average after its fee (2.39); Aave V3
+ * USDC supply rate, average of 2026 (3.60); treasury.gov, 13-week bill on 31 Dec 2026, coupon equivalent (4.43).
+ * Update with the market pass.
+ */
+const ELSEWHERE = { ethStaking: 2.4, usdcLending: 3.6, treasuryBills: 4.4 };
+
 function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
     const [spotPrice, setSpotPrice] = useState(btcx(1));
     const [futuresPrice, setFuturesPrice] = useState(btcx(1 + 0.0046));
@@ -339,16 +346,16 @@ function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
                                     </span>
                                 </div>
                                 <div className="result-row" style={{ paddingLeft: '12px' }}>
-                                    <span className="result-label">{getUiString(lang, 'ETH Staking (~3.5%)')}</span>
-                                    <span className="result-value">3.50%</span>
+                                    <span className="result-label">{getUiString(lang, 'ETH staking at Lido')}</span>
+                                    <span className="result-value">{fmtPercent(ELSEWHERE.ethStaking, lang, { decimals: 1 })}</span>
                                 </div>
                                 <div className="result-row" style={{ paddingLeft: '12px' }}>
-                                    <span className="result-label">{getUiString(lang, 'DeFi Lending (~5%)')}</span>
-                                    <span className="result-value">5.00%</span>
+                                    <span className="result-label">{getUiString(lang, 'Lending USDC on Aave, 2026 average')}</span>
+                                    <span className="result-value">{fmtPercent(ELSEWHERE.usdcLending, lang, { decimals: 1 })}</span>
                                 </div>
                                 <div className="result-row" style={{ paddingLeft: '12px' }}>
-                                    <span className="result-label">{getUiString(lang, 'T-Bills (~4.5%)')}</span>
-                                    <span className="result-value">4.50%</span>
+                                    <span className="result-label">{getUiString(lang, 'US Treasury bills, 3 months')}</span>
+                                    <span className="result-value">{fmtPercent(ELSEWHERE.treasuryBills, lang, { decimals: 1 })}</span>
                                 </div>
                             </div>
 

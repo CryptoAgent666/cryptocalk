@@ -161,7 +161,7 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="inherit-allowance"><DollarSign size={14} /> {getUiString(lang, 'Tax-Free Amount ($)')}</label>
                         <input type="number" inputMode="decimal" value={allowance} onChange={(e) => setAllowance(e.target.value)}
                             id="inherit-allowance" step="any" min="0" onFocus={(e) => e.target.select()} />
-                        <span className="input-hint">{getUiString(lang, 'Only the part above this amount is taxed: $15M in the US for 2026, £325,000 in the UK. The two larger scenarios use 325,000.')}</span>
+                        <span className="input-hint">{getUiString(lang, 'Only the part above this amount is taxed: $15.48M in the US for deaths in 2027 ($15M in 2026), £325,000 in the UK. The two larger scenarios use 325,000.')}</span>
                     </div>
 
                     <div className="input-group">

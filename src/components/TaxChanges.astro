@@ -1,0 +1,95 @@
+---
+/**
+ * Dated tax changes and cross-border reporting, on the tax page in both languages. Every row was read on CHECKED at the
+ * page it links to. Once a date has passed, move the rule into TaxCalculator.tsx and delete the row.
+ */
+interface Props { lang: 'en' | 'ru' }
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+
+interface Row { when: [string, string]; where: [string, string]; what: [string, string]; url: string; law: boolean }
+const ROWS: Row[] = [
+  {
+    when: ['1 January 2027', '1 января 2027'], where: ['Russia', 'Россия'], law: true,
+    what: ['Profits and losses of one year are added together, but a loss cannot be carried to the next year. From 1 January 2028 Russian brokers and exchange services withhold the tax.',
+      'Прибыль и убытки складываются в пределах года, но перенести убыток на следующий год нельзя. С 1 января 2028 года российские брокеры и обменники удерживают налог сами.'],
+    url: 'https://www.consultant.ru/legalnews/33535/',
+  },
+  {
+    when: ['6 April 2027', '6 апреля 2027'], where: ['United Kingdom', 'Великобритания'], law: false,
+    what: ['Many crypto loans and liquidity pool deposits stop counting as a sale. The tax comes when you really dispose of the coins.',
+      'Многие криптозаймы и взносы в пулы ликвидности перестанут считаться продажей. Налог возникнет, когда вы действительно расстанетесь с монетами.'],
+    url: 'https://www.gov.uk/government/publications/cryptoasset-loans-and-liquidity-pools/tax-treatment-of-cryptoasset-loans-and-liquidity-pools',
+  },
+  {
+    when: ['1 July 2027', '1 июля 2027'], where: ['Australia', 'Австралия'], law: true,
+    what: ['The 50% discount ends. Only growth above inflation is taxed, at 30% or more. Growth up to that day keeps the discount, even if you sell later.',
+      'Скидка 50% отменяется. Облагается только рост сверх инфляции, по ставке не ниже 30%. Рост до этого дня сохраняет скидку, даже если продать позже.'],
+    url: 'https://www.legislation.gov.au/C2026A00049/asmade/2026-06-26/text/1/pdf',
+  },
+  {
+    when: ['1 July 2027', '1 июля 2027'], where: ['Ukraine', 'Украина'], law: true,
+    what: ['23% on the profit of the year instead of the whole amount received; swapping coins is not taxed. The government has promised to amend the law before that date. Ukraine is not in the calculator yet.',
+      '23% с прибыли за год вместо всей полученной суммы; обмен монет не облагается. Власти обещали изменить закон до этой даты. В калькуляторе Украины пока нет.'],
+    url: 'https://interfax.com.ua/news/general/1257024-amp.html',
+  },
+  {
+    when: ['2028, expected', '2028, ожидается'], where: ['Japan', 'Япония'], law: true,
+    what: ['A flat rate of about 20% instead of 15–55% for coins sold through registered Japanese dealers.',
+      'Единая ставка около 20% вместо 15–55% для монет, проданных через зарегистрированных в Японии посредников.'],
+    url: 'https://kaoria-tax.com/knowledge/tax-reform-2027-crypto/',
+  },
+  {
+    when: ['1 January 2029', '1 января 2029'], where: ['Netherlands', 'Нидерланды'], law: true,
+    what: ['Box 3 taxes the real return of the year, including growth of coins you have not sold.',
+      'Box 3 будет облагать фактический доход за год, включая рост цены монет, которые вы не продали.'],
+    url: 'https://www.eerstekamer.nl/wetsvoorstel/36748_wet_werkelijk_rendement',
+  },
+  {
+    when: ['1 January 2029', '1 января 2029'], where: ['South Korea', 'Южная Корея'], law: true,
+    what: ['The 22% tax on gains above ₩2.5 million a year starts after four delays.',
+      'После четырёх переносов начинает действовать налог 22% с прибыли сверх ₩2,5 млн в год.'],
+    url: 'https://www.fnnews.com/news/202612022307529318',
+  },
+];
+const i = ru ? 1 : 0;
+const t = (en: string, r: string) => (ru ? r : en);
+---
+
+<h2 id="tax-changes">{t('What Changes in 2027 and Later?', 'Что меняется в 2027 году и позже?')}</h2>
+<p>
+  {t('Checked on 2 January 2027. “Planned” means the rule is not law yet. Germany has a draft too: 25% on coins bought from 1 January 2027, however long you hold them. The cabinet has not adopted it, so the one-year rule still applies.',
+    'Проверено 2 января 2027 года. «Планируется» значит, что правило ещё не стало законом. Проект есть и в Германии: 25% для монет, купленных с 1 января 2027 года, независимо от срока владения. Правительство его не приняло, поэтому правило одного года пока действует.')}
+</p>
+<ul class="tc-list">
+  {ROWS.map((r) => (
+    <li>
+      <span class="tc-when">{r.when[i]}</span>
+      <strong class="tc-where">{r.where[i]}</strong>
+      <span class="tc-what">{!r.law && <strong>{t('Planned. ', 'Планируется. ')}</strong>}{r.what[i]}{' '}<a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={t(`Source: ${r.where[0]}`, `Источник: ${r.where[1]}`)}>{t('Source', 'Источник')}</a></span>
+    </li>
+  ))}
+</ul>
+
+<h2 id="tax-reporting-exchange">{t('Will the Tax Office See Your Trades?', 'Узнает ли налоговая о ваших сделках?')}</h2>
+{ru ? (
+  <Fragment>
+    <p>Всё чаще да. По стандарту ОЭСР под названием CARF биржи собирают данные о клиентах и сумме их сделок и передают их своей налоговой службе, а та делится ими со страной, где живёт клиент. По <a href="https://www.oecd.org/content/dam/oecd/en/networks/global-forum-tax-transparency/commitments-carf.pdf" target="_blank" rel="noopener noreferrer">списку ОЭСР от 15 декабря 2026 года</a> 46 юрисдикций начнут обмен в 2027 году, среди них Казахстан, Германия, Польша, Франция, Италия, Испания и Великобритания. Ещё 27 присоединятся к 2028 году, включая Турцию, ОАЭ, Канаду и Сингапур, и 6 к 2029-му, включая США и Армению. России, Украины и Беларуси в списке нет.</p>
+    <p>Обмен не меняет сам налог: декларацию всё равно подаёте вы. Поэтому сохраняйте историю сделок со всех бирж, пока к ней есть доступ.</p>
+  </Fragment>
+) : (
+  <Fragment>
+    <p>More and more often, yes. Under an OECD standard called CARF, exchanges collect their customers' details and trade totals and report them to their own tax office, which passes them on to the country where the customer lives. The <a href="https://www.oecd.org/content/dam/oecd/en/networks/global-forum-tax-transparency/commitments-carf.pdf" target="_blank" rel="noopener noreferrer">OECD list of 15 December 2026</a> names 46 jurisdictions that start exchanging in 2027, including the UK, Germany, France, Italy, Spain, the Netherlands, Japan, South Korea and Brazil. Another 27 follow by 2028, among them Canada, Australia and Switzerland, and 6 by 2029, including the United States.</p>
+    <p>In the UK, exchanges send HMRC their <a href="https://www.gov.uk/guidance/reporting-cryptoasset-user-and-transaction-data" target="_blank" rel="noopener noreferrer">first reports, covering 2026, by 31 May 2027</a>. None of this changes the tax itself, and you still file the return. Download your trade history from every exchange while you have access to it.</p>
+  </Fragment>
+)}
+
+<style>
+  .tc-list { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid var(--color-border); }
+  .tc-list li { display: grid; grid-template-columns: 9.5rem 9rem minmax(0, 1fr); gap: 4px 16px; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--color-border); }
+  .tc-when { color: var(--color-text-secondary); }
+  @media (max-width: 720px) {
+    .tc-list li { grid-template-columns: auto minmax(0, 1fr); }
+    .tc-what { grid-column: 1 / -1; }
+  }
+</style>

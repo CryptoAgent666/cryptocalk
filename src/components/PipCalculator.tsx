@@ -288,6 +288,9 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
         return [base, base * 10, base * 100, base * 1000];
     };
 
+    const tickRange = (from: number, to: number) =>
+        [from, to].map((v) => fmtUsdFixed(v, Math.max(2, Math.round(-Math.log10(v))), lang)).join(' — ');
+
     return (
         <div className="calc-wrapper">
             <div className="calc-grid">
@@ -555,23 +558,23 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-divider" />
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'BTC/USDT')}</span>
-                                    <span className="result-value">$0.10 — $10.00</span>
+                                    <span className="result-value">{tickRange(0.1, 10)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'ETH/USDT')}</span>
-                                    <span className="result-value">$0.01 — $1.00</span>
+                                    <span className="result-value">{tickRange(0.01, 1)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'SOL/USDT')}</span>
-                                    <span className="result-value">$0.001 — $0.10</span>
+                                    <span className="result-value">{tickRange(0.001, 0.1)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'XRP/USDT')}</span>
-                                    <span className="result-value">$0.0001 — $0.01</span>
+                                    <span className="result-value">{tickRange(0.0001, 0.01)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'DOGE/USDT')}</span>
-                                    <span className="result-value">$0.00001 — $0.001</span>
+                                    <span className="result-value">{tickRange(0.00001, 0.001)}</span>
                                 </div>
                             </div>
 

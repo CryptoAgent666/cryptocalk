@@ -90,11 +90,11 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Обращайте внимание на строку Всего комиссий — для небольших сделок до $500 комиссии часто съедают 1–3% прибыли. Если ваш процент комиссии превышает прирост цены, сделка является чисто убыточной вне зависимости от движения цены. Показатель ROI по умолчанию включает комиссии."
       ],
       mistakes: [
-      "Наиболее распространённая ошибка — пропуск комиссий или использование приближённых круглых чисел. Даже комиссия мейкера 0.1% с обеих сторон сделки на $10 000 — это $20 — реальные деньги, которые завышают видимую прибыль, если их игнорировать.",
+      "Наиболее распространённая ошибка — пропуск комиссий или использование приближённых круглых чисел. Даже комиссия мейкера 0,1% с обеих сторон сделки на $10 000 — это $20 — реальные деньги, которые завышают видимую прибыль, если их игнорировать.",
       "Путаница нереализованной и реализованной прибыли: калькулятор вычисляет реализованный P&L для закрытой сделки. Применение его к открытой позиции по текущей цене даёт оценку, а не зафиксированный результат. Используйте реализованные цифры только для бухгалтерии и налоговой отчётности."
       ],
       benchmarks: [
-      "Для активных трейдеров здоровый коэффициент побед составляет 50–60% при среднем соотношении выигрыш/проигрыш 1.5:1 или лучше. Если ваша средняя прибыль на выигрышную сделку меньше средних потерь, пересмотрите стратегию выхода.",
+      "Для активных трейдеров здоровый коэффициент побед составляет 50–60% при среднем соотношении выигрыш/проигрыш 1,5:1 или лучше. Если ваша средняя прибыль на выигрышную сделку меньше средних потерь, пересмотрите стратегию выхода.",
       "Сравните свои чистые процентные доходы с позицией «купить и держать» BTC за тот же период — стратегия <a href=\"/ru/kalkulyator-dca/\">DCA</a> может оказаться эффективнее. Если активная торговля даёт более низкие чистые доходы, транзакционные издержки или плохой тайминг съедают ваше преимущество."
       ],
     },
@@ -129,7 +129,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
       benchmarks: [
       "Сравните среднюю цену покупок с ценой в день начала. На растущем рынке средняя выше: с 2013 года разовая покупка биткоина обыграла покупки частями за 12 месяцев в 65% случаев. Усреднение выигрывает, когда после начала цена падает.",
-      "Ежемесячные покупки биткоина в течение пяти лет закончились прибылью при любом месяце начала с 2011 года. Трёх лет хватало не всегда: тот, кто начал в декабре 2023 года, в декабре 2026 года был в минусе на 18%."
+      "Ежемесячные покупки биткоина в течение пяти лет закончились прибылью при любом месяце начала с 2011 года. Трёх лет хватало не всегда: тот, кто начал в январе 2024 года, в январе 2027 года был в минусе на 34%."
       ],
     },
   },
@@ -141,7 +141,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
       mistakes: [
       "Использование выручки от продажи в качестве налогооблагаемой суммы вместо прибыли — наиболее дорогостоящая ошибка. Налог начисляется на (выручка − себестоимость − комиссии), а не на всю выручку.",
-      "Игнорирование комиссий в себестоимости: транзакционные комиссии, уплаченные при покупке, увеличивают себестоимость и тем самым уменьшают налогооблагаемую прибыль. На покупке $10 000 с комиссией 0.5% ($50) себестоимость составляет $10 050."
+      "Игнорирование комиссий в себестоимости: транзакционные комиссии, уплаченные при покупке, увеличивают себестоимость и тем самым уменьшают налогооблагаемую прибыль. На покупке $10 000 с комиссией 0,5% ($50) себестоимость составляет $10 050."
       ],
       benchmarks: [
       "Налоговое преимущество удержания более 12 месяцев в юрисдикциях с дифференцированными ставками легко может превысить 15–20% от прибыли.",
@@ -174,11 +174,11 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Вторичные выводы включают требуемую маржу и ориентировочную цену ликвидации при кредитном плече выше 1x, ориентировочные торговые комиссии и, если указать цену тейк-профита, соотношение «Риск : Прибыль»; отдельной строки с прибылью в долларах на целевом уровне нет, но она равна долларовому риску, умноженному на это соотношение. Соотношение потенциальной прибыли к риску показывает, обладает ли сделка положительным математическим ожиданием."
       ],
       mistakes: [
-      "Риск более 2% на сделку — наиболее распространённая ошибка, уничтожающая счёт. Три последовательных убытка при 2% риска = просадка 5.88%. При 5% — 14.3%. Восстановительная математика асимметрична: потеря 20% требует прибыли 25% для восстановления; потеря 50% — прибыли 100%.",
+      "Риск более 2% на сделку — наиболее распространённая ошибка, уничтожающая счёт. Три последовательных убытка при 2% риска = просадка 5,88%. При 5% — 14,3%. Восстановительная математика асимметрична: потеря 20% требует прибыли 25% для восстановления; потеря 50% — прибыли 100%.",
       "Использование стопа \"круглого числа\" вместо технически обоснованного уровня приводит к произвольному расчёту размера позиции. Всегда сначала определяйте уровень стопа, затем рассчитывайте размер позиции — никогда в обратном порядке."
       ],
       benchmarks: [
-      "Профессиональные трейдеры рискуют 0.5–1% на сделку. Лучшая практика для розничных инвесторов — 1–2%. Всё, что выше 2% на сделку, считается высокорисковой спекуляцией.",
+      "Профессиональные трейдеры рискуют 0,5–1% на сделку. Лучшая практика для розничных инвесторов — 1–2%. Всё, что выше 2% на сделку, считается высокорисковой спекуляцией.",
       "Расчётная максимальная позиция не должна превышать 10% от общей стоимости счёта в одном активе при спотовой торговле."
       ],
     },
@@ -195,7 +195,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
       benchmarks: [
       "Разумный буфер ликвидации для долгосрочных позиций с плечом — 30–50% от цены входа. Для краткосрочных сделок (менее 24 часов) при активном мониторинге допустим буфер 15–20%.",
-      "Дней, когда биткоин за сутки проходил больше 10% от минимума до максимума, было 49 в 2021 году, 21 в 2022 и 7 в 2026 (до 27 декабря). Буфер до ликвидации должен быть больше таких движений."
+      "Дней, когда биткоин за сутки проходил больше 10% от минимума до максимума, было 49 в 2021 году, 21 в 2022 и 7 в 2026. Буфер до ликвидации должен быть больше таких движений."
       ],
     },
   },
@@ -210,7 +210,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Предположение о стабильности ставок финансирования: они меняются каждые 8 часов и могут резко вырасти во время рыночных движений."
       ],
       benchmarks: [
-      "Обычная верхняя граница спокойного рынка — 0,01% за 8 часов (около 11% в год). Средняя выплата по BTCUSDT на Binance была 0,0032% в 2026 году (3,4% в год), 0,0047% в 2025-м (5,1%), 0,0109% в 2024-м (11,9%) и 0,028% в 2021-м (30,6%). В 2026 году 23% выплат были отрицательными, то есть шорты платили лонгам.",
+      "Обычная верхняя граница спокойного рынка — 0,01% за 8 часов (около 11% в год). Средняя выплата по BTCUSDT на Binance была 0,0032% в 2026 году (3,5% в год), 0,0047% в 2025-м (5,1%), 0,0109% в 2024-м (11,9%) и 0,028% в 2021-м (30,6%). В 2026 году 23% выплат были отрицательными, то есть шорты платили лонгам.",
       "Сравните годовую ставку финансирования с тем, что приносит обычное кредитование: USDC на Aave в среднем давал 3,6% в 2026 году."
       ],
     },
@@ -276,7 +276,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Путаница между средней ценой и ценой безубыточности. Средняя цена — это взвешенное среднее цен покупки. Безубыточность включает комиссии по каждой транзакции."
       ],
       benchmarks: [
-      "Для спотовых покупок на крупных биржах (комиссия 0.1–0.5%) безубыточность составляет 0.2–1% выше цены покупки. Для карточных покупок или DEX-свопов (1.5–3.5%) — 3–7% выше.",
+      "Для спотовых покупок на крупных биржах (комиссия 0,1–0,5%) безубыточность составляет 0,2–1% выше цены покупки. Для карточных покупок или DEX-свопов (1,5–3,5%) — 3–7% выше.",
       "Для долгосрочных держателей: цена безубыточности по позиции, накопленной через несколько раундов DCA, должна быть значительно ниже текущей рыночной цены."
       ],
     },
@@ -299,10 +299,10 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
     ru: {
       interpret: [
       "Вывод вознаграждений за стейкинг показывает расчётную годовую доходность как в количестве токенов, так и в долларовом эквиваленте, на основе APY, который вы вводите (Быстрый выбор подставляет фиксированную справочную ставку, а не живые данные сети), суммы вашего стейкинга и текущей цены токена. Ключевой момент: доходность от стейкинга номинирована в стейкнутом токене, а не в долларах.",
-      "Эффект компаундирования существенно важен для долгосрочных ставок. APY 10% при ежемесячном начислении даёт эффективно ≈10.47%."
+      "Эффект компаундирования существенно важен для долгосрочных ставок. APY 10% при ежемесячном начислении даёт эффективно ≈10,47%."
       ],
       mistakes: [
-      "Восприятие APY как гарантированной долларовой доходности — наиболее распространённая концептуальная ошибка. Доходность от стейкинга выплачивается в волатильном активе. При APY 20% и падении цены токена на 60% долларовая доходность составит (1.20 × 0.40) − 1 = −52%.",
+      "Восприятие APY как гарантированной долларовой доходности — наиболее распространённая концептуальная ошибка. Доходность от стейкинга выплачивается в волатильном активе. При APY 20% и падении цены токена на 60% долларовая доходность составит (1,20 × 0,40) − 1 = −52%.",
       "Игнорирование инфляционного размывания: некоторые протоколы имеют высокий номинальный APY (20–30%), поскольку чеканят новые токены для выплаты вознаграждений, раздувая предложение."
       ],
       benchmarks: [
@@ -316,7 +316,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
   'impermanent-loss-calculator': {
     ru: {
       interpret: [
-      "Непостоянные потери (IL) показывают разницу в процентах стоимости между удержанием токенов в пуле ликвидности и их хранением в кошельке. IL растёт нелинейно с расхождением цен: изменение цены в 2× даёт ≈5.7% IL, в 4× — ≈20%, в 10× — ≈42.5%.",
+      "Непостоянные потери (IL) показывают разницу в процентах стоимости между удержанием токенов в пуле ликвидности и их хранением в кошельке. IL растёт нелинейно с расхождением цен: изменение цены в 2× даёт ≈5,7% IL, в 4× — ≈20%, в 10× — ≈42,5%.",
       "Раздел дохода от комиссий показывает торговые комиссии пула, которые компенсируют IL. Отдельного вывода безубыточной ставки комиссий нет: плашка сообщает, перекрывает ли Доход от комиссий IL в долларах, поэтому меняйте APR комиссии пула, пока вердикт не сменится, — так вы сами найдёте минимальную ставку."
       ],
       mistakes: [
@@ -333,7 +333,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
     ru: {
       interpret: [
       "APR (Годовая процентная ставка) — это простая процентная ставка без начисления сложных процентов. APY (Годовая процентная доходность) включает эффект компаундирования — реинвестирования доходов обратно в основную сумму. Формула: APY = (1 + APR/n)^n − 1, где n — количество периодов начисления в год.",
-      "Частота компаундирования наиболее важна при высоких ставках. При 5% APR суточное vs. ежемесячное компаундирование даёт лишь ≈0.06% дополнительного APY. При 50% APR разница уже ≈1.5%."
+      "Частота компаундирования наиболее важна при высоких ставках. При 5% APR суточное vs. ежемесячное компаундирование даёт лишь ≈0,06% дополнительного APY. При 50% APR разница уже ≈1,5%."
       ],
       mistakes: [
       "Предположение, что все протоколы цитируют одну и ту же метрику. DeFi-протоколы часто смешивают APR и APY на одном дашборде.",
@@ -341,7 +341,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
       benchmarks: [
       "Референсные диапазоны: стабильная доходность от blue-chip протоколов (Aave, Compound) обычно составляет 2–8% APY по стейблкоинам. Высокодоходные возможности (20–100%+ APY) несут пропорционально более высокий риск.",
-      "10% APY от пула стейблкоинов равны примерно 9.53% APR при ежедневном компаундировании."
+      "10% APY от пула стейблкоинов равны примерно 9,53% APR при ежедневном компаундировании."
       ],
     },
   },
@@ -387,7 +387,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
       benchmarks: [
       "Ориентиры по газу Ethereum: простой перевод ETH = 21 000 газа; перевод ERC-20 = 45 000–65 000 газа; своп Uniswap = 120 000–200 000 газа; сложная DeFi-операция = 300 000–500 000+ газа.",
-      "Ориентиры для L2: в декабре 2026 простые переводы в Arbitrum и Optimism стоят меньше цента (Arbitrum ~$0.001–0.002, Optimism ещё меньше); при обычной базовой плате ~0,15 Gwei перевод в основном Ethereum (~{{21000*0.15/1e9*eth|rusd:3}}) дороже лишь в разы, а во время всплесков до десятков и сотен Gwei — в сотни и тысячи раз."
+      "Ориентиры для L2: в декабре 2026 простые переводы в Arbitrum и Optimism стоят меньше цента (Arbitrum ~$0,001–0,002, Optimism ещё меньше); при обычной базовой плате ~0,15 Gwei перевод в основном Ethereum (~{{21000*0.15/1e9*eth|rusd:3}}) дороже лишь в разы, а во время всплесков до десятков и сотен Gwei — в сотни и тысячи раз."
       ],
     },
   },
@@ -416,7 +416,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Игнорирование IL при сравнении дохода от комиссий v3 и v2. Узкий диапазон умножает и то и другое: при ±10% капитал работает примерно в 20 раз эффективнее, чем на всём диапазоне, поэтому при том же движении цены внутри диапазона комиссий примерно в 20 раз больше, но и отставание от простого хранения больше в 20 раз."
       ],
       benchmarks: [
-      "Реалистичный APY от комиссий на Uniswap v3 по типу пары: ETH/USDC, уровень 0.05%, диапазон ±10%: исторически 8–25% APY. ETH/BTC, 0.3%, ±15%: 5–15% APY.",
+      "Реалистичный APY от комиссий на Uniswap v3 по типу пары: ETH/USDC, уровень 0,05%, диапазон ±10%: исторически 8–25% APY. ETH/BTC, 0,3%, ±15%: 5–15% APY.",
       "Сравните доход от комиссий с затратами на управление позицией: в обычный день декабря 2026 (0,05–0,2 gwei, ETH {{eth|rusd}}) каждая ребалансировка диапазона на основном Ethereum (вывод, своп и новый вклад — примерно 700–900 тыс. газа) стоит около {{700000*0.05e-9*eth|rusd:2}}–{{900000*0.2e-9*eth|rnum:2}}, но {{700000*100e-9*eth|rusd}}–{{900000*100e-9*eth|rnum}} во всплеске до 100 gwei на распродаже — планируйте ребалансировки вне таких всплесков."
       ],
     },
@@ -526,13 +526,13 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Using Ethereum's historical difficulty increase patterns for Bitcoin or other coins. Each coin has unique difficulty adjustment algorithms and timing (Ethereum moved to PoS, Bitcoin adjusts every 2016 blocks, Litecoin every 2016 blocks, others every 24 hours). The calculator takes only a difficulty figure and a percentage change, so derive the expected change from your coin's own adjustment rules before entering it."
       ],
       benchmarks: [
-      "Bitcoin difficulty growth rate benchmarks: 2020–2021 (bull market, post-halving): +5–15% per 2-week epoch. 2022 (bear market): -5% to +2% per epoch. 2023–2024 (recovery): +3–8% per epoch. As a conservative annual projection, +50–100% difficulty growth annually during bull markets and +0–20% during bear markets.",
-      "Difficulty decrease triggers: if block time rises above 12 minutes for an epoch, expect a difficulty decrease of approximately -20%. This typically happens when 15–20% of network hashrate goes offline suddenly (major exchange collapse causing miner liquidations, regulatory crackdown in a major mining region, extreme electricity price spikes)."
+      "From 2020 to 2026 Bitcoin adjusted its difficulty 185 times. Half of the changes were smaller than 3.5% either way, about a third were larger than 5%, and the extremes, +21.5% and −27.9%, both came in 2021. By year: +44% in 2020, +30% in 2021, +46% in 2022, +104% in 2023, +52% in 2024, +35% in 2025 and −15% in 2026 (our count from mempool.space data).",
+      "You can see a decrease coming. If blocks take 12 minutes on average over the whole two weeks instead of 10, difficulty falls by 17%. That happens when about a sixth of the miners switch off, for example after a ban in a large mining region or a fall in the coin price."
       ],
     },
     ru: {
       interpret: [
-      "Калькулятор сложности майнинга показывает, как изменения сложности сети влияют на вашу долю в вознаграждениях за блок. Ключевой вывод — Прогнозируемый дневной доход: ваш текущий суточный доход в USD, делённый на (1 + ожидаемое изменение сложности). При росте сложности на 10% суточная добыча монет, а при неизменной цене и доход, снижается примерно на 9.09% (1 − 1/1.1).",
+      "Калькулятор сложности майнинга показывает, как изменения сложности сети влияют на вашу долю в вознаграждениях за блок. Ключевой вывод — Прогнозируемый дневной доход: ваш текущий суточный доход в USD, делённый на (1 + ожидаемое изменение сложности). При росте сложности на 10% суточная добыча монет, а при неизменной цене и доход, снижается примерно на 9,09% (1 − 1/1,1).",
       "Прогнозируемое влияние на выручку показывает долларовый эффект изменения сложности на ваш майнинговый доход."
       ],
       mistakes: [
@@ -540,8 +540,8 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Применение исторических паттернов роста сложности Ethereum к Bitcoin или другим монетам. У каждой монеты свои алгоритмы и интервалы корректировки."
       ],
       benchmarks: [
-      "Ориентиры темпа роста сложности Bitcoin: 2020–2021 (бычий рынок): +5–15% за 2-недельную эпоху. 2022 (медвежий рынок): от -5% до +2% за эпоху.",
-      "Триггеры снижения сложности: если время блока превышает 12 минут за эпоху, ожидайте снижения сложности примерно на -20%."
+      "С 2020 по 2026 год сложность биткоина менялась 185 раз. Половина изменений была меньше 3,5% в любую сторону, примерно треть — больше 5%, а самые сильные, +21,5% и −27,9%, пришлись на 2021 год. По годам: +44% в 2020-м, +30% в 2021-м, +46% в 2022-м, +104% в 2023-м, +52% в 2024-м, +35% в 2025-м и −15% в 2026-м (наш подсчёт по данным mempool.space).",
+      "Снижение видно заранее. Если блоки все две недели выходят в среднем за 12 минут, а не за 10, сложность упадёт на 17%. Так бывает, когда отключается примерно шестая часть майнеров, например после запрета в крупном регионе или падения цены монеты."
       ],
     },
   },
@@ -566,7 +566,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       "Отдельного вывода \"доля в сети\" у конвертера нет, но её легко посчитать самому: разделите хешрейт вашего оборудования на общий хешрейт сети, предварительно переведя оба здесь в одну единицу; этот процент и определяет ожидаемую долю в вознаграждениях за блок."
       ],
       mistakes: [
-      "Путаница MH/s и TH/s при сравнении GPU и ASIC. GPU при майнинге Ethereum Classic даёт ≈60 MH/s = 0.00006 TH/s. ASIC может давать 110 TH/s. Разница в 1 833 000 раз.",
+      "Путаница MH/s и TH/s при сравнении GPU и ASIC. GPU при майнинге Ethereum Classic даёт ≈60 MH/s = 0,00006 TH/s. ASIC может давать 110 TH/s. Разница в 1 833 000 раз.",
       "Использование единиц хешрейта неправильного алгоритма. Bitcoin (SHA-256): TH/s; Ethereum Classic (ETHash): MH/s; Monero (RandomX): KH/s или MH/s."
       ],
       benchmarks: [
@@ -646,9 +646,9 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
     en: {
       interpret: ["Portfolio rebalancing calculations tell you the specific trades required to restore your target asset allocation after market movements have caused drift. The key insight from rebalancing analysis isn't just which assets to buy and sell, it's the magnitude of drift and whether it exceeds your rebalancing threshold. Small drift within ±5% of target allocation typically doesn't justify rebalancing transaction costs; drift above ±15%–20% generally does. This calculator lists the Buy and Sell amounts but leaves out fees and taxes and applies no drift threshold, so compare each asset's Current / Target values with your own band and decide whether a trade is worth making.", "When rebalancing a crypto portfolio, the mathematical outcome depends on whether you're using absolute rebalancing (restore exact target percentages) or threshold rebalancing (only rebalance when any allocation drifts beyond a set band). Absolute rebalancing creates higher transaction frequency but tighter target adherence. Threshold rebalancing reduces costs but allows greater temporary drift. For volatile assets like crypto, threshold bands of 5%–10% around target allocations typically provide the optimal balance between cost and precision."],
       mistakes: ["Rebalancing too frequently in response to normal volatility creates unnecessary transaction costs and potential tax drag without meaningful risk reduction. Rebalancing triggers should be based on drift magnitude and time elapsed, not on portfolio value changes. A portfolio that swings 20% in value due to market movement without changing relative allocation ratios doesn't need rebalancing, price movement isn't the trigger, allocation drift is.", "Treating rebalancing as a uniform process across all asset types. Liquid spot holdings can be rebalanced with simple market or limit orders. DeFi positions may require days of unwinding through lock-up periods, claim queues, or illiquid markets. Always account for position liquidity and unwinding complexity when planning a rebalancing operation, attempting to rebalance illiquid positions on a tight timeline often results in suboptimal execution prices."],
-      benchmarks: ["We replayed a portfolio of half BTC and half ETH on daily prices from January 2018 to 27 December 2026 with a 0.1% fee. Left alone it earned 12.5% a year, with yearly rebalancing 15.6%, quarterly 15.5% and monthly 16.8%. The deepest fall was almost the same everywhere, 87–88%: moving money between two coins that fall together does not protect you in a bear market.", "The gain is not guaranteed: over three-year periods that began between 2016 and 2023 quarterly rebalancing beat holding in 65% of cases. Fees stay small, about $37 a year per $100,000 for quarterly rebalancing and $75 for monthly. A band of 10 points needed 13 trades in those nine years, monthly rebalancing 107, with similar results. Spread and taxes come on top, and in many countries every sale is taxable."],
+      benchmarks: ["We replayed a portfolio of half BTC and half ETH on daily prices from January 2018 to December 2026 with a 0.1% fee. Left alone it earned 12.6% a year, with yearly rebalancing 15.7%, quarterly 15.6% and monthly 17.0%. The deepest fall was almost the same everywhere, 87–88%: moving money between two coins that fall together does not protect you in a bear market.", "The gain is not guaranteed: over three-year periods that began between 2016 and 2023 quarterly rebalancing beat holding in 65% of cases. Fees stay small, about $37 a year per $100,000 for quarterly rebalancing and $75 for monthly. A band of 10 points needed 13 trades in those nine years, monthly rebalancing 107, with similar results. Spread and taxes come on top, and in many countries every sale is taxable."],
     },
-    ru: { interpret: ["Расчёты ребалансировки портфеля показывают конкретные сделки, необходимые для восстановления целевого распределения активов после того, как рыночные движения вызвали отклонение.", "При ребалансировке крипто-портфеля математический результат зависит от того, используете ли вы абсолютную или пороговую ребалансировку."], mistakes: ["Слишком частая ребалансировка в ответ на нормальную волатильность создаёт излишние транзакционные издержки.", "Отношение к ребалансировке как к единому процессу для всех типов активов."], benchmarks: ["Мы прогнали портфель из BTC и ETH поровну по дневным ценам с января 2018 по 27 декабря 2026 года с комиссией 0,1%. Без ребалансировки он дал 12,5% годовых, с ежегодной — 15,6%, с ежеквартальной — 15,5%, с ежемесячной — 16,8%. Самая глубокая просадка везде почти одинакова, 87–88%: перекладывание денег между двумя монетами, которые падают вместе, на медвежьем рынке не защищает.", "Выигрыш не гарантирован: по трёхлетним периодам, начавшимся с 2016 по 2023 год, ежеквартальная ребалансировка обыграла простое хранение в 65% случаев. Комиссии невелики: около $37 в год на $100 000 при ежеквартальной и $75 при ежемесячной. Порогу в 10 пунктов за эти девять лет хватило 13 сделок, ежемесячной ребалансировке понадобилось 107, а результат похожий. Сверху добавляются спред и налоги: во многих странах облагается каждая продажа."], }
+    ru: { interpret: ["Расчёты ребалансировки портфеля показывают конкретные сделки, необходимые для восстановления целевого распределения активов после того, как рыночные движения вызвали отклонение.", "При ребалансировке крипто-портфеля математический результат зависит от того, используете ли вы абсолютную или пороговую ребалансировку."], mistakes: ["Слишком частая ребалансировка в ответ на нормальную волатильность создаёт излишние транзакционные издержки.", "Отношение к ребалансировке как к единому процессу для всех типов активов."], benchmarks: ["Мы прогнали портфель из BTC и ETH поровну по дневным ценам с января 2018 по декабрь 2026 года с комиссией 0,1%. Без ребалансировки он дал 12,6% годовых, с ежегодной — 15,7%, с ежеквартальной — 15,6%, с ежемесячной — 17,0%. Самая глубокая просадка везде почти одинакова, 87–88%: перекладывание денег между двумя монетами, которые падают вместе, на медвежьем рынке не защищает.", "Выигрыш не гарантирован: по трёхлетним периодам, начавшимся с 2016 по 2023 год, ежеквартальная ребалансировка обыграла простое хранение в 65% случаев. Комиссии невелики: около $37 в год на $100 000 при ежеквартальной и $75 при ежемесячной. Порогу в 10 пунктов за эти девять лет хватило 13 сделок, ежемесячной ребалансировке понадобилось 107, а результат похожий. Сверху добавляются спред и налоги: во многих странах облагается каждая продажа."], }
   },
   'nft-profit-calculator': {
     ru: { interpret: ["Читайте панель результатов сверху вниз. Валовая прибыль равна цене продажи минус цена покупки. Строки «Комиссия маркетплейса» и «Роялти создателя» считаются как процент только от цены продажи, поэтому растут вместе с суммой сделки, а не с вашим заработком. «Комиссии за газ» показывают две ваши суммы в долларах, переведённые в ETH по полю «Цена ETH». Чистая прибыль равна валовой за вычетом всех трёх статей. Проверьте на сценарии «Базовый флип»: 0,5 − 0,2 = 0,3 ETH, минус 0,005 ETH комиссии, 0,025 ETH роялти и 0,10 ÷ {{eth/100|rnum}}00 = {{0.10/eth|rnum:6}} ETH газа; остаётся {{0.5-0.2-0.5*0.01-0.5*0.05-0.10/eth|rnum:4}} ETH, что калькулятор показывает как +{{(0.5-0.2-0.5*0.01-0.5*0.05-0.10/eth)*eth|rnum:2}} $.", "Эффективная ставка комиссии делит «Всего комиссий» на валовую прибыль, а не на сумму продажи. В «Базовом флипе» комиссии составляют {{0.5*(0.01+0.05)+0.10/eth|rnum:4}} ETH: около 6% от продажи за 0,5 ETH, но {{(0.5*(0.01+0.05)+0.10/eth)/(0.5-0.2)*100|rnum:2}}% от заработка в 0,3 ETH, и именно вторая цифра показывает, какую долю сделки вы отдаёте. Выше 15% появляется оранжевое предупреждение. Ставка выше 100% значит, что комиссии превысили рост цены, и чистая прибыль ушла в минус, хотя вы продали дороже, чем купили: тот же сценарий при продаже за 0,21 ETH даёт {{(0.21*(0.01+0.05)+0.10/eth)/(0.21-0.2)*100|rnum:2}}% и {{0.21-0.2-0.21*(0.01+0.05)-0.10/eth|rnum:4}} ETH. При продаже по цене покупки или ниже ставка показывается как N/A."], mistakes: ["Самая частая ошибка состоит в том, чтобы учесть газ дважды: если введённая цена покупки уже включает газ покупки, а в поле газа покупки по-прежнему стоит сумма, затраты завышены. Вторая ошибка связана с единицами: поля газа ждут доллары, поэтому газ 0,0008 ETH, вписанный как 0,0008, почти исчезает из результата. Третья ошибка в том, чтобы принимать таблицу «Сравнение комиссий площадок» за полную стоимость продажи: её столбец «Стоимость этой сделки» показывает только комиссию маркетплейса от цены продажи, без роялти и газа.", "Ещё одна ошибка: считать долларовую цифру своим результатом в долларах, если курс ETH изменился, пока вы держали NFT. Калькулятор оценивает обе стороны сделки по одной цене ETH, так что +{{(0.5-0.2-0.5*0.01-0.5*0.05-0.10/eth)*eth|rnum:2}} $ в «Базовом флипе» означает лишь {{0.5-0.2-0.5*0.01-0.5*0.05-0.10/eth|rnum:4}} ETH по {{eth/100|rnum}}00 $. Чтобы получить результат в долларах, вручную прибавьте цену покупки × (сегодняшний курс ETH − курс ETH в день покупки): если при покупке ETH стоил 2000 $, результат уменьшится на 0,2 × {{2000-eth|rnum}} = {{0.2*(2000-eth)|rnum}} $, до {{(0.5-0.2-0.5*0.01-0.5*0.05-0.10/eth)*eth-0.2*(2000-eth)|rnum:2}} $. К тому же чистая прибыль указана до налогов. Во многих странах продажа может быть налогооблагаемым событием; см. <a href=\"/tax-calculator/\">налоговый калькулятор</a>."], benchmarks: ["При значениях, которые восстанавливает «Сброс» (комиссия 1%, роялти 5%, по 0,05 $ газа на сторону, ETH по {{eth/100|rnum}}00 $), точка безубыточности никогда не оказывается меньше чем на 6,38% выше цены покупки, потому что 6% любой продажи уходит на комиссию и роялти: 1 ÷ 0,94 = 1,0638. Фиксированный в долларах газ поднимает её ещё выше для дешёвых NFT, хотя в обычный день едва заметно: с этими значениями строка безубыточности стоит на {{((1+0.10/eth)/(1-0.01-0.05)/1-1)*100|rnum:2}}% выше покупки за 1 ETH ({{(1+0.10/eth)/(1-0.01-0.05)|rnum:4}} ETH), на {{((0.2+0.10/eth)/(1-0.01-0.05)/0.2-1)*100|rnum:2}}% выше покупки за 0,2 ETH, на {{((0.05+0.10/eth)/(1-0.01-0.05)/0.05-1)*100|rnum:2}}% выше 0,05 ETH и на {{((0.02+0.10/eth)/(1-0.01-0.05)/0.02-1)*100|rnum:2}}% выше 0,02 ETH. Если торговать на пике, по 10 $ на сторону, получится {{((1+20/eth)/(1-0.01-0.05)/1-1)*100|rnum:2}}%, {{((0.2+20/eth)/(1-0.01-0.05)/0.2-1)*100|rnum:2}}%, {{((0.05+20/eth)/(1-0.01-0.05)/0.05-1)*100|rnum:2}}% и {{((0.02+20/eth)/(1-0.01-0.05)/0.02-1)*100|rnum:2}}%. <a href=\"/break-even-calculator/\">Калькулятор безубыточности</a> применяет ту же идею к сделкам с монетами.", "Эффективная ставка комиссии снижается по мере роста цены, потому что проценты берутся со всей продажи, а себе вы оставляете только прирост. При тех же значениях и покупке за 1 ETH ставка составит {{(1.1*(0.01+0.05)+0.10/eth)/(1.1-1)*100|rnum:2}}% при продаже за 1,1 ETH, {{(1.2*(0.01+0.05)+0.10/eth)/(1.2-1)*100|rnum:2}}% при 1,2 ETH, {{(1.5*(0.01+0.05)+0.10/eth)/(1.5-1)*100|rnum:2}}% при 1,5 ETH и {{(2*(0.01+0.05)+0.10/eth)/(2-1)*100|rnum:2}}% при 2 ETH. Предупреждение о 15% исчезает только начиная с продажи примерно за {{(0.15*1+0.10/eth)/(0.15-0.01-0.05)|rnum:2}} ETH, то есть при приросте около {{((0.15*1+0.10/eth)/(0.15-0.01-0.05)-1)*100|rnum}}%, так что при таких настройках любой флип поменьше его покажет. Насколько NFT подорожает на самом деле, калькулятор не знает; эти цифры измеряют только нагрузку комиссий."], }
@@ -828,14 +828,14 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
     en: {
       interpret: [
         "The correlation coefficient ranges from −1 to +1. A value above +0.7 means two assets move closely together, holding both provides minimal diversification benefit. Below −0.3 means the assets tend to move in opposite directions, providing strong hedging value. Between −0.3 and +0.7 is the diversification sweet spot where assets are related enough to both benefit from crypto market growth but different enough to reduce portfolio volatility.",
-        "Always check the time period used. A 30-day correlation may differ dramatically from a 365-day one. BTC and ETH show +0.90 over the year to December 2026, yet their 30-day readings in the last two years ranged from +0.44 to +0.97. Use a timeframe matching your investment horizon, short-term traders should use 30-day correlation, while long-term holders should rely on 180–365 day readings. Cross-check with our <a href=\"/profit-calculator/\">profit calculator</a> to see how correlated movements affect your portfolio returns."
+        "Always check the time period used. A 30-day correlation may differ dramatically from a 365-day one. BTC and ETH show +0.90 over 2026, yet their 30-day readings in the last two years ranged from +0.44 to +0.97. Use a timeframe matching your investment horizon, short-term traders should use 30-day correlation, while long-term holders should rely on 180–365 day readings. Cross-check with our <a href=\"/profit-calculator/\">profit calculator</a> to see how correlated movements affect your portfolio returns."
       ],
       mistakes: [
         "The biggest mistake is assuming low correlation means zero risk. Two assets with +0.2 correlation can still both drop 30% in a market-wide panic, correlation measures the direction and magnitude of co-movement, not the absolute risk of either asset. A portfolio of 10 low-correlation crypto assets is still heavily exposed to systemic crypto risk.",
         "Another common error is using price correlation instead of return correlation. Price correlation between BTC at $70K and ETH at $2.3K is meaningless, always use percentage returns (daily or weekly) as the correlation input. Raw price levels create spurious correlation driven by the upward trend in both assets rather than their actual co-movement patterns."
       ],
       benchmarks: [
-        "Correlation with Bitcoin, measured on Kraken daily closes for the year to 27 December 2026: ETH 0.90, SOL 0.87, XRP 0.86, DOGE 0.81, LINK 0.80, ADA 0.77, LTC 0.75, PEPE 0.63, tokenised gold (PAXG) 0.37. Over two years ETH stands at 0.84 and gold at 0.26, so expect the figures to move.",
+        "Correlation with Bitcoin, measured on Kraken daily closes for 2026: ETH 0.90, SOL 0.87, XRP 0.86, DOGE 0.81, LINK 0.80, ADA 0.77, LTC 0.75, PEPE 0.63, tokenised gold (PAXG) 0.37. Over two years ETH stands at 0.84 and gold at 0.26, so expect the figures to move.",
         "More coins help less than it seems. If every pair has a correlation of 0.8 and the same volatility, ten coins cut the volatility of one by about 9%, and no number of coins cuts it by more than 11%. Real diversification comes from assets below +0.5, and among coins there are hardly any."
       ],
     },
@@ -849,7 +849,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
         "Другая частая ошибка — использование корреляции цен вместо корреляции доходностей. Всегда используйте ежедневные или еженедельные процентные доходности."
       ],
       benchmarks: [
-        "Корреляция с биткоином по дневным ценам Kraken за год до 27 декабря 2026: ETH 0,90, SOL 0,87, XRP 0,86, DOGE 0,81, LINK 0,80, ADA 0,77, LTC 0,75, PEPE 0,63, токенизированное золото (PAXG) 0,37. За два года у ETH 0,84, у золота 0,26: цифры со временем меняются.",
+        "Корреляция с биткоином по дневным ценам Kraken за 2026 год: ETH 0,90, SOL 0,87, XRP 0,86, DOGE 0,81, LINK 0,80, ADA 0,77, LTC 0,75, PEPE 0,63, токенизированное золото (PAXG) 0,37. За два года у ETH 0,84, у золота 0,26: цифры со временем меняются.",
         "Больше монет помогает меньше, чем кажется. Если корреляция каждой пары 0,8, а волатильность одинакова, десять монет снижают волатильность одной примерно на 9%, и никакое число монет не снизит её больше чем на 11%. Настоящую диверсификацию дают активы с корреляцией ниже +0,5, а среди монет таких почти нет."
       ],
     },
@@ -949,7 +949,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
         "Comparing Lightning fees to on-chain dollar fees without accounting for hidden costs. Custodial wallets (Wallet of Satoshi, Strike) charge spread (0.5-2%) on conversions in addition to Lightning fees, so your $100 payment may cost $0.05 in pure LN fees but $1-2 in total custodial spread."
       ],
       benchmarks: [
-        "Typical Lightning fee benchmarks (May 2026): 100K sats payment = 5-50 sats fee (0.005-0.05%), 1M sats = 30-300 sats (0.003-0.03%), $1 payment = 1-5 sats (negligible). Compared to on-chain at the 1–4 sat/vB that was ordinary in December 2026: ~{{140*1/1e8*btc|usd:2}}–{{140*4/1e8*btc|num:2}} per 140-vB transaction regardless of amount, rising to ~{{140*50/1e8*btc|usd:2}} at a 50 sat/vB spike.",
+        "At the median channel price (0.5 sat plus 100 ppm, mempool.space, October 2026) a payment over 3 hops costs about 32 sats for 100,000 sats, about 300 sats for 1 million and about 2 sats for $1. Compared to on-chain at the 1–4 sat/vB that was ordinary in December 2026: ~{{140*1/1e8*btc|usd:2}}–{{140*4/1e8*btc|num:2}} per 140-vB transaction regardless of amount, rising to ~{{140*50/1e8*btc|usd:2}} at a 50 sat/vB spike.",
         "Routing success rates: 95-99% for amounts under 500K sats, 80-90% for 1M-10M sats, drops sharply above 10M sats due to fragmented liquidity. For large payments, prefer on-chain or use a service that batches Lightning channels (Submarine Swap services like Lightning Loop)."
       ],
     },
@@ -963,7 +963,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
         "Сравнение комиссий Lightning с on-chain комиссиями в долларах без учёта скрытых издержек. Кастодиальные кошельки (Wallet of Satoshi, Strike) берут спред (0,5–2%) на конвертациях вдобавок к Lightning-комиссиям — так что ваш платёж $100 может стоить $0,05 в чистых LN-комиссиях, но $1–2 в общем кастодиальном спреде."
       ],
       benchmarks: [
-        "Типичные ориентиры комиссий Lightning (май 2026): платёж 100K сатоши = 5–50 сатоши комиссии (0,005–0,05%), 1M сатоши = 30–300 сатоши (0,003–0,03%), платёж в $1 = 1–5 сатоши (пренебрежимо мало). По сравнению с on-chain при обычных для декабря 2026 года 1–4 sat/vB: ~{{140*1/1e8*btc|rusd:2}}–{{140*4/1e8*btc|rnum:2}} за транзакцию в 140 vB независимо от суммы, до ~{{140*50/1e8*btc|rusd:2}} при всплеске до 50 sat/vB.",
+        "При медианной цене канала (0,5 сатоши плюс 100 ppm, mempool.space, октябрь 2026) платёж через 3 узла стоит около 32 сатоши за 100 000 сатоши, около 300 за 1 миллион и около 2 за $1. По сравнению с on-chain при обычных для декабря 2026 года 1–4 sat/vB: ~{{140*1/1e8*btc|rusd:2}}–{{140*4/1e8*btc|rnum:2}} за транзакцию в 140 vB независимо от суммы, до ~{{140*50/1e8*btc|rusd:2}} при всплеске до 50 sat/vB.",
         "Показатели успешности маршрутизации: 95–99% для сумм до 500K сатоши, 80–90% для 1M–10M сатоши, резко падает выше 10M сатоши из-за фрагментированной ликвидности. Для крупных платежей предпочитайте on-chain или используйте сервисы, объединяющие Lightning-каналы (сервисы подводных свопов, такие как Lightning Loop)."
       ],
     },
@@ -1160,7 +1160,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
         ],
         benchmarks: [
           `Realistic US federal brackets run 10%, 12%, 22%, 24%, 32%, 35%, and 37%, which are the presets here, so a $10,000 harvestable loss saves roughly $2,400 at the 24% bracket once it offsets gains. The annual ordinary-income deduction is capped at $3,000 for single and joint returns and $1,500 for separate ones, so net losses beyond your gains plus that cap produce no extra savings this year; they carry forward instead.`,
-          `After a year like 2026, when Bitcoin lost 44% and Ether 47% by 27 December, many coins bought during the year can be sold at a loss. Because losses carry forward without a time limit in the US, a large loss harvested in a bear year keeps working against gains in the next bull market. For gains you plan to take, see the <a href="/tax-calculator/">crypto tax calculator</a>, and check your own case with a tax professional.`
+          `After a year like 2026, when Bitcoin lost 44% and Ether 46%, many coins bought during the year can be sold at a loss. Because losses carry forward without a time limit in the US, a large loss harvested in a bear year keeps working against gains in the next bull market. For gains you plan to take, see the <a href="/tax-calculator/">crypto tax calculator</a>, and check your own case with a tax professional.`
         ],
       },
       ru: {
@@ -1174,7 +1174,7 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
         ],
         benchmarks: [
           `Реалистичные федеральные ставки США — 10%, 12%, 22%, 24%, 32%, 35% и 37%, это пресеты здесь, поэтому убыток к фиксации в 10 000 долларов экономит примерно 2400 долларов на ставке 24% после компенсации прибыли. Годовой лимит вычета против обычного дохода — 3000 долларов при одиночной или совместной декларации и 1500 при раздельной, поэтому чистые убытки сверх вашей прибыли и этого лимита не дают дополнительной экономии в этом году — они переносятся.`,
-          `После такого года, как 2026, когда биткоин к 27 декабря потерял 44%, а эфир 47%, многие купленные за год монеты можно продать с убытком. В США убытки переносятся без ограничения срока, поэтому крупный убыток, собранный в медвежий год, продолжит гасить прибыль следующего бычьего рынка. Прибыль, которую вы планируете зафиксировать, посчитайте в <a href="/tax-calculator/">крипто-налоговом калькуляторе</a>, а свой случай сверьте со специалистом.`
+          `После такого года, как 2026, когда биткоин потерял 44%, а эфир 46%, многие купленные за год монеты можно продать с убытком. В США убытки переносятся без ограничения срока, поэтому крупный убыток, собранный в медвежий год, продолжит гасить прибыль следующего бычьего рынка. Прибыль, которую вы планируете зафиксировать, посчитайте в <a href="/tax-calculator/">крипто-налоговом калькуляторе</a>, а свой случай сверьте со специалистом.`
         ],
       },
   },

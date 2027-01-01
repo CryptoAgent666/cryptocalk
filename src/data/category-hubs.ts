@@ -67,8 +67,8 @@ const CATEGORY_CONFIGS: CategoryConfig[] = [
     color: '#ef4444',
     heading: { en: 'Crypto Tax Calculators', ru: 'Калькуляторы налогов на криптовалюту' },
     description: {
-      en: 'Crypto tax in 17 countries, airdrops, token vesting and inheritance.',
-      ru: 'Налог на криптовалюту в 17 странах, аирдропы, вестинг и наследство.',
+      en: 'Crypto tax in 19 countries, airdrops, token vesting and inheritance.',
+      ru: 'Налог на криптовалюту в 19 странах, аирдропы, вестинг и наследство.',
     },
     tools: ['tax-calculator', 'tax-loss-harvesting-calculator', 'airdrop-calculator', 'vesting-calculator', 'inheritance-tax-calculator'],
   },

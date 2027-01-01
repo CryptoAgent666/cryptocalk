@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { NETWORK_EH } from '../data/market-snapshot';
-import { loc, fmtFixed, fmtDayShort } from '../i18n/format';
+import { loc, fmtFixed, fmtDayShort, fmtPreset, fmtTiny } from '../i18n/format';
 
 /* ------------------------------------------------------------------ */
 /*  Halving history (hardcoded, accurate)                             */
@@ -193,7 +193,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
         }).format(n);
 
     const formatBTC = (n: number) => {
-        if (n < 0.00001) return n.toExponential(4) + ' BTC';
+        if (n < 0.00001) return fmtTiny(n, lang) + ' BTC';
         return fmtFixed(n, 8, lang) + ' BTC';
     };
 
@@ -273,7 +273,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${electricityCost === value ? 'active' : ''}`} aria-pressed={electricityCost === value}
                                     onClick={() => setElectricityCost(value)}
                                 >
-                                    ${value}
+                                    ${fmtPreset(value, lang)}
                                 </button>
                             ))}
                         </div>

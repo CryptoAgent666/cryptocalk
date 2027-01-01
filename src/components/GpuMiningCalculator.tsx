@@ -13,7 +13,7 @@ import {
     Monitor,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue, fmtPeriod } from '../i18n/format';
+import { fmtPctValue, fmtPeriod, fmtPreset } from '../i18n/format';
 import { fetchWhattomine, formatSnapshotDate } from '../utils/whattomine';
 
 interface GpuPreset {
@@ -444,7 +444,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${electricityCost === String(c) ? 'active' : ''}`} aria-pressed={electricityCost === String(c)}
                                     onClick={() => setElectricityCost(String(c))}
                                 >
-                                    ${c}
+                                    ${fmtPreset(c, lang)}
                                 </button>
                             ))}
                         </div>
@@ -583,7 +583,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     {formatUSD(results[0].netProfit)}
                                 </span>
                                 <span className={`result-hero-roi ${isProfit ? 'profit' : 'loss'}`}>
-                                    {isProfit ? getUiString(lang, 'Profitable') : getUiString(lang, 'Unprofitable')} {getUiString(lang, 'at')} ${electricityCost}/kWh
+                                    {isProfit ? getUiString(lang, 'Profitable') : getUiString(lang, 'Unprofitable')} {getUiString(lang, 'at')} ${fmtPreset(electricityCost, lang)}/{getUiString(lang, 'kWh')}
                                 </span>
                             </div>
 

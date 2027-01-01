@@ -282,8 +282,8 @@ const both: Record<string, Def> = {
       return [f.num(r, 1), f.pct(v, 1), r === 1 ? '—' : f.pct((1 - v / full) * 100, 0)];
     }),
     note: T(
-      'Bitcoin and Ether moved with a correlation of 0.90 in the year to 27 December 2026, so the second coin removes only 2–3% of the risk. A noticeable effect starts below 0.5.',
-      'За год до 27 декабря 2026 корреляция биткоина и эфира была 0,90, поэтому вторая монета убирает всего 2–3% риска. Заметный эффект начинается ниже 0,5.',
+      'Bitcoin and Ether moved with a correlation of 0.90 in 2026, so the second coin removes only 2–3% of the risk. A noticeable effect starts below 0.5.',
+      'В 2026 году корреляция биткоина и эфира была 0,90, поэтому вторая монета убирает всего 2–3% риска. Заметный эффект начинается ниже 0,5.',
     ),
   },
   'uniswap-calculator': {

@@ -13,7 +13,7 @@ import {
     TrendingDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { countNoun, loc, fmtPctValue, fmtPeriod } from '../i18n/format';
+import { countNoun, loc, fmtPctValue, fmtPeriod, fmtPreset } from '../i18n/format';
 
 type UnlockFrequency = 'monthly' | 'quarterly' | 'linear';
 
@@ -343,7 +343,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${tokenPrice === value ? 'active' : ''}`} aria-pressed={tokenPrice === value}
                                     onClick={() => setTokenPrice(value)}
                                 >
-                                    ${value}
+                                    ${fmtPreset(value, lang)}
                                 </button>
                             ))}
                         </div>

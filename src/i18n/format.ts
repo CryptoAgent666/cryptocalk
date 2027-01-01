@@ -49,7 +49,8 @@ export const fmtPctValue = (x: unknown, lang?: string): string => {
   if (typeof x === 'number' && Number.isFinite(x)) {
     return x.toLocaleString(loc(lang), { maximumFractionDigits: 20 });
   }
-  return String(x);
+  // a value kept as text, like a button's '0.5'
+  return typeof x === 'string' && /^-?\d+\.\d+$/.test(x) ? fmtPreset(x, lang) : String(x);
 };
 
 /** Large amounts in the reader's own notation: "$1.25T" / "1,25 трлн $". Plain money below 1,000. */
@@ -146,4 +147,19 @@ export const fmtPeriod = (n: number, unit: keyof typeof RU_SPAN, lang?: string, 
   const text = digits ? fmtFixed(n, digits, lang) : fmtNumber(n, lang, { maximumFractionDigits: 20 });
   if (lang !== 'ru') return `${text} ${EN_UNIT[unit]}${n === 1 && !digits ? '' : 's'}`;
   return `${text} ${(unit === 'mo' ? ['месяц', 'месяца', 'месяцев'] : RU_SPAN[unit])[digits ? 1 : ruForm(n)]}`;
+};
+
+/** A ready-made value on a button, written in the source as 0.5: "0.5" / "0,5". */
+export const fmtPreset = (v: string | number, lang?: string): string =>
+  lang === 'ru' ? String(v).replace('.', ',') : String(v);
+
+/** An amount too small for fixed decimals: four significant digits, "0.000003" and never "3.0000e-6". */
+export const fmtTiny = (n: number, lang?: string): string =>
+  n.toLocaleString(loc(lang), { maximumSignificantDigits: 4 });
+
+/** A number with too many zeros to read: "1.5 × 10¹⁸" / "1,5 × 10¹⁸". */
+export const fmtPower = (n: number, lang?: string): string => {
+  const [m, e] = n.toExponential(4).split('e');
+  const sup = String(Number(e)).replace(/[-\d]/g, (c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]));
+  return `${Number(m).toLocaleString(loc(lang), { maximumFractionDigits: 4 })} × 10${sup}`;
 };

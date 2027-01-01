@@ -12,6 +12,7 @@
  *   secondary— a tax-guide/news article: usable as a tripwire, not as a source of record
  */
 import ledger from './regulatory-constants.canonical.json';
+import { INTERNAL, SOURCE_LABELS, sourceValue } from './source-labels';
 
 export type SourceTier = 'gov' | 'protocol' | 'secondary' | 'market';
 
@@ -47,6 +48,8 @@ const GOV_HOSTS = [
   // Swiss federal statutes (fedlex.admin.ch) and the federal tax administration (estv.admin.ch): '.admin.ch'
   // contains no '.gov'. The Swiss source became fedlex on 2026-12-22.
   '.admin.ch',
+  // Kazakhstan: the official law database. Spain: the BOE, the state gazette ('.gob.' does not match either).
+  'adilet.zan.kz', 'boe.es',
   // Cornell's Legal Information Institute republishes the text of the US Code itself, not a guide to it.
   'law.cornell.edu/uscode',
 ];
@@ -144,7 +147,7 @@ function shortValue(v: unknown, key = ''): string {
 const JURISDICTION_NAMES: Record<string, string> = {
   AT: 'Austria', AU: 'Australia', BR: 'Brazil', CA: 'Canada', CH: 'Switzerland',
   DE: 'Germany', ES: 'Spain', FR: 'France', IN: 'India', IT: 'Italy', JP: 'Japan',
-  KR: 'South Korea', NL: 'Netherlands', PL: 'Poland', PT: 'Portugal',
+  KR: 'South Korea', KZ: 'Kazakhstan', NL: 'Netherlands', PL: 'Poland', PT: 'Portugal', RU: 'Russia',
   UK: 'United Kingdom', US: 'United States',
 };
 
@@ -152,7 +155,7 @@ const JURISDICTION_NAMES: Record<string, string> = {
 export const JURISDICTION_NAMES_RU: Record<string, string> = {
   AT: 'Австрия', AU: 'Австралия', BR: 'Бразилия', CA: 'Канада', CH: 'Швейцария',
   DE: 'Германия', ES: 'Испания', FR: 'Франция', IN: 'Индия', IT: 'Италия', JP: 'Япония',
-  KR: 'Южная Корея', NL: 'Нидерланды', PL: 'Польша', PT: 'Португалия',
+  KR: 'Южная Корея', KZ: 'Казахстан', NL: 'Нидерланды', PL: 'Польша', PT: 'Португалия', RU: 'Россия',
   UK: 'Великобритания', US: 'США',
 };
 
@@ -308,42 +311,30 @@ export interface CalcConstantRow {
   verified: string | null;
 }
 
-/** Ledger `law` fields run to full sentences; a table cell needs a label. */
-function shortLabel(text: string): string {
-  const one = text.replace(/\s+/g, ' ').trim();
-  if (one.length <= 88) return one;
-  const cut = one.slice(0, 88);
-  const stop = Math.max(cut.lastIndexOf(';'), cut.lastIndexOf(' ('), cut.lastIndexOf(' \u2014 '), cut.lastIndexOf(', '));
-  return `${(stop > 40 ? cut.slice(0, stop) : cut).trim()}\u2026`;
-}
-
-
-export function constantsForComponent(component: string | string[]): CalcConstantRow[] {
+/** The rules behind a calculator, newest check first. Market figures (prices, difficulty, yields) are not rules and stay out. */
+export function constantsForComponent(component: string | string[], lang: 'en' | 'ru' = 'en'): CalcConstantRow[] {
   const comps = Array.isArray(component) ? component : [component];
+  const seen = new Set<string>();
   return CONSTANTS
-    .filter((c) => comps.includes(c.calculator) && c.status !== 'removed')
+    .filter((c) => comps.includes(c.calculator) && c.status !== 'removed' && c.is_regulatory !== false && !INTERNAL.has(c.id))
     .map((c) => {
-      const juris = c.jurisdiction && JURISDICTION_NAMES[c.jurisdiction]
-        ? JURISDICTION_NAMES[c.jurisdiction]
-        : (c.jurisdiction || null);
-      // The cell prints the jurisdiction in its own badge, so "Canada — Canada, no inheritance tax"
-      // would say it twice.
-      let label = (c.law || c.key).replace(/\s+/g, ' ').trim();
-      if (juris && label.toLowerCase().startsWith(`${juris.toLowerCase()} `)) {
-        label = label.slice(juris.length).replace(/^\s*[\u2014\u2013:,-]\s*/, '').trim();
-      }
+      const code = c.jurisdiction && JURISDICTION_NAMES[c.jurisdiction] ? c.jurisdiction : null;
+      const label = SOURCE_LABELS[c.id];
+      if (!label) throw new Error(`No reader-facing name in source-labels.ts for ledger row ${c.id}`);
       return {
-      what: shortLabel(label),
-      value: withUnit(shortValue(c.value, c.key), c.unit),
-      jurisdiction: juris,
-      jurisdictionCode: c.jurisdiction ?? null,
-      sourceUrl: c.source_url ?? null,
-      sourceHost: hostOf(c.source_url),
-      tier: tierOf(c.source_url, c.is_regulatory !== false),
-      verified: isoDate(c.last_updated_hint),
-      }; })
-    // most recently verified first; undated rows last
-    .sort((a, b) => (b.verified ?? '').localeCompare(a.verified ?? ''));
+        what: label[lang],
+        value: sourceValue(c.id, c.value, c.unit, lang),
+        jurisdiction: code && (lang === 'ru' ? JURISDICTION_NAMES_RU : JURISDICTION_NAMES)[code],
+        jurisdictionCode: code,
+        sourceUrl: c.source_url ?? null,
+        sourceHost: hostOf(c.source_url),
+        tier: tierOf(c.source_url),
+        verified: isoDate(c.last_updated_hint),
+      };
+    })
+    // two tools on one page may use the same rule
+    .filter((r) => { const k = `${r.jurisdictionCode}|${r.what}|${r.value}`; return !seen.has(k) && !!seen.add(k); })
+    .sort((x, y) => (y.verified ?? '').localeCompare(x.verified ?? ''));
 }
 
 export interface CalcVerification {
@@ -356,8 +347,8 @@ export interface CalcVerification {
   secondaryCount: number;
 }
 
-export function verificationFor(component: string | string[]): CalcVerification | null {
-  const rows = constantsForComponent(component);
+export function verificationFor(component: string | string[], lang: 'en' | 'ru' = 'en'): CalcVerification | null {
+  const rows = constantsForComponent(component, lang);
   if (!rows.length) return null;
   const dates = rows.map((r) => r.verified).filter(Boolean) as string[];
   return {
@@ -369,10 +360,4 @@ export function verificationFor(component: string | string[]): CalcVerification 
     protocolCount: rows.filter((r) => r.tier === 'protocol').length,
     secondaryCount: rows.filter((r) => r.tier === 'secondary').length,
   };
-}
-
-/** Latest recorded verification date for a page slug, or null. */
-export function latestVerificationForSlug(slug: string): string | null {
-  const component = LEDGER_COMPONENT_BY_SLUG[slug];
-  return component ? (verificationFor(component)?.latest ?? null) : null;
 }

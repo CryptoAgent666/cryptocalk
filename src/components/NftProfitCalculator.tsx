@@ -12,7 +12,7 @@ import {
     Fuel,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed, fmtUsdFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtUsdFixed, fmtPreset } from '../i18n/format';
 import { ethx } from '../data/market-snapshot';
 
 /**
@@ -194,7 +194,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${buyPrice === value ? 'active' : ''}`} aria-pressed={buyPrice === value}
                                     onClick={() => setBuyPrice(value)}
                                 >
-                                    {value} ETH
+                                    {fmtPreset(value, lang)} ETH
                                 </button>
                             ))}
                         </div>
@@ -222,7 +222,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${sellPrice === value ? 'active' : ''}`} aria-pressed={sellPrice === value}
                                     onClick={() => setSellPrice(value)}
                                 >
-                                    {value} ETH
+                                    {fmtPreset(value, lang)} ETH
                                 </button>
                             ))}
                         </div>
@@ -331,7 +331,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${gasBuy === value ? 'active' : ''}`} aria-pressed={gasBuy === value}
                                     onClick={() => setGasBuy(value)}
                                 >
-                                    ${value}
+                                    ${fmtPreset(value, lang)}
                                 </button>
                             ))}
                         </div>
@@ -359,7 +359,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${gasSell === value ? 'active' : ''}`} aria-pressed={gasSell === value}
                                     onClick={() => setGasSell(value)}
                                 >
-                                    ${value}
+                                    ${fmtPreset(value, lang)}
                                 </button>
                             ))}
                         </div>
@@ -390,7 +390,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${ethPrice === value ? 'active' : ''}`} aria-pressed={ethPrice === value}
                                     onClick={() => setEthPrice(value)}
                                 >
-                                    ${Number(value) / 1000}k
+                                    ${fmtPreset(Number(value) / 1000, lang)}k
                                 </button>
                             ))}
                         </div>

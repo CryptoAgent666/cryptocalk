@@ -14,6 +14,7 @@ import {
     Sparkles,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { useToday } from '../utils/use-today';
 import { fmtCoinPrice, fmtCompactUsd, fmtDay, loc, fmtFixed } from '../i18n/format';
 
 interface CoinSuggestion {
@@ -63,7 +64,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
     const [result, setResult] = useState<WhatIfResult | null>(null);
     const dropdownRef = useRef<HTMLDivElement>(null);
     const searchTimeout = useRef<ReturnType<typeof setTimeout>>(undefined);
-    const maxDate = new Date().toISOString().split('T')[0];
+    const maxDate = useToday();
 
     const formatISODate = (value: Date) => value.toISOString().split('T')[0];
 

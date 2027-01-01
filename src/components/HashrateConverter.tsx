@@ -8,7 +8,7 @@ import {
     ArrowRightLeft,
 } from 'lucide-react';
 import { NETWORK_EH } from '../data/market-snapshot';
-import { loc } from '../i18n/format';
+import { loc, fmtPower } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 
 const UNITS = [
@@ -47,10 +47,10 @@ function HashrateConverter({ lang = 'en' }: { lang?: string }) {
 
         // Use scientific notation for very large or very small numbers
         if (Math.abs(n) >= 1e15) {
-            return n.toExponential(4);
+            return fmtPower(n, lang);
         }
         if (Math.abs(n) < 0.000001 && Math.abs(n) > 0) {
-            return n.toExponential(4);
+            return fmtPower(n, lang);
         }
 
         // For numbers with many decimals

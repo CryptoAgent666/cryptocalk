@@ -11,6 +11,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
+import TaxChanges from '../components/TaxChanges.astro';
 import DataVerification from '../components/DataVerification.astro';
 
 // Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
@@ -20,7 +21,7 @@ const buildDate = CALCULATOR_UPDATED['tax-calculator'] ?? '2026-05-11';
 const FAQ: FaqItem[] = withMarket([
   { q: "How much tax do I pay on crypto profits in the US?", a: "In the US, crypto profits held less than 1 year are taxed as ordinary income at 10-37% depending on your tax bracket. Profits on crypto held longer than 1 year qualify for long-term capital gains rates of 0%, 15%, or 20%. For example, a $10,000 profit on crypto held for 14 months in the 15% bracket results in $1,500 in federal tax, compared to potentially $2,200-3,700 if held short-term." },
   { q: "Do I have to pay taxes if I convert Bitcoin to Ethereum?", a: "Yes, in most countries including the US, UK, and Australia, swapping one cryptocurrency for another is a taxable event. The IRS treats it as selling the first crypto at fair market value and buying the second. Exceptions exist in a few jurisdictions: Austria and Poland exempt crypto-to-crypto swaps from tax, and France only taxes when converting to fiat currency." },
-  { q: "Which countries have zero crypto tax?", a: "Switzerland charges no capital gains tax on crypto for private investors (only a small wealth tax). Germany taxes crypto gains at 0% if held over 12 months. Portugal exempts crypto held over 365 days. The UAE, Bermuda, and the Cayman Islands have no personal income or capital gains tax at all. Use our crypto tax calculator to compare rates across 17 supported countries." },
+  { q: "Which countries have zero crypto tax?", a: "Switzerland charges no capital gains tax on crypto for private investors (only a small wealth tax). Germany taxes crypto gains at 0% if held over 12 months. Portugal exempts crypto held over 365 days. The UAE, Bermuda, and the Cayman Islands have no personal income or capital gains tax at all. Use our crypto tax calculator to compare rates across 19 countries." },
   { q: "Can I deduct crypto losses from my taxes?", a: "Yes. In the US, capital losses offset capital gains dollar-for-dollar, and you can deduct up to $3,000 in net losses against ordinary income per year, carrying unused losses forward indefinitely. This makes tax-loss harvesting a powerful strategy: sell underperforming crypto to realize losses, then immediately repurchase since wash sale rules currently do not apply to cryptocurrency." },
   { q: "Are staking rewards and airdrops taxable?", a: "Yes. In most jurisdictions, staking rewards, mining income, and airdrops are taxed as ordinary income at their fair market value when received. In the US, staking rewards are taxed at your income tax rate (10-37%) when you receive them, then subject to capital gains tax when you later sell them. This creates a double-taxation effect that many crypto investors fail to plan for." },
 ]);
@@ -37,7 +38,7 @@ const LD_0 = {
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Free crypto tax calculator for 17 countries including US, UK, Germany, Japan, France, Brazil, Spain, and more. Estimate capital gains tax, compare short vs long-term rates.",
+  "description": "Free crypto tax calculator for 19 countries with 2026 and 2027 rates, including the US, UK, Germany, Canada, Australia, Japan and Russia. Estimate capital gains tax and compare accounting methods.",
   "datePublished": "2025-11-01",
   "dateModified": buildDate,
   "author": {
@@ -51,7 +52,7 @@ const LD_1 = faqPageSchema(FAQ);
 
 <Layout
   title="Crypto Tax Calculator 2026/2027 — US, UK, EU Capital Gains"
-  description="Free crypto tax calculator for 17 countries with 2026 rates and the 2027 US bands. Estimate capital gains tax and compare FIFO, LIFO, HIFO and average cost."
+  description="Free crypto tax calculator for 19 countries with 2026 and 2027 rates. Estimate capital gains tax and compare FIFO, LIFO, HIFO and average cost."
   lang="en"
   pageType="calculator"
   dateModified={`${buildDate}T00:00:00+00:00`}
@@ -91,7 +92,7 @@ const LD_1 = faqPageSchema(FAQ);
       <div class="section-container">
         <div class="calc-header">
           <h1>Crypto Tax Calculator</h1>
-          <p>Estimate your capital gains tax for cryptocurrency trades. Supports 17 countries with local tax brackets.</p>
+          <p>Estimate your capital gains tax for cryptocurrency trades. Covers 19 countries, with 2026 and 2027 rates.</p>
           <div class="calc-byline">
             <a href="/about/" class="byline-link">
               <span class="byline-by">By</span>
@@ -118,8 +119,8 @@ const LD_1 = faqPageSchema(FAQ);
         <h2>How to Use the Tax Calculator</h2>
         <p>Our crypto tax calculator helps you estimate your capital gains tax in seconds. Follow these simple steps to calculate your tax obligation:</p>
         <ol>
-          <li><strong>Select your country</strong>: Choose from 17 countries including the US, UK, Germany, Japan, France, Brazil, Spain, South Korea, Portugal, Italy, Switzerland, Austria, Poland, Netherlands, Australia, Canada, and India. Each country has unique tax rules and rates.</li>
-          <li><strong>Pick a band and, for the US and the Netherlands, a tax year</strong>: 2026 and 2027 figures are both published there. Where the country has a yearly allowance, say whether you still have it.</li>
+          <li><strong>Select your country</strong>: There are 19, and each has its own rates, allowances and holding periods. The table below lists them all.</li>
+          <li><strong>Pick a band and a tax year</strong>: The year appears for the US, Canada, the Netherlands and Kazakhstan, where the 2027 figures are official and differ from 2026. Choose the year you sold in, not the year you file the return. Where the country has a yearly allowance, say whether you still have it.</li>
           <li><strong>Enter your purchase price per coin</strong>: Add the buying fee to it. Bought in several parts? Add each purchase with its own price, amount and holding period.</li>
           <li><strong>Enter your sale price per coin and the quantity sold</strong>: Take the selling fee off the price.</li>
           <li><strong>Choose the holding period</strong>: The choice appears only where it changes the tax: the US, Germany, Australia and Portugal. In the other countries the rate is the same however long you held.</li>
@@ -143,10 +144,10 @@ const LD_1 = faqPageSchema(FAQ);
             </thead>
             <tbody>
               <tr><td>🇺🇸 USA</td><td>10–37%</td><td>0–20%</td><td>Property treatment, NIIT possible</td></tr>
-              <tr><td>🇬🇧 UK</td><td>18–24%</td><td>18–24%</td><td>£3,000 annual CGT exemption (2026/27)</td></tr>
+              <tr><td>🇬🇧 UK</td><td>18–24%</td><td>18–24%</td><td>£3,000 annual CGT exemption (2026/27 and 2027/28)</td></tr>
               <tr><td>🇩🇪 Germany</td><td>0–45%</td><td>Tax FREE</td><td>Held over 1 year = 0%; short-term gains under €1,000 a year are free</td></tr>
-              <tr><td>🇦🇺 Australia</td><td>0–45%</td><td>0–22.5%</td><td>50% CGT discount after 12 months</td></tr>
-              <tr><td>🇨🇦 Canada</td><td>7–16.5%</td><td>7–16.5%</td><td>50% capital gains inclusion (federal rates, 2026)</td></tr>
+              <tr><td>🇦🇺 Australia</td><td>0–45%</td><td>0–22.5%</td><td>50% CGT discount after 12 months, until 30 June 2027</td></tr>
+              <tr><td>🇨🇦 Canada</td><td>7–16.5%</td><td>7–16.5%</td><td>Half of the gain is taxed; federal rates, provincial tax on top</td></tr>
               <tr><td>🇮🇳 India</td><td>30%</td><td>30%</td><td>31.2% with the 4% cess, 1% TDS</td></tr>
               <tr><td>🇯🇵 Japan</td><td>15–55%</td><td>15–55%</td><td>Miscellaneous income, incl. 10% local tax</td></tr>
               <tr><td>🇧🇷 Brazil</td><td>15–22.5%</td><td>15–22.5%</td><td>Progressive; disposals up to R$35,000/month exempt (the 17.5% flat rate was rejected in Oct 2025)</td></tr>
@@ -159,6 +160,8 @@ const LD_1 = faqPageSchema(FAQ);
               <tr><td>🇦🇹 Austria</td><td>27.5%</td><td>27.5%</td><td>Crypto-to-crypto swaps exempt</td></tr>
               <tr><td>🇵🇱 Poland</td><td>19%</td><td>19%</td><td>Crypto-to-crypto swaps tax-neutral</td></tr>
               <tr><td>🇳🇱 Netherlands</td><td>~2.16%</td><td>~2.16%</td><td>Share of the holding above €59,357 (2026) or €60,280 (2027), not of the gain; lower real return can be taxed instead</td></tr>
+              <tr><td>🇷🇺 Russia</td><td>13–15%</td><td>13–15%</td><td>15% on the part above ₽2.4M a year; no loss carry-forward</td></tr>
+              <tr><td>🇰🇿 Kazakhstan</td><td>10–15%</td><td>10–15%</td><td>15% on the part above ₸36.8M (2026) or ₸39.9M (2027); without purchase records the whole sale is taxed</td></tr>
             </tbody>
           </table>
         </div>
@@ -175,7 +178,7 @@ const LD_1 = faqPageSchema(FAQ);
         <p>You cannot always choose. The UK pools purchases at average cost (<a href="https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22200" target="_blank" rel="noopener noreferrer">HMRC Cryptoassets Manual</a>), Canada uses an average called adjusted cost base, and Spain requires FIFO. In the US you may pick the exact coins, and FIFO applies if you do not. Average cost is not an option there for ordinary coins. The details are in the next section.</p>
 
         <h2 id="us-reporting">How Do You Report Crypto to the IRS?</h2>
-        <p>This part is for US taxpayers. We checked it against the IRS pages linked below on 27 December 2026. The calculator estimates the tax; it does not import transactions or fill in forms.</p>
+        <p>This part is for US taxpayers. We checked it against the IRS pages linked below on 27 December 2026. Sales you made in 2026 go on the return you file in 2027. The calculator estimates the tax; it does not import transactions or fill in forms.</p>
         <p><strong>The yes-or-no question.</strong> The federal return asks whether you had any digital asset transactions. Selling, swapping or spending crypto, or receiving it as income, generally means &ldquo;Yes&rdquo;. If you only bought crypto with dollars, held it, or moved it between your own wallets, the answer is generally &ldquo;No&rdquo;, unless you paid the transfer fee in crypto.</p>
         <p><strong>Form 8949 and Schedule D.</strong> Sales and swaps of crypto held as an investment go on <a href="https://www.irs.gov/instructions/i8949" target="_blank" rel="noopener noreferrer">Form 8949</a>, and the totals go on Schedule D. Crypto now has its own boxes. The one you tick depends on what your exchange reported on Form 1099-DA:</p>
         <div class="tax-table-wrap">
@@ -228,6 +231,8 @@ const LD_1 = faqPageSchema(FAQ);
           <code>Tax Owed = Capital Gain × Tax Rate</code>
         </div>
         <p>Your <strong>cost basis</strong> is the original purchase price plus any fees paid to acquire the crypto. The <strong>sale price</strong> is the amount received minus any transaction fees. The resulting capital gain (or loss if negative) is then multiplied by your applicable tax rate, which depends on your holding period and income level. For example, if you bought 1 BTC for $30,000 (plus $50 fee), sold it for $45,000 (minus $75 fee), your capital gain would be $14,875. If you're in the 24% tax bracket for short-term gains, you'd owe approximately $3,570 in taxes.</p>
+
+        <TaxChanges lang="en" />
 
         <DataVerification calculator="TaxCalculator" lang="en" limit={8} />
 

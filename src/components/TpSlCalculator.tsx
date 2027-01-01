@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { TP_LEVEL_MULTIPLES, levelsMakeSense } from '../utils/trade-levels';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { fmtPercent, loc, fmtPctValue, fmtFixed, fmtPreset } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
 interface CoinSuggestion {
@@ -471,7 +471,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                             {RR_PRESETS.map((r) => (
                                 <button key={r.value} className={`pill-btn ${rrRatio === String(r.value) ? 'active' : ''}`} aria-pressed={rrRatio === String(r.value)}
                                     onClick={() => { setRrRatio(String(r.value)); setAutoCalcTP(true); }}>
-                                    {r.label}
+                                    {fmtPreset(r.label, lang)}
                                 </button>
                             ))}
                         </div>

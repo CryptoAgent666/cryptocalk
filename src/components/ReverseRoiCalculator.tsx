@@ -12,7 +12,7 @@ import {
     Loader2,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtCoinPrice, fmtCompactUsd, loc, fmtFixed } from '../i18n/format';
+import { fmtCoinPrice, fmtCompactUsd, loc, fmtFixed, fmtPreset } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -412,7 +412,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${currentPrice === preset ? 'active' : ''}`} aria-pressed={currentPrice === preset}
                                     onClick={() => setCurrentPrice(preset)}
                                 >
-                                    ${preset}
+                                    ${fmtPreset(preset, lang)}
                                 </button>
                             ))}
                         </div>

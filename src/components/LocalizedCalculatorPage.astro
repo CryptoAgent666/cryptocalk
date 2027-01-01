@@ -9,6 +9,7 @@ import { CALCULATOR_CATEGORY, CATEGORY_NAMES } from "../data/calculator-category
 import { CALCULATOR_UPDATED } from "../data/calculator-updated";
 import { getActiveSections } from "../data/calculator-sections";
 import { CATEGORY_SOURCES, localizedSourceNote } from "../data/category-sources";
+import TaxChanges from './TaxChanges.astro';
 import DataVerification from "./DataVerification.astro";
 import { LEDGER_COMPONENT_BY_SLUG } from "../data/source-ledger";
 import { CALCULATOR_FAQ } from "../i18n/calculator-faq";
@@ -495,6 +496,8 @@ const howToSchema = howToSteps.length >= 3 ? {
           <h2 id={hId.benchmarks}>{h.benchmarks}</h2>
           {txt.benchmarks.map((p) => <p set:html={renderProse(p.replace(/{title}/g, localizedTitle))} />)}
         </>}
+
+        {slug === 'tax-calculator' && <TaxChanges lang={lang === 'ru' ? 'ru' : 'en'} />}
 
         {LEDGER_COMPONENT_BY_SLUG[slug] && (
           <DataVerification calculator={LEDGER_COMPONENT_BY_SLUG[slug]} lang={lang} />

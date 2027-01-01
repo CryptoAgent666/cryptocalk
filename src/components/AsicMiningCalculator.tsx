@@ -13,7 +13,7 @@ import {
     Server,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue, fmtFixed, fmtPeriod } from '../i18n/format';
+import { fmtPctValue, fmtFixed, fmtPeriod, fmtPreset } from '../i18n/format';
 import { fetchWhattomine, formatSnapshotDate } from '../utils/whattomine';
 
 interface AsicPreset {
@@ -527,7 +527,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="asic-electricity-input">
                             <DollarSign size={14} />
-                            {getUiString(lang, 'Electricity Cost')} ($/kWh)
+                            {getUiString(lang, 'Electricity Cost')} ($/{getUiString(lang, 'kWh')})
                         </label>
                         <div className="pills-row">
                             {ELECTRICITY_PILLS.map((c) => (
@@ -536,7 +536,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${electricityCost === String(c) ? 'active' : ''}`} aria-pressed={electricityCost === String(c)}
                                     onClick={() => setElectricityCost(String(c))}
                                 >
-                                    ${c}
+                                    ${fmtPreset(c, lang)}
                                 </button>
                             ))}
                         </div>
@@ -653,7 +653,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     {formatUSD(results[0].netProfit)}
                                 </span>
                                 <span className={`result-hero-roi ${isProfit ? 'profit' : 'fee'}`}>
-                                    {isProfit ? getUiString(lang, 'Profitable') : getUiString(lang, 'Unprofitable')} {getUiString(lang, 'at')} ${electricityCost}/{getUiString(lang, 'kWh')}
+                                    {isProfit ? getUiString(lang, 'Profitable') : getUiString(lang, 'Unprofitable')} {getUiString(lang, 'at')} ${fmtPreset(electricityCost, lang)}/{getUiString(lang, 'kWh')}
                                 </span>
                             </div>
 
@@ -758,7 +758,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                         gap: '6px',
                                     }}>
                                         <Cpu size={14} />
-                                        {getUiString(lang, 'ASIC Comparison')} ({getUiString(lang, 'at')} ${electricityCost}/{getUiString(lang, 'kWh')})
+                                        {getUiString(lang, 'ASIC Comparison')} ({getUiString(lang, 'at')} ${fmtPreset(electricityCost, lang)}/{getUiString(lang, 'kWh')})
                                     </h3>
                                     <div style={{
                                         overflowX: 'auto',

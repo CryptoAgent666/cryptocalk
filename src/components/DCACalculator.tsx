@@ -14,6 +14,7 @@ import {
     X,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { useToday } from '../utils/use-today';
 import { fmtCoinPrice, fmtDay, fmtFixed, fmtPercent, loc } from '../i18n/format';
 
 interface CoinSuggestion {
@@ -75,6 +76,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
     const [showSuggestions, setShowSuggestions] = useState(false);
     const searchRef = useRef<HTMLDivElement>(null);
 
+    const today = useToday();
     // Inputs
     const [startDate, setStartDate] = useState('');
     const [frequency, setFrequency] = useState('monthly');
@@ -532,7 +534,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                             onChange={(e) => setStartDate(e.target.value)}
                             className="input-date"
                             id="dca-start-date"
-                            max={new Date().toISOString().split('T')[0]}
+                            max={today}
                             style={{ marginTop: '8px' }}
                         />
                     </div>

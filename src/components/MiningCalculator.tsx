@@ -11,7 +11,7 @@ import {
     Info,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtPeriod } from '../i18n/format';
+import { loc, fmtPctValue, fmtPeriod, fmtPreset, fmtTiny } from '../i18n/format';
 import { MARKET_SNAPSHOT, MARKET_TEXT } from '../data/market-snapshot';
 
 interface AsicPreset {
@@ -263,7 +263,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
         }).format(n);
 
     const formatBTC = (n: number) => {
-        if (n < 0.00001) return n.toExponential(4) + ' BTC';
+        if (n < 0.00001) return fmtTiny(n, lang) + ' BTC';
         return n.toLocaleString(loc(lang), { minimumFractionDigits: 8, maximumFractionDigits: 8 }) + ' BTC';
     };
 
@@ -400,7 +400,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${electricityCost === preset ? 'active' : ''}`} aria-pressed={electricityCost === preset}
                                     onClick={() => setElectricityCost(preset)}
                                 >
-                                    ${preset}
+                                    ${fmtPreset(preset, lang)}
                                 </button>
                             ))}
                         </div>

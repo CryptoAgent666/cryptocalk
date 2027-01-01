@@ -168,9 +168,9 @@ export const TOOL_INDEX: Record<string, ToolEntry> = {
 
   // ===== Tax =====
   'tax-calculator': tool(
-    ['Crypto Tax Calculator', 'Tax on crypto gains in 17 countries, with FIFO, LIFO, HIFO or average cost.'],
-    ['Налоговый калькулятор', 'Налог на прибыль с криптовалюты в 17 странах по FIFO, LIFO, HIFO или средней цене.'],
-    'capital gains irs hmrc usa uk germany form 8949 1099-da налоги сша германия'),
+    ['Crypto Tax Calculator', 'Tax on crypto gains in 19 countries, with FIFO, LIFO, HIFO or average cost.'],
+    ['Налоговый калькулятор', 'Налог на прибыль с криптовалюты в 19 странах по FIFO, LIFO, HIFO или средней цене.'],
+    'capital gains irs hmrc usa uk germany canada russia kazakhstan form 8949 1099-da налоги сша германия россия казахстан украина ндфл 3-ндфл ипн декларация'),
   'airdrop-calculator': tool(
     ['Airdrop Calculator', 'Value of an airdrop, tax when you receive it and tax when you sell.'],
     ['Калькулятор аирдропа', 'Стоимость аирдропа, налог при получении и налог при продаже.'],

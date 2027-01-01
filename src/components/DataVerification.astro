@@ -10,7 +10,7 @@
  * which is a real content change — so the page's dateModified may move honestly rather than being
  * stamped with a build date.
  */
-import { verificationFor, JURISDICTION_NAMES_RU, TIER_LABEL, TIER_LABEL_RU, type SourceTier } from '../data/source-ledger';
+import { verificationFor, TIER_LABEL, TIER_LABEL_RU, type SourceTier } from '../data/source-ledger';
 
 interface Props {
   /** React component name(s) as recorded in the constants ledger, e.g. "TaxCalculator". */
@@ -20,7 +20,7 @@ interface Props {
   limit?: number;
 }
 const { calculator, lang = 'en', limit = 6 } = Astro.props as Props;
-const v = verificationFor(calculator);
+const v = verificationFor(calculator, lang === 'ru' ? 'ru' : 'en');
 
 const LOCALE: Record<string, string> = {
   en: 'en-GB', ru: 'ru-RU',
@@ -54,17 +54,17 @@ interface Copy {
 const COPY: Record<string, Copy> = {
   en: {
     heading: 'Where these numbers come from',
-    drivenBy: (n) => `This calculator is driven by ${n} tracked ${n === 1 ? 'value' : 'values'}`,
-    across: (n) => ` across ${n} ${n === 1 ? 'jurisdiction' : 'jurisdictions'}`,
-    lastVerified: (d) => ` The most recent hand verification was ${d}.`,
-    checkIt: ' Each value records the page it was read from, so you can check it rather than take our word for it — the full ledger is on the ',
+    drivenBy: (n) => `This calculator relies on ${n} ${n === 1 ? 'rule' : 'rules'}`,
+    across: (n) => ` from ${n} ${n === 1 ? 'country' : 'countries'}`,
+    lastVerified: (d) => ` We last compared them with the source on ${d}.`,
+    checkIt: ' Every row links to the page the figure was read from. Prices, network difficulty and yields are market data: they change every day and are not listed here. All sources are on the ',
     methodologyLink: 'methodology page',
-    capAll: (n) => `All ${n} tracked ${n === 1 ? 'value' : 'values'}`,
-    capSome: (sh, t) => `${sh} of ${t} tracked values, most recently verified first`,
-    thValue: 'Value', thOnPage: 'On this page', thSource: 'Source of record', thVerified: 'Verified',
+    capAll: (n) => (n === 1 ? 'One rule' : `All ${n} rules`),
+    capSome: (sh, t) => `${sh} of ${t} rules, the latest checks first`,
+    thValue: 'Rule', thOnPage: 'Value', thSource: 'Source', thVerified: 'Checked',
     showing: (sh, t) => `Showing ${sh} of ${t}. `,
-    queued: (n) => `${n} of these ${n === 1 ? 'is' : 'are'} still pinned to a secondary guide rather than the statute itself and ${n === 1 ? 'is' : 'are'} in the re-verification queue. `,
-    dashNote: 'A dash under \u201cVerified\u201d means the value carries over from the initial audit without an individually dated re-check \u2014 not that it is known to be stale. See ',
+    queued: (n) => `${n} of them ${n === 1 ? 'comes' : 'come'} from a guide, not from the primary source. `,
+    dashNote: 'A dash under \u201cChecked\u201d means the value has had no separate check since our first audit in June 2026. See ',
     howWeVerify: 'how we verify',
     tierShort: { gov: 'statute', protocol: 'protocol', secondary: 'secondary', market: 'market data' },
     methodologyHref: '/methodology/#data-sources',
@@ -72,17 +72,17 @@ const COPY: Record<string, Copy> = {
   },
   ru: {
     heading: 'Откуда взяты эти цифры',
-    drivenBy: (n) => `Этот калькулятор работает на ${n} отслеживаемых значениях`,
-    across: (n) => ` из ${n} юрисдикций`,
-    lastVerified: (d) => ` Последняя ручная проверка — ${d}.`,
-    checkIt: ' У каждого значения записана страница, с которой оно прочитано, — вы можете проверить сами, а не верить нам на слово. Полный реестр — на ',
+    drivenBy: (n) => `Правил и параметров в расчёте: ${n}`,
+    across: (n) => `, стран: ${n}`,
+    lastVerified: (d) => ` Последний раз сверяли с источником ${d}.`,
+    checkIt: ' В каждой строке есть ссылка на страницу, с которой взята цифра. Цены, сложность сети и доходность — рыночные данные: они меняются каждый день, и в таблице их нет. Все источники — на ',
     methodologyLink: 'странице методологии',
-    capAll: (n) => (n === 1 ? 'Единственное отслеживаемое значение' : `Все ${n} отслеживаемых значений`),
-    capSome: (sh, t) => `${sh} из ${t} отслеживаемых значений, сначала проверенные недавно`,
-    thValue: 'Значение', thOnPage: 'На этой странице', thSource: 'Источник записи', thVerified: 'Проверено',
+    capAll: (n) => `Всего строк: ${n}`,
+    capSome: (sh, t) => `${sh} из ${t}, сначала недавно проверенные`,
+    thValue: 'Правило', thOnPage: 'Значение', thSource: 'Источник', thVerified: 'Проверено',
     showing: (sh, t) => `Показано ${sh} из ${t}. `,
-    queued: (n) => `${n} из них по-прежнему опираются на вторичный справочник, а не на текст закона, и стоят в очереди на перепроверку. `,
-    dashNote: 'Прочерк в столбце \u00abПроверено\u00bb означает, что значение перешло из первоначального аудита без отдельно датированной перепроверки, а не что оно устарело. См. ',
+    queued: (n) => `Взято из справочника, а не из первоисточника: ${n}. `,
+    dashNote: 'Прочерк в столбце \u00abПроверено\u00bb значит, что после первой сверки в июне 2026 года отдельной проверки не было. См. ',
     howWeVerify: 'как мы проверяем',
     tierShort: { gov: 'закон', protocol: 'протокол', secondary: 'вторичный', market: 'рыночные данные' },
     methodologyHref: '/ru/methodology/#data-sources',
@@ -118,7 +118,7 @@ const shown = v ? v.rows.slice(0, limit) : [];
           {shown.map((r) => (
             <tr>
               <th scope="row">
-                {r.jurisdiction && <span class="dv-juris">{(lang === 'ru' && r.jurisdictionCode && JURISDICTION_NAMES_RU[r.jurisdictionCode]) || r.jurisdiction}</span>}
+                {r.jurisdiction && <span class="dv-juris">{r.jurisdiction}</span>}
                 {r.what}
               </th>
               <td class="dv-num">{r.value}</td>
@@ -128,7 +128,7 @@ const shown = v ? v.rows.slice(0, limit) : [];
                   : '\u2014'}
                 {' '}<span class={`dv-tier dv-tier-${r.tier}`} title={(lang === 'ru' ? TIER_LABEL_RU : TIER_LABEL)[r.tier]}>{c.tierShort[r.tier]}</span>
               </td>
-              <td class="dv-num">{r.verified ?? '\u2014'}</td>
+              <td class="dv-num dv-date">{r.verified ?? '\u2014'}</td>
             </tr>
           ))}
         </tbody>
@@ -197,6 +197,10 @@ const shown = v ? v.rows.slice(0, limit) : [];
     display: inline-block;
     font-weight: 700;
     margin-right: 6px;
+  }
+
+  .dv-date {
+    white-space: nowrap;
   }
 
   .dv-num {

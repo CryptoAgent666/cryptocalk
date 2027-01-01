@@ -11,6 +11,7 @@ import {
 import { loc, fmtPctValue, fmtUsdFixed } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 import { ethx } from '../data/market-snapshot';
+import { convertUnits, showUnits } from '../utils/eth-units';
 
 const UNITS = [
     { id: 'wei', label: 'Wei', exp: 0, alias: '' },
@@ -35,68 +36,6 @@ const GAS_OPERATIONS = [
     { label: 'Bridge Transfer', gas: 250000 },
     { label: 'Contract Deploy', gas: 1500000 },
 ];
-
-// Convert between units using BigInt-safe string arithmetic
-function convertUnits(amount: string, fromExp: number, toExp: number): string {
-    if (!amount || amount === '0') return '0';
-
-    const diff = fromExp - toExp;
-
-    // Parse the input to separate integer and decimal parts
-    const parts = amount.split('.');
-    const intPart = parts[0] || '0';
-    const decPart = parts[1] || '';
-
-    // Combine into a full integer string by shifting decimal
-    // e.g., "1.5" with diff=3 means multiply by 1000 = "1500"
-    if (diff === 0) return amount;
-
-    if (diff > 0) {
-        // Multiply by 10^diff
-        const fullNum = intPart + decPart;
-        const remainingShift = diff - decPart.length;
-        if (remainingShift >= 0) {
-            return fullNum + '0'.repeat(remainingShift);
-        } else {
-            // Insert decimal point
-            const insertPos = fullNum.length + remainingShift;
-            const left = fullNum.slice(0, insertPos) || '0';
-            const right = fullNum.slice(insertPos).replace(/0+$/, '');
-            return right ? `${left}.${right}` : left;
-        }
-    } else {
-        // Divide by 10^|diff|
-        const absDiff = Math.abs(diff);
-        const fullNum = intPart;
-        if (fullNum.length > absDiff) {
-            const left = fullNum.slice(0, fullNum.length - absDiff);
-            const right = (fullNum.slice(fullNum.length - absDiff) + decPart).replace(/0+$/, '');
-            return right ? `${left}.${right}` : left;
-        } else {
-            const padded = '0'.repeat(absDiff - fullNum.length) + fullNum;
-            const right = (padded + decPart).replace(/0+$/, '');
-            return right ? `0.${right}` : '0';
-        }
-    }
-}
-
-// Format for display: add commas, trim trailing zeros but keep meaningful decimals
-function formatDisplay(val: string, maxDecimals: number = 18): string {
-    if (!val || val === '0') return '0';
-
-    const parts = val.split('.');
-    const intPart = parts[0];
-    const decPart = parts[1] || '';
-
-    // Add commas to integer part
-    const formatted = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-
-    if (!decPart) return formatted;
-
-    // Trim trailing zeros, keep up to maxDecimals
-    const trimmed = decPart.slice(0, maxDecimals).replace(/0+$/, '');
-    return trimmed ? `${formatted}.${trimmed}` : formatted;
-}
 
 function GweiConverter({ lang = 'en' }: { lang?: string }) {
     const [amount, setAmount] = useState('1');
@@ -135,7 +74,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
         return {
             ...unit,
             value: converted,
-            display: formatDisplay(converted),
+            display: showUnits(converted, lang),
         };
     });
 
@@ -147,9 +86,9 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
     const gweiLevels = QUICK_GWEI;
 
     const formatUSD = (n: number) => {
-        if (n === 0) return '$0.00';
-        if (n < 0.0001 && n > 0) return `$${n.toExponential(2)}`;
-        if (n < 0.01 && n > 0) return fmtUsdFixed(n, 6, lang);
+        if (n === 0) return fmtUsdFixed(0, 2, lang);
+        if (n < 0.0001) return fmtUsdFixed(n, Math.min(20, 2 - Math.floor(Math.log10(n))), lang); // three significant digits
+        if (n < 0.01) return fmtUsdFixed(n, 6, lang);
         if (n < 1) return fmtUsdFixed(n, 4, lang);
         return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
             style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
@@ -253,12 +192,12 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                             {/* Hero */}
                             <div className="result-hero" style={{ borderColor: '#627EEA' }}>
                                 <span className="result-hero-label">
-                                    {formatDisplay(inputAmount)} {currentUnit.label}
+                                    {showUnits(convertUnits(inputAmount, 0, 0), lang)} {currentUnit.label}
                                     {currentUnit.alias ? ` (${currentUnit.alias})` : ''}
                                 </span>
                                 <span className="result-hero-value">
                                     <ArrowRightLeft size={28} />
-                                    {formatDisplay(convertUnits(inputAmount, currentUnit.exp, 18), 12)} ETH
+                                    {showUnits(convertUnits(inputAmount, currentUnit.exp, 18), lang, 12)} ETH
                                 </span>
                                 {nativePrice > 0 && (
                                     <span className="result-hero-roi" style={{ color: 'var(--color-text-secondary)' }}>
@@ -302,7 +241,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                             {/* Gas Cost Reference */}
                             <div style={{ marginTop: '20px' }}>
                                 <h3 style={{ fontSize: '0.9rem', fontWeight: 600, marginBottom: '10px', color: 'var(--color-text)' }}>
-                                    {getUiString(lang, 'Gas Cost Reference')} (at ETH {formatUSD(nativePrice)})
+                                    {getUiString(lang, 'Gas Cost Reference')} ({getUiString(lang, 'at')} ETH {formatUSD(nativePrice)})
                                 </h3>
                                 <div style={{ overflowX: 'auto' }}>
                                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>

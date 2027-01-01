@@ -13,19 +13,20 @@
  */
 export const MARKET_SNAPSHOT = {
   /** Month the figures describe; prose prints it via {{asof}} / {{asof_ru}} / {{asof_ru_gen}} / {{asof_ru_prep}}. */
-  asOf: '2026-12',
-  /** USD prices used in worked examples (spot ~$49,250 / ~$1,578 / ~$59.9 on 2026-12-27). */
-  btc: 50_000,
+  asOf: '2027-01',
+  /** USD prices used in worked examples (spot ~$48,990 / ~$1,610 / ~$60.6 on 2027-01-02, CoinGecko and CoinPaprika). */
+  btc: 49_000,
   eth: 1_600,
   sol: 60,
-  /** BNB and DOGE, used only by the what-if returns table (BNB ~$467, DOGE ~$0.0485 on 2026-12-27). */
-  bnb: 467,
-  doge: 0.0485,
+  /** BNB and DOGE, used only by the what-if returns table (2027-01-02). */
+  bnb: 463,
+  doge: 0.046,
   /** Bitcoin network difficulty in T: 126.67 since block 981,792 (2026-12-27 05:08 UTC, -5.95%; blockstream.info ==
-   *  mempool.space block header). It was 145.09 until 12 Dec and 134.68 after that. */
+   *  mempool.space block header). It was 145.09 until 12 Dec and 134.68 after that.
+   *  Re-read on 2027-01-02: unchanged, next retarget at block 983,808 (about 9 January). */
   btcDifficultyT: 126.67,
-  /** Average BTC close of the last 200 days, to $100 (Kraken daily candles, 2026-12-27: $68,326). */
-  btcAvg200d: 68_300,
+  /** Average BTC close of the last 200 days, to $100 (Kraken daily candles, 2027-01-01: $68,017). */
+  btcAvg200d: 68_000,
 } as const;
 
 /** Network hashrate in EH/s that this difficulty stands for: difficulty x 2^32 / 600 s. */

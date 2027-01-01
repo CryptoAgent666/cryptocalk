@@ -405,7 +405,7 @@ function TaxLossHarvestingCalculator({ lang = 'en' }: { lang?: string }) {
                                     color: '#92400e', display: 'flex', gap: '8px', alignItems: 'flex-start',
                                 }}>
                                     <Info size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
-                                    <span>{getUiString(lang, 'US 30-day wash-sale rule: it covers stocks and securities, not coins you hold directly, so you can sell a coin at a loss and buy it back at once. Shares of a spot crypto ETF are securities, and buying them back within 30 days cancels the loss.')}</span>
+                                    <span>{getUiString(lang, 'US 30-day wash-sale rule: it covers stocks and securities, not coins you hold directly, so you can sell a coin at a loss and buy it back at once. Shares of a spot crypto ETF are securities, and buying them back within 30 days cancels the loss. A bill that would cover coins as well had not become law by January 2027.')}</span>
                                 </div>
                             )}
 

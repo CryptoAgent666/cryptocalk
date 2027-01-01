@@ -20,7 +20,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'tax-calculator': {
       title: 'Crypto Tax Calculator 2026/2027 — US, UK, EU Capital Gains',
-      description: 'Free crypto tax calculator for 17 countries with 2026 rates and the 2027 US bands. Estimate capital gains tax and compare FIFO, LIFO, HIFO and average cost.'
+      description: 'Free crypto tax calculator for 19 countries with 2026 and 2027 rates. Estimate capital gains tax and compare FIFO, LIFO, HIFO and average cost.'
     },
     'what-if': {
       title: 'What If Calculator',
@@ -241,8 +241,8 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Бесплатный DCA-калькулятор для Bitcoin, Ethereum и 500+ криптовалют. Регулярные покупки на исторических ценах и сравнение с разовой покупкой.'
     },
     'tax-calculator': {
-      title: 'Калькулятор налогов на криптовалюту',
-      description: 'Бесплатный калькулятор налога на криптовалюту для 17 стран: США, Великобритания, Германия, Польша и другие. Методы FIFO, LIFO, HIFO и средняя цена.'
+      title: 'Калькулятор налога на криптовалюту 2026/2027',
+      description: 'Налог на криптовалюту в России, Казахстане, США, Германии и ещё 15 странах по ставкам 2026 и 2027 годов. Методы FIFO, LIFO, HIFO и средняя цена.'
     },
     'what-if': {
       title: 'Калькулятор «Что если»',

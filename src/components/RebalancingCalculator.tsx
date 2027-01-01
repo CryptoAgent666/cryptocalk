@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Info, PieChart, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtPreset } from '../i18n/format';
 
 interface AssetRow {
   id: string;
@@ -255,7 +255,7 @@ function RebalancingCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${additionalCash === String(preset) ? 'active' : ''}`} aria-pressed={additionalCash === String(preset)}
                   onClick={() => setAdditionalCash(String(preset))}
                 >
-                  {preset === 0 ? '$0' : `$${preset >= 1000 ? `${preset / 1000}k` : preset}`}
+                  {preset === 0 ? '$0' : `$${preset >= 1000 ? `${fmtPreset(preset / 1000, lang)}k` : preset}`}
                 </button>
               ))}
             </div>

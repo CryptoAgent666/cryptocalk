@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Activity, BarChart3, DollarSign, Info, Percent, RotateCcw } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtPreset } from '../i18n/format';
 import { MARKET_SNAPSHOT } from '../data/market-snapshot';
 
 // Difficulty pills (T): round levels around the snapshot value, which is a pill itself.
@@ -168,18 +168,18 @@ function DifficultyEstimatorCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${hashrateShare === pill ? 'active' : ''}`} aria-pressed={hashrateShare === pill}
                   onClick={() => setHashrateShare(pill)}
                 >
-                  {pill}
+                  {fmtPreset(pill, lang)}
                 </button>
               ))}
             </div>
             <div className="input-with-prefix" style={{ marginTop: '8px' }}>
               <input type="number" inputMode="decimal" value={hashrateShare} onChange={(e) => setHashrateShare(e.target.value)} min="0" step="any" id="difficulty-share" onFocus={(e) => e.target.select()} />
-              <span className="input-unit">{getUiString(lang, 'e.g.')} 0.0025</span>
+              <span className="input-unit">{getUiString(lang, 'e.g.')} {fmtPreset('0.0025', lang)}</span>
             </div>
           </div>
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>
           <span className="input-hint">
-            {getUiString(lang, 'Auto-calculates as you type.')} 0.0025 = 0.25% {getUiString(lang, 'network share')}.
+            {getUiString(lang, 'Auto-calculates as you type.')} {fmtPreset('0.0025', lang)} = {fmtPreset('0.25', lang)}% {getUiString(lang, 'network share')}.
           </span>
         </div>
 

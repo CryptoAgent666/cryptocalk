@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Activity, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue, loc } from '../i18n/format';
+import { fmtPctValue, loc, fmtPreset } from '../i18n/format';
 
 const PF_SCENARIOS = [
   { label: 'Losing System', winRate: '40', avgWin: '1.5', avgLoss: '1.0' },
@@ -94,7 +94,7 @@ function ProfitFactorCalculator({ lang = 'en' }: { lang?: string }) {
                 <button key={p}
                   className={`pill-btn ${avgWin === String(p) ? 'active' : ''}`} aria-pressed={avgWin === String(p)}
                   onClick={() => setAvgWin(String(p))}>
-                  {p}R
+                  {fmtPreset(p, lang)}R
                 </button>
               ))}
             </div>
@@ -110,7 +110,7 @@ function ProfitFactorCalculator({ lang = 'en' }: { lang?: string }) {
                 <button key={p}
                   className={`pill-btn ${avgLoss === String(p) ? 'active' : ''}`} aria-pressed={avgLoss === String(p)}
                   onClick={() => setAvgLoss(String(p))}>
-                  {p}R
+                  {fmtPreset(p, lang)}R
                 </button>
               ))}
             </div>

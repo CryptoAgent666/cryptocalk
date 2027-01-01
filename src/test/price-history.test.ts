@@ -16,10 +16,11 @@ describe('stored price files', () => {
     for (const coin of COINS) {
       const prices = readFile(coin.file);
       expect(prices.length, coin.file).toBeGreaterThan(500);
-      for (let i = 1; i < prices.length; i += 1) {
-        const gap = (prices[i][0] - prices[i - 1][0]) / 86_400;
-        expect(gap > 0 && gap <= 5, `${coin.file} ${new Date(prices[i][0] * 1000).toISOString()}`).toBe(true);
-      }
+      // one expect per file: an expect per row takes seconds and timed out on a busy machine
+      const badDays = prices
+        .filter(([sec], i) => i > 0 && !(sec > prices[i - 1][0] && sec - prices[i - 1][0] <= 5 * 86_400))
+        .map(([sec]) => new Date(sec * 1000).toISOString());
+      expect(badDays, coin.file).toEqual([]);
     }
   });
 

@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { AlertTriangle, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtPreset } from '../i18n/format';
 import { riskOfRuin } from '../utils/risk-of-ruin';
 
 const WIN_RATE_PRESETS = [40, 45, 50, 55];
@@ -139,7 +139,7 @@ function RiskOfRuinCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${rewardRisk === String(preset) ? 'active' : ''}`} aria-pressed={rewardRisk === String(preset)}
                   onClick={() => setRewardRisk(String(preset))}
                 >
-                  {preset}x
+                  {fmtPreset(preset, lang)}x
                 </button>
               ))}
             </div>

@@ -9,7 +9,7 @@ import {
     Trash2,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue } from '../i18n/format';
+import { fmtPctValue, fmtTiny } from '../i18n/format';
 interface Trait {
     id: number;
     name: string;
@@ -174,7 +174,7 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
 
     const formatScientific = (n: number) => {
         if (!Number.isFinite(n) || n === 0) return '\u2014';
-        if (n < 0.0001) return n.toExponential(4);
+        if (n < 0.0001) return `${fmtTiny(n * 100, lang)}%`;
         return `${(n * 100).toLocaleString(loc, { minimumFractionDigits: 6, maximumFractionDigits: 6 })}%`;
     };
 

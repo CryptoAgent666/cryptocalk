@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { BarChart3, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtPreset } from '../i18n/format';
 
 const WIN_RATE_PRESETS = [40, 45, 50, 55];
 const AVG_WIN_R_PRESETS = [1, 1.5, 2, 3];
@@ -168,7 +168,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${avgWinR === String(preset) ? 'active' : ''}`} aria-pressed={avgWinR === String(preset)}
                   onClick={() => setAvgWinR(String(preset))}
                 >
-                  {preset}R
+                  {fmtPreset(preset, lang)}R
                 </button>
               ))}
             </div>
@@ -184,7 +184,7 @@ function TradeExpectancyCalculator({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${avgLossR === String(preset) ? 'active' : ''}`} aria-pressed={avgLossR === String(preset)}
                   onClick={() => setAvgLossR(String(preset))}
                 >
-                  {preset}R
+                  {fmtPreset(preset, lang)}R
                 </button>
               ))}
             </div>

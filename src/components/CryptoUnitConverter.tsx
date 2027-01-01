@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { loc } from '../i18n/format';
+import { loc, fmtPreset } from '../i18n/format';
 import { useMemo, useState } from 'react';
 import { ArrowRightLeft, Info, Layers, RotateCcw } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
@@ -123,7 +123,7 @@ function CryptoUnitConverter({ lang = 'en' }: { lang?: string }) {
                   className={`pill-btn ${amount === value ? 'active' : ''}`} aria-pressed={amount === value}
                   onClick={() => setAmount(value)}
                 >
-                  {value}
+                  {fmtPreset(value, lang)}
                 </button>
               ))}
             </div>

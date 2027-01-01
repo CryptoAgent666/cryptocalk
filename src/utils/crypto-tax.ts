@@ -71,6 +71,8 @@ export interface TaxRules {
     /** Long-held coins are outside the tax altogether, so their losses do not offset either (DE, PT). */
     longOutside?: boolean;
     relief?: Relief;
+    /** A higher rate on the part of the taxable amount above `from` (Russia: 15% above ₽2.4M). */
+    upper?: { from: number; rate: number };
     /** Multiplies the tax itself, e.g. 1.04 for India's 4% cess. */
     surcharge?: number;
     /** Tax on a deemed return on the holding's value instead of the gain (Netherlands box 3). */
@@ -132,6 +134,10 @@ export function computeTax(input: TaxInput, rules: TaxRules): TaxOutcome {
         }
     }
 
-    const tax = (short * (rules.shortRate / 100) + long * (rules.longRate / 100)) * surcharge;
-    return { tax, taxable: short + long, reliefUsed, basis: 'gain' };
+    const taxable = short + long;
+    const u = rules.upper;
+    const above = u ? Math.max(0, taxable - u.from) : 0;
+    const base = taxable > 0 ? (short * rules.shortRate + long * rules.longRate) * (1 - above / taxable) : 0;
+    const tax = ((base + above * (u?.rate ?? 0)) / 100) * surcharge;
+    return { tax, taxable, reliefUsed, basis: 'gain' };
 }

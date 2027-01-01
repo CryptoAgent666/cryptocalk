@@ -98,6 +98,27 @@ describe('computeTax with the published country rules', () => {
         expect(run(rulesOf('nl', 0, COUNTRIES.nl.next!.rules), 50_000).tax).toBeCloseTo(912.29, 2);
     });
 
+    it('Russia: 13% up to ₽2.4M, 15% on the part above', () => {
+        expect(run(rulesOf('ru', 0), 300_000).tax).toBeCloseTo(39_000, 6);
+        expect(run(rulesOf('ru', 0), 2_400_000).tax).toBeCloseTo(312_000, 6);
+        // The tax service's own example: 2.7M = 312,000 + 15% of 300,000.
+        expect(run(rulesOf('ru', 0), 2_700_000).tax).toBeCloseTo(357_000, 6);
+        expect(run(rulesOf('ru', 0), 0).tax).toBe(0);
+    });
+
+    it('Kazakhstan: the 15% band starts above 8,500 monthly calculation indices', () => {
+        const limit = (b: { label: string }[]) => Number(b[0].label.replace(/\D/g, ''));
+        expect(limit(COUNTRIES.kz.brackets)).toBe(8_500 * 4_325);
+        expect(limit(COUNTRIES.kz.next!.brackets!)).toBe(8_500 * 4_693);
+        expect(run(rulesOf('kz', 0), 1_000_000).tax).toBeCloseTo(100_000, 6);
+    });
+
+    it('Canada: half of the federal rate in both years', () => {
+        for (const bands of [COUNTRIES.ca.brackets, COUNTRIES.ca.next!.brackets!]) {
+            expect(bands.map((b) => b.shortTermRate * 2)).toEqual([14, 20.5, 26, 29, 33]);
+        }
+    });
+
     it('US: a short-term loss offsets a long-term gain', () => {
         const r = rulesOf('us', 2);
         expect(run(r, -4_000, 10_000).tax).toBeCloseTo(6_000 * (r.longRate / 100), 6);
@@ -114,7 +135,7 @@ describe('computeTax with the published country rules', () => {
 
     it('publishes the 2027 bands only where they are official, in the same shape', () => {
         const withNext = Object.keys(COUNTRIES).filter((c) => COUNTRIES[c].next);
-        expect(withNext.sort()).toEqual(['nl', 'us']);
+        expect(withNext.sort()).toEqual(['ca', 'kz', 'nl', 'us']);
         for (const c of withNext) expect(COUNTRIES[c].next!.brackets).toHaveLength(COUNTRIES[c].brackets.length);
     });
 });

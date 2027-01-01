@@ -53,7 +53,7 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 - [Profit Factor Calculator](https://cryptocalk.com/trade-expectancy-calculator/#profit-factor-calculator): Gross profit / gross loss trading metric.
 
 ### Tax & Reporting
-- [Crypto Tax Calculator](https://cryptocalk.com/tax-calculator/): Capital gains tax for 17 countries (US, UK, EU, Japan, etc.).
+- [Crypto Tax Calculator](https://cryptocalk.com/tax-calculator/): Capital gains tax for 19 countries (US, UK, EU, Japan, Russia, Kazakhstan, etc.).
 - [Tax Loss Harvesting Calculator](https://cryptocalk.com/tax-loss-harvesting-calculator/): Tax saved by realising losses. The US 30-day wash-sale rule is applied only to positions marked as ETF shares.
 - [Inheritance Tax Calculator](https://cryptocalk.com/inheritance-tax-calculator/): Estate planning for crypto assets.
 

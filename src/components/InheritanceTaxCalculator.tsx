@@ -178,17 +178,17 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
   const [country, setCountry] = useState('us');
   const [relationship, setRelationship] = useState('child');
   const [costBasis, setCostBasis] = useState('100000');
-  const [deathYear, setDeathYear] = useState<DeathYear>('2026');
+  const [deathYear, setDeathYear] = useState<DeathYear>('2027');
   const [heirCount, setHeirCount] = useState('1');
 
   const applyScenario = (s: (typeof SCENARIOS)[number]) => {
     setPortfolioValue(s.portfolioValue); setCountry(s.country);
-    setRelationship(s.relationship); setCostBasis(s.costBasis); setDeathYear('2026');
+    setRelationship(s.relationship); setCostBasis(s.costBasis); setDeathYear('2027');
   };
 
   const isActive = (s: (typeof SCENARIOS)[number]) =>
     portfolioValue === s.portfolioValue && country === s.country && relationship === s.relationship &&
-    costBasis === s.costBasis && deathYear === '2026';
+    costBasis === s.costBasis && deathYear === '2027';
 
   const config = COUNTRIES[country];
   const fmtMoney = (value: number): string =>
@@ -227,7 +227,7 @@ function InheritanceTaxCalculator({ lang = 'en' }: { lang?: string }) {
 
   const reset = () => {
     setPortfolioValue('500000'); setCountry('us'); setRelationship('child');
-    setCostBasis('100000'); setDeathYear('2026'); setHeirCount('1');
+    setCostBasis('100000'); setDeathYear('2027'); setHeirCount('1');
   };
 
   return (

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { bestInterval, daysToCoverGas, farmResult, nominalRate, type FarmInput } from '../utils/farm-yield';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
+import { loc, fmtPctValue, fmtPeriod, fmtSpan, fmtPreset } from '../i18n/format';
 
 const HARVEST_FREQUENCIES = [
     { id: 'daily', label: 'Daily', days: 1 },
@@ -240,7 +240,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${gasEntry === String(preset) ? 'active' : ''}`} aria-pressed={gasEntry === String(preset)}
                                     onClick={() => setGasEntry(String(preset))}
                                 >
-                                    ${preset}
+                                    ${fmtPreset(preset, lang)}
                                 </button>
                             ))}
                         </div>
@@ -259,7 +259,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${gasExit === String(preset) ? 'active' : ''}`} aria-pressed={gasExit === String(preset)}
                                     onClick={() => setGasExit(String(preset))}
                                 >
-                                    ${preset}
+                                    ${fmtPreset(preset, lang)}
                                 </button>
                             ))}
                         </div>
@@ -278,7 +278,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${gasHarvest === String(preset) ? 'active' : ''}`} aria-pressed={gasHarvest === String(preset)}
                                     onClick={() => setGasHarvest(String(preset))}
                                 >
-                                    ${preset}
+                                    ${fmtPreset(preset, lang)}
                                 </button>
                             ))}
                         </div>

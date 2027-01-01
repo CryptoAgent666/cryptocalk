@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { loc, fmtFixed } from '../i18n/format';
+import { loc, fmtFixed, fmtTiny } from '../i18n/format';
 import { useState, useCallback, useEffect } from 'react';
 import {
     DollarSign,
@@ -117,7 +117,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
 
     const formatBTC = (n: number) => {
         if (n === 0) return '0';
-        if (n < 0.00000001) return n.toExponential(2);
+        if (n < 0.00000001) return fmtTiny(n, lang);
         return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
             minimumFractionDigits: 2,
             maximumFractionDigits: 8,

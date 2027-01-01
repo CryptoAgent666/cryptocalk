@@ -4,18 +4,18 @@
     "type": "crypto / cross-jurisdiction",
     "generated": "2026-06-23",
     "note": "Audit ledger (NOT imported by site). Regulatory surface = per-country crypto TAX rules + BTC/ETH PROTOCOL consensus facts. The bulk of 131 calculators are formula/market (no regulatory constants). Live values are hardcoded in src/components/*.tsx — apply fixes there.",
-    "total": 110,
-    "regulatory": 81,
+    "total": 113,
+    "regulatory": 84,
     "formula_or_market": 29,
     "conflicts": 0,
     "status_summary": {
-      "current": 89,
-      "removed": 2,
-      "unverified": 19
+      "current": 90,
+      "unverified": 14,
+      "removed": 9
     },
     "themes": {
       "network": 28,
-      "capital_gains": 23,
+      "capital_gains": 26,
       "inheritance_tax": 14,
       "block_reward": 13,
       "staking_protocol": 12,
@@ -47,10 +47,12 @@
       "PL": 1,
       "USA / UK / Germany / Australia / Canada": 1,
       "Bitcoin protocol (consensus)": 1,
-      "Bitcoin protocol (standardness / relay policy)": 1
+      "Bitcoin protocol (standardness / relay policy)": 1,
+      "RU": 1,
+      "KZ": 2
     },
     "by_calculator": {
-      "TaxCalculator": 31,
+      "TaxCalculator": 34,
       "InheritanceTaxCalculator": 12,
       "AsicMiningCalculator": 13,
       "HalvingCalculator": 9,
@@ -71,7 +73,7 @@
       "StakingRewardsCalculator": 1
     },
     "verified_date": "2026-06-23",
-    "last_reconciled": "2026-09-10",
+    "last_reconciled": "2027-01-02",
     "reconcile_note": "16 Tier-2 stale constants re-verified + fixed in .tsx + deployed 2026-06-23 (web + OTA 1.6.4). KAS also updated for Crescendo 10 BPS.",
     "reconcile_note_2026_06_30": "DATA_HUB monitor flagged 9 sources; LLM-verified (workflow) + adversarial. 7 current, 2 stale fixed: KAS 0.2596->2.49 (prior 10x error corrected), FLUX removed (PoUW v2 ended GPU mining Oct 2025). us.brackets ledger synced to 2026. UK note year label refreshed.",
     "reconcile_note_2026_07_06": "DATA_HUB flagged 17 constants. 8 skipped as web-verified 2026-06-30 (BTC 3.125, dust 546, KAS 2.49, au.inheritance 0, eth 32, uk.brackets — protocol/tax unchanged in 4 days). 4 groups (9 constants: US estate, India, Korea, Brazil) LLM+adversarially re-verified — ALL CURRENT, 0 stale. Fixed monitor trap: us.estate_tax_rate source repointed off stale IRS FAQ page to IR-2025-103.",
@@ -83,17 +85,18 @@
     "reconcile_note_2026_09_10": "Monitor calendar flag: 1 market constant (COINS.KAS.blockReward / blockTime), overdue only because the monitor had no per-constant verification stamp and fell back to the 2026-07-20 domain baseline. Re-verified against the Kaspa consensus source: value CURRENT (2.18267645), 0 code changes, no deploy. Source of record upgraded api.kaspa.org → kaspanet/rusty-kaspa coinbase.rs (the rule, not an indexer's report of it); exact month-boundary DAA arithmetic recorded so the next step (month 53, DAA 557,505,000, ~2026-10-05, → 2.06017223) is checkable rather than projected. Monitor config repointed off minerstat (it carried a bogus 'blockReward ~55, blockTime 1') and stamped last_verified=2026-09-10.",
     "reconcile_note_2026_09_10b": "MiningCoinSwitcherCalculator inventoried properly (2 -> 9 entries). It had only the bitcoin pair and the S21 hashrate, so the 2026-06-30 fleet-wide FLUX removal never reached it and it kept selling ZelHash GPU mining for 10 months after the chain stopped having any. Also caught by the same gap: every price in the table dated from the 2026-05-29 calibration and had drifted 1.3x-34x, which INVERTED the coin ranking this calculator exists to produce (KAS #1 -> ERG #1; ALPH #2 -> last). NOTE: the previous identity '22 unverified == 22 is_regulatory:false' no longer holds — the new market entries carry a real verified_date because they were genuinely re-read against two independent sources on 2026-09-10.",
     "reconcile_note_2026_09_10c": "MiningCoinSwitcherCalculator re-derived from live network state, not recalibrated. The 2026-09-10 price fix corrected WHAT the coins were worth but left the tuned per-hash yields untouched, so the ranking was still wrong: measured against real difficulty and emission the constants were off by 1.4x (ERG) to ~500x (KAS), and RVN — ranked 3rd — is in fact the best GPU coin on the page. The net $/day looked plausible only because at $0.10/kWh the electricity bill swamps every altcoin's revenue. Root cause of the whole class: KAS and ALPH stopped being GPU coins when ASICs took both chains (Kaspa network hashrate 3.23e17 H/s; an Antminer KS7 is 40 TH/s against a 4090's 1.79 GH/s), so a GPU now earns ~$0.0004/day on Kaspa and ~$0.0007/day on Alephium — three orders of magnitude behind Ravencoin, not the near-tie the old constants implied. Also fixed: the GPU hash table carried MH/s figures under GH/s labels, and the KS5 was listed at 29 TH/s (no such model; it is 20 TH/s at 3150 W). The FAQ layer (calculator-faq.ts, deferred on 2026-09-10 as 'unverified numbers replaced by other unverified numbers') was rewritten from these same derivations across all 6 languages, along with the quickAnswer and the two profitability paragraphs in calculator-seo-content.ts / calculator-seo-ext.ts. source_url stays null on these entries: tierOf() would label a whattomine or mempool.space URL 'secondary — queued for re-verification', which is a false accusation for live network state. The market tier label ('Live market data or model assumption') is the accurate one; derivations live in notes.",
-    "reconcile_note_2026_12_27": "US 2026 bands corrected (10% band, 20% long-term start) and 2027 figures added; Korea moved to 2029; wash-sale check limited to ETF shares; NL lower actual return; UK/DE/FR/BR/KR allowances now applied in the maths."
+    "reconcile_note_2026_12_27": "US 2026 bands corrected (10% band, 20% long-term start) and 2027 figures added; Korea moved to 2029; wash-sale check limited to ETF shares; NL lower actual return; UK/DE/FR/BR/KR allowances now applied in the maths.",
+    "reconcile_note_2027_01_02": "Tax year 2027: Canada, Kazakhstan bands added; Russia and Kazakhstan are new countries (19 in all). UK, AU, DE, ES, FR, CA re-read at primary sources."
   },
   "constants": [
     {
       "id": "AirdropCalculator__TAX_COUNTRIES",
       "calculator": "AirdropCalculator",
       "key": "TAX_COUNTRIES",
-      "value": "{usa:{income:37,cgt:20}, uk:{income:20,cgt:24}, germany:{income:45,cgt:0}, australia:{income:45,cgt:22.5}, canada:{income:33,cgt:16.5}}",
+      "value": "{usa:{income:37,cgt:20}, uk:{income:45,cgt:24}, germany:{income:45,cgt:0}, australia:{income:45,cgt:22.5}, canada:{income:33,cgt:16.5}}",
       "unit": "percent",
       "jurisdiction": "USA / UK / Germany / Australia / Canada",
-      "law": "USA: top federal ordinary-income 37% + 20% LTCG (IRC); UK: 20% higher-rate income & CGT (HMRC); Germany: 0% CGT if held >1yr else income tax (EStG sec.23 Spekulationsfrist); Australia: 45% top marginal + 50% CGT discount if held >12mo (ITAA97 Div 115, so effective 22.5%); Canada: 50% capital-gains inclusion rate (ITA s.38, so effective 16.5% on a 33% bracket)",
+      "law": "USA: top federal ordinary-income 37% + 20% LTCG (IRC); UK: 45% additional-rate income, 24% CGT (HMRC); Germany: 0% CGT if held >1yr else income tax (EStG sec.23 Spekulationsfrist); Australia: 45% top marginal + 50% CGT discount if held >12mo (ITAA97 Div 115, so effective 22.5%); Canada: 50% capital-gains inclusion rate (ITA s.38, so effective 16.5% on a 33% bracket)",
       "theme": "income_tax_and_capital_gains",
       "is_regulatory": true,
       "surfaces": [
@@ -102,13 +105,14 @@
         "AirdropCalculator.tsx:202",
         "AirdropCalculator.tsx:520-526"
       ],
-      "last_updated_hint": "2026-06-23",
+      "last_updated_hint": "2027-01-02",
+      "verified_date": "2027-01-02",
       "source_hint": "IRS Topic 409 / IRC 1(j) & 1(h); HMRC CG / Income Tax rates; German EStG sec.22-23; ATO ITAA97 Div 115 (50% CGT discount); Canada ITA s.38 (50% inclusion)",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). UK CGT 20→24 (higher rate). 2026-08-29 reconcile: ledger aligned to the value applied in src/components (verified by reading the .tsx); no code change. Primary-source verification date left as recorded.",
-      "official_value": "{usa:{income:37,cgt:20}, uk:{income:20,cgt:24}, germany:{income:45,cgt:0}, australia:{income:45,cgt:22.5}, canada:{income:33,cgt:16.5}}",
-      "source_url": "https://www.gov.uk/capital-gains-tax/rates"
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). UK CGT 20→24 (higher rate). 2026-08-29 reconcile: ledger aligned to the value applied in src/components (verified by reading the .tsx); no code change. Primary-source verification date left as recorded. 2027-01-02: UK income 20 -> 45: the other four countries use the top rate, the UK row mixed the basic income rate with the higher CGT rate. Read on gov.uk/income-tax-rates (additional rate over £125,140: 45%).",
+      "official_value": "{usa:{income:37,cgt:20}, uk:{income:45,cgt:24}, germany:{income:45,cgt:0}, australia:{income:45,cgt:22.5}, canada:{income:33,cgt:16.5}}",
+      "source_url": "https://www.gov.uk/income-tax-rates"
     },
     {
       "id": "AsicMiningCalculator__NETWORK_DATA.BTC.blockReward",
@@ -1086,12 +1090,13 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:111-126"
       ],
-      "last_updated_hint": "2026-08-19",
+      "last_updated_hint": "2027-01-02",
       "source_hint": "ATO",
       "conflict": false,
       "status": "current",
-      "notes": "Applied 2026-07-06 (ATO gov-verified): 2nd band A$18,201–45,000 cut 16%→15% short / 8%→7.5% long (50% CGT discount) effective 1 Jul 2026 (Treasury Laws Amendment (Cost of Living Tax Cuts) Act 2024). ⚠ ROLLOVER: drops again to 14% short / 7% long from 1 Jul 2027 — schedule recheck mid-2027. RE-VERIFIED 2026-08-19 vs the ATO 2026–27 resident table (read via r.jina.ai; ato.gov.au 403s both the DATA_HUB server and the render-assist path): $0–18,200 nil / $18,201–45,000 15c / $45,001–135,000 $4,020+30c / $135,001–190,000 $31,020+37c / $190,001+ $51,370+45c — matches the .tsx exactly. NO CHANGE.",
-      "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      "notes": "Applied 2026-07-06 (ATO gov-verified): 2nd band A$18,201–45,000 cut 16%→15% short / 8%→7.5% long (50% CGT discount) effective 1 Jul 2026 (Treasury Laws Amendment (Cost of Living Tax Cuts) Act 2024). ⚠ ROLLOVER: drops again to 14% short / 7% long from 1 Jul 2027 — schedule recheck mid-2027. RE-VERIFIED 2026-08-19 vs the ATO 2026–27 resident table (read via r.jina.ai; ato.gov.au 403s both the DATA_HUB server and the render-assist path): $0–18,200 nil / $18,201–45,000 15c / $45,001–135,000 $4,020+30c / $135,001–190,000 $31,020+37c / $190,001+ $51,370+45c — matches the .tsx exactly. NO CHANGE. | 2027-01-02 15% second band since 2026-07-01, 14% from 2027-07-01; Act No. 49 of 2026 replaces the 50% discount by indexation and a 30% minimum from 2027-07-01.",
+      "source_url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents",
+      "verified_date": "2027-01-02"
     },
     {
       "id": "TaxCalculator__au.longTermThreshold",
@@ -1106,12 +1111,13 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:111-126"
       ],
-      "last_updated_hint": "2026-06-30",
+      "last_updated_hint": "2027-01-02",
       "source_hint": "ATO",
       "conflict": false,
       "status": "current",
-      "notes": "50% CGT discount for assets held >12 months (in force through 30 Jun 2027). RECHECK BEFORE 1 JUL 2027: 2026-27 Federal Budget announced replacing the 50% discount with CPI cost-base indexation + a 30% minimum tax for >12-month assets (announced, not yet legislated as of 2026-06-30).",
-      "source_url": "https://taxsummaries.pwc.com/australia/individual/income-determination"
+      "notes": "50% CGT discount for assets held >12 months (in force through 30 Jun 2027). RECHECK BEFORE 1 JUL 2027: 2026-27 Federal Budget announced replacing the 50% discount with CPI cost-base indexation + a 30% minimum tax for >12-month assets (announced, not yet legislated as of 2026-06-30). | 2027-01-02 12 months keeps applying to growth up to 2027-07-01 (Act No. 49 of 2026).",
+      "source_url": "https://www.legislation.gov.au/C2026A00049/asmade/2026-06-26/text/1/pdf",
+      "verified_date": "2027-01-02"
     },
     {
       "id": "TaxCalculator__br.flat_rate",
@@ -1150,14 +1156,14 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:127-146"
       ],
-      "last_updated_hint": "2026-10-13",
+      "last_updated_hint": "2027-01-02",
       "source_hint": "CRA",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). 66.67% inclusion cancelled Mar 2025; 50% on all gains. 2026-08-29 reconcile: ledger aligned to the value applied in src/components (verified by reading the .tsx); no code change. Primary-source verification date left as recorded. Source detail: marginal federal rates at the 50% inclusion rate (15/20.5/26/29/33 -> 7.5/10.25/13/14.5/16.5); no 66.67% tier — it was cancelled in 2025 | 2026-10-13 STALE→FIXED in TaxCalculator.tsx: thresholds were a mix of 2022/2024 values (55,867 / 111,733 / 154,906 / 220,000) and the first band 7.5% (15%×50%). CRA current-year table (read via r.jina.ai; canada.ca blocks direct fetch) = 14% to $58,523 / 20.5% to $117,045 / 26% to $181,440 / 29% to $258,482 / 33%; taxtips.ca agrees (lists 29.29% for the 4th band = effective incl. BPA phase-out; statutory 29%). Lowest rate cut 15%→14% from 1 Jul 2025 (14.5% blended 2025). ×50% → 7 / 10.25 / 13 / 14.5 / 16.5. Federal only.",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). 66.67% inclusion cancelled Mar 2025; 50% on all gains. 2026-08-29 reconcile: ledger aligned to the value applied in src/components (verified by reading the .tsx); no code change. Primary-source verification date left as recorded. Source detail: marginal federal rates at the 50% inclusion rate (15/20.5/26/29/33 -> 7.5/10.25/13/14.5/16.5); no 66.67% tier — it was cancelled in 2025 | 2026-10-13 STALE→FIXED in TaxCalculator.tsx: thresholds were a mix of 2022/2024 values (55,867 / 111,733 / 154,906 / 220,000) and the first band 7.5% (15%×50%). CRA current-year table (read via r.jina.ai; canada.ca blocks direct fetch) = 14% to $58,523 / 20.5% to $117,045 / 26% to $181,440 / 29% to $258,482 / 33%; taxtips.ca agrees (lists 29.29% for the 4th band = effective incl. BPA phase-out; statutory 29%). Lowest rate cut 15%→14% from 1 Jul 2025 (14.5% blended 2025). ×50% → 7 / 10.25 / 13 / 14.5 / 16.5. Federal only. | 2027-01-02 2026 bands unchanged. 2027 bands (next block in the .tsx) from CRA T4127, 124th edition: 60,044 / 120,088 / 186,157 / 265,203.",
       "official_value": "[{'label': 'C$0 – C$58,523', 'shortTermRate': 7, 'longTermRate': 7}, {'label': 'C$58,524 – C$117,045', 'shortTermRate': 10.25, 'longTermRate': 10.25}, {'label': 'C$117,046 – C$181,440', 'shortTermRate': 13, 'longTermRate': 13}, {'label': 'C$181,441 – C$258,482', 'shortTermRate': 14.5, 'longTermRate': 14.5}, {'label': 'C$258,483+', 'shortTermRate': 16.5, 'longTermRate': 16.5}]",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html",
-      "verified_date": "2026-10-13"
+      "verified_date": "2027-01-02"
     },
     {
       "id": "TaxCalculator__ca.capital_gains_inclusion_rate",
@@ -1238,13 +1244,14 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:94-110"
       ],
-      "last_updated_hint": "2026-07-06",
+      "last_updated_hint": "2027-01-02",
       "source_hint": "Bundesfinanzministerium",
       "conflict": false,
       "status": "current",
-      "notes": "Re-verified 2026-07-06 vs EStG §32a (VZ 2026, gov): Grundfreibetrag €12,348; 42%-Eckwert begins at zvE €69,879. Ledger previously held stale 2025 figures (€12,084/€68,430) — synced to 2026 (.tsx already correct).",
+      "notes": "Re-verified 2026-07-06 vs EStG §32a (VZ 2026, gov): Grundfreibetrag €12,348; 42%-Eckwert begins at zvE €69,879. Ledger previously held stale 2025 figures (€12,084/€68,430) — synced to 2026 (.tsx already correct). | 2027-01-02 § 32a EStG still 2026 figures; the 2027 allowance of 12,564 is a bill, not law.",
       "official_value": "[{'label': '€0 – €12,348 (exempt)', 'shortTermRate': 0, 'longTermRate': 0}, {'label': '€12,349 – €69,878', 'shortTermRate': 25, 'longTermRate': 0}, {'label': '€69,879 – €277,825', 'shortTermRate': 42, 'longTermRate': 0}, {'label': '€277,826+', 'shortTermRate': 45, 'longTermRate': 0}]",
-      "source_url": "https://www.gesetze-im-internet.de/estg/__32a.html"
+      "source_url": "https://www.gesetze-im-internet.de/estg/__32a.html",
+      "verified_date": "2027-01-02"
     },
     {
       "id": "TaxCalculator__de.longTermThreshold",
@@ -1259,12 +1266,12 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:94-110"
       ],
-      "last_updated_hint": "2026-12-22",
+      "last_updated_hint": "2027-01-02",
       "source_hint": "Bundesfinanzministerium",
       "conflict": false,
       "status": "current",
-      "verified_date": "2026-12-22",
-      "notes": "Germany: crypto held > 1 year is TAX FREE (all longTermRate = 0). Short-term (<1yr) taxed at personal income rates. RE-VERIFIED 2026-12-22 against § 23 EStG (gesetze-im-internet.de): Abs. 1 Satz 1 Nr. 2 'nicht mehr als ein Jahr'; Abs. 3 Satz 5 Gesamtgewinn 'weniger als 1 000 Euro' im Kalenderjahr (Freigrenze). Source repointed koinly -> § 23 EStG. PENDING, NOT LAW: BMF-Referentenentwurf 'Gesetz zur Reform der Besteuerung bestimmter Kryptowerte im Privatvermögen' (30.09.2026): crypto acquired from 01.01.2027 taxed as Kapitalerträge at 25% + Soli regardless of holding period, Sparer-Pauschbetrag instead of the Freigrenze; holdings acquired by 31.12.2026 keep the one-year rule. Cabinet did not adopt it on 14.10, in November, 09.12 or 16.12.2026 (69. Sitzung, bundesregierung.de results). Monitor watch item set.",
+      "verified_date": "2027-01-02",
+      "notes": "Germany: crypto held > 1 year is TAX FREE (all longTermRate = 0). Short-term (<1yr) taxed at personal income rates. RE-VERIFIED 2026-12-22 against § 23 EStG (gesetze-im-internet.de): Abs. 1 Satz 1 Nr. 2 'nicht mehr als ein Jahr'; Abs. 3 Satz 5 Gesamtgewinn 'weniger als 1 000 Euro' im Kalenderjahr (Freigrenze). Source repointed koinly -> § 23 EStG. PENDING, NOT LAW: BMF-Referentenentwurf 'Gesetz zur Reform der Besteuerung bestimmter Kryptowerte im Privatvermögen' (30.09.2026): crypto acquired from 01.01.2027 taxed as Kapitalerträge at 25% + Soli regardless of holding period, Sparer-Pauschbetrag instead of the Freigrenze; holdings acquired by 31.12.2026 keep the one-year rule. Cabinet did not adopt it on 14.10, in November, 09.12 or 16.12.2026 (69. Sitzung, bundesregierung.de results). Monitor watch item set. | 2027-01-02 § 23 EStG unchanged; the Finance Ministry draft (25%, no holding period) has not been adopted by the cabinet.",
       "source_url": "https://www.gesetze-im-internet.de/estg/__23.html"
     },
     {
@@ -1301,12 +1308,13 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:206-221"
       ],
-      "last_updated_hint": "2026-07-06",
+      "last_updated_hint": "2027-01-02",
       "source_hint": "Agencia Tributaria Spain",
       "conflict": false,
       "status": "current",
-      "notes": "Re-verified 2026-07-06 (AEAT gov): top savings (ahorro) rate >€300k is 30% (raised 28%→30% from 1 Jan 2025, Ley 7/2024). ⚠ DO NOT lower to 28% — that is the obsolete pre-2025 value. Schedule 19/21/23/27/30 is correct.",
-      "source_url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025.html"
+      "notes": "Re-verified 2026-07-06 (AEAT gov): top savings (ahorro) rate >€300k is 30% (raised 28%→30% from 1 Jan 2025, Ley 7/2024). ⚠ DO NOT lower to 28% — that is the obsolete pre-2025 value. Schedule 19/21/23/27/30 is correct. | 2027-01-02 art. 66 LIRPF read in BOE: 19/21/23/27/30%.",
+      "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a66",
+      "verified_date": "2027-01-02"
     },
     {
       "id": "TaxCalculator__fr.annual_exemption",
@@ -1343,12 +1351,12 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:193-205"
       ],
-      "last_updated_hint": "2026-12-22",
+      "last_updated_hint": "2027-01-02",
       "source_hint": "DGFiP France",
       "conflict": false,
       "status": "current",
-      "verified_date": "2026-12-22",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). RE-VERIFIED 2026-12-22: service-public.gouv.fr F21618 (vérifié le 15 avril 2026) — PFU 31,4 % = 12,8 % IR + 18,6 % prélèvements sociaux (LFSS 2026 CSG increase); crypto disposals by occasional investors fall under the same PFU (CGI art. 150 VH bis / 200 C). PLF 2027 rejected by the Assemblée in first reading (04.11.2026); no rate change in force. Source repointed koinly -> service-public.",
+      "verified_date": "2027-01-02",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). RE-VERIFIED 2026-12-22: service-public.gouv.fr F21618 (vérifié le 15 avril 2026) — PFU 31,4 % = 12,8 % IR + 18,6 % prélèvements sociaux (LFSS 2026 CSG increase); crypto disposals by occasional investors fall under the same PFU (CGI art. 150 VH bis / 200 C). PLF 2027 rejected by the Assemblée in first reading (04.11.2026); no rate change in force. Source repointed koinly -> service-public. | 2027-01-02 service-public F21618, page verified by them on 2027-01-01: 31.4%.",
       "official_value": "31.4",
       "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F21618"
     },
@@ -1615,12 +1623,13 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:78-93"
       ],
-      "last_updated_hint": "updated Oct 2024 Budget; 2025/26",
+      "last_updated_hint": "2027-01-02",
       "source_hint": "HMRC",
       "conflict": false,
       "status": "current",
-      "notes": "18% basic-rate / 24% higher-rate CGT on crypto. No holding-period distinction (short == long). £37,700 basic-rate band, additional rate above £125,140.",
-      "source_url": "https://uktax.tools/tax-insights/capital-gains-tax-basics/"
+      "notes": "18% basic-rate / 24% higher-rate CGT on crypto. No holding-period distinction (short == long). £37,700 basic-rate band, additional rate above £125,140. | 2027-01-02 read in Annex A of the Budget 2026 overview: 18%/24% for 2026-27 and 2027-28.",
+      "source_url": "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
+      "verified_date": "2027-01-02"
     },
     {
       "id": "TaxCalculator__uk.cgt_annual_exemption",
@@ -1635,13 +1644,13 @@
       "surfaces": [
         "src/components/TaxCalculator.tsx:78-93"
       ],
-      "last_updated_hint": "2026-12-27",
+      "last_updated_hint": "2027-01-02",
       "source_hint": "HMRC",
       "conflict": false,
       "status": "current",
-      "notes": "£3,000 annual CGT exemption (2025/26) stated in country notes string; not applied in the calculation math (informational). VERIFIED 2026-12-27 on gov.uk: £3,000. Now applied in the calculation (can be switched off when already used).",
+      "notes": "£3,000 annual CGT exemption (2025/26) stated in country notes string; not applied in the calculation math (informational). VERIFIED 2026-12-27 on gov.uk: £3,000. Now applied in the calculation (can be switched off when already used). | 2027-01-02 £3,000 for 2026-27 and 2027-28 (Annex A, Budget 2026).",
       "source_url": "https://www.gov.uk/capital-gains-tax/allowances",
-      "verified_date": "2026-12-27"
+      "verified_date": "2027-01-02"
     },
     {
       "id": "TaxCalculator__us.brackets",
@@ -2409,6 +2418,72 @@
       "source_url": null,
       "verified_date": "2026-09-10",
       "verify_method": "two independent market sources (CoinGecko + Binance/KuCoin/CoinPaprika)"
+    },
+    {
+      "id": "TaxCalculator__ru.brackets",
+      "calculator": "TaxCalculator",
+      "key": "ru.brackets",
+      "value": "13% up to ₽2.4M a year, 15% above",
+      "unit": "percent",
+      "jurisdiction": "RU",
+      "law": "Tax Code art. 210(6)(13) and 224(1.1)",
+      "theme": "capital_gains",
+      "is_regulatory": true,
+      "surfaces": [
+        "src/components/TaxCalculator.tsx"
+      ],
+      "last_updated_hint": "2027-01-02",
+      "source_hint": "Federal Tax Service",
+      "conflict": false,
+      "status": "current",
+      "notes": "2027-01-02 FNS page: 13% and 15% on what exceeds 2.4M roubles. The limit is shared with dividends, securities, deposits and property sales. Law 421-FZ of 2026-12-28: no loss carry-forward from 2027, withholding agents from 2028.",
+      "official_value": "13% up to ₽2.4M a year, 15% above",
+      "source_url": "https://www.nalog.gov.ru/mining/",
+      "verified_date": "2027-01-02"
+    },
+    {
+      "id": "TaxCalculator__kz.brackets",
+      "calculator": "TaxCalculator",
+      "key": "kz.brackets",
+      "value": "10% up to 8,500 MCI a year, 15% above",
+      "unit": "percent",
+      "jurisdiction": "KZ",
+      "law": "Tax Code of 2025, art. 389 and personal income tax rates",
+      "theme": "capital_gains",
+      "is_regulatory": true,
+      "surfaces": [
+        "src/components/TaxCalculator.tsx"
+      ],
+      "last_updated_hint": "2027-01-02",
+      "source_hint": "adilet.zan.kz",
+      "conflict": false,
+      "status": "current",
+      "notes": "2027-01-02 Gain = sale price minus documented purchase price (art. 389); without documents the cost is zero.",
+      "official_value": "10% up to 8,500 MCI a year, 15% above",
+      "source_url": "https://adilet.zan.kz/rus/docs/K2500000214",
+      "verified_date": "2027-01-02"
+    },
+    {
+      "id": "TaxCalculator__kz.mci",
+      "calculator": "TaxCalculator",
+      "key": "kz.monthly_calculation_index",
+      "value": 4325,
+      "unit": "KZT",
+      "jurisdiction": "KZ",
+      "law": "Monthly calculation index, 2026 (4,693 in 2027)",
+      "theme": "capital_gains",
+      "is_regulatory": true,
+      "surfaces": [
+        "src/components/TaxCalculator.tsx"
+      ],
+      "last_updated_hint": "2027-01-02",
+      "source_hint": "State Revenue Committee",
+      "conflict": false,
+      "status": "current",
+      "notes": "2027-01-02 8,500 × 4,325 = 36,762,500 ₸ (2026), 8,500 × 4,693 = 39,890,500 ₸ (2027).",
+      "official_value": 4325,
+      "source_url": "https://www.gov.kz/org/kgd-kostanay/press/news/details/1353760?lang=ru",
+      "verified_date": "2027-01-02"
     }
   ]
 }

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { getUiString } from '../i18n/ui-strings';
 import {
     Globe,
-    DollarSign,
+    Coins,
     Calendar,
     RotateCcw,
     Info,
@@ -13,7 +13,7 @@ import {
     ChevronDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtPreset } from '../i18n/format';
 import { allocateLots, computeTax, type LotMethod, type TaxRules } from '../utils/crypto-tax';
 
 interface TaxBracket {
@@ -32,7 +32,7 @@ interface CountryConfig {
     /** Band preselected when the country is chosen; the first one if absent. */
     defaultBracket?: number;
     /** Reliefs and special models, applied by computeTax() in utils/crypto-tax.ts. */
-    rules?: Pick<TaxRules, 'longOutside' | 'relief' | 'surcharge' | 'deemed'>;
+    rules?: Pick<TaxRules, 'longOutside' | 'relief' | 'surcharge' | 'deemed' | 'upper'>;
     /** Wording of the relief toggle, e.g. "£3,000 yearly allowance". */
     reliefLabel?: string;
     /** Published figures for 2027, offered as a second tax year. */
@@ -89,7 +89,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
         defaultBracket: 1,
         rules: { relief: { kind: 'deduct', amount: 3000 } },
         reliefLabel: '£3,000 yearly allowance',
-        notes: 'UK: the first £3,000 of gains in the tax year is free (2026/27). Above it, 18% within the basic-rate band and 24% beyond, however long you held. HMRC pools all your purchases of a coin at their average cost, with special rules for coins bought the same day or within 30 days after the sale.',
+        notes: 'UK: the first £3,000 of gains in the tax year is free (2026/27, and the same is set for 2027/28). Above it, 18% within the basic-rate band and 24% beyond, however long you held. HMRC pools all your purchases of a coin at their average cost, with special rules for coins bought the same day or within 30 days after the sale. The government plans that from 6 April 2027 many crypto loans and liquidity pool deposits will no longer count as a sale.',
     },
     de: {
         name: 'Germany',
@@ -106,7 +106,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
         defaultBracket: 1,
         rules: { longOutside: true, relief: { kind: 'cliff', amount: 1000 } },
         reliefLabel: '€1,000 yearly limit',
-        notes: 'Germany: crypto held over 1 year is TAX FREE. Short-term gains are free if they total less than €1,000 in the year; from €1,000 the whole gain is taxed, not just the excess. Rates here are typical marginal rates for 2026 and leave out the solidarity surcharge and church tax. Pending, not law (as of 22 Dec 2026): a Finance Ministry draft would tax crypto bought from 1 Jan 2027 at 25% plus the solidarity surcharge however long it is held, while coins bought by 31 Dec 2026 would keep the one-year rule. The cabinet has not adopted it; until a law passes, the one-year rule applies to all purchases.',
+        notes: 'Germany: crypto held over 1 year is TAX FREE. Short-term gains are free if they total less than €1,000 in the year; from €1,000 the whole gain is taxed, not just the excess. Rates here are typical marginal rates for 2026 and leave out the solidarity surcharge and church tax. Two changes are planned but not law (as of 2 Jan 2027). A higher basic allowance of €12,564 for 2027 is still before parliament. A Finance Ministry draft would tax crypto bought from 1 Jan 2027 at 25% plus the solidarity surcharge however long it is held and keep the one-year rule for coins bought earlier. The cabinet has not adopted it; until a law passes, the one-year rule applies to all purchases.',
     },
     au: {
         name: 'Australia',
@@ -122,7 +122,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
             { label: 'A$190,001+', shortTermRate: 45, longTermRate: 22.5 },
         ],
         defaultBracket: 2,
-        notes: 'Australia: 50% CGT discount for assets held over 12 months. Crypto treated as CGT asset. The A$18,201–A$45,000 bracket was cut to 15% from 1 Jul 2026 (16% in 2024–26), dropping again to 14% from 1 Jul 2027.',
+        notes: 'Australia: only half of the gain is taxed if you held the coin for at least 12 months. The A$18,201–A$45,000 rate is 15% since 1 July 2026 and falls to 14% on 1 July 2027. On that day a new law also replaces the 50% discount: only growth above inflation will be taxed, at 30% or more. Growth up to 1 July 2027 keeps the discount, even if you sell later, so note what your coins are worth on that date.',
     },
     ca: {
         name: 'Canada',
@@ -142,7 +142,18 @@ export const COUNTRIES: Record<string, CountryConfig> = {
             { label: 'C$258,483+', shortTermRate: 16.5, longTermRate: 16.5 },
         ],
         defaultBracket: 1,
-        notes: 'Canada: 50% of all capital gains are taxable (the proposed 66.67% inclusion above C$250K was cancelled in 2025 and never enacted). No distinction by holding period.',
+        // 2027: CRA T4127, 124th edition (indexation 2.6%), read 2027-01-02.
+        next: {
+            brackets: [
+                { label: 'C$0 – C$60,044', shortTermRate: 7, longTermRate: 7 },
+                { label: 'C$60,045 – C$120,088', shortTermRate: 10.25, longTermRate: 10.25 },
+                { label: 'C$120,089 – C$186,157', shortTermRate: 13, longTermRate: 13 },
+                { label: 'C$186,158 – C$265,203', shortTermRate: 14.5, longTermRate: 14.5 },
+                { label: 'C$265,204+', shortTermRate: 16.5, longTermRate: 16.5 },
+            ],
+            notes: 'Canada: half of every capital gain is taxed, however long you held (a planned rise to two thirds was cancelled in 2025). These are federal rates for 2027; provincial tax comes on top.',
+        },
+        notes: 'Canada: half of every capital gain is taxed, however long you held (a planned rise to two thirds was cancelled in 2025). These are federal rates for 2026; provincial tax comes on top.',
     },
     in: {
         name: 'India',
@@ -172,7 +183,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
             { label: '¥40,000,001+', shortTermRate: 55, longTermRate: 55 },
         ],
         defaultBracket: 1,
-        notes: 'Japan classifies crypto as miscellaneous income (雑所得). Rates include 10% local inhabitant tax. A salaried employee (one employer, salary ≤¥20M, year-end adjustment completed) need not file an income tax return if TOTAL non-salary income is ¥200,000 or less — this waives the filing requirement, not the tax, and local inhabitant tax (住民税) must still be declared with your municipality.',
+        notes: 'Japan classifies crypto as miscellaneous income (雑所得). Rates include 10% local inhabitant tax. A salaried employee (one employer, salary ≤¥20M, year-end adjustment completed) need not file an income tax return if TOTAL non-salary income is ¥200,000 or less — this waives the filing requirement, not the tax, and local inhabitant tax (住民税) must still be declared with your municipality. A flat 20% rate for coins sold through registered Japanese dealers has been passed and is expected to apply from 2028; nothing changes for 2027.',
     },
     br: {
         name: 'Brazil',
@@ -253,7 +264,7 @@ export const COUNTRIES: Record<string, CountryConfig> = {
         brackets: [
             { label: 'All gains', shortTermRate: 33, longTermRate: 33 },
         ],
-        notes: 'Italy: flat 33% on all crypto gains (raised from 26% effective 2026). No annual exemption since 2025.',
+        notes: 'Italy: flat 33% on all crypto gains (raised from 26% in 2026, and the 2027 budget keeps it). Stablecoins pegged to the euro that qualify as e-money stay at 26%. No annual exemption since 2025.',
     },
     ch: {
         name: 'Switzerland',
@@ -300,16 +311,58 @@ export const COUNTRIES: Record<string, CountryConfig> = {
         // Belastingdienst, "Berekening box 3-inkomen" 2026 and 2027, read 2026-12-27.
         rules: { deemed: { allowance: 59357, returnPct: 6, taxPct: 36 } },
         reliefLabel: '€59,357 tax-free wealth',
-        notes: 'Netherlands: box 3 taxes your holding, not your sale. The tax office assumes a 6.00% return on the value above €59,357 per person (total savings and investments on 1 January) and taxes it at 36%, about 2.16% of that value. If your real return for the year was lower, you can have that taxed instead, with no tax-free amount. This estimate uses the lower of the two and treats the sale value as your 1 January holding and the gain as this year\'s return.',
+        notes: 'Netherlands: box 3 taxes your holding, not your sale. The tax office assumes a 6.00% return on the value above €59,357 per person (total savings and investments on 1 January) and taxes it at 36%, about 2.16% of that value. If your real return for the year was lower, you can have that taxed instead, with no tax-free amount. This estimate uses the lower of the two and treats the sale value as your 1 January holding and the gain as this year\'s return. From 2029 a new law taxes the real return instead, including the growth of coins you have not sold.',
         next: {
             brackets: [
                 { label: 'Above €60,280 threshold', shortTermRate: 2.2968, longTermRate: 2.2968 },
             ],
             rules: { deemed: { allowance: 60280, returnPct: 6.38, taxPct: 36 } },
             reliefLabel: '€60,280 tax-free wealth',
-            notes: 'Netherlands: box 3 taxes your holding, not your sale. For 2027 the tax office assumes a 6.38% return on the value above €60,280 per person (total savings and investments on 1 January) and taxes it at 36%, about 2.30% of that value. If your real return for the year was lower, you can have that taxed instead, with no tax-free amount. This estimate uses the lower of the two and treats the sale value as your 1 January holding and the gain as this year\'s return.',
+            notes: 'Netherlands: box 3 taxes your holding, not your sale. For 2027 the tax office assumes a 6.38% return on the value above €60,280 per person (total savings and investments on 1 January) and taxes it at 36%, about 2.30% of that value. If your real return for the year was lower, you can have that taxed instead, with no tax-free amount. This estimate uses the lower of the two and treats the sale value as your 1 January holding and the gain as this year\'s return. From 2029 a new law taxes the real return instead, including the growth of coins you have not sold.',
         },
     },
+    ru: {
+        name: 'Russia',
+        currency: 'RUB',
+        shortTermLabel: 'Any holding period',
+        longTermLabel: 'Any holding period',
+        longTermThreshold: 'N/A (no holding period benefit)',
+        // Federal Tax Service (nalog.gov.ru/mining) and Tax Code art. 210(6)(13), 224(1.1), read 2027-01-02: 13%, and 15% on
+        // what exceeds ₽2.4M. Law 421-FZ of 2026-12-28: no loss carry-forward; brokers withhold from 2028.
+        brackets: [
+            { label: 'All gains', shortTermRate: 13, longTermRate: 13 },
+        ],
+        rules: { upper: { from: 2_400_000, rate: 15 } },
+        notes: 'Russia (tax residents): 13% on crypto profit up to ₽2.4M a year and 15% on the part above. Dividends, securities and bank interest count towards the same limit, your salary does not. Swapping one coin for another is taxed like a sale. Keep proof of what you paid: without it the whole sale amount is taxed. Losses reduce only the profits of the same year. File form 3-NDFL yourself by 30 April. From 1 January 2028 Russian brokers and exchange services will withhold the tax.',
+    },
+    kz: {
+        name: 'Kazakhstan',
+        currency: 'KZT',
+        shortTermLabel: 'Any holding period',
+        longTermLabel: 'Any holding period',
+        longTermThreshold: 'N/A (no holding period benefit)',
+        // Tax Code of 2025 (K2500000214): art. 389 (gain on digital assets), rates 10% and 15% above 8,500 MCI.
+        // MCI 4,325 ₸ in 2026 and 4,693 ₸ in 2027 (gov.kz, State Revenue Committee). Read 2027-01-02.
+        brackets: [
+            { label: 'Yearly income up to ₸36,762,500', shortTermRate: 10, longTermRate: 10 },
+            { label: 'The part above ₸36,762,500', shortTermRate: 15, longTermRate: 15 },
+        ],
+        next: {
+            brackets: [
+                { label: 'Yearly income up to ₸39,890,500', shortTermRate: 10, longTermRate: 10 },
+                { label: 'The part above ₸39,890,500', shortTermRate: 15, longTermRate: 15 },
+            ],
+            notes: 'Kazakhstan: 10% on the gain while your taxable income for the year is within 8,500 monthly calculation indices (₸39,890,500 in 2027) and 15% on the part above. The gain is the sale price minus the documented purchase price; without documents the cost counts as zero. An exemption for trades on licensed Kazakh platforms has been proposed but is not law.',
+        },
+        notes: 'Kazakhstan: 10% on the gain while your taxable income for the year is within 8,500 monthly calculation indices (₸36,762,500 in 2026) and 15% on the part above. The gain is the sale price minus the documented purchase price; without documents the cost counts as zero. An exemption for trades on licensed Kazakh platforms has been proposed but is not law.',
+    },
+};
+
+/** Visitors of the Russian pages start with Russia; Russia and Kazakhstan lead their list. */
+const homeCountry = (lang: string) => (lang === 'ru' ? 'ru' : 'us');
+const countryOrder = (lang: string) => {
+    const all = Object.keys(COUNTRIES);
+    return lang === 'ru' ? ['ru', 'kz', ...all.filter((c) => c !== 'ru' && c !== 'kz')] : all;
 };
 
 const METHODS: { id: LotMethod; label: string; description: string }[] = [
@@ -323,8 +376,10 @@ const MAX_PURCHASES = 6;
 /** The UK (section 104 pool) and Canada (adjusted cost base) price a sale at the average cost. */
 const defaultMethod = (country: string): LotMethod => (country === 'uk' || country === 'ca' ? 'avg' : 'fifo');
 
-const BUY_PRICE_PILLS = ['10000', '30000', '60000', '100000'];
-const SELL_PRICE_PILLS = ['30000', '50000', '90000', '120000'];
+const BUY_PRICE_PILLS = [10000, 30000, 60000, 100000];
+const SELL_PRICE_PILLS = [30000, 50000, 90000, 120000];
+/** Lifts the price buttons to the level of one bitcoin in currencies with small units. */
+const PRICE_SCALE: Record<string, number> = { INR: 100, JPY: 100, RUB: 100, KZT: 500, KRW: 1000 };
 const QUANTITY_PILLS = ['0.1', '0.5', '1', '2'];
 const TAX_SCENARIOS = [
     {
@@ -373,6 +428,14 @@ const TAX_SCENARIOS = [
         bracketIndex: 4,
     },
 ] as const;
+type Scenario = (typeof TAX_SCENARIOS)[number] | (typeof TAX_SCENARIOS_RU)[number];
+/** The Russian page: the same number of buttons, because shared links refer to buttons by position. */
+const TAX_SCENARIOS_RU = [
+    { label: 'Russia 13%', country: 'ru', buyPrice: '3000000', sellPrice: '5000000', quantity: '1', holdingPeriod: 'short', bracketIndex: 0 },
+    { label: 'Kazakhstan 10%', country: 'kz', buyPrice: '15000000', sellPrice: '25000000', quantity: '1', holdingPeriod: 'short', bracketIndex: 0 },
+] as const;
+const scenarios = (lang: string): Scenario[] =>
+    lang === 'ru' ? [...TAX_SCENARIOS_RU, ...TAX_SCENARIOS.filter((x) => x.country !== 'pt_country' && x.country !== 'ch')] : [...TAX_SCENARIOS];
 
 interface Purchase {
     price: string;
@@ -381,13 +444,13 @@ interface Purchase {
 }
 
 function TaxCalculator({ lang = 'en' }: { lang?: string }) {
-    const [country, setCountry] = useState('us');
+    const [country, setCountry] = useState(homeCountry(lang));
     const [taxYear, setTaxYear] = useState<'2026' | '2027'>('2026');
     const [buyPrice, setBuyPrice] = useState('');
     const [sellPrice, setSellPrice] = useState('');
     const [quantity, setQuantity] = useState('1');
     const [holdingPeriod, setHoldingPeriod] = useState<'short' | 'long'>('short');
-    const [bracketIndex, setBracketIndex] = useState(COUNTRIES.us.defaultBracket ?? 0);
+    const [bracketIndex, setBracketIndex] = useState(COUNTRIES[homeCountry(lang)].defaultBracket ?? 0);
     const [reliefAvailable, setReliefAvailable] = useState(true);
     // With one purchase its quantity is the quantity sold. Further purchases turn the form into a list
     // of lots, oldest first; only then does the accounting method change anything.
@@ -403,7 +466,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
         setReliefAvailable(true);
         if (!COUNTRIES[next].next) setTaxYear('2026');
     };
-    const applyScenario = (scenario: (typeof TAX_SCENARIOS)[number]) => {
+    const applyScenario = (scenario: Scenario) => {
         chooseCountry(scenario.country);
         setTaxYear('2026');
         setBuyPrice(scenario.buyPrice);
@@ -413,7 +476,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
         setBracketIndex(scenario.bracketIndex);
         setExtra([]);
     };
-    const isScenarioActive = (scenario: (typeof TAX_SCENARIOS)[number]) => (
+    const isScenarioActive = (scenario: Scenario) => (
         !multi
         && country === scenario.country
         && taxYear === '2026'
@@ -428,6 +491,8 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
     const config: CountryConfig = taxYear === '2027' && base.next ? { ...base, ...base.next } : base;
     const bracket = config.brackets[Math.min(bracketIndex, config.brackets.length - 1)];
     const holdingMatters = config.brackets.some((b) => b.shortTermRate !== b.longTermRate);
+
+    const priceScale = (list: number[]) => list.map((v) => String(v * (PRICE_SCALE[config.currency] ?? 1)));
 
     const addPurchase = () => {
         if (!multi) setFirstQty(quantity);
@@ -476,6 +541,8 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
         const pct = (n: number) => `${fmtPctValue(Math.round(n * surcharge * 100) / 100, lang)}%`;
         if (!result) return '';
         if (result.basis === 'actual') return pct(config.rules?.deemed?.taxPct ?? 0);
+        const upper = config.rules?.upper;
+        if (upper && result.taxable > upper.from) return `${pct(bracket.shortTermRate)} / ${pct(upper.rate)}`;
         if (!holdingMatters || result.longQty === 0) return pct(bracket.shortTermRate);
         if (result.shortQty === 0) return pct(bracket.longTermRate);
         return `${pct(bracket.shortTermRate)} / ${pct(bracket.longTermRate)}`;
@@ -483,7 +550,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
     const effectiveRate = result && result.gain > 0 ? (result.tax / result.gain) * 100 : 0;
 
     const reset = () => {
-        chooseCountry('us');
+        chooseCountry(homeCountry(lang));
         setTaxYear('2026');
         setBuyPrice('');
         setSellPrice('');
@@ -496,12 +563,19 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
     const formatCurrency = (n: number) => {
         const symbols: Record<string, string> = {
             USD: '$', GBP: '£', EUR: '€', AUD: 'A$', CAD: 'C$', INR: '₹',
-            JPY: '¥', BRL: 'R$', KRW: '₩', CHF: 'CHF ', PLN: 'zł',
+            JPY: '¥', BRL: 'R$', KRW: '₩', CHF: 'CHF ',
         };
-        const sym = symbols[config.currency] || '$';
-        const noDecimals = config.currency === 'JPY' || config.currency === 'KRW';
-        const digits = noDecimals ? 0 : 2;
-        return `${sym}${Math.abs(n).toLocaleString(loc(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+        const after: Record<string, string> = { PLN: 'zł', RUB: '₽', KZT: '₸' };
+        // cents matter in small sums only; "2 000 000,00 ₽" does not fit a phone
+        const digits = Math.abs(n) >= 1e6 || ['JPY', 'KRW', 'KZT'].includes(config.currency) ? 0 : 2;
+        const text = Math.abs(n).toLocaleString(loc(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+        return after[config.currency] ? `${text}\u00a0${after[config.currency]}` : `${symbols[config.currency] || '$'}${text}`;
+    };
+
+    /** "€6,001 – €50,000" → "€6 001 – €50 000" on the Russian page. */
+    const bandLabel = (label: string) => {
+        const text = getUiString(lang, label);
+        return lang === 'ru' ? text.replace(/(\d),(?=\d{3})/g, '$1\u00a0') : text;
     };
 
     const isGain = result ? result.gain >= 0 : true;
@@ -539,7 +613,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label className="input-label">{getUiString(lang, 'Quick Scenarios')}</label>
                         <div className="pills-row">
-                            {TAX_SCENARIOS.map((scenario) => (
+                            {scenarios(lang).map((scenario) => (
                                 <button
                                     key={scenario.label}
                                     className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
@@ -564,8 +638,8 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 className="select-input"
                                 id="tax-country"
                             >
-                                {Object.entries(COUNTRIES).map(([key, c]) => (
-                                    <option key={key} value={key}>{getUiString(lang, c.name)}</option>
+                                {countryOrder(lang).map((key) => (
+                                    <option key={key} value={key}>{getUiString(lang, COUNTRIES[key].name)}</option>
                                 ))}
                             </select>
                             <ChevronDown size={14} className="select-icon" />
@@ -586,6 +660,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                     </button>
                                 ))}
                             </div>
+                            <span className="input-hint">{getUiString(lang, 'The year you sold in, not the year you file the return.')}</span>
                         </div>
                     )}
 
@@ -593,7 +668,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                     {config.brackets.length > 1 && (
                     <div className="input-group">
                         <label className="input-label" htmlFor="tax-bracket">
-                            <DollarSign size={14} />
+                            <Coins size={14} />
                             {getUiString(lang, 'INCOME BRACKET')}
                         </label>
                         <div className="select-wrap">
@@ -606,7 +681,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 id="tax-bracket"
                             >
                                 {config.brackets.map((b, i) => (
-                                    <option key={i} value={i}>{getUiString(lang, b.label)}</option>
+                                    <option key={i} value={i}>{bandLabel(b.label)}</option>
                                 ))}
                             </select>
                             <ChevronDown size={14} className="select-icon" />
@@ -645,11 +720,11 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                     {!multi ? (
                         <div className="input-group">
                             <label className="input-label" htmlFor="tax-buy-price">
-                                <DollarSign size={14} />
+                                <Coins size={14} />
                                 {getUiString(lang, 'BUY PRICE (per coin)')}
                             </label>
                             <div className="pills-row">
-                                {BUY_PRICE_PILLS.map((price) => (
+                                {priceScale(BUY_PRICE_PILLS).map((price) => (
                                     <button
                                         key={price}
                                         className={`pill-btn ${buyPrice === price ? 'active' : ''}`} aria-pressed={buyPrice === price}
@@ -664,7 +739,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                     ) : (
                         <div className="input-group">
                             <span className="input-label">
-                                <DollarSign size={14} />
+                                <Coins size={14} />
                                 {getUiString(lang, 'PURCHASES (oldest first)')}
                             </span>
                             {[{ price: buyPrice, qty: firstQty, long: holdingPeriod === 'long' }, ...extra].map((p, i) => {
@@ -713,11 +788,11 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                     {/* Sell Price */}
                     <div className="input-group">
                         <label className="input-label" htmlFor="tax-sell-price">
-                            <DollarSign size={14} />
+                            <Coins size={14} />
                             {getUiString(lang, 'SELL PRICE (per coin)')}
                         </label>
                         <div className="pills-row">
-                            {SELL_PRICE_PILLS.map((price) => (
+                            {priceScale(SELL_PRICE_PILLS).map((price) => (
                                 <button
                                     key={price}
                                     className={`pill-btn ${sellPrice === price ? 'active' : ''}`} aria-pressed={sellPrice === price}
@@ -752,7 +827,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${quantity === qty ? 'active' : ''}`} aria-pressed={quantity === qty}
                                     onClick={() => setQuantity(qty)}
                                 >
-                                    {qty}
+                                    {fmtPreset(qty, lang)}
                                 </button>
                             ))}
                         </div>
@@ -845,7 +920,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="breakdown-row">
                                     <span className="breakdown-label">{getUiString(lang, 'Income Bracket')}</span>
-                                    <span className="breakdown-value">{getUiString(lang, bracket.label)}</span>
+                                    <span className="breakdown-value">{bandLabel(bracket.label)}</span>
                                 </div>
                                 {holdingMatters && !multi && (
                                     <div className="breakdown-row">
@@ -949,7 +1024,7 @@ function TaxCalculator({ lang = 'en' }: { lang?: string }) {
                             <h2>{getUiString(lang, 'Estimate Your Crypto Taxes')}</h2>
                             <p>{getUiString(lang, 'Select your country, enter your trade details, and see your estimated capital gains tax instantly.')}</p>
                             <div className="tax-features">
-                                <span>🌍 {getUiString(lang, '17 countries')}</span>
+                                <span>🌍 {getUiString(lang, '{n} countries').replace('{n}', String(Object.keys(COUNTRIES).length))}</span>
                                 <span>📊 FIFO / LIFO / HIFO</span>
                                 <span>📅 {getUiString(lang, 'Short / Long-term')}</span>
                             </div>
