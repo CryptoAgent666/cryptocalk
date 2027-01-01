@@ -15,6 +15,9 @@
 // tax-loss-harvesting and inheritance (2027 wording), methodology (new ledger rows), correlation, rebalancing, dca,
 // funding-rate and profit (whole-year 2026 figures), lightning (median channel price), gwei (wei amounts without a zero in
 // front); market snapshot January 2027 (BTC $49,000) moved the examples on the rest. The list is a text diff of the build.
+// 2027-01-02 (second pass, same date): gpu-mining (70 cards, current coins), asic-mining (38 models, prices of the day),
+// mining (opens with a result, electricity prices, rules for Russia and Kazakhstan), halving (break-even power price, fees),
+// hashrate-converter and difficulty (examples). Labels, wrapping and removed duplicate units do not move a page's date.
 // 2026-12-28 (fourth pass): privacy (analytics loads only after consent, own fonts) and updates; both already carried this
 // date. Labels for screen readers, field widths and the removed invisible HowTo schema do not move a page's date.
 // 2026-12-28: tax-calculator (new IRS reporting and cost-basis section, US note under the accounting methods); privacy,

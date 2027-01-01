@@ -80,17 +80,17 @@ export const TOOL_INDEX: Record<string, ToolEntry> = {
     ['Калькулятор майнинга', 'Доход от майнинга биткоина за день, месяц и год с учётом электричества и комиссии пула.'],
     'btc miner profitability electricity antminer биткоин электричество рентабельность'),
   'gpu-mining-calculator': tool(
-    ['GPU Mining Calculator', 'Daily profit of a graphics card or a rig on Ravencoin, Ergo, Ethereum Classic or Kaspa.'],
-    ['Калькулятор GPU-майнинга', 'Доход видеокарты или фермы в день на Ravencoin, Ergo, Ethereum Classic и Kaspa.'],
-    'video card rtx 4090 rvn erg etc kas nvidia amd видеокарта риг'),
+    ['GPU Mining Calculator', 'What a graphics card or a rig earns per day after electricity, with a table of 70 cards.'],
+    ['Калькулятор майнинга видеокарт', 'Сколько приносит видеокарта или ферма в день после электричества, с таблицей по 70 картам.'],
+    'video card rtx 4090 3080 gtx 1060 pearl prl zano conflux ravencoin ergo kaspa etc nvidia amd radeon видеокарта риг ферма gpu-майнинг доходность хешрейт'),
   'mining-coin-switcher-calculator': tool(
     ['Best Coin to Mine', 'Coins ranked by daily profit for your card or ASIC and your electricity price.'],
     ['Какую монету майнить', 'Монеты по доходу в день для вашей видеокарты или ASIC и цены электричества.'],
-    'switcher ranking most profitable ravencoin ergo kaspa alephium выгодно лучшая монета'),
+    'switcher ranking most profitable pearl zano ravencoin ergo kaspa выгодно лучшая монета'),
   'asic-mining-calculator': tool(
-    ['ASIC Mining Calculator', 'Profit of an ASIC miner after power and pool fee, with popular models compared.'],
-    ['Калькулятор ASIC-майнинга', 'Доход ASIC после электричества и комиссии пула, со сравнением популярных моделей.'],
-    'antminer s21 whatsminer l9 d9 z15 litecoin ltc dogecoin dash zcash асик антмайнер'),
+    ['ASIC Mining Calculator', 'Profit of an ASIC miner after power and pool fee, with a table of 38 models.'],
+    ['Калькулятор ASIC-майнинга', 'Доход ASIC после электричества и комиссии пула, с таблицей 38 моделей.'],
+    'antminer s21 s23 whatsminer avalon l9 d9 z15 x9 ks7 litecoin ltc dogecoin dash zcash kaspa monero асик антмайнер'),
   'mining-roi-calculator': tool(
     ['Mining ROI Calculator', 'How many months mining equipment takes to pay for itself.'],
     ['Окупаемость майнинга', 'За сколько месяцев окупится оборудование для майнинга.'],

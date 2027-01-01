@@ -174,7 +174,6 @@ function DifficultyEstimatorCalculator({ lang = 'en' }: { lang?: string }) {
             </div>
             <div className="input-with-prefix" style={{ marginTop: '8px' }}>
               <input type="number" inputMode="decimal" value={hashrateShare} onChange={(e) => setHashrateShare(e.target.value)} min="0" step="any" id="difficulty-share" onFocus={(e) => e.target.select()} />
-              <span className="input-unit">{getUiString(lang, 'e.g.')} {fmtPreset('0.0025', lang)}</span>
             </div>
           </div>
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>

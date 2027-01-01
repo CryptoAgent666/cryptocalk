@@ -51,6 +51,7 @@ export const SOURCE_LABELS: Record<string, Label> = {
   [`${A}LTC.blockReward`]: reward('LTC'), [`${A}LTC.blockTime`]: time('LTC'),
   [`${A}ZEC.blockReward`]: reward('ZEC'), [`${A}ZEC.blockTime`]: time('ZEC'),
   [`${A}DOGE.blockReward`]: reward('DOGE'), [`${A}DOGE.blockTime`]: time('DOGE'),
+  [`${A}XMR.blockReward`]: reward('XMR'), [`${A}XMR.blockTime`]: time('XMR'),
   AsicMiningCalculator__hashrateMultiplier_difficultyTarget: {
     en: 'Hashes needed per unit of difficulty', ru: 'Сколько хешей приходится на единицу сложности',
     value: text('2³² (Zcash: 2¹³)', '2³² (Zcash: 2¹³)'),
@@ -58,6 +59,11 @@ export const SOURCE_LABELS: Record<string, Label> = {
   [`${G}ERGO.blockReward / blockTime`]: { en: 'Ergo block reward', ru: 'Награда за блок Ergo', value: perBlock('ERG') },
   [`${G}ETC.blockReward / blockTime`]: { en: 'Ethereum Classic block reward', ru: 'Награда за блок Ethereum Classic', value: perBlock('ETC') },
   [`${G}KAS.blockReward / blockTime`]: { en: 'Kaspa block reward, lower every month', ru: 'Награда за блок Kaspa, снижается каждый месяц', value: perBlock('KAS') },
+  [`${G}PRL.blockReward / blockTime`]: {
+    en: 'Pearl block reward', ru: 'Награда за блок Pearl',
+    value: text('2,054 PRL every 194 seconds on 1 January 2027, about 3% less each month', '2 054 PRL каждые 194 секунды на 1 января 2027, примерно на 3% меньше с каждым месяцем'),
+  },
+  [`${G}ZANO.blockReward / blockTime`]: { en: 'Zano block reward', ru: 'Награда за блок Zano', value: perBlock('ZANO') },
   [`${G}RVN.blockReward / blockTime`]: { en: 'Ravencoin block reward', ru: 'Награда за блок Ravencoin', value: perBlock('RVN') },
 
   HalvingCalculator__CURRENT_REWARD: { en: 'Bitcoin block reward now', ru: 'Награда за блок биткоина сейчас' },

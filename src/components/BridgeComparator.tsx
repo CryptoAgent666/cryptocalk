@@ -81,7 +81,6 @@ function BridgeComparator({ lang = 'en' }: { lang?: string }) {
                 onChange={(e) => setAmount(capInput(e.target.value, 1e9))}
                 id="bridge-amount"
                 onFocus={(e) => e.target.select()} />
-              <span className="input-unit">USD</span>
             </div>
             <span className="input-hint">
               {t('Quotes for USDC taken on {date}. For amounts other than $1,000 and $10,000 the fee is worked out from these two.')

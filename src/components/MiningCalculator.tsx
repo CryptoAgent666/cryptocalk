@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
     Cpu,
     Zap,
@@ -11,14 +11,16 @@ import {
     Info,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtPeriod, fmtPreset, fmtTiny } from '../i18n/format';
+import { UnitLabel } from './UnitLabel';
+import { loc, fmtPctValue, fmtPayback, fmtPreset, fmtTiny } from '../i18n/format';
+import { ASIC_MINERS, asicOf } from '../data/asic-miners';
 import { MARKET_SNAPSHOT, MARKET_TEXT } from '../data/market-snapshot';
 
 interface AsicPreset {
     name: string;
     hashrate: number; // TH/s
     power: number; // Watts
-    price: number; // USD
+    price: number | null; // USD, null: not in stock
 }
 
 // Shown until live data arrives, and kept if it does not. Values are updated in src/data/market-snapshot.ts.
@@ -28,52 +30,32 @@ const SNAPSHOT_NETWORK: NetworkData = {
     blockReward: 3.125,
 };
 
+// Models and prices: src/data/asic-miners.ts, shared with the ASIC calculator.
 const ASIC_PRESETS: AsicPreset[] = [
-    { name: 'Custom', hashrate: 0, power: 0, price: 0 },
-    { name: 'Antminer S21 Hyd', hashrate: 335, power: 5360, price: 5200 },
-    { name: 'Antminer S21 Pro', hashrate: 234, power: 3510, price: 4500 },
-    { name: 'Antminer S21', hashrate: 200, power: 3500, price: 3500 },
-    { name: 'Antminer S19 XP', hashrate: 140, power: 3010, price: 1200 },
-    { name: 'Antminer S19k Pro', hashrate: 120, power: 2760, price: 1800 },
-    { name: 'Whatsminer M60S', hashrate: 186, power: 3344, price: 3200 },
-    { name: 'Whatsminer M56S++', hashrate: 230, power: 5290, price: 4500 },
-    { name: 'Whatsminer M50S++', hashrate: 150, power: 3450, price: 2500 },
-    { name: 'Avalon A1466', hashrate: 150, power: 3300, price: 2900 },
+    { name: 'Custom', hashrate: 0, power: 0, price: null },
+    ...ASIC_MINERS.filter((m) => m.coin === 'BTC'),
 ];
-const HASHRATE_PILLS = ['120', '140', '200', '335'];
-const POWER_PILLS = ['2760', '3010', '3500', '5360'];
+const HASHRATE_PILLS = ['140', '200', '270', '335'];
+const POWER_PILLS = ['3010', '3500', '3645', '5360'];
 const ELECTRICITY_PILLS = ['0.04', '0.06', '0.08', '0.10', '0.15'];
 const POOL_FEE_PILLS = ['1', '2', '3', '4'];
-const HARDWARE_COST_PILLS = ['2000', '3500', '5000', '8000'];
-const MINING_SCENARIOS = [
-    {
-        label: 'S19 XP Standard',
-        selectedPreset: 'Antminer S19 XP',
-        hashrate: '140',
-        power: '3010',
-        electricityCost: '0.10',
-        poolFee: '2',
-        hardwareCost: '2800',
-    },
-    {
-        label: 'S21 Hyd Low Cost',
-        selectedPreset: 'Antminer S21 Hyd',
-        hashrate: '335',
-        power: '5360',
-        electricityCost: '0.06',
-        poolFee: '1',
-        hardwareCost: '5200',
-    },
-    {
-        label: 'Custom 200 TH/s',
-        selectedPreset: 'Custom',
-        hashrate: '200',
-        power: '3500',
-        electricityCost: '0.04',
-        poolFee: '2',
-        hardwareCost: '3500',
-    },
-] as const;
+const HARDWARE_COST_PILLS = ['1000', '2000', '3000', '5000'];
+
+interface Scenario {
+    selectedPreset: string;
+    hashrate: string;
+    power: string;
+    electricityCost: string;
+    poolFee: string;
+    hardwareCost: string;
+}
+const scenario = (name: string, electricityCost: string): Scenario => {
+    const m = asicOf(name);
+    return { selectedPreset: name, hashrate: String(m.hashrate), power: String(m.power), electricityCost, poolFee: '1', hardwareCost: String(m.price ?? '') };
+};
+/** What the page opens with and what Reset returns to. */
+const START = scenario('Antminer S21 XP', '0.06');
+const MINING_SCENARIOS = [scenario('Antminer S21', '0.04'), scenario('Antminer S23', '0.06'), scenario('Antminer S19 XP', '0.10')];
 
 interface NetworkData {
     difficulty: number;
@@ -92,21 +74,17 @@ interface MiningResult {
 
 function MiningCalculator({ lang = 'en' }: { lang?: string }) {
     // Inputs
-    const [selectedPreset, setSelectedPreset] = useState('Custom');
-    const [hashrate, setHashrate] = useState('140');
-    const [power, setPower] = useState('3010');
-    const [electricityCost, setElectricityCost] = useState('0.10');
-    const [poolFee, setPoolFee] = useState('2');
-    const [hardwareCost, setHardwareCost] = useState('');
+    const [selectedPreset, setSelectedPreset] = useState(START.selectedPreset);
+    const [hashrate, setHashrate] = useState(START.hashrate);
+    const [power, setPower] = useState(START.power);
+    const [electricityCost, setElectricityCost] = useState(START.electricityCost);
+    const [poolFee, setPoolFee] = useState(START.poolFee);
+    const [hardwareCost, setHardwareCost] = useState(START.hardwareCost);
 
     // Network data
     const [network, setNetwork] = useState<NetworkData>(SNAPSHOT_NETWORK);
     const [loadingNetwork, setLoadingNetwork] = useState(true);
     const [missingLiveData, setMissingLiveData] = useState(false);
-
-    // Results
-    const [results, setResults] = useState<MiningResult[]>([]);
-    const [breakEvenDays, setBreakEvenDays] = useState<number | null>(null);
 
     // Start from the snapshot so the result is there at once, then swap in live figures as they arrive.
     useEffect(() => {
@@ -155,10 +133,10 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
         if (preset && presetName !== 'Custom') {
             setHashrate(String(preset.hashrate));
             setPower(String(preset.power));
-            setHardwareCost(String(preset.price));
+            setHardwareCost(String(preset.price ?? ''));
         }
     };
-    const applyScenario = (scenario: (typeof MINING_SCENARIOS)[number]) => {
+    const applyScenario = (scenario: Scenario) => {
         setSelectedPreset(scenario.selectedPreset);
         setHashrate(scenario.hashrate);
         setPower(scenario.power);
@@ -166,7 +144,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
         setPoolFee(scenario.poolFee);
         setHardwareCost(scenario.hardwareCost);
     };
-    const isScenarioActive = (scenario: (typeof MINING_SCENARIOS)[number]) => (
+    const isScenarioActive = (scenario: Scenario) => (
         selectedPreset === scenario.selectedPreset
         && hashrate === scenario.hashrate
         && power === scenario.power
@@ -175,84 +153,36 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
         && hardwareCost === scenario.hardwareCost
     );
 
-    // Calculate mining profitability
-    const calculate = useCallback(() => {
+    const results = useMemo<MiningResult[]>(() => {
         const hr = parseFloat(hashrate);
-        const pw = parseFloat(power);
-        const elCost = parseFloat(electricityCost);
-        const pFee = parseFloat(poolFee);
-
-        if (!hr || hr <= 0) {
-            setResults([]);
-            return;
-        }
-
-        // Bitcoin mining formula:
-        // Daily BTC = (hashrate * 10^12 * 86400 * blockReward) / (difficulty * 2^32)
-        const hashrateHashPerSec = hr * 1e12; // TH/s → H/s
-        const dailyBtc =
-            (hashrateHashPerSec * 86400 * network.blockReward) /
-            (network.difficulty * Math.pow(2, 32));
-
-        // Pool fee deduction
-        const dailyBtcAfterPool = dailyBtc * (1 - (pFee || 0) / 100);
-
-        const periods = [
-            { period: 'Daily', days: 1 },
-            { period: 'Weekly', days: 7 },
-            { period: 'Monthly', days: 30 },
-            { period: 'Yearly', days: 365 },
-        ];
-
-        const newResults = periods.map(({ period, days }) => {
-            const revenueBtc = dailyBtcAfterPool * days;
+        if (!(hr > 0)) return [];
+        const kw = (parseFloat(power) || 0) / 1000;
+        const fee = (parseFloat(poolFee) || 0) / 100;
+        // Coins a day = hashes per day / hashes per block at this difficulty * block reward
+        const dailyBtc = (hr * 1e12 * 86400 * network.blockReward) / (network.difficulty * 2 ** 32);
+        return [['Daily', 1], ['Weekly', 7], ['Monthly', 30], ['Yearly', 365]].map(([period, days]) => {
+            const revenueBtc = dailyBtc * (1 - fee) * (days as number);
             const revenueUsd = revenueBtc * network.btcPrice;
-            const electricityCostTotal = ((pw || 0) / 1000) * (elCost || 0) * 24 * days;
-            const poolFeeCost = dailyBtc * (pFee || 0) / 100 * network.btcPrice * days;
-            const netProfit = revenueUsd - electricityCostTotal;
-
+            const electricityCostTotal = kw * (parseFloat(electricityCost) || 0) * 24 * (days as number);
             return {
-                period,
+                period: period as string,
                 revenueBtc,
                 revenueUsd,
                 electricityCost: electricityCostTotal,
-                poolFeeCost,
-                netProfit,
+                poolFeeCost: dailyBtc * fee * network.btcPrice * (days as number),
+                netProfit: revenueUsd - electricityCostTotal,
             };
         });
+    }, [hashrate, power, electricityCost, poolFee, network]);
 
-        setResults(newResults);
-
-        // Break-even calculation
-        const hwCost = parseFloat(hardwareCost);
-        if (hwCost > 0) {
-            const dailyProfit = newResults[0].netProfit;
-            if (dailyProfit > 0) {
-                setBreakEvenDays(Math.ceil(hwCost / dailyProfit));
-            } else {
-                setBreakEvenDays(-1); // Never
-            }
-        } else {
-            setBreakEvenDays(null);
-        }
-    }, [hashrate, power, electricityCost, poolFee, hardwareCost, network]);
-
-    // Auto-calculate
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
+    // null: no price entered, -1: never
+    const hwCost = parseFloat(hardwareCost);
+    const breakEvenDays = results.length === 0 || !(hwCost > 0)
+        ? null
+        : results[0].netProfit > 0 ? Math.ceil(hwCost / results[0].netProfit) : -1;
 
     // Reset
-    const reset = () => {
-        setSelectedPreset('Custom');
-        setHashrate('140');
-        setPower('3010');
-        setElectricityCost('0.10');
-        setPoolFee('2');
-        setHardwareCost('');
-        setResults([]);
-        setBreakEvenDays(null);
-    };
+    const reset = () => applyScenario(START);
 
     const formatUSD = (n: number) =>
         new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
@@ -279,11 +209,11 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="pills-row">
                             {MINING_SCENARIOS.map((scenario) => (
                                 <button
-                                    key={scenario.label}
+                                    key={scenario.selectedPreset}
                                     className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
-                                    {getUiString(lang, scenario.label)}
+                                    {scenario.selectedPreset.replace('Antminer ', '')}, ${fmtPreset(scenario.electricityCost, lang)}
                                 </button>
                             ))}
                         </div>
@@ -317,7 +247,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label className="input-label" htmlFor="hashrate-input">
                             <Zap size={14} />
-                            {getUiString(lang, 'Hashrate')}
+                            <UnitLabel text={getUiString(lang, 'Hashrate')} unit="TH/s" />
                         </label>
                         <div className="pills-row">
                             {HASHRATE_PILLS.map((preset) => (
@@ -346,7 +276,6 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 step="any"
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
-                            <span className="input-unit">TH/s</span>
                         </div>
                     </div>
 
@@ -354,7 +283,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label className="input-label" htmlFor="power-input">
                             <Zap size={14} />
-                            {getUiString(lang, 'Power Consumption')}
+                            <UnitLabel text={getUiString(lang, 'Power Consumption')} unit={getUiString(lang, 'W')} />
                         </label>
                         <div className="pills-row">
                             {POWER_PILLS.map((preset) => (
@@ -383,7 +312,6 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 step="any"
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
-                            <span className="input-unit">{getUiString(lang, 'Watts')}</span>
                         </div>
                     </div>
 
@@ -391,7 +319,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label className="input-label" htmlFor="electricity-input">
                             <DollarSign size={14} />
-                            {getUiString(lang, 'Electricity Cost')}
+                            <UnitLabel text={getUiString(lang, 'Electricity Cost')} unit={`$/${getUiString(lang, 'kWh')}`} />
                         </label>
                         <div className="pills-row">
                             {ELECTRICITY_PILLS.map((preset) => (
@@ -414,7 +342,6 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 step="0.01"
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
-                            <span className="input-unit">{getUiString(lang, 'per kWh')}</span>
                         </div>
                     </div>
 
@@ -422,7 +349,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label className="input-label" htmlFor="pool-fee-input">
                             <TrendingUp size={14} />
-                            {getUiString(lang, 'Pool Fee')}
+                            {getUiString(lang, 'Pool Fee (%)')}
                         </label>
                         <div className="pills-row">
                             {POOL_FEE_PILLS.map((preset) => (
@@ -446,7 +373,6 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 min="0"
                                 max="100"
                                 onFocus={(e) => e.target.select()} />
-                            <span className="input-unit">%</span>
                         </div>
                     </div>
 
@@ -454,7 +380,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label className="input-label" htmlFor="hardware-cost-input">
                             <Calendar size={14} />
-                            {getUiString(lang, 'Hardware Cost (optional)')}
+                            {getUiString(lang, 'Hardware Cost ($, optional)')}
                         </label>
                         <div className="pills-row">
                             {HARDWARE_COST_PILLS.map((preset) => (
@@ -596,7 +522,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     <Calendar size={16} />
                                     {breakEvenDays > 0 ? (
                                         <span>
-                                            {getUiString(lang, 'Break-even in')} <strong>{fmtPeriod(breakEvenDays, 'd', lang)}</strong> (~{fmtPeriod(breakEvenDays / 30, 'mo', lang, 1)})
+                                            {getUiString(lang, 'Break-even in')} <strong>{fmtPayback(breakEvenDays, lang)}</strong>
                                         </span>
                                     ) : (
                                         <span className="break-even-never">

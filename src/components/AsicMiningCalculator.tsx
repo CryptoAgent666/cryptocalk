@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
     Cpu,
     Zap,
@@ -13,17 +13,12 @@ import {
     Server,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue, fmtFixed, fmtPeriod, fmtPreset } from '../i18n/format';
+import { UnitLabel } from './UnitLabel';
+import { fmtPctValue, fmtFixed, fmtPayback, fmtPreset } from '../i18n/format';
 import { fetchWhattomine, formatSnapshotDate } from '../utils/whattomine';
-
-interface AsicPreset {
-    name: string;
-    hashrate: number;
-    power: number;
-    algo: string;
-    coin: string;
-    price: number;
-}
+import { ASIC_GROUPS, ASIC_MINERS, ASIC_PRICES_DATE, asicOf, type AsicMiner } from '../data/asic-miners';
+import { COINS } from '../data/gpu-network';
+import { MARKET_SNAPSHOT } from '../data/market-snapshot';
 
 interface NetworkData {
     difficulty: number;
@@ -54,47 +49,38 @@ interface AsicComparison {
     algo: string;
     coin: string;
     dailyProfit: number;
-    efficiency: number;
+    breakEven: number;
 }
 
-// Preset hashrate is in the algorithm's display unit (getHashrateUnit): TH/s for SHA-256,
-// GH/s for Scrypt and X11, KSol/s for Equihash — the units on the manufacturers' spec sheets.
-export const ASIC_PRESETS: AsicPreset[] = [
-    { name: 'Antminer S21 Hyd', hashrate: 335, power: 5360, algo: 'SHA-256', coin: 'BTC', price: 5500 },
-    { name: 'Antminer S21 Pro', hashrate: 234, power: 3510, algo: 'SHA-256', coin: 'BTC', price: 4500 },
-    { name: 'Antminer S21', hashrate: 200, power: 3500, algo: 'SHA-256', coin: 'BTC', price: 4200 },
-    { name: 'Antminer S19 XP', hashrate: 140, power: 3010, algo: 'SHA-256', coin: 'BTC', price: 1200 },
-    { name: 'Antminer T21', hashrate: 190, power: 3610, algo: 'SHA-256', coin: 'BTC', price: 3500 },
-    { name: 'Whatsminer M60S', hashrate: 186, power: 3420, algo: 'SHA-256', coin: 'BTC', price: 3800 },
-    { name: 'Whatsminer M50S', hashrate: 126, power: 3276, algo: 'SHA-256', coin: 'BTC', price: 2200 },
-    { name: 'Avalon A1466', hashrate: 150, power: 3230, algo: 'SHA-256', coin: 'BTC', price: 3000 },
-    { name: 'Antminer L9', hashrate: 16, power: 3260, algo: 'Scrypt', coin: 'LTC', price: 6500 },
-    { name: 'Antminer D9', hashrate: 1770, power: 2839, algo: 'X11', coin: 'DASH', price: 4000 },
-    { name: 'Antminer Z15', hashrate: 420, power: 1510, algo: 'Equihash', coin: 'ZEC', price: 3200 },
-];
+// Hash rate, power and price of the models: src/data/asic-miners.ts.
+export const ASIC_PRESETS: AsicMiner[] = ASIC_MINERS;
+const DEFAULT_ASIC = asicOf('Antminer S21 XP');
 
-// Network data snapshot, used only when the live feed (/api/whattomine) is unreachable —
-// the calculator then tells the visitor which date the figures are from. Difficulty and
-// price are whattomine's difficulty24 / exchange_rate on NETWORK_SNAPSHOT_DATE (prices
-// on 2026-12-27 matched CoinGecko within 0.2%; BTC difficulty is the value of block 981,792,
-// retargeted that day, because difficulty24 still averaged in the old one); block rewards are the protocol values below.
-const NETWORK_SNAPSHOT_DATE = '2026-12-27';
+// Network data snapshot: what the page opens with and keeps if the live feed (/api/whattomine) is unreachable — the
+// calculator then tells the visitor which date the figures are from. Difficulty is whattomine's difficulty24, price its
+// exchange_rate, both read on NETWORK_SNAPSHOT_DATE (prices matched CoinPaprika within 0.4%). Bitcoin comes from the
+// market snapshot of the whole site. Block rewards are the protocol values below.
+export const NETWORK_SNAPSHOT_DATE = '2027-01-02';
 export const NETWORK_DATA: Record<string, NetworkData> = {
-    BTC: { difficulty: 126670117964737, blockReward: 3.125, price: 49170, blockTime: 600 },
-    LTC: { difficulty: 76607296, blockReward: 6.25, price: 41.8, blockTime: 150 },
+    BTC: { difficulty: MARKET_SNAPSHOT.btcDifficultyT * 1e12, blockReward: 3.125, price: MARKET_SNAPSHOT.btc, blockTime: 600 },
+    LTC: { difficulty: 75638888, blockReward: 6.25, price: 39.3, blockTime: 150 },
     // blockReward here is the MINER's share per block — calcDailyCoins multiplies it by the
     // miner's expected blocks/day, and the live whattomine override (block_reward) is
     // miner-facing too. For chains that split the subsidy, storing the full subsidy inflates
     // mining revenue: Dash pays the miner only 20% (masternodes 60%, treasury 20%) and Zcash
     // routes 20% to the ZIP-1015 dev fund.
-    DASH: { difficulty: 100105646, blockReward: 0.4109, price: 29.85, blockTime: 150 }, // 20% of the 2.05472550 era-12 subsidy (era 12 began at block 2,522,881, 16 Aug 2026); drops to ~0.3816 at block 2,733,121 (~Sep 2027)
+    DASH: { difficulty: 98642645, blockReward: 0.4109, price: 32.6, blockTime: 150 }, // 20% of the 2.05472550 era-12 subsidy (era 12 began at block 2,522,881, 16 Aug 2026); drops to ~0.3816 at block 2,733,121 (~Sep 2027)
     // Zcash NU7 (ZIP 259, Final) activated at Mainnet block 3,543,405 on 6 Nov 2026 02:34 UTC: target spacing
     // 75 s -> 25 s and the per-block subsidy cut to a third, so issuance per day is unchanged. The miner gets 80% of
     // 1.5625/3 = 0.52083333 (8% Zcash Community Grants, 12% the ZIP-1015 lockbox, which creates no output). Verified
     // on-chain: block 3,543,404 generated 1.375 ZEC, block 3,543,405 generated 0.45833334, and the coinbase of block
     // 3,661,850 pays 0.41666668 to the miner + 0.04166666 to ZCG. Third halving at block 6,132,390 (~Nov 2028).
-    ZEC: { difficulty: 129099484, blockReward: 0.41666668, price: 808, blockTime: 25 },
-    DOGE: { difficulty: 33682253, blockReward: 10000, price: 0.0485, blockTime: 60 }, // flat 10,000 DOGE per block since block 600,000 (Feb 2018): no halvings, no dev-fund split
+    ZEC: { difficulty: 131346773, blockReward: 0.41666668, price: 1000, blockTime: 25 },
+    DOGE: { difficulty: 35949412, blockReward: 10000, price: 0.0438, blockTime: 60 }, // flat 10,000 DOGE per block since block 600,000 (Feb 2018): no halvings, no dev-fund split
+    // Kaspa's reward falls every month; the only place it is written is src/data/gpu-network.ts.
+    KAS: { difficulty: 6322035, blockReward: COINS.KAS.blockReward, price: 0.021, blockTime: 0.1 },
+    ETC: { difficulty: 1608435473319806, blockReward: COINS.ETC.blockReward, price: 4.56, blockTime: 13.9 },
+    XMR: { difficulty: 792557840795, blockReward: 0.6, price: 392, blockTime: 120 }, // tail emission: 0.6 XMR per block since June 2022, forever
 };
 
 // Coins paid for the same hashes through merged mining (AuxPoW): a Scrypt share that meets
@@ -113,15 +99,19 @@ const COIN_MAPPING: Record<string, string> = {
     Dash: 'DASH',
     Zcash: 'ZEC',
     Dogecoin: 'DOGE',
+    Kaspa: 'KAS',
+    EthereumClassic: 'ETC',
+    Monero: 'XMR',
 };
 
-const ELECTRICITY_PILLS = [0.04, 0.06, 0.08, 0.10, 0.15];
+const ELECTRICITY_PILLS = ['0.04', '0.06', '0.08', '0.10', '0.15'];
+const DEFAULT_ELECTRICITY = '0.06';
 const POOL_FEE_PILLS = [0.5, 1, 1.5, 2, 3];
-const ASIC_PRICE_PILLS = [2500, 4000, 5500, 7000];
+const ASIC_PRICE_PILLS = [1000, 3000, 5000, 13000];
 const ASIC_SCENARIOS = [
-    { label: 'Efficient BTC', selectedAsic: 'Antminer S21 Hyd', electricityCost: '0.06', poolFee: '1', asicPrice: '5500' },
-    { label: 'Budget BTC', selectedAsic: 'Antminer S19 XP', electricityCost: '0.10', poolFee: '1.5', asicPrice: '2800' },
-    { label: 'Scrypt Focus', selectedAsic: 'Antminer L9', electricityCost: '0.08', poolFee: '2', asicPrice: '6500' },
+    { label: 'Efficient BTC', selectedAsic: 'Antminer S23', electricityCost: '0.06', poolFee: '1' },
+    { label: 'Budget BTC', selectedAsic: 'Antminer S19 XP', electricityCost: '0.04', poolFee: '1' },
+    { label: 'Scrypt Focus', selectedAsic: 'Antminer L9', electricityCost: '0.04', poolFee: '2' },
 ] as const;
 
 /** Returns the hashrate multiplier (H/s) for a given algorithm */
@@ -131,6 +121,9 @@ export function getHashrateMultiplier(algo: string): number {
         case 'Scrypt': return 1e9;     // GH/s
         case 'X11': return 1e9;        // GH/s
         case 'Equihash': return 1e3;   // KSol/s
+        case 'kHeavyHash': return 1e12; // TH/s
+        case 'Etchash': return 1e9;    // GH/s
+        case 'RandomX': return 1e6;    // MH/s
         default: return 1e12;
     }
 }
@@ -142,6 +135,9 @@ export function getHashrateUnit(algo: string): string {
         case 'Scrypt': return 'GH/s';
         case 'X11': return 'GH/s';
         case 'Equihash': return 'KSol/s';
+        case 'kHeavyHash': return 'TH/s';
+        case 'Etchash': return 'GH/s';
+        case 'RandomX': return 'MH/s';
         default: return 'TH/s';
     }
 }
@@ -152,12 +148,14 @@ export function getHashrateUnit(algo: string): string {
  * DASH, DOGE) hardcode Bitcoin's 0x1d00ffff (~2^224) in getdifficulty whatever their own
  * powLimit is (Litecoin's and Dogecoin's is 2^236 - 1), so 2^32. zcashd measures difficulty
  * against its own powLimit, 2^243 - 1, so 2^13: using 2^32 there understated ZEC revenue
- * 2^19 = 524,288x. Both match whattomine's nethash = difficulty * factor / block_time for
- * BTC, LTC, DASH, DOGE and ZEC.
+ * 2^19 = 524,288x. Ethereum Classic and Monero count difficulty in hashes, so 1. All match whattomine's
+ * nethash = difficulty * factor / block_time.
  */
 export function getDifficultyFactor(algo: string): number {
     switch (algo) {
         case 'Equihash': return 2 ** 13;
+        case 'Etchash':
+        case 'RandomX': return 1;
         default: return 2 ** 32;
     }
 }
@@ -191,30 +189,40 @@ export function dailyRevenueByCoin(
     });
 }
 
+export interface AsicDay { byCoin: CoinRevenue[]; revenue: number; electricity: number; poolFee: number; net: number; breakEven: number }
+
+/** A day of one machine. breakEven is the price of a kWh at which nothing is left after the pool fee. */
+export function asicDay(
+    m: Pick<AsicMiner, 'hashrate' | 'power' | 'algo' | 'coin'>,
+    { network = NETWORK_DATA, price = 0.1, feePct = 1, merged = true }:
+    { network?: Record<string, NetworkData>; price?: number; feePct?: number; merged?: boolean } = {},
+): AsicDay {
+    const byCoin = dailyRevenueByCoin(m.hashrate, m.algo, m.coin, network, merged);
+    const revenue = byCoin.reduce((sum, r) => sum + r.usd, 0);
+    const kwh = (m.power / 1000) * 24;
+    const electricity = kwh * price;
+    const poolFee = revenue * (feePct / 100);
+    return { byCoin, revenue, electricity, poolFee, net: revenue - electricity - poolFee, breakEven: kwh > 0 ? (revenue - poolFee) / kwh : Infinity };
+}
+
 function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
     // Inputs
-    const [selectedAsic, setSelectedAsic] = useState(ASIC_PRESETS[0].name);
-    const [hashrate, setHashrate] = useState(String(ASIC_PRESETS[0].hashrate));
-    const [power, setPower] = useState(String(ASIC_PRESETS[0].power));
-    const [electricityCost, setElectricityCost] = useState('0.08');
+    const [selectedAsic, setSelectedAsic] = useState(DEFAULT_ASIC.name);
+    const [hashrate, setHashrate] = useState(String(DEFAULT_ASIC.hashrate));
+    const [power, setPower] = useState(String(DEFAULT_ASIC.power));
+    const [electricityCost, setElectricityCost] = useState(DEFAULT_ELECTRICITY);
     const [poolFee, setPoolFee] = useState('1');
-    const [asicPrice, setAsicPrice] = useState(String(ASIC_PRESETS[0].price));
-    const [activeCoin, setActiveCoin] = useState(ASIC_PRESETS[0].coin);
-    const [activeAlgo, setActiveAlgo] = useState(ASIC_PRESETS[0].algo);
+    const [asicPrice, setAsicPrice] = useState(String(DEFAULT_ASIC.price ?? ''));
+    const [activeCoin, setActiveCoin] = useState(DEFAULT_ASIC.coin);
+    const [activeAlgo, setActiveAlgo] = useState(DEFAULT_ASIC.algo);
     const [mergeMining, setMergeMining] = useState(true);
 
     // Live Data & Results
     const [networkData, setNetworkData] = useState<Record<string, NetworkData>>(NETWORK_DATA);
     const [liveDataStatus, setLiveDataStatus] = useState<'loading' | 'live' | 'fallback'>('loading');
 
-    const [results, setResults] = useState<PeriodResult[]>([]);
-    const [roiDays, setRoiDays] = useState<number | null>(null);
-    const [dailyProfit, setDailyProfit] = useState(0);
-    const [comparison, setComparison] = useState<AsicComparison[]>([]);
-
     useEffect(() => {
         let isMounted = true;
-        setLiveDataStatus('loading');
         fetchWhattomine('asic')
             .then(({ coins }) => {
                 if (!isMounted) return;
@@ -254,7 +262,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
         if (preset) {
             setHashrate(String(preset.hashrate));
             setPower(String(preset.power));
-            setAsicPrice(String(preset.price));
+            setAsicPrice(String(preset.price ?? ''));
             setActiveCoin(preset.coin);
             setActiveAlgo(preset.algo);
         }
@@ -263,113 +271,56 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
         selectAsic(scenario.selectedAsic);
         setElectricityCost(scenario.electricityCost);
         setPoolFee(scenario.poolFee);
-        setAsicPrice(scenario.asicPrice);
     };
     const isScenarioActive = (scenario: (typeof ASIC_SCENARIOS)[number]) => (
         selectedAsic === scenario.selectedAsic
         && electricityCost === scenario.electricityCost
         && poolFee === scenario.poolFee
-        && asicPrice === scenario.asicPrice
+        && asicPrice === String(asicOf(scenario.selectedAsic).price ?? '')
     );
 
-    // Main calculation
-    const calculate = useCallback(() => {
+    // Computed while rendering, so the page already contains the figures before the script runs.
+    const day = useMemo(() => {
         const hr = parseFloat(hashrate);
-        const pw = parseFloat(power);
-        const elCost = parseFloat(electricityCost);
-        const pFee = parseFloat(poolFee);
-        const price = parseFloat(asicPrice);
-        const network = networkData[activeCoin];
+        if (!hr || hr <= 0) return null;
+        return asicDay(
+            { hashrate: hr, power: parseFloat(power) || 0, algo: activeAlgo, coin: activeCoin },
+            { network: networkData, price: parseFloat(electricityCost) || 0, feePct: parseFloat(poolFee) || 0, merged: mergeMining },
+        );
+    }, [hashrate, power, electricityCost, poolFee, activeCoin, activeAlgo, networkData, mergeMining]);
 
-        if (!hr || hr <= 0 || !network) {
-            setResults([]);
-            setRoiDays(null);
-            setDailyProfit(0);
-            setComparison([]);
-            return;
-        }
+    const results: PeriodResult[] = day ? [
+        { period: 'Daily', multiplier: 1 },
+        { period: 'Monthly', multiplier: 30.44 },
+        { period: 'Yearly', multiplier: 365 },
+    ].map(({ period, multiplier: mult }) => ({
+        period,
+        revenue: day.revenue * mult,
+        revenueByCoin: day.byCoin.map((r) => ({ ...r, coins: r.coins * mult, usd: r.usd * mult })),
+        electricity: day.electricity * mult,
+        poolFee: day.poolFee * mult,
+        netProfit: day.net * mult,
+    })) : [];
+    const dailyProfit = day?.net ?? 0;
+    const purchase = parseFloat(asicPrice);
+    // null: no price entered, -1: never at today's income
+    const roiDays = !day || !(purchase > 0) ? null : dailyProfit > 0 ? Math.ceil(purchase / dailyProfit) : -1;
 
-        // Daily revenue: the mined coin plus any merge-mined coins
-        const dailyByCoin = dailyRevenueByCoin(hr, activeAlgo, activeCoin, networkData, mergeMining);
-        const dailyRevenueUsd = dailyByCoin.reduce((sum, r) => sum + r.usd, 0);
-        const dailyElectricity = ((pw || 0) / 1000) * 24 * (elCost || 0);
-        const dailyPoolFee = dailyRevenueUsd * ((pFee || 0) / 100);
-        const dailyNet = dailyRevenueUsd - dailyElectricity - dailyPoolFee;
-
-        setDailyProfit(dailyNet);
-
-        const periods = [
-            { period: 'Daily', multiplier: 1 },
-            { period: 'Monthly', multiplier: 30.44 },
-            { period: 'Yearly', multiplier: 365 },
-        ];
-
-        const newResults = periods.map(({ period, multiplier: mult }) => ({
-            period,
-            revenue: dailyRevenueUsd * mult,
-            revenueByCoin: dailyByCoin.map((r) => ({ ...r, coins: r.coins * mult, usd: r.usd * mult })),
-            electricity: dailyElectricity * mult,
-            poolFee: dailyPoolFee * mult,
-            netProfit: dailyNet * mult,
-        }));
-
-        setResults(newResults);
-
-        // ROI calculation
-        if (price > 0 && dailyNet > 0) {
-            setRoiDays(Math.ceil(price / dailyNet));
-        } else if (price > 0 && dailyNet <= 0) {
-            setRoiDays(-1);
-        } else {
-            setRoiDays(null);
-        }
-
-        // ASIC comparison: all presets at the user's electricity rate
-        const elRate = elCost || 0;
-        const feeRate = pFee || 0;
-        const comparisonData: AsicComparison[] = ASIC_PRESETS.map((preset) => {
-            const byCoin = dailyRevenueByCoin(preset.hashrate, preset.algo, preset.coin, networkData, mergeMining);
-            const dRevenue = byCoin.reduce((sum, r) => sum + r.usd, 0);
-            const dElec = (preset.power / 1000) * 24 * elRate;
-            const dFee = dRevenue * (feeRate / 100);
-            const dProfit = dRevenue - dElec - dFee;
-            const efficiency = preset.hashrate > 0 ? preset.power / preset.hashrate : 0;
-
-            return {
-                name: preset.name,
-                hashrate: preset.hashrate,
-                power: preset.power,
-                algo: preset.algo,
-                coin: byCoin.map((r) => r.coin).join(' + '),
-                dailyProfit: dProfit,
-                efficiency,
-            };
-        }).sort((a, b) => b.dailyProfit - a.dailyProfit);
-
-        setComparison(comparisonData);
-    }, [hashrate, power, electricityCost, poolFee, asicPrice, activeCoin, activeAlgo, networkData, mergeMining]);
-
-    // Auto-calculate on input change
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
+    // All models at the visitor's electricity price and pool fee
+    const comparison: AsicComparison[] = useMemo(() => ASIC_PRESETS.map((m) => {
+        const d = asicDay(m, { network: networkData, price: parseFloat(electricityCost) || 0, feePct: parseFloat(poolFee) || 0, merged: mergeMining });
+        return {
+            name: m.name, hashrate: m.hashrate, power: m.power, algo: m.algo,
+            coin: d.byCoin.map((r) => r.coin).join(' + '), dailyProfit: d.net, breakEven: d.breakEven,
+        };
+    }).sort((a, b) => b.dailyProfit - a.dailyProfit), [electricityCost, poolFee, networkData, mergeMining]);
 
     // Reset
     const reset = () => {
-        const first = ASIC_PRESETS[0];
-        setSelectedAsic(first.name);
-        setHashrate(String(first.hashrate));
-        setPower(String(first.power));
-        setElectricityCost('0.08');
+        selectAsic(DEFAULT_ASIC.name);
+        setElectricityCost(DEFAULT_ELECTRICITY);
         setPoolFee('1');
-        setAsicPrice(String(first.price));
-        setActiveCoin(first.coin);
-        setActiveAlgo(first.algo);
         setMergeMining(true);
-        setResults([]);
-        setRoiDays(null);
-        setDailyProfit(0);
-        setComparison([]);
     };
 
     const formatUSD = (n: number) =>
@@ -380,7 +331,6 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
             maximumFractionDigits: 2,
         }).format(n);
 
-    const hasInputs = parseFloat(hashrate) > 0;
     const isProfit = results.length > 0 && results[0].netProfit >= 0;
     const currentPreset = ASIC_PRESETS.find((a) => a.name === selectedAsic);
     const hashrateUnit = getHashrateUnit(activeAlgo);
@@ -423,10 +373,14 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 className="input-select"
                                 id="asic-model-select"
                             >
-                                {ASIC_PRESETS.map((a) => (
-                                    <option key={a.name} value={a.name}>
-                                        {a.name} — {a.hashrate} {getHashrateUnit(a.algo)} ({a.coin})
-                                    </option>
+                                {ASIC_GROUPS.map((g) => (
+                                    <optgroup key={g.coin} label={lang === 'ru' ? g.ru : g.en}>
+                                        {ASIC_PRESETS.filter((a) => a.coin === g.coin).map((a) => (
+                                            <option key={a.name} value={a.name}>
+                                                {a.name} — {fmtPreset(a.hashrate, lang)} {getHashrateUnit(a.algo)}
+                                            </option>
+                                        ))}
+                                    </optgroup>
                                 ))}
                             </select>
                             <ChevronDown size={14} className="select-arrow" />
@@ -437,7 +391,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="asic-hashrate-input">
                             <Hash size={14} />
-                            {getUiString(lang, 'Hashrate')} ({hashrateUnit})
+                            <UnitLabel text={getUiString(lang, 'Hashrate')} unit={hashrateUnit} />
                             <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>
                         </label>
                         <div className="input-with-prefix">
@@ -450,17 +404,6 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 step="any"
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
-                            <span
-                                className="input-unit"
-                                style={{
-                                    marginLeft: 'auto',
-                                    paddingRight: '10px',
-                                    color: 'var(--color-text-muted)',
-                                    fontSize: '0.8rem',
-                                }}
-                            >
-                                {hashrateUnit}
-                            </span>
                         </div>
                     </div>
 
@@ -468,7 +411,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="asic-power-input">
                             <Zap size={14} />
-                            {getUiString(lang, 'Power Consumption')} (W)
+                            <UnitLabel text={getUiString(lang, 'Power Consumption')} unit={getUiString(lang, 'W')} />
                             <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>
                         </label>
                         <div className="input-with-prefix">
@@ -481,17 +424,6 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 step="any"
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
-                            <span
-                                className="input-unit"
-                                style={{
-                                    marginLeft: 'auto',
-                                    paddingRight: '10px',
-                                    color: 'var(--color-text-muted)',
-                                    fontSize: '0.8rem',
-                                }}
-                            >
-                                W
-                            </span>
                         </div>
                     </div>
 
@@ -527,14 +459,14 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="asic-electricity-input">
                             <DollarSign size={14} />
-                            {getUiString(lang, 'Electricity Cost')} ($/{getUiString(lang, 'kWh')})
+                            <UnitLabel text={getUiString(lang, 'Electricity Cost')} unit={`$/${getUiString(lang, 'kWh')}`} />
                         </label>
                         <div className="pills-row">
                             {ELECTRICITY_PILLS.map((c) => (
                                 <button
                                     key={c}
-                                    className={`pill-btn ${electricityCost === String(c) ? 'active' : ''}`} aria-pressed={electricityCost === String(c)}
-                                    onClick={() => setElectricityCost(String(c))}
+                                    className={`pill-btn ${Number(electricityCost) === Number(c) ? 'active' : ''}`} aria-pressed={Number(electricityCost) === Number(c)}
+                                    onClick={() => setElectricityCost(c)}
                                 >
                                     ${fmtPreset(c, lang)}
                                 </button>
@@ -613,6 +545,16 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
                         </div>
+                        {currentPreset && (
+                            <span className="input-hint">
+                                {(currentPreset.price === null
+                                    ? getUiString(lang, 'No shop had this model in stock on {date}. Enter the price you are offered.')
+                                    : currentPreset.used
+                                        ? getUiString(lang, 'Lowest price of a used {model} on {date}, without delivery and duties.')
+                                        : getUiString(lang, 'Lowest price of a new {model} on {date}, without delivery and duties.')
+                                ).replace('{model}', currentPreset.name).replace('{date}', formatSnapshotDate(ASIC_PRICES_DATE, lang))}
+                            </span>
+                        )}
                     </div>
 
                     {/* Reset */}
@@ -641,7 +583,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             </span>
                         )}
                     </div>
-                    {hasInputs && results.length > 0 ? (
+                    {day ? (
                         <>
                             {/* Hero */}
                             <div className={`result-hero ${isProfit ? 'profit' : 'fee'}`}>
@@ -659,12 +601,17 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
 
                             {/* Profitability Table */}
                             <div className="result-breakdown">
+                                {day && Number.isFinite(day.breakEven) && (
+                                    <div className="result-row">
+                                        <span className="result-label">{getUiString(lang, 'Covers its power if a kWh costs less than')}</span>
+                                        <span className="result-value">${fmtFixed(day.breakEven, 3, lang)}</span>
+                                    </div>
+                                )}
                                 {results.map((r, i) => (
                                     <div key={r.period}>
                                         {i > 0 && <div className="result-divider" />}
                                         <div className="result-row" style={{ marginTop: i > 0 ? '4px' : 0 }}>
-                                            <span className="result-label"><strong>{getUiString(lang, r.period)}</strong></span>
-                                            <span className="result-value"><strong>{getUiString(lang, r.period)}</strong></span>
+                                            <strong>{getUiString(lang, r.period)}</strong>
                                         </div>
                                         {r.revenueByCoin.length > 1 ? r.revenueByCoin.map((c) => (
                                             <div className="result-row" key={c.coin}>
@@ -733,7 +680,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                             <span className="result-label"><strong>{getUiString(lang, 'Break-Even')}</strong></span>
                                             <span className="result-value">
                                                 {roiDays > 0 ? (
-                                                    <strong>{fmtPeriod(roiDays / 30.44, 'mo', lang, 1)} ({fmtPeriod(roiDays, 'd', lang)})</strong>
+                                                    <strong>{fmtPayback(roiDays, lang)}</strong>
                                                 ) : (
                                                     <strong style={{ color: 'var(--color-accent-red)' }}>
                                                         {getUiString(lang, 'Never (unprofitable)')}
@@ -746,7 +693,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             )}
 
                             {/* ASIC Comparison Table */}
-                            {comparison.length > 0 && (
+                            {(
                                 <div style={{ marginTop: '16px' }}>
                                     <h3 style={{
                                         fontSize: '0.85rem',
@@ -761,7 +708,8 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                         {getUiString(lang, 'ASIC Comparison')} ({getUiString(lang, 'at')} ${fmtPreset(electricityCost, lang)}/{getUiString(lang, 'kWh')})
                                     </h3>
                                     <div style={{
-                                        overflowX: 'auto',
+                                        overflow: 'auto',
+                                        maxHeight: '420px',
                                         borderRadius: '10px',
                                         border: '1px solid var(--color-border)',
                                     }}>
@@ -772,16 +720,15 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                         }}>
                                             <thead>
                                                 <tr>
-                                                    <th style={thStyle}>#</th>
                                                     <th style={thStyle}>{getUiString(lang, 'Model')}</th>
                                                     <th style={thStyle}>{getUiString(lang, 'Coin')}</th>
                                                     <th style={thStyle}>{getUiString(lang, 'Hashrate')}</th>
-                                                    <th style={thStyle}>{getUiString(lang, 'Power')}</th>
                                                     <th style={thStyle}>{getUiString(lang, 'Daily Profit')}</th>
+                                                    <th style={{ ...thStyle, whiteSpace: 'normal' }}>{getUiString(lang, 'Breaks even at')}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                {comparison.map((c, i) => (
+                                                {comparison.map((c) => (
                                                     <tr
                                                         key={c.name}
                                                         style={{
@@ -790,15 +737,13 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                                                 : 'transparent',
                                                         }}
                                                     >
-                                                        <td style={tdStyle}>{i + 1}</td>
                                                         <td style={{ ...tdStyle, fontWeight: c.name === selectedAsic ? 600 : 400 }}>
                                                             {c.name}
                                                         </td>
                                                         <td style={tdStyle}>{c.coin}</td>
                                                         <td style={tdStyle}>
-                                                            {c.hashrate} {getHashrateUnit(c.algo)}
+                                                            {fmtPreset(c.hashrate, lang)} {getHashrateUnit(c.algo)}
                                                         </td>
-                                                        <td style={tdStyle}>{c.power}W</td>
                                                         <td style={{
                                                             ...tdStyle,
                                                             fontWeight: 600,
@@ -808,6 +753,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                                         }}>
                                                             {c.dailyProfit >= 0 ? '+' : ''}{formatUSD(c.dailyProfit)}
                                                         </td>
+                                                        <td style={tdStyle}>${fmtFixed(c.breakEven, 3, lang)}</td>
                                                     </tr>
                                                 ))}
                                             </tbody>
@@ -843,12 +789,12 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                         <div className="result-row">
                                             <span className="result-label">{getUiString(lang, 'Hashrate')}</span>
                                             <span className="result-value">
-                                                {currentPreset.hashrate} {getHashrateUnit(currentPreset.algo)}
+                                                {fmtPreset(currentPreset.hashrate, lang)} {getHashrateUnit(currentPreset.algo)}
                                             </span>
                                         </div>
                                         <div className="result-row">
                                             <span className="result-label">{getUiString(lang, 'Power')}</span>
-                                            <span className="result-value">{currentPreset.power} W</span>
+                                            <span className="result-value">{currentPreset.power} {getUiString(lang, 'W')}</span>
                                         </div>
                                         <div className="result-row">
                                             <span className="result-label">{getUiString(lang, 'Algorithm')}</span>
@@ -871,7 +817,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             {/* Disclaimer */}
                             <p className="calc-disclaimer">
                                 <Info size={12} />
-                                {getUiString(lang, 'Mining profitability fluctuates with price and difficulty changes. Hardcoded network data is approximate.')}
+                                {getUiString(lang, 'This is today\'s income, not a forecast: it changes with the coin price and the network difficulty.')}
                             </p>
                         </>
                     ) : (
@@ -900,6 +846,8 @@ const thStyle: React.CSSProperties = {
     borderBottom: '1px solid var(--color-border)',
     background: 'var(--color-bg-card)',
     whiteSpace: 'nowrap',
+    position: 'sticky',
+    top: 0,
 };
 
 const tdStyle: React.CSSProperties = {

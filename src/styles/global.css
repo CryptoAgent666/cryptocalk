@@ -499,6 +499,17 @@
   color: var(--color-text);
 }
 
+.input-group label:has(.label-hint) {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.input-group label .label-unit {
+  text-transform: none;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
 .label-hint {
   font-size: 0.75rem;
   font-weight: 500;
@@ -548,18 +559,8 @@
   user-select: none;
 }
 
-.input-unit {
-  margin-left: auto;
-  padding-right: 10px;
-  color: var(--color-text-muted);
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
 .input-with-prefix .input-prefix,
-.input-with-prefix .input-unit,
-.input-with-unit .input-prefix,
-.input-with-unit .input-unit {
+.input-with-unit .input-prefix {
   display: none;
 }
 
@@ -669,6 +670,7 @@
 
 .toggle-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -701,6 +703,11 @@
   border-right: 1px solid var(--color-border);
 }
 
+/* Line between rows when long names wrap; on the first row the group cuts it off. */
+.toggle-btn {
+  box-shadow: 0 -1px 0 var(--color-border);
+}
+
 .toggle-btn.active {
   background-color: var(--color-primary-light);
   color: var(--color-primary-text);
@@ -709,7 +716,7 @@
 
 .calc-two-col-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1572,7 +1579,8 @@ main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coi
   body.calc-mobile-ux .calculator-section .calc-two-col-grid,
   body.calc-mobile-ux .calculator-section .calc-three-col-grid,
   body.calc-mobile-ux .calculator-section .compare-cards-grid {
-    grid-template-columns: 1fr;
+    /* Not plain 1fr: a row of buttons inside would stretch the column past the card. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 

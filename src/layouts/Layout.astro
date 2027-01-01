@@ -360,8 +360,10 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
             const collapsible = document.createElement('div');
             collapsible.className = 'seo-mobile-collapsible';
 
-            while (container.firstChild) {
-              collapsible.appendChild(container.firstChild);
+            // The quick answer and the tables stay readable, only the guide below them is folded.
+            const open = container.querySelector(':scope > [data-guide-rest]') || container.querySelector(':scope > .quick-answer:first-child');
+            while (open ? open.nextSibling : container.firstChild) {
+              collapsible.appendChild(open ? open.nextSibling : container.firstChild);
             }
 
             const toggle = document.createElement('button');

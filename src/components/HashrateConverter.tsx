@@ -23,10 +23,10 @@ const UNITS = [
 
 const TYPICAL_HASHRATES = [
     { device: 'CPU (RandomX / Monero)', hashrate: '5 - 15 KH/s', unitId: 'kh' },
-    { device: 'RTX 4090 (KawPow)', hashrate: '~60 MH/s', unitId: 'mh' },
-    { device: 'GPU on Ethash', hashrate: '30 - 120 MH/s', unitId: 'mh' },
+    { device: 'RTX 4090 (KawPow)', hashrate: '67 MH/s', unitId: 'mh' },
+    { device: 'RTX 4090 (Etchash)', hashrate: '127 MH/s', unitId: 'mh' },
     { device: 'Antminer S21 Hyd (SHA-256)', hashrate: '335 TH/s', unitId: 'th' },
-    { device: 'Bitcoin ASIC (SHA-256)', hashrate: '100 - 400 TH/s', unitId: 'th' },
+    { device: 'Bitcoin ASIC (SHA-256)', hashrate: '100 - 600 TH/s', unitId: 'th' },
     { device: 'Bitcoin Network Total', hashrate: `~${Math.round(NETWORK_EH)} EH/s`, unitId: 'eh' },
 ];
 
@@ -166,16 +166,16 @@ function HashrateConverter({ lang = 'en' }: { lang?: string }) {
                             <button
                                 className="pill-btn"
                                 style={{ textAlign: 'left', padding: '8px 12px', fontSize: '0.8rem' }}
-                                onClick={() => handleQuickFill('60', 'mh')}
+                                onClick={() => handleQuickFill('67', 'mh')}
                             >
-                                {getUiString(lang, 'RTX 4090 (KawPow) — 60 MH/s')}
+                                {getUiString(lang, 'RTX 4090 (KawPow) — 67 MH/s')}
                             </button>
                             <button
                                 className="pill-btn"
                                 style={{ textAlign: 'left', padding: '8px 12px', fontSize: '0.8rem' }}
-                                onClick={() => handleQuickFill('100', 'mh')}
+                                onClick={() => handleQuickFill('127', 'mh')}
                             >
-                                {getUiString(lang, 'GPU on Ethash — 100 MH/s')}
+                                {getUiString(lang, 'RTX 4090 (Etchash) — 127 MH/s')}
                             </button>
                             <button
                                 className="pill-btn"

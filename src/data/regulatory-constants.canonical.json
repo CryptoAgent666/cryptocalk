@@ -4,20 +4,20 @@
     "type": "crypto / cross-jurisdiction",
     "generated": "2026-06-23",
     "note": "Audit ledger (NOT imported by site). Regulatory surface = per-country crypto TAX rules + BTC/ETH PROTOCOL consensus facts. The bulk of 131 calculators are formula/market (no regulatory constants). Live values are hardcoded in src/components/*.tsx — apply fixes there.",
-    "total": 113,
-    "regulatory": 84,
+    "total": 117,
+    "regulatory": 88,
     "formula_or_market": 29,
     "conflicts": 0,
     "status_summary": {
-      "current": 90,
-      "unverified": 14,
-      "removed": 9
+      "current": 87,
+      "removed": 15,
+      "unverified": 13
     },
     "themes": {
       "network": 28,
       "capital_gains": 26,
+      "block_reward": 15,
       "inheritance_tax": 14,
-      "block_reward": 13,
       "staking_protocol": 12,
       "allowance": 7,
       "income_tax": 5,
@@ -58,7 +58,7 @@
       "HalvingCalculator": 9,
       "ValidatorCalculator": 9,
       "MiningCoinSwitcherCalculator": 9,
-      "GpuMiningCalculator": 6,
+      "GpuMiningCalculator": 8,
       "BitcoinEnergyCalculator": 4,
       "MiningCalculator": 4,
       "TaxLossHarvestingCalculator": 3,
@@ -451,13 +451,13 @@
       "theme": "block_reward",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/GpuMiningCalculator.tsx:64"
+        "src/data/gpu-network.ts"
       ],
       "last_updated_hint": "2026-06-23",
       "source_hint": "Ergo emission schedule (currently ~3 ERG/block tail); 2-min block time. whattomine block_reward (live) preferred.",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4).",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). | 2027-01-02: the table moved from GpuMiningCalculator.tsx to src/data/gpu-network.ts, the only place for both the calculator and the coin switcher tab. The code multiplies by the measured block time that belongs to the same nethash, this record keeps the target of the protocol.",
       "official_value": "blockReward 3, blockTime 120",
       "source_url": "https://docs.ergoplatform.com/mining/emission/"
     },
@@ -472,13 +472,13 @@
       "theme": "block_reward",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/GpuMiningCalculator.tsx:62"
+        "src/data/gpu-network.ts"
       ],
       "last_updated_hint": "2026-08-02",
       "source_hint": "Ethereum Classic 5M20 monetary policy; ~13s block time. whattomine block_reward (live).",
       "conflict": false,
       "status": "current",
-      "notes": "FIXED 2026-08-02: was 2.048 = ECIP-1017 ERA 5. Era 6 began at block 25,000,000 on 22 Jul 2026 (-20%) → 1.6384; our value went stale 11 days before this check. blockTime 13 s confirmed (measured avg 13.09). ⚠ Era 7 at block 30,000,001 → 1.31072, estimated Aug-Sep 2028. Source repointed off bitinfocharts to the ECIP. 2026-08-29 reconcile: ledger aligned to the value applied in src/components (verified by reading the .tsx); no code change. Primary-source verification date left as recorded. Source detail: blockReward 1.6384 (ECIP-1017 era 6), blockTime 13",
+      "notes": "FIXED 2026-08-02: was 2.048 = ECIP-1017 ERA 5. Era 6 began at block 25,000,000 on 22 Jul 2026 (-20%) → 1.6384; our value went stale 11 days before this check. blockTime 13 s confirmed (measured avg 13.09). ⚠ Era 7 at block 30,000,001 → 1.31072, estimated Aug-Sep 2028. Source repointed off bitinfocharts to the ECIP. 2026-08-29 reconcile: ledger aligned to the value applied in src/components (verified by reading the .tsx); no code change. Primary-source verification date left as recorded. Source detail: blockReward 1.6384 (ECIP-1017 era 6), blockTime 13 | 2027-01-02: the table moved from GpuMiningCalculator.tsx to src/data/gpu-network.ts, the only place for both the calculator and the coin switcher tab. The code multiplies by the measured block time that belongs to the same nethash, this record keeps the target of the protocol.",
       "official_value": "blockReward 1.6384, blockTime 13",
       "source_url": "https://ecips.ethereumclassic.org/ECIPs/ecip-1017"
     },
@@ -514,14 +514,14 @@
       "theme": "block_reward",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/GpuMiningCalculator.tsx:68"
+        "src/data/gpu-network.ts"
       ],
       "last_updated_hint": "2026-12-06",
       "verified_date": "2026-12-06",
       "source_hint": "Kaspa consensus SUBSIDY_BY_MONTH_TABLE (div_ceil by BPS; 10 BPS = 0.1 s since Crescendo). Live figure for the monthly rollover: GET https://api.kaspa.org/info/blockreward. Decays ~5.6%/month by design.",
       "conflict": false,
       "status": "current",
-      "notes": "Monthly emission step applied 2026-12-06 by the scheduled task cryptocalk-kaspa-emission-2026-12 (ran on time). GET api.kaspa.org/info/blockreward = 1.8354048. Consensus check: rusty-kaspa consensus/src/processes/coinbase.rs SUBSIDY_BY_MONTH_TABLE[55] = 1835404799 sompi, div_ceil(10 BPS) = 183540480 sompi = 1.83540480 KAS, identical to the API. Month index m = 55: virtualDaaScore 611,248,882 (api.kaspa.org/info/network, 2026-12-06 08:26 UTC) is past the month-55 boundary DAA 610,101,000 (crescendo 110,165,000 + 10 x (55 x 2,629,800 - (110,165,000 - 15,519,600))); floor(((crescendo - defl) + (daa - crescendo)/10) / 2,629,800) = 55.04. Float cross-check -12 x log2(1.8354048 x 10 / 440) = 55.0000. The whole subsidy goes to the miner (no dev fund, no masternodes), so the value is used as-is. Next step: month 56 at DAA 636,399,000 (~2027-01-04 11:00 UTC) -> table entry 1732391443 -> 1.73239145.",
+      "notes": "Monthly emission step applied 2026-12-06 by the scheduled task cryptocalk-kaspa-emission-2026-12 (ran on time). GET api.kaspa.org/info/blockreward = 1.8354048. Consensus check: rusty-kaspa consensus/src/processes/coinbase.rs SUBSIDY_BY_MONTH_TABLE[55] = 1835404799 sompi, div_ceil(10 BPS) = 183540480 sompi = 1.83540480 KAS, identical to the API. Month index m = 55: virtualDaaScore 611,248,882 (api.kaspa.org/info/network, 2026-12-06 08:26 UTC) is past the month-55 boundary DAA 610,101,000 (crescendo 110,165,000 + 10 x (55 x 2,629,800 - (110,165,000 - 15,519,600))); floor(((crescendo - defl) + (daa - crescendo)/10) / 2,629,800) = 55.04. Float cross-check -12 x log2(1.8354048 x 10 / 440) = 55.0000. The whole subsidy goes to the miner (no dev fund, no masternodes), so the value is used as-is. Next step: month 56 at DAA 636,399,000 (~2027-01-04 11:00 UTC) -> table entry 1732391443 -> 1.73239145. | 2027-01-02: the table moved from GpuMiningCalculator.tsx to src/data/gpu-network.ts, the only place for both the calculator and the coin switcher tab. The code multiplies by the measured block time that belongs to the same nethash, this record keeps the target of the protocol.",
       "official_value": "blockReward 1.83540480, blockTime 0.1",
       "source_url": "https://raw.githubusercontent.com/kaspanet/rusty-kaspa/master/consensus/src/processes/coinbase.rs"
     },
@@ -536,15 +536,60 @@
       "theme": "block_reward",
       "is_regulatory": true,
       "surfaces": [
-        "src/components/GpuMiningCalculator.tsx:63"
+        "src/data/gpu-network.ts"
       ],
-      "last_updated_hint": "2026-06-23",
-      "source_hint": "Ravencoin protocol; 1-min block time; halving ~every 2,100,000 blocks (~Jan 2026 → 1250 RVN). Verify current subsidy.",
+      "last_updated_hint": "2027-01-02",
+      "source_hint": "GetBlockSubsidy: 5000 >> (height / 2,100,000). Height 4,694,426 on 2027-01-01 = two halvings = 1250 RVN. Next halving at block 6,300,000 (~January 2030).",
       "conflict": false,
       "status": "current",
-      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4).",
+      "notes": "Reconciled 2026-06-23: re-verified (web), fixed in .tsx, deployed (web + OTA 1.6.4). | 2027-01-02: the table moved from GpuMiningCalculator.tsx to src/data/gpu-network.ts, the only place for both the calculator and the coin switcher tab. The code multiplies by the measured block time that belongs to the same nethash, this record keeps the target of the protocol.",
       "official_value": "blockReward 1250, blockTime 60",
-      "source_url": "https://www.nicehash.com/countdown/rvn-halving-2026-01-11-12-00"
+      "source_url": "https://raw.githubusercontent.com/RavenProject/Ravencoin/master/src/validation.cpp",
+      "verified_date": "2027-01-02"
+    },
+    {
+      "id": "GpuMiningCalculator__COINS.ZANO.blockReward / blockTime",
+      "calculator": "GpuMiningCalculator",
+      "key": "COINS.ZANO.blockReward / blockTime",
+      "value": "blockReward 1, blockTime 120",
+      "unit": "ZANO per block / seconds",
+      "jurisdiction": "",
+      "law": "Zano consensus (ProgPowZ, hybrid PoW + PoS)",
+      "theme": "block_reward",
+      "is_regulatory": true,
+      "surfaces": [
+        "src/data/gpu-network.ts"
+      ],
+      "last_updated_hint": "2027-01-02",
+      "verified_date": "2027-01-02",
+      "source_hint": "CURRENCY_BLOCK_REWARD = 1 coin, DIFFICULTY_POW_TARGET = 120 s",
+      "conflict": false,
+      "status": "current",
+      "notes": "Fixed reward, no halvings. whattomine shows the same 1.0 ZANO and 120 s.",
+      "official_value": "blockReward 1, blockTime 120",
+      "source_url": "https://raw.githubusercontent.com/hyle-team/zano/master/src/currency_core/currency_config.h"
+    },
+    {
+      "id": "GpuMiningCalculator__COINS.PRL.blockReward / blockTime",
+      "calculator": "GpuMiningCalculator",
+      "key": "COINS.PRL.blockReward / blockTime",
+      "value": "2,100,000,000 x C / ((h + C)(h - 1 + C)), C = 650226 blocks of 194 s",
+      "unit": "PRL per block at height h",
+      "jurisdiction": "",
+      "law": "Pearl consensus (PearlHash)",
+      "theme": "block_reward",
+      "is_regulatory": true,
+      "surfaces": [
+        "src/data/gpu-network.ts"
+      ],
+      "last_updated_hint": "2027-01-02",
+      "verified_date": "2027-01-02",
+      "source_hint": "CalcBlockSubsidy; C = 4 x 365 x 86400 / 194 from chaincfg/params.go",
+      "conflict": false,
+      "status": "current",
+      "notes": "2,053.65 PRL at block 165,194 (whattomine and pearltrack.io show the same). Falls about 3% a month by formula, so there is no date to put into a calendar; the page takes the current figure from the live feed.",
+      "official_value": "2,100,000,000 x C / ((h + C)(h - 1 + C)), C = 650226 blocks of 194 s",
+      "source_url": "https://raw.githubusercontent.com/pearl-research-labs/pearl/HEAD/node/blockchain/validate.go"
     },
     {
       "id": "HalvingCalculator__BLOCKS_PER_DAY",
@@ -1859,6 +1904,52 @@
       "notes": "Per-coin fallback USD prices. Market data — is_regulatory=false. | 2026-10-13 calkcheck: these fallbacks are what EVERY visitor sees — both CORS proxies of the live whattomine path are dead (api.codetabs.com times out after 20 s; corsproxy.io answers 403 keyless_legacy_url). Live on 2026-10-13: BTC difficulty 132.7T, price ~$83,500 (vs 145T / $77,300 here). Not refreshed in this pass; needs a server-side proxy or a dated-snapshot refresh. | 2026-10-13 (later): live path restored — both mining calculators now read whattomine through our own Cloudflare Worker (/api/whattomine?kind=asic|gpu, whitelist of the two feeds, 10-min cache), so these numbers are only the last-resort snapshot. Refreshed to whattomine on 2026-10-13 (prices matched CoinGecko within 0.3%); the calculator labels the snapshot with that date when it falls back. | 2026-10-13 (later): DOGE added for merged mining: whattomine 1.0112e-6 BTC = $0.08455 at 21:53 NZDT; CoinGecko $0.08407 at 22:2x."
     },
     {
+      "id": "AsicMiningCalculator__NETWORK_DATA.XMR.blockReward",
+      "calculator": "AsicMiningCalculator",
+      "key": "NETWORK_DATA.XMR.blockReward",
+      "value": 0.6,
+      "unit": "XMR",
+      "jurisdiction": "",
+      "law": "Monero consensus / tail emission",
+      "theme": "block_reward",
+      "is_regulatory": true,
+      "surfaces": [
+        "src/components/AsicMiningCalculator.tsx"
+      ],
+      "last_updated_hint": "2027-01-02",
+      "source_hint": "monero cryptonote_config.h",
+      "conflict": false,
+      "status": "current",
+      "notes": "ADDED 2027-01-02 with the Antminer X9. FINAL_SUBSIDY_PER_MINUTE = 300000000000 atomic units (0.3 XMR) x 2 minutes per block = 0.6 XMR, in force since the tail emission began in June 2022, with no end date. whattomine adds the fees: 0.6001.",
+      "official_value": 0.6,
+      "source_url": "https://raw.githubusercontent.com/monero-project/monero/master/src/cryptonote_config.h",
+      "verified_date": "2027-01-02",
+      "verify_method": "primary source (cryptonote_config.h) + whattomine block_reward 0.6001"
+    },
+    {
+      "id": "AsicMiningCalculator__NETWORK_DATA.XMR.blockTime",
+      "calculator": "AsicMiningCalculator",
+      "key": "NETWORK_DATA.XMR.blockTime",
+      "value": 120,
+      "unit": "seconds",
+      "jurisdiction": "",
+      "law": "Monero consensus / tail emission",
+      "theme": "block_time",
+      "is_regulatory": true,
+      "surfaces": [
+        "src/components/AsicMiningCalculator.tsx"
+      ],
+      "last_updated_hint": "2027-01-02",
+      "source_hint": "monero cryptonote_config.h",
+      "conflict": false,
+      "status": "current",
+      "notes": "ADDED 2027-01-02. DIFFICULTY_TARGET_V2 = 120 seconds.",
+      "official_value": 120,
+      "source_url": "https://raw.githubusercontent.com/monero-project/monero/master/src/cryptonote_config.h",
+      "verified_date": "2027-01-02",
+      "verify_method": "primary source (cryptonote_config.h) + whattomine block_reward 0.6001"
+    },
+    {
       "id": "BitcoinEnergyCalculator__CO2_PER_KWH",
       "calculator": "BitcoinEnergyCalculator",
       "key": "CO2_PER_KWH",
@@ -1943,20 +2034,21 @@
       "id": "GpuMiningCalculator__COINS.*.price / networkHashrate",
       "calculator": "GpuMiningCalculator",
       "key": "COINS.*.price / networkHashrate",
-      "value": "price ETC 8.23, RVN 0.0016, ERGO 0.303, KAS 0.039 (USD); networkHashrate ETC 146.8e6, RVN 609.4e3, ERGO 515.3e3, KAS 341.6e9 (MH/s)",
+      "value": "snapshot 2027-01-01 (USD; MH/s): PRL 1.4, 1.0395e14; QTC 17, 1.955e7; CFX 0.0283, 296260; ZANO 2.49, 115400; ERG 0.15, 416500; RVN 0.000461, 362800; ETC 4.6, 1.1227e8; KAS 0.021, 2.7029e11",
       "unit": "USD / MH/s",
       "jurisdiction": "",
       "law": "Coin market price + network hashrate (market/live)",
       "theme": "network",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/GpuMiningCalculator.tsx:71-78"
+        "src/data/gpu-network.ts"
       ],
-      "last_updated_hint": "2026-10-13",
-      "source_hint": "whattomine nethash + exchange_rate, CoinGecko (live).",
+      "last_updated_hint": "2027-01-02",
+      "source_hint": "whattomine nethash, block_time and exchange_rate; prices within 1% of CoinGecko.",
       "conflict": false,
-      "status": "unverified",
-      "notes": "Per-coin fallback USD prices and network hashrates. Both are market/live metrics — is_regulatory=false. networkHashrate auto-moves with miners; price is exchange-driven. | 2026-10-13 (later): live path restored — both mining calculators now read whattomine through our own Cloudflare Worker (/api/whattomine?kind=asic|gpu, whitelist of the two feeds, 10-min cache), so these numbers are only the last-resort snapshot. Refreshed to whattomine on 2026-10-13 (prices matched CoinGecko within 0.3%); the calculator labels the snapshot with that date when it falls back. Unit bug fixed in the same pass: the old networkHashrate values (ETC 200,000, ERGO 15,000, KAS 300,000,000) were GH/s-scale numbers in an MH/s field (live: ETC 146.8 TH/s, ERGO 515 GH/s, KAS 341.6 PH/s), so whenever the snapshot was in use — i.e. for every visitor while the proxies were dead — GPU revenue on ETC/ERGO/KAS was overstated ~700–1,100× (RTX 4090 on ETC: ~$57/day instead of ~$0.07). RVN was 8× the other way."
+      "status": "current",
+      "notes": "Per-coin fallback USD prices and network hashrates. Both are market/live metrics — is_regulatory=false. networkHashrate auto-moves with miners; price is exchange-driven. | 2026-10-13 (later): live path restored — both mining calculators now read whattomine through our own Cloudflare Worker (/api/whattomine?kind=asic|gpu, whitelist of the two feeds, 10-min cache), so these numbers are only the last-resort snapshot. Refreshed to whattomine on 2026-10-13 (prices matched CoinGecko within 0.3%); the calculator labels the snapshot with that date when it falls back. Unit bug fixed in the same pass: the old networkHashrate values (ETC 200,000, ERGO 15,000, KAS 300,000,000) were GH/s-scale numbers in an MH/s field (live: ETC 146.8 TH/s, ERGO 515 GH/s, KAS 341.6 PH/s), so whenever the snapshot was in use — i.e. for every visitor while the proxies were dead — GPU revenue on ETC/ERGO/KAS was overstated ~700–1,100× (RTX 4090 on ETC: ~$57/day instead of ~$0.07). RVN was 8× the other way. | 2027-01-02: hash rates and power of 70 cards per coin are in src/data/gpu-cards.ts (WhatToMine card pages, read 2027-01-01). Until then every coin was computed with the Ethash rate of the card, and the coins that pay best on cards (Pearl, Quantus, Zano, Conflux) were missing.",
+      "verified_date": "2027-01-02"
     },
     {
       "id": "HalvingCalculator__NETWORK_HASHRATE_THS",
@@ -2054,13 +2146,13 @@
       "theme": "network",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
+        "src/components/MiningCoinSwitcherCalculator.tsx (removed 2027-01-02)"
       ],
       "last_updated_hint": "2026-12-27",
       "source_hint": "mempool.space + blockstream.info (difficulty); CoinGecko + CoinPaprika (price).",
       "conflict": false,
-      "status": "current",
-      "notes": "BTC difficulty 126,670,117,964,737 since block 981,792 (2026-12-27 05:08 UTC; mempool.space block header == blockstream.info); 3.125 BTC/block -> 4.9628338e-7 BTC per TH/s per day. Price CoinGecko $49,166 / CoinPaprika $49,189 -> 49,180.",
+      "status": "removed",
+      "notes": "BTC difficulty 126,670,117,964,737 since block 981,792 (2026-12-27 05:08 UTC; mempool.space block header == blockstream.info); 3.125 BTC/block -> 4.9628338e-7 BTC per TH/s per day. Price CoinGecko $49,166 / CoinPaprika $49,189 -> 49,180. | REMOVED 2027-01-02: the tab no longer has figures of its own. Bitcoin comes from MARKET_SNAPSHOT (btc, btcDifficultyT).",
       "official_value": "price 49180, dailyPerHash 0.00000049628338",
       "verified_date": "2026-12-27",
       "verify_method": "two independent network reads + two price sources (CoinGecko + CoinPaprika/whattomine)",
@@ -2077,7 +2169,7 @@
       "theme": "network",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
+        "src/components/MiningCoinSwitcherCalculator.tsx"
       ],
       "last_updated_hint": "2026-09-10",
       "source_hint": "Bitmain S21 spec (200 Th/s at 3500 W = 17.5 J/TH).",
@@ -2271,13 +2363,13 @@
       "theme": "network",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
+        "src/components/MiningCoinSwitcherCalculator.tsx (removed 2027-01-02)"
       ],
       "last_updated_hint": "2026-12-27",
       "source_hint": "api.kaspa.org hashrate + difficulty; CoinGecko + CoinPaprika (price).",
       "conflict": false,
-      "status": "current",
-      "notes": "KAS hashrate 2.73737e17 H/s (api.kaspa.org/info/hashrate) / 2.73903e17 (whattomine); emission 1.83540480 x 10 x 86400 = 1,585,790 KAS/day (month 55) -> 0.005791360 KAS per GH/s per day. Price CoinGecko $0.024130 / CoinPaprika $0.024149 -> 0.0241. Read 2026-12-27.",
+      "status": "removed",
+      "notes": "KAS hashrate 2.73737e17 H/s (api.kaspa.org/info/hashrate) / 2.73903e17 (whattomine); emission 1.83540480 x 10 x 86400 = 1,585,790 KAS/day (month 55) -> 0.005791360 KAS per GH/s per day. Price CoinGecko $0.024130 / CoinPaprika $0.024149 -> 0.0241. Read 2026-12-27. | REMOVED 2027-01-02: the tab no longer has figures of its own. It reads src/data/gpu-network.ts, the same as the GPU calculator; a monthly re-derivation of dailyPerHash is not needed any more.",
       "official_value": "price 0.0241, dailyPerHash 0.005791360",
       "source_url": null,
       "verified_date": "2026-12-27",
@@ -2294,13 +2386,13 @@
       "theme": "network",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
+        "src/components/MiningCoinSwitcherCalculator.tsx (removed 2027-01-02)"
       ],
       "last_updated_hint": "2026-12-27",
       "source_hint": "whattomine + 2miners (nethash, block reward); CoinGecko + CoinPaprika (price).",
       "conflict": false,
-      "status": "current",
-      "notes": "RVN hashrate 344.3 GH/s (whattomine nethash) / 346.5 GH/s (2miners node networkhashps); 1250 RVN per 60 s block = 1,800,000 RVN/day -> 5.211208 RVN per MH/s per day. Price CoinGecko $0.00056486 / CoinPaprika $0.00056531 -> 0.000565. Read 2026-12-27.",
+      "status": "removed",
+      "notes": "RVN hashrate 344.3 GH/s (whattomine nethash) / 346.5 GH/s (2miners node networkhashps); 1250 RVN per 60 s block = 1,800,000 RVN/day -> 5.211208 RVN per MH/s per day. Price CoinGecko $0.00056486 / CoinPaprika $0.00056531 -> 0.000565. Read 2026-12-27. | REMOVED 2027-01-02: the tab no longer has figures of its own. It reads src/data/gpu-network.ts, the same as the GPU calculator; a monthly re-derivation of dailyPerHash is not needed any more.",
       "official_value": "price 0.000565, dailyPerHash 5.211208",
       "source_url": null,
       "verified_date": "2026-12-27",
@@ -2317,13 +2409,13 @@
       "theme": "network",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
+        "src/components/MiningCoinSwitcherCalculator.tsx (removed 2027-01-02)"
       ],
       "last_updated_hint": "2026-12-27",
       "source_hint": "whattomine + api.ergoplatform.com (nethash); CoinGecko + CoinPaprika (price).",
       "conflict": false,
-      "status": "current",
-      "notes": "ERG hashrate 415.0 GH/s (whattomine) / 392.2 GH/s (api.ergoplatform.com/info); 3 ERG miner reward, 115.7 s measured over the last 700 blocks (1,946,430 -> 1,947,130) = 2,239.4 ERG/day -> 0.005548585 ERG per MH/s per day. Price CoinGecko $0.152744 / whattomine $0.15222 -> 0.1527. Read 2026-12-27.",
+      "status": "removed",
+      "notes": "ERG hashrate 415.0 GH/s (whattomine) / 392.2 GH/s (api.ergoplatform.com/info); 3 ERG miner reward, 115.7 s measured over the last 700 blocks (1,946,430 -> 1,947,130) = 2,239.4 ERG/day -> 0.005548585 ERG per MH/s per day. Price CoinGecko $0.152744 / whattomine $0.15222 -> 0.1527. Read 2026-12-27. | REMOVED 2027-01-02: the tab no longer has figures of its own. It reads src/data/gpu-network.ts, the same as the GPU calculator; a monthly re-derivation of dailyPerHash is not needed any more.",
       "official_value": "price 0.1527, dailyPerHash 0.005548585",
       "source_url": null,
       "verified_date": "2026-12-27",
@@ -2340,13 +2432,13 @@
       "theme": "network",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
+        "src/components/MiningCoinSwitcherCalculator.tsx (removed 2027-01-02)"
       ],
       "last_updated_hint": "2026-12-27",
       "source_hint": "backend.mainnet.alephium.org (hashrate + supply series); CoinGecko + CoinPaprika (price).",
       "conflict": false,
-      "status": "current",
-      "notes": "ALPH hashrate 5.12238e15 H/s (backend daily) / 4.75058e15 (full node current-hashrate); emission from backend /infos/supply total, day-over-day deltas 23,723 / 23,675 / 23,696 -> 23,698 ALPH/day -> 0.004800549 ALPH per GH/s per day. Price CoinGecko $0.025648 / CoinPaprika $0.025737 -> 0.0257. Read 2026-12-27.",
+      "status": "removed",
+      "notes": "ALPH hashrate 5.12238e15 H/s (backend daily) / 4.75058e15 (full node current-hashrate); emission from backend /infos/supply total, day-over-day deltas 23,723 / 23,675 / 23,696 -> 23,698 ALPH/day -> 0.004800549 ALPH per GH/s per day. Price CoinGecko $0.025648 / CoinPaprika $0.025737 -> 0.0257. Read 2026-12-27. | REMOVED 2027-01-02: the tab no longer has figures of its own. Alephium dropped: mined with ASICs, a card earned under a cent a day.",
       "official_value": "price 0.0257, dailyPerHash 0.004800549",
       "source_url": null,
       "verified_date": "2026-12-27",
@@ -2384,13 +2476,13 @@
       "theme": "network",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
+        "src/components/MiningCoinSwitcherCalculator.tsx (removed 2027-01-02)"
       ],
       "last_updated_hint": "2026-09-10",
       "source_hint": "minerstat per-algorithm benchmarks (updated 2026-08-29) + 2CryptoCalc, averaged.",
       "conflict": false,
-      "status": "current",
-      "notes": "Replaced the previous table, which carried MH/s figures under GH/s labels (kaspa 1450, ergo 320) and a Blake3 value ~4x too high (alephium 12 GH/s vs a measured 2.8). Values are now the mean of two measured sources where both cover the algorithm. Two minerstat entries rejected as internally impossible and the other source used: RTX 4090 KAWPOW 120 MH/s (its own ProgPoW-family siblings sit at 64-68 MH/s and KawPow is memory-bandwidth-bound, while a 4090 has only 1.08x a 3090's bandwidth), and RTX 4080 Blake3 3.6 GH/s (above its own 4090 figure) — the 4080 is scaled from the 4090 by the same-architecture kHeavyHash ratio instead. Power stays at card TDP, so these are stock figures; an undervolted rig does better than the page shows.",
+      "status": "removed",
+      "notes": "Replaced the previous table, which carried MH/s figures under GH/s labels (kaspa 1450, ergo 320) and a Blake3 value ~4x too high (alephium 12 GH/s vs a measured 2.8). Values are now the mean of two measured sources where both cover the algorithm. Two minerstat entries rejected as internally impossible and the other source used: RTX 4090 KAWPOW 120 MH/s (its own ProgPoW-family siblings sit at 64-68 MH/s and KawPow is memory-bandwidth-bound, while a 4090 has only 1.08x a 3090's bandwidth), and RTX 4080 Blake3 3.6 GH/s (above its own 4090 figure) — the 4080 is scaled from the 4090 by the same-architecture kHeavyHash ratio instead. Power stays at card TDP, so these are stock figures; an undervolted rig does better than the page shows. | REMOVED 2027-01-02: replaced by src/data/gpu-cards.ts.",
       "official_value": "RTX 4090: kaspa 1.79 GH/s / ravencoin 65 MH/s / ergo 325 MH/s / alephium 2.8 GH/s; RTX 4080: 1.42/45/168/2.2; RTX 3090: 0.99/64/248/1.6; RTX 3080: 0.83/52/192/1.3",
       "source_url": null,
       "verified_date": "2026-09-10",
@@ -2407,7 +2499,7 @@
       "theme": "network",
       "is_regulatory": false,
       "surfaces": [
-        "src/components/MiningCoinSwitcherCalculator.tsx:60-75"
+        "src/components/MiningCoinSwitcherCalculator.tsx"
       ],
       "last_updated_hint": "2026-09-10",
       "source_hint": "Bitmain KS5 spec (20 Th/s, 3150 W); minerstat lists the same 20 TH/s.",

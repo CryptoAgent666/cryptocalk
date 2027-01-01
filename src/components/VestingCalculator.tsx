@@ -419,7 +419,6 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                                 step="1"
                                 min="0"
                              onFocus={(e) => e.target.select()} />
-                            <span className="input-unit">{getUiString(lang, 'months')}</span>
                         </div>
                     </div>
 
@@ -450,7 +449,6 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                                 step="1"
                                 min="1"
                              onFocus={(e) => e.target.select()} />
-                            <span className="input-unit">{getUiString(lang, 'months')}</span>
                         </div>
                     </div>
 

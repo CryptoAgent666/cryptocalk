@@ -63,7 +63,7 @@ const translations: Record<Lang, Translations> = {
         footerContactUs: 'Contact Us',
         footerTerms: 'Terms of Service',
         footerUpdates: 'Updates',
-        footerDisclaimer: '© 2026 CryptoCalk. All rights reserved. For informational purposes only — not financial advice.',
+        footerDisclaimer: `© ${new Date().getFullYear()} CryptoCalk. All rights reserved. For informational purposes only — not financial advice.`,
     },
 
     ru: {
@@ -92,7 +92,7 @@ const translations: Record<Lang, Translations> = {
         footerContactUs: 'Связаться с нами',
         footerTerms: 'Условия использования',
         footerUpdates: 'Обновления',
-        footerDisclaimer: '© 2026 CryptoCalk. Все права защищены. Только для информационных целей — не является финансовой рекомендацией.',
+        footerDisclaimer: `© ${new Date().getFullYear()} CryptoCalk. Все права защищены. Только для информационных целей — не является финансовой рекомендацией.`,
     },
 };
 

@@ -1,4 +1,6 @@
 import type { Lang } from './utils';
+import { GPU_CONTENT } from '../data/gpu-guide';
+import { ASIC_CONTENT, BTC_GUIDE } from '../data/asic-guide';
 import type { SeoBodyContent } from './seo-body-text';
 
 type CalcOverride = Pick<SeoBodyContent, 'how' | 'inputs'> & { quickAnswer?: string };
@@ -33,14 +35,14 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'mining-calculator': {
     ru: {
-      quickAnswer: 'Введите хешрейт, энергопотребление и стоимость электричества для оценки суточного дохода от майнинга Bitcoin. При 140 TH/s (Antminer S19 XP, 3010 Вт) и $0,06/кВт·ч выручка — около {{140e12/(btcDifficultyT*1e12*4294967296)*86400*3.125*btc|rusd:2}} в день, заметно меньше примерно $4,33 в день за электричество (убыток около {{3010/1000*24*0.06-140e12/(btcDifficultyT*1e12*4294967296)*86400*3.125*btc|rusd:2}} в день; сложность и цена {{asof_ru_gen}}, BTC ~{{btc|rusd}}).',
+      quickAnswer: BTC_GUIDE.ru.quickAnswer,
       how: [
-      `Калькулятор майнинга показывает, прибыльна ли ваша конфигурация оборудования, сравнивая расчётный суточный доход с затратами на электроэнергию и операционными расходами. Введите хешрейт, потребляемую мощность в ваттах, тариф на электричество и процент комиссии пула.`,
-      `Используйте для оценки покупки оборудования: введите характеристики и цену рассматриваемого ASIC и ваш тариф на электроэнергию, чтобы увидеть срок окупаемости. Цена Bitcoin подтягивается в реальном времени и не редактируется, поэтому для стресс-теста при цене на 30% ниже возьмите 70% дохода в USD и вычтите стоимость электричества.`
+      `Выберите майнер из списка или введите хешрейт и мощность вручную, затем укажите тариф на электричество и комиссию пула. Калькулятор покажет, сколько биткоинов вы добудете за день, неделю, месяц и год и что останется после электричества.`,
+      `Если ввести цену майнера, появится срок окупаемости. Цена биткоина подтягивается сама, поэтому, чтобы проверить падение на 30%, возьмите 70% дохода в долларах и вычтите то же электричество.`
       ],
       inputs: [
-      `Хешрейт вводится в TH/s — в этих единицах его указывают ASIC-майнеры для Bitcoin; выбор модели в списке «ASIC-майнер» сам заполняет хешрейт, энергопотребление и стоимость оборудования. Мощность потребления в ваттах берётся из характеристик оборудования; добавьте 10–15% накладных расходов на КПД блока питания.`,
-      `Комиссия пула обычно составляет от 0% до 2%. Сложность сети подтягивается из актуальных данных, а награда за блок зафиксирована на 3,125 BTC; ни то, ни другое редактировать нельзя, поэтому прогноз исходит из текущего состояния сети.`
+      `Хешрейт вводится в TH/s, в этих единицах его указывают производители. При выборе модели заполняются хешрейт, мощность и самая низкая цена в магазинах на 2 января 2027 года. Мощность указана вместе с блоком питания, прибавлять к ней ничего не нужно.`,
+      `Комиссия пула обычно составляет от 1 до 4%, смотря как пул платит: за найденный блок или за каждую решённую задачу. Сложность сети приходит из актуальных данных, награда за блок равна 3,125 BTC до следующего халвинга.`
       ],
     },
   },
@@ -320,30 +322,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
   },
-  'gpu-mining-calculator': {
-    en: {
-      quickAnswer: 'GPU mining profit = coin reward per day × price − electricity − pool fee. At December 2026 network conditions an RTX 4090 grosses about $0.28/day on Ergo, $0.19 on Ravencoin, about $0.04/day on Ethereum Classic and under a cent on Kaspa, while its power costs $0.84–1.08/day at $0.10/kWh, so every coin runs at a loss; break-even needs electricity below about $0.025/kWh.',
-      how: [
-      `The GPU Mining Calculator estimates profitability for Ravencoin, Ergo, Ethereum Classic, and Kaspa. Enter your GPU hashrate, power consumption, electricity rate, and pool fee to see daily, monthly and yearly revenue and profit projections alongside a hardware payback period.`,
-      `Use it to compare mining different coins with the same GPU setup, a 3080 Ti might earn more mining Kaspa than ETC depending on current difficulty and price. Coin prices come from live data and cannot be edited, so treat a thin Net Profit as a warning: a 20% drop in the coin's price cuts Revenue by 20% while the Electricity cost stays the same. Factor in cooling overhead (typically 10–15% extra power consumption for enclosed rigs).`
-      ],
-      inputs: [
-      `GPU hashrate must match the specific algorithm used by the target coin, your GPU may hash at 100 MH/s on Ethash but only 1.5 GH/s on KHeavyHash (Kaspa). Refer to benchmark databases like WhatToMine for algorithm-specific hashrates for your GPU model. Power consumption should include the full system draw, not just the GPU TDP.`,
-      `Pool fee varies by pool, major pools like 2Miners, F2Pool, and Ethermine charge between 0.5% and 2%. The calculator auto-fills network difficulty and coin price from live data for the most popular GPU coins. Only these four coins are supported and there are no manual difficulty or block reward fields; if the live feed is unavailable, the calculator falls back to built-in reference values.`
-      ],
-    },
-    ru: {
-      quickAnswer: 'Прибыль GPU-майнинга = доход в монетах за день × цена − электричество − комиссия пула. При состоянии сетей на декабрь 2026 года RTX 4090 приносит около $0,28/день брутто на Ergo, $0,19 на Ravencoin, около $0,04/день на Ethereum Classic и меньше цента на Kaspa, а электричество при $0,10/кВт·ч стоит $0,84–1,08/день, так что в минусе любая монета; безубыточность — только при тарифе ниже примерно $0,025/кВт·ч.',
-      how: [
-      `Калькулятор майнинга на GPU оценивает прибыльность для Ravencoin, Ergo, Ethereum Classic и Kaspa.`,
-      `Используйте для сравнения майнинга разных монет на одинаковой конфигурации GPU. Цены монет берутся из актуальных данных и не редактируются, поэтому считайте небольшую чистую прибыль тревожным сигналом: падение цены монеты на 20% снижает доход на 20%, а расходы на электричество остаются прежними.`
-      ],
-      inputs: [
-      `Хешрейт GPU должен соответствовать конкретному алгоритму целевой монеты. Данные по хешрейту для каждого алгоритма можно найти на WhatToMine.`,
-      `Комиссия пула варьируется. Для наиболее популярных GPU-монет калькулятор автоматически заполняет данные о сложности сети и цене монеты из актуальных источников.`
-      ],
-    },
-  },
+  'gpu-mining-calculator': GPU_CONTENT,
   'exchange-fees': {
     ru: {
       quickAnswer: 'Сравните торговые комиссии на ведущих биржах для вашего объёма сделки. Разница в 0,1% при сделке на $100 000 экономит $100. Binance берёт 0,1% базовых; Coinbase Advanced — 0,5–0,9% по начальному тарифу в США, а в простом интерфейсе покупки ещё дороже.',
@@ -433,30 +412,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
   },
-  'asic-mining-calculator': {
-    en: {
-      quickAnswer: 'Compare ASIC profitability across models and algorithms. With BTC at {{btc|usd}} and difficulty at {{btcDifficultyT|num}}T ({{asof}}), the Antminer S21 Pro (234 TH/s, 3,510W) grosses about {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc|usd}}/day; after power and a 1% pool fee that is about {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.06|susd:2}}/day at $0.06/kWh and {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04|susd:2}}/day at $0.04/kWh. ROI depends on BTC price and difficulty.',
-      how: [
-      `The ASIC Mining Calculator estimates profitability for Bitcoin and other ASIC-mineable coins based on your hardware's rated hashrate and power consumption. Enter the ASIC model's hashrate (TH/s for SHA-256), power draw in watts, electricity rate, pool fee, and the current hardware acquisition cost to get daily profit and break-even timeline.`,
-      `Use it before purchasing ASIC hardware to see how long a machine takes to pay for itself at today's coin price and network difficulty, which the calculator loads from a live network feed. With BTC at {{btc|usd}} ({{asof}}), a $4,500 S21 Pro nets about {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.06|susd:2}}/day at $0.06/kWh; at $0.04/kWh it nets {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04|susd:2}}/day and needs about {{4500/(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04)|num!}} days, roughly {{4500/(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04)/365|num!:1}} years, to pay for itself. There is no coin-price field, but revenue scales in direct proportion to hashrate while electricity depends only on the power figure, so entering half your hashrate with the same power shows the result at half the coin price. Always check the manufacturer's hashrate versus independently benchmarked community results, which often run 5–10% lower.`
-      ],
-      inputs: [
-      `Hashrate for SHA-256 ASIC miners is measured in TH/s (terahashes per second). Modern top-tier miners range from 100 to 300+ TH/s. Power consumption is the rated TDP from the manufacturer's spec sheet, add 10% for PSU inefficiency. Pool fee is typically 1–2% for major Bitcoin pools (Foundry, Antpool, F2Pool).`,
-      `Hardware cost is used to calculate the payback period and ROI. Enter the current used market price for a realistic payback estimate, since new ASIC prices vary significantly during bull and bear markets. The calculator does not model the next halving: network difficulty, block reward and coin price come from the live feed (or a dated snapshot if the feed is down) rather than from your inputs, and the break-even figure assumes they stay at today's level. For Bitcoin, the <a href="/halving-calculator/">halving calculator</a> shows your current and post-halving daily profit side by side. The ASIC Comparison table ranks all 11 preset models by daily profit at your electricity rate.`
-      ],
-    },
-    ru: {
-      quickAnswer: 'Сравните прибыльность ASIC по моделям и алгоритмам. При BTC {{btc|rusd}} и сложности {{btcDifficultyT|rnum}}T ({{asof_ru}}) Antminer S21 Pro (234 TH/s, 3 510 Вт) приносит около {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc|rusd}}/день брутто; после электричества и 1% пула это около {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.06|rsusd:2}}/день при $0,06/кВт·ч и {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04|rsusd:2}}/день при $0,04/кВт·ч. ROI зависит от цены BTC и сложности.',
-      how: [
-      `Калькулятор майнинга ASIC оценивает прибыльность для Bitcoin и других монет на ASIC на основе хешрейта и энергопотребления вашего оборудования.`,
-      `Используйте перед покупкой ASIC, чтобы увидеть, за сколько времени машина окупится при текущей цене монеты и сложности сети — калькулятор берёт их из живого потока сетевых данных. При BTC {{btc|rusd}} ({{asof_ru}}) S21 Pro за $4 500 приносит около {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.06|rsusd:2}}/день при $0,06/кВт·ч; при $0,04/кВт·ч — {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04|rsusd:2}}/день, и окупается он примерно за {{4500/(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04)/365|rnum!:1}} года (около {{4500/(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.04)|rnum!}} дн.). Поля для цены монеты нет, но доход пропорционален хешрейту, а электричество зависит только от мощности: введите половину своего хешрейта при той же мощности — и увидите результат при вдвое меньшей цене.`
-      ],
-      inputs: [
-      `Хешрейт ASIC для SHA-256 измеряется в TH/s. Мощность потребления — номинальный TDP из спецификации производителя плюс 10% на КПД блока питания.`,
-      `Стоимость оборудования используется для расчёта срока окупаемости. Следующий халвинг калькулятор не моделирует: сложность сети, награда за блок и цена монеты берутся из живого потока данных (или из датированного снимка, если поток недоступен), а не из ваших вводных, и срок окупаемости считается так, будто они останутся на сегодняшнем уровне. Для Bitcoin <a href="/halving-calculator/">калькулятор халвинга</a> показывает текущую и послехалвинговую дневную прибыль рядом. Таблица «Сравнение ASIC» ранжирует все 11 предустановленных моделей по дневной прибыли при вашем тарифе на электричество.`
-      ],
-    },
-  },
+  'asic-mining-calculator': ASIC_CONTENT,
   'leverage-calculator': {
     ru: { quickAnswer: 'P&amp;L с плечом = Изменение цены % × Плечо × Залог. Рост цены на 5% при плече 10x даёт 50% доход на залог — но падение на 10% запускает ликвидацию.', how: [`Калькулятор кредитного плеча показывает увеличенную прибыль, убыток и расстояние до ликвидации для маржинальной криптосделки. Введите полный размер позиции в USD, плечо (в пресетах от 1x до 125x), цену входа, направление и изменение цены в процентах, чтобы увидеть усиленный результат рядом с тем же движением без плеча.`, `Используйте перед открытием любой позиции с плечом на Binance, Bybit или dYdX. Лонг 10x при движении на 5% против вас теряет 50% залога, а 10% запускает ликвидацию.`], inputs: [`Размер позиции — полная долларовая стоимость сделки, а не ваш депозит; калькулятор делит его на плечо и получает начальную маржу (залог), которая и есть ваш максимально возможный убыток. Мультипликатор определяет, насколько больше ваша эффективная позиция по сравнению с залогом.`, `Расстояние до ликвидации показывает, на сколько процентов цена может пойти против вас, прежде чем маржа закончится (100%, делённые на плечо); цену ликвидации инструмент не показывает. Ставка поддерживающей маржи варьируется — обычно 0,4–1% на крупных площадках. Поддерживающую маржу и комиссии калькулятор не учитывает, поэтому реальная биржа ликвидирует позицию чуть раньше.`] },
   },
@@ -541,26 +497,25 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
   },
   'hashrate-converter': {
     en: {
-      quickAnswer: 'Convert mining speed units between H/s, KH/s, MH/s, GH/s, TH/s, PH/s, and EH/s. Each tier is exactly 1,000× the previous. The Bitcoin network runs at ~{{btcDifficultyT*1e12*4294967296/600/1e18|num}} EH/s as of {{asof}}.',
+      quickAnswer: 'Convert mining speed between H/s, KH/s, MH/s, GH/s, TH/s, PH/s and EH/s. Each unit is 1,000 times the previous one. The Bitcoin network runs at ~{{btcDifficultyT*1e12*4294967296/600/1e18|num}} EH/s as of {{asof}}.',
       how: [
-      `The Hashrate Converter translates mining speed units between H/s, KH/s, MH/s, GH/s, TH/s, PH/s, and EH/s, eliminating confusion when comparing hardware that reports in different units. Enter a value in any unit and all other units update instantly, making it easy to convert a GPU rig's MH/s into the TH/s used by ASIC miners or network-level statistics.`,
-      `Use it when reading pool statistics, block explorer data, or mining calculator inputs that use different units than your hardware reports. Bitcoin network hashrate is reported in EH/s (exahashes per second), while individual miners work in TH/s, knowing the conversion is essential for understanding your share of the network.`
+      `Type a number, choose its unit, and the same hashrate appears in all seven units at once.`,
+      `You need this when a pool, a block explorer and a mining calculator show the same thing in different units. Bitcoin's network is reported in EH/s, while a single miner is rated in TH/s.`
       ],
       inputs: [
-      `Enter a hashrate value in any unit — H/s (hashes/sec), KH/s (kilohashes), MH/s (megahashes), GH/s (gigahashes), TH/s (terahashes), PH/s (petahashes), EH/s (exahashes), and all others fill automatically. The multiplier between each tier is exactly 1,000.`,
-      `Different mining algorithms report hashrate in different units: Ethereum used MH/s, Bitcoin uses TH/s, Kaspa uses GH/s or TH/s, Monero uses KH/s or MH/s. Always verify the algorithm-specific unit to avoid entering a value that is 1,000× off from your actual hardware performance.`
+      `The prefixes are the usual ones: K is a thousand, M a million, G a billion, T a trillion, P a quadrillion and E a quintillion hashes per second.`,
+      `Which unit is normal depends on the coin. Bitcoin and Kaspa miners are rated in TH/s, Litecoin and Dash miners in GH/s, processors on Monero in KH/s. Zcash counts solutions instead of hashes: KSol/s.`
       ],
     },
     ru: {
-      quickAnswer: 'Конвертируйте единицы скорости майнинга: H/s, KH/s, MH/s, GH/s, TH/s, PH/s и EH/s. Каждый уровень ровно в 1 000× больше предыдущего. Сеть биткоина работает на ~{{btcDifficultyT*1e12*4294967296/600/1e18|rnum}} EH/s по состоянию на {{asof_ru}}.',
-
+      quickAnswer: 'Переведите скорость майнинга между H/s, KH/s, MH/s, GH/s, TH/s, PH/s и EH/s. Каждая единица в 1 000 раз больше предыдущей. Сеть биткоина работает на ~{{btcDifficultyT*1e12*4294967296/600/1e18|rnum}} EH/s по состоянию на {{asof_ru}}.',
       how: [
-      `Конвертер хешрейта переводит единицы скорости майнинга между H/s, KH/s, MH/s, GH/s, TH/s, PH/s и EH/s.`,
-      `Используйте при чтении статистики пула, данных блок-эксплорера или входных данных калькуляторов майнинга, использующих единицы, отличные от тех, что выдаёт ваше оборудование.`
+      `Введите число, выберите единицу, и тот же хешрейт появится сразу во всех семи единицах.`,
+      `Это нужно, когда пул, обозреватель блоков и калькулятор показывают одно и то же в разных единицах. Хешрейт сети биткоина указывают в EH/s, а одного майнера — в TH/s.`
       ],
       inputs: [
-      `Введите значение хешрейта в любой единице — остальные заполнятся автоматически. Множитель между каждым уровнем ровно 1 000.`,
-      `Разные алгоритмы майнинга используют разные единицы. Всегда уточняйте единицу измерения для конкретного алгоритма во избежание ошибки в 1 000 раз.`
+      `Приставки обычные: K — тысяча, M — миллион, G — миллиард, T — триллион, P — квадриллион, E — квинтиллион хешей в секунду.`,
+      `Какая единица привычна, зависит от монеты. Майнеры биткоина и Kaspa измеряют в TH/s, Litecoin и Dash — в GH/s, процессоры на Monero — в KH/s. В Zcash считают не хеши, а решения: KSol/s.`
       ],
     },
   },

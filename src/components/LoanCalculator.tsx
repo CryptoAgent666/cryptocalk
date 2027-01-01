@@ -305,7 +305,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                                     {formatUSD(loanAmount)}
                                 </span>
                                 <span className="result-hero-roi" style={{ color: 'var(--color-text-secondary)' }}>
-                                    {getUiString(lang, 'at')} {fmtPctValue(ltvPct, lang)}% LTV {getUiString(lang, 'on')} {formatUSD(collateral)} {getUiString(lang, 'collateral')}
+                                    {getUiString(lang, 'at {ltv}% LTV on {amount} collateral').replace('{ltv}', fmtPctValue(ltvPct, lang)).replace('{amount}', () => formatUSD(collateral))}
                                 </span>
                             </div>
 

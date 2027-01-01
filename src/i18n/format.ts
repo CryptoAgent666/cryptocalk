@@ -149,6 +149,10 @@ export const fmtPeriod = (n: number, unit: keyof typeof RU_SPAN, lang?: string, 
   return `${text} ${(unit === 'mo' ? ['месяц', 'месяца', 'месяцев'] : RU_SPAN[unit])[digits ? 1 : ruForm(n)]}`;
 };
 
+/** Time until a purchase pays for itself: days up to two months, then months, from two years on years. */
+export const fmtPayback = (days: number, lang?: string): string =>
+  days <= 60 ? fmtPeriod(Math.ceil(days), 'd', lang) : days < 730 ? fmtPeriod(days / 30.44, 'mo', lang, 1) : fmtPeriod(days / 365, 'y', lang, 1);
+
 /** A ready-made value on a button, written in the source as 0.5: "0.5" / "0,5". */
 export const fmtPreset = (v: string | number, lang?: string): string =>
   lang === 'ru' ? String(v).replace('.', ',') : String(v);

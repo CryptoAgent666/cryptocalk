@@ -10,6 +10,11 @@ import { CALCULATOR_UPDATED } from "../data/calculator-updated";
 import { getActiveSections } from "../data/calculator-sections";
 import { CATEGORY_SOURCES, localizedSourceNote } from "../data/category-sources";
 import TaxChanges from './TaxChanges.astro';
+import GpuTables from './GpuTables.astro';
+import AsicTable from './AsicTable.astro';
+import PowerPrices from './PowerPrices.astro';
+import MiningRules from './MiningRules.astro';
+import { POPULAR_BTC } from '../data/asic-miners';
 import DataVerification from "./DataVerification.astro";
 import { LEDGER_COMPONENT_BY_SLUG } from "../data/source-ledger";
 import { CALCULATOR_FAQ } from "../i18n/calculator-faq";
@@ -164,7 +169,7 @@ function buildHeadings(lt: string, lang: Lang) {
 }
 
 // The title without its search tail, and in Russian without the capital letter in mid-sentence.
-const toolTitle = localizedTitle.replace(/ — .*$/, '').replace(/^\p{Lu}/u, (c) => (lang === 'ru' ? c.toLowerCase() : c));
+const toolTitle = localizedTitle.replace(/( — |: ).*$/, '').replace(/^\p{Lu}/u, (c) => (lang === 'ru' ? c.toLowerCase() : c));
 const baseH = buildHeadings(toolTitle, lang);
 
 // Per-calculator heading overrides to reduce template uniformity across pages.
@@ -467,6 +472,11 @@ const howToSchema = howToSteps.length >= 3 ? {
           </div>
           <p>{refTable.note}</p>
         </>}
+        {slug === 'mining-calculator' && <><AsicTable lang={lang === 'ru' ? 'ru' : 'en'} models={POPULAR_BTC} /><PowerPrices lang={lang === 'ru' ? 'ru' : 'en'} />{lang === 'ru' && <MiningRules />}</>}
+        {slug === 'asic-mining-calculator' && <AsicTable lang={lang === 'ru' ? 'ru' : 'en'} />}
+        {slug === 'gpu-mining-calculator' && <GpuTables lang={lang === 'ru' ? 'ru' : 'en'} />}
+        {/* On a phone everything below this mark is folded (Layout.astro) */}
+        <div data-guide-rest hidden></div>
 
         {has('how') && <>
           <h2 id={hId.how}>{h.how}</h2>

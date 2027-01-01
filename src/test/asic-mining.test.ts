@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
     ASIC_PRESETS,
+    asicDay,
     MERGE_MINED,
     NETWORK_DATA,
     calcDailyCoins,
@@ -8,6 +9,9 @@ import {
     getDifficultyFactor,
     getHashrateMultiplier,
 } from '../components/AsicMiningCalculator';
+import { ASIC_MINERS, POPULAR_BTC, asicOf } from '../data/asic-miners';
+import { bestBtcYears, monthKwh, monthsToHalving, netAt, RU_MINING_LIMIT_KWH, yearsAt } from '../data/asic-guide';
+import { POWER_PRICES } from '../data/electricity-prices';
 
 // whattomine asic.json, fetched 2026-10-13. whattomine derives each coin's network hashrate as
 // difficulty * factor / block_time, so these rows pin the per-algorithm difficulty factor.
@@ -19,6 +23,10 @@ const WHATTOMINE_2026_10_13 = [
     { coin: 'ZEC', algo: 'Equihash', difficulty: 298451597.83758706, blockTime: 75, nethash: 32598873193 },
     // Post-NU7 (ZIP 259, block 3,543,405): 25 s target spacing, same 2^13 factor. whattomine 2026-12-10.
     { coin: 'ZEC', algo: 'Equihash', difficulty: 113641459.45830858, blockTime: 25, nethash: 37238033435 },
+    // whattomine 2027-01-02
+    { coin: 'KAS', algo: 'kHeavyHash', difficulty: 6314024.668802903, blockTime: 0.1, nethash: 271185294586457000 },
+    { coin: 'ETC', algo: 'Etchash', difficulty: 1570424313613106, blockTime: 13.9017, nethash: 112966350418517 },
+    { coin: 'XMR', algo: 'RandomX', difficulty: 797370261275, blockTime: 122, nethash: 6535821813 },
 ];
 
 const preset = (name: string) => {
@@ -39,20 +47,21 @@ describe('ASIC mining calculator', () => {
         expect(nethash / row.nethash).toBeCloseTo(1, 6);
     });
 
-    it('Antminer Z15 (420 KSol/s) mines ~0.0143 ZEC/day on the snapshot', () => {
+    it('Antminer Z15 (420 KSol/s) mines ~0.0141 ZEC/day on the snapshot', () => {
         const zec = NETWORK_DATA.ZEC;
         const coins = calcDailyCoins(420, 'Equihash', zec.difficulty, zec.blockReward);
-        // 420e3 / (129.10e6 * 2^13) * 86400 * 0.41666668 (NU7: a third of the pre-NU7 1.25, blocks 3x as often,
+        // 420e3 / (131.35e6 * 2^13) * 86400 * 0.41666668 (NU7: a third of the pre-NU7 1.25, blocks 3x as often,
         // which calcDailyCoins needs no block time for); with 2^32 this was 524,288x smaller.
-        expect(coins).toBeCloseTo(0.014297, 5);
-        expect(dailyRevenueUsd('Antminer Z15')).toBeCloseTo(11.55, 1);
+        expect(coins).toBeCloseTo(420e3 * 86400 * 0.41666668 / (131346773 * 8192), 8);
+        expect(coins).toBeCloseTo(0.014052, 5);
+        expect(dailyRevenueUsd('Antminer Z15')).toBeCloseTo(14.05, 1);
     });
 
-    it('Antminer D9 preset is 1.77 TH/s and mines ~0.146 DASH/day on the snapshot', () => {
+    it('Antminer D9 preset is 1.77 TH/s and mines ~0.148 DASH/day on the snapshot', () => {
         const d9 = preset('Antminer D9');
         expect(d9.hashrate * getHashrateMultiplier(d9.algo)).toBe(1.77e12);
         const dash = NETWORK_DATA.DASH;
-        expect(calcDailyCoins(d9.hashrate, d9.algo, dash.difficulty, dash.blockReward)).toBeCloseTo(0.146152, 5);
+        expect(calcDailyCoins(d9.hashrate, d9.algo, dash.difficulty, dash.blockReward)).toBeCloseTo(0.148321, 5);
     });
 
     it('Antminer L9 preset is 16 GH/s', () => {
@@ -64,10 +73,10 @@ describe('ASIC mining calculator', () => {
         expect(MERGE_MINED.LTC).toEqual(['DOGE']);
         const both = dailyRevenueByCoin(16, 'Scrypt', 'LTC', NETWORK_DATA, true);
         expect(both.map((r) => r.coin)).toEqual(['LTC', 'DOGE']);
-        // 16e9 / (76.61e6 * 2^32) * 86400 * 6.25 and 16e9 / (33.68e6 * 2^32) * 86400 * 10,000
-        expect(both[0].coins).toBeCloseTo(0.026259, 5);
-        expect(both[1].coins).toBeCloseTo(95.56, 1);
-        expect(both[1].usd).toBeCloseTo(4.63, 1);
+        // 16e9 / (75.64e6 * 2^32) * 86400 * 6.25 and 16e9 / (35.95e6 * 2^32) * 86400 * 10,000
+        expect(both[0].coins).toBeCloseTo(0.026596, 5);
+        expect(both[1].coins).toBeCloseTo(89.53, 1);
+        expect(both[1].usd).toBeCloseTo(3.92, 1);
         const ltcOnly = dailyRevenueByCoin(16, 'Scrypt', 'LTC', NETWORK_DATA, false);
         expect(ltcOnly).toEqual([both[0]]);
         // Coins without a merge-mined partner are unaffected by the switch.
@@ -80,5 +89,57 @@ describe('ASIC mining calculator', () => {
         const revenue = dailyRevenueUsd(name);
         expect(revenue).toBeGreaterThan(1);
         expect(revenue).toBeLessThan(100);
+    });
+});
+
+// What the texts of src/data/asic-guide.ts say. A failure here after a refresh means: rewrite the sentence.
+describe('claims on the ASIC and Bitcoin mining pages', () => {
+    const btc = ASIC_MINERS.filter((m) => m.coin === 'BTC');
+    const air = btc.filter((m) => !m.hydro);
+    const best = (list: typeof btc, price: number) => list.reduce((a, b) => (netAt(b.name, price) > netAt(a.name, price) ? b : a)).name;
+    const years = (name: string, price: number) => yearsAt(name, price) ?? Infinity;
+
+    it('has every model once, with a link to a price or an explicit null', () => {
+        expect(ASIC_MINERS).toHaveLength(38); // also in calculator-meta.ts, tool-index.ts and llms.txt
+        expect(new Set(ASIC_MINERS.map((m) => m.name)).size).toBe(38);
+        for (const name of POPULAR_BTC) expect(asicOf(name).coin).toBe('BTC');
+    });
+
+    it('every air-cooled Bitcoin miner loses money at $0.10', () => {
+        for (const m of air) expect(netAt(m.name, 0.1), m.name).toBeLessThan(0);
+    });
+
+    it('S23 XP Hyd earns the most on Bitcoin, S23 the most without water, Zcash and Monero more than Bitcoin', () => {
+        expect(best(btc, 0.05)).toBe('Antminer S23 XP Hyd');
+        expect(best(air, 0.05)).toBe('Antminer S23');
+        const rest = ASIC_MINERS.filter((m) => m.coin !== 'ZEC' && m.coin !== 'XMR');
+        const top = Math.max(...rest.map((m) => netAt(m.name, 0.05)));
+        for (const m of ASIC_MINERS.filter((x) => x.coin === 'ZEC' || x.coin === 'XMR')) expect(netAt(m.name, 0.05), m.name).toBeGreaterThan(top);
+    });
+
+    it('no Bitcoin miner pays back before the halving at $0.05, one does below $0.03', () => {
+        expect(bestBtcYears(0.05) * 12).toBeGreaterThan(monthsToHalving);
+        expect(bestBtcYears(0.03) * 12).toBeLessThan(monthsToHalving);
+        expect(bestBtcYears(0.035) * 12).toBeGreaterThan(monthsToHalving);
+    });
+
+    it('a cheap old S19k Pro pays back later than an S21 at $0.04', () => {
+        expect(years('Antminer S19k Pro', 0.04)).toBeGreaterThan(years('Antminer S21', 0.04));
+    });
+
+    it('at the US industrial price only the water-cooled S23 models earn, at the household price none', () => {
+        const price = (en: string) => POWER_PRICES.find((p) => p.en === en)!.usd;
+        const earning = btc.filter((m) => netAt(m.name, price('USA, industry')) > 0).map((m) => m.name);
+        expect(earning).toEqual(['Antminer S23 XP Hyd', 'Antminer S23 Hyd']);
+        expect(btc.every((m) => netAt(m.name, price('USA, homes')) < 0)).toBe(true);
+    });
+
+    it('two S21 XP fit into the Russian home limit, three do not', () => {
+        expect(2 * monthKwh('Antminer S21 XP')).toBeLessThanOrEqual(RU_MINING_LIMIT_KWH);
+        expect(3 * monthKwh('Antminer S21 XP')).toBeGreaterThan(RU_MINING_LIMIT_KWH);
+    });
+
+    it('break-even is the price at which a day nets zero', () => {
+        for (const m of ASIC_MINERS) expect(asicDay(m, { price: asicDay(m).breakEven }).net, m.name).toBeCloseTo(0, 6);
     });
 });

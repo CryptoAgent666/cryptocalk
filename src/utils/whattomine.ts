@@ -6,6 +6,7 @@ import { loc } from '../i18n/format';
 export type WhattomineFeed = 'asic' | 'gpu';
 
 export interface WhattomineCoin {
+    block_time?: number | string;
     difficulty?: number;
     difficulty24?: number;
     nethash?: number;

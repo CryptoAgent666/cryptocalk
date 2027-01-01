@@ -25,8 +25,8 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 
 ### Mining
 - [Bitcoin Mining Calculator](https://cryptocalk.com/mining-calculator/): Daily/monthly profit estimation with live difficulty, hashrate, BTC price.
-- [ASIC Miner Calculator](https://cryptocalk.com/asic-mining-calculator/): Profit, ROI and break-even for 11 presets (Antminer S21, Whatsminer M60S, …) or your own model.
-- [GPU Mining Calculator](https://cryptocalk.com/gpu-mining-calculator/): RTX 4090, RTX 3080 mining for Kaspa, Ravencoin, Ergo (post-ETH-merge altcoins).
+- [ASIC Miner Calculator](https://cryptocalk.com/asic-mining-calculator/): Daily profit, break-even electricity price and payback of 38 ASIC miners (Bitcoin, Litecoin + Dogecoin, Zcash, Dash, Kaspa, Ethereum Classic, Monero) or your own model.
+- [GPU Mining Calculator](https://cryptocalk.com/gpu-mining-calculator/): Daily income of 70 GeForce and Radeon cards on Pearl, Quantus, Conflux, Zano, Ergo, Ravencoin, Ethereum Classic and Kaspa after electricity; hash rate table; memory each coin needs.
 - [Mining ROI Calculator](https://cryptocalk.com/asic-mining-calculator/#mining-roi-calculator): Hardware payback timeline with electricity cost modeling.
 - [Halving Calculator](https://cryptocalk.com/halving-calculator/): Bitcoin halving countdown + impact on mining revenue.
 - [Difficulty Estimator](https://cryptocalk.com/difficulty-calculator/): Effect of the difficulty change you expect on daily and monthly mining revenue.

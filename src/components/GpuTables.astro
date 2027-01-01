@@ -1,0 +1,137 @@
+---
+/** Tables of /gpu-mining-calculator/: income of every card, hash rates per coin, memory. Computed, nothing is typed here. */
+import { GPU_SERIES } from '../data/gpu-cards';
+import { COINS, COIN_KEYS, NETWORK_SNAPSHOT_DATE } from '../data/gpu-network';
+import { breakEvenPrice, coinsOf, FILE_GIB, minCardGb, rankCoins } from '../utils/gpu-mining';
+import { fmtDay, fmtFixed, fmtPreset } from '../i18n/format';
+
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'ru' };
+const ru = lang === 'ru';
+const t = (en: string, r: string) => (ru ? r : en);
+const usd = (n: number, d = 2, sign = false) => {
+  const s = `$${fmtFixed(Math.abs(n), d, lang)}`;
+  if (!sign || Number(Math.abs(n).toFixed(d)) === 0) return s;
+  return (n < 0 ? '−' : '+') + s;
+};
+const on = fmtDay(NETWORK_SNAPSHOT_DATE, lang);
+const gb = t('GB', 'ГБ');
+const title = (name: string, vram: number) => (/ GB$/.test(name) ? name.replace('GB', gb) : `${name}, ${vram} ${gb}`);
+const columns = COIN_KEYS.filter((k) => k !== 'KAS');
+---
+
+<h2 id="gpu-income">{t('GPU Mining Profitability Table', 'Таблица доходности видеокарт в майнинге')}</h2>
+<p>
+  {t(`Income per day on the coin that pays each card best, with electricity at $0.10 per kWh and a 1% pool fee. Prices and network data of ${on}, hash rate and power from `,
+    `Доход в день на самой выгодной для карты монете, электричество по $0,10 за кВт·ч, комиссия пула 1%. Цены и данные сетей на ${on}, хешрейт и потребление `)}
+  <a href="https://whattomine.com/gpus" target="_blank" rel="noopener noreferrer">{t('WhatToMine', 'по WhatToMine')}</a>.{' '}
+  {t('The last column is the electricity price at which the card breaks even: if you pay less, it is in profit.',
+    'В последнем столбце — цена кВт·ч, при которой карта выходит в ноль: если платите меньше, она в плюсе.')}
+</p>
+<div class="table-responsive ref-table gpu-table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{t('Card', 'Видеокарта')}</th>
+        <th scope="col">{t('Coin', 'Монета')}</th>
+        <th scope="col">{t('Hash rate', 'Хешрейт')}</th>
+        <th scope="col">{t('Power', 'Мощность')}</th>
+        <th scope="col">{t('Revenue', 'Доход')}</th>
+        <th scope="col">{t('Net', 'Чистыми')}</th>
+        <th scope="col">{t('Breaks even at, per kWh', 'В ноль при цене кВт·ч')}</th>
+      </tr>
+    </thead>
+    {GPU_SERIES.map((s) => (
+      <tbody>
+        <tr><th class="gpu-series" scope="colgroup" colspan="7">{s.series}</th></tr>
+        {s.cards.map((card) => {
+          const d = rankCoins(card)[0];
+          return (
+            <tr>
+              <th scope="row">{title(card[0], card[1])}</th>
+              <td>{COINS[d.coin].name}</td>
+              <td>{fmtPreset(d.hashrate, lang)} {COINS[d.coin].unit}</td>
+              <td>{d.watts} {t('W', 'Вт')}</td>
+              <td>{usd(d.revenue)}</td>
+              <td class={d.net >= 0.005 ? 'up' : d.net <= -0.005 ? 'down' : undefined}>{usd(d.net, 2, true)}</td>
+              <td>{usd(breakEvenPrice(d), 3)}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    ))}
+  </table>
+</div>
+
+<h2 id="gpu-hashrate">{t('GPU Hash Rate by Coin', 'Скорость майнинга видеокарт')}</h2>
+<p>
+  {t('Hash rate of each card on each coin. Pearl is in TH/s, the other coins in MH/s. A dash means the coin does not fit into the memory of the card or there is no measurement.',
+    'Хешрейт каждой карты на каждой монете. Pearl — в TH/s, остальные монеты — в MH/s. Прочерк значит, что монете не хватает памяти карты или замера нет.')}
+</p>
+<details class="gpu-details">
+  <summary>{t('Show the hash rates of all cards', 'Показать хешрейт всех карт')}</summary>
+  <div class="table-responsive ref-table gpu-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t('Card', 'Видеокарта')}</th>
+          {columns.map((k) => <th scope="col">{COINS[k].name}<small>{COINS[k].algo}</small></th>)}
+        </tr>
+      </thead>
+      {GPU_SERIES.map((s) => (
+        <tbody>
+          <tr><th class="gpu-series" scope="colgroup" colspan={columns.length + 1}>{s.series}</th></tr>
+          {s.cards.map((card) => {
+            const can = coinsOf(card);
+            return (
+              <tr>
+                <th scope="row">{title(card[0], card[1])}</th>
+                {columns.map((k) => <td>{can.includes(k) ? fmtPreset(card[2][k]![0], lang) : '—'}</td>)}
+              </tr>
+            );
+          })}
+        </tbody>
+      ))}
+    </table>
+  </div>
+</details>
+
+<h2 id="gpu-memory">{t('How Much Memory Does a Card Need?', 'Сколько памяти нужно видеокарте?')}</h2>
+<p>
+  {t(`While mining, the card keeps a working file (DAG) in its memory. If the file does not fit, the coin cannot be mined. Sizes on ${on}, computed from the block height of each network.`,
+    `Во время майнинга карта держит в памяти рабочий файл (DAG). Если он не помещается, монету майнить нельзя. Размеры на ${on}, посчитаны по номеру блока каждой сети.`)}
+</p>
+<div class="table-responsive ref-table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{t('Coin', 'Монета')}</th>
+        <th scope="col">{t('Working file', 'Рабочий файл')}</th>
+        <th scope="col">{t('Card memory', 'Память карты')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {COIN_KEYS.filter((k) => FILE_GIB[k] > 0).sort((a, b) => FILE_GIB[b] - FILE_GIB[a]).map((k) => (
+        <tr>
+          <th scope="row">{COINS[k].name}</th>
+          <td>{fmtFixed(FILE_GIB[k], 1, lang)} {gb}</td>
+          <td>{t(`${minCardGb(k)} GB or more`, `от ${minCardGb(k)} ГБ`)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p>
+  {t('Pearl, Quantus and Kaspa do not need such a file. On Pearl the speed comes from the tensor cores, so GeForce RTX cards and the Radeon RX 9000 series do well, and older cards do poorly or are not supported. The Ergo file grows by 5% about every ten weeks: cards with 8 GB will be able to mine it for a few more months.',
+    'Pearl, Quantus и Kaspa такой файл не нужен. На Pearl скорость дают тензорные ядра, поэтому хорошо работают GeForce RTX и Radeon RX 9000, а старые карты почти ничего не дают или не поддерживаются. Файл Ergo растёт на 5% примерно раз в десять недель: картам с 8 ГБ его хватит ещё на несколько месяцев.')}
+</p>
+
+<style>
+  .gpu-table table { font-size: 0.88rem; }
+  .gpu-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gpu-table .gpu-series { text-align: left; color: var(--color-text-secondary); background: var(--color-bg); font-size: 0.8rem; }
+  .gpu-table th small { display: block; font-weight: 400; color: var(--color-text-muted); }
+  .up { color: var(--color-accent-green); font-weight: 600; }
+  .down { color: var(--color-accent-red); font-weight: 600; }
+  .gpu-details { margin: 0 0 32px; }
+  .gpu-details summary { cursor: pointer; padding: 10px 0; color: var(--color-primary-text); font-weight: 600; }
+</style>

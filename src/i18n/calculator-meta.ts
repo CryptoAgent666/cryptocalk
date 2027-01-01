@@ -83,12 +83,12 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Compare what Across, Relay, Stargate, Mayan, NEAR Intents and Circle CCTP charge to move USDC between 7 networks: fee, gas, time and past losses.'
     },
     'gpu-mining-calculator': {
-      title: 'GPU Mining Profitability Calculator — RVN, ERGO, ETC, KAS',
-      description: 'GPU mining profitability calculator: turn hashrate and power draw into daily profit for Ravencoin, Ergo, Ethereum Classic, and Kaspa, with live network data.'
+      title: 'GPU Mining Profitability Calculator: 70 Cards',
+      description: 'Daily mining income of 70 GeForce and Radeon cards on Pearl, Zano, Conflux, Ergo, Ravencoin and more, after electricity. With a hash rate table.'
     },
     'asic-mining-calculator': {
-      title: 'ASIC Miner Calculator — Profitability & Value',
-      description: 'Free ASIC miner profitability calculator: daily profit, power cost and break-even. 11 presets ranked by profit, incl. Antminer S21, or enter any model.'
+      title: 'ASIC Miner Profitability Calculator: 38 Models',
+      description: 'Daily profit, break-even electricity price and payback of 38 ASIC miners: Antminer, Whatsminer, Avalon for Bitcoin, Litecoin, Zcash, Kaspa, Monero.'
     },
     'difficulty-calculator': {
       title: 'Bitcoin Mining Difficulty Calculator',
@@ -233,8 +233,8 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Бесплатный калькулятор прибыли. Введите цены покупки и продажи, чтобы увидеть ROI, общие комиссии и чистую прибыль для 500+ криптовалют.'
     },
     'mining-calculator': {
-      title: 'Калькулятор майнинга биткоина',
-      description: 'Бесплатный калькулятор майнинга биткоина. Введите хешрейт, энергопотребление и стоимость электричества для оценки дневного, месячного и годового дохода в BTC.'
+      title: 'Калькулятор майнинга биткоина: доход и окупаемость',
+      description: 'Сколько биткоинов добудет майнер за день, месяц и год, что останется после электричества и за сколько он окупится. Доход популярных ASIC и правила в РФ.'
     },
     'dca-calculator': {
       title: 'Калькулятор DCA',
@@ -305,12 +305,12 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
       description: 'Сколько берут Across, Relay, Stargate, Mayan, NEAR Intents и Circle CCTP за перевод USDC между 7 сетями: комиссия, газ, время и прошлые потери.'
     },
     'gpu-mining-calculator': {
-      title: 'Калькулятор майнинга на видеокартах (GPU)',
-      description: 'Бесплатный калькулятор GPU-майнинга. Оцените рентабельность майнинга на видеокартах с учётом хешрейта, энергопотребления, тарифов и комиссий пула.'
+      title: 'Калькулятор майнинга видеокарт: доходность 70 карт',
+      description: 'Сколько приносит видеокарта в день после электричества: таблица доходности и хешрейта GeForce и Radeon на Pearl, Zano, Ergo, Ravencoin и других монетах.'
     },
     'asic-mining-calculator': {
-      title: 'Калькулятор ASIC-майнинга',
-      description: 'Бесплатный калькулятор ASIC-майнинга. Рассчитайте рентабельность ASIC-майнинга, стоимость электричества и срок окупаемости для ведущих моделей оборудования.'
+      title: 'Калькулятор майнинга ASIC: доходность 38 асиков',
+      description: 'Сколько приносит асик в день после электричества и за сколько окупится: Antminer, Whatsminer, Avalon для биткоина, Litecoin, Zcash, Dash, Kaspa и Monero.'
     },
     'difficulty-calculator': {
       title: 'Калькулятор сложности майнинга',

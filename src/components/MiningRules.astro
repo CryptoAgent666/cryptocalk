@@ -1,0 +1,37 @@
+---
+/**
+ * Russian page of /mining-calculator/ only: mining rules of Russia and Kazakhstan. Read on 2 January 2027 at nalog.gov.ru/mining,
+ * in decrees 1466, 1469, 1869 (edition of 6 October 2026) and 936, law 448-FZ and law 193-VII of Kazakhstan.
+ */
+import { asicOf } from '../data/asic-miners';
+import { RU_MINING_LIMIT_KWH, RU_RULES_LIMIT_MINERS, monthKwh } from '../data/asic-guide';
+import { fmtFixed } from '../i18n/format';
+
+const num = (n: number) => fmtFixed(n, 0, 'ru');
+const xp = asicOf('Antminer S21 XP');
+---
+
+<h2 id="mining-rules">Майнинг в России и Казахстане: правила на 2027 год</h2>
+<p>
+  <strong>Россия, дома.</strong> Гражданин без статуса ИП может майнить без регистрации, пока тратит на это не больше {num(RU_MINING_LIMIT_KWH)} кВт·ч
+  в месяц (<a href="https://www.nalog.gov.ru/mining/" target="_blank" rel="noopener noreferrer">ФНС</a>). Один Antminer S21 XP расходует около {num(monthKwh(xp.name))} кВт·ч,
+  так что лимита хватает на {RU_RULES_LIMIT_MINERS}. Если нужно больше, оформляют ИП или компанию и вступают в реестр майнеров.
+</p>
+<p>
+  <strong>Отчёт и налог.</strong> О полученных монетах сообщают в ФНС через личный кабинет до 20-го числа следующего месяца, для этого нужна
+  квалифицированная электронная подпись. Если за месяц ничего не добыто, отчёт не подают. Намайненное считается доходом по рыночной цене, НДФЛ от 13 до 22%.
+  Продажу монет считает <a href="/ru/kalkulyator-nalogov-kripto/">налоговый калькулятор</a>.
+</p>
+<p>
+  <strong>Штрафы с 8 января 2027 года.</strong> Для граждан: 100–150 тысяч рублей и конфискация оборудования за майнинг сверх лимита без регистрации или в регионе, где
+  он запрещён, и 100–200 тысяч рублей за несданный отчёт (<a href="http://publication.pravo.gov.ru/document/0001202612280070" target="_blank" rel="noopener noreferrer">закон № 448-ФЗ</a>).
+</p>
+<p>
+  <strong>Где запрещено.</strong> В Москве, Московской области и части Курской области запрет действует с 15 августа 2026 года до конца 2032-го. До 15 марта 2031 года майнить
+  нельзя в Дагестане, Ингушетии, Кабардино-Балкарии, Карачаево-Черкесии, Северной Осетии и Чечне, а также в части районов Иркутской области, Бурятии и Забайкалья.
+  Полный перечень есть в{' '}<a href="https://www.consultant.ru/document/cons_doc_LAW_494125/" target="_blank" rel="noopener noreferrer">постановлении № 1869</a>.
+</p>
+<p>
+  <strong>Казахстан.</strong> Дома майнить нельзя. По закону этим занимаются только ИП и компании с лицензией, через аккредитованный пул и в дата-центре вне жилой зоны
+  (<a href="https://adilet.zan.kz/rus/docs/Z2300000193" target="_blank" rel="noopener noreferrer">закон о цифровых активах</a>, статьи 1, 8 и 9).
+</p>

@@ -1,0 +1,49 @@
+---
+/** Electricity prices by region and what three air-cooled miners make of them (/mining-calculator/). Computed. */
+import { asicDay } from './AsicMiningCalculator';
+import { asicOf } from '../data/asic-miners';
+import { POWER_PRICES } from '../data/electricity-prices';
+import { fmtFixed } from '../i18n/format';
+
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'ru' };
+const ru = lang === 'ru';
+const t = (en: string, r: string) => (ru ? r : en);
+const usd = (n: number, d: number) => `$${fmtFixed(Math.abs(n), d, lang)}`;
+const MODELS = ['Antminer S23', 'Antminer S21 XP', 'Antminer S21'];
+---
+
+<h2 id="power-prices">{t('What a Miner Earns at Different Electricity Prices', 'Доход майнера при разных ценах на электричество')}</h2>
+<p>
+  {t('Average prices per kWh and the daily result of three air-cooled Bitcoin miners after power and a 1% pool fee. Sources: ',
+    'Средние цены за кВт·ч и результат трёх биткоин-майнеров с воздушным охлаждением за день, после электричества и комиссии пула 1%. Источники: ')}
+  <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a" target="_blank" rel="noopener noreferrer">{t('EIA, October 2026', 'EIA, октябрь 2026 года')}</a>{t(' and ', ' и ')}<a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table" target="_blank" rel="noopener noreferrer">{t('Eurostat, first half of 2026', 'Евростат, первое полугодие 2026 года')}</a>.
+</p>
+<div class="table-responsive ref-table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{t('Who pays', 'Кто платит')}</th>
+        <th scope="col">{t('Price per kWh', 'Цена кВт·ч')}</th>
+        {MODELS.map((m) => <th scope="col">{m.replace('Antminer ', '')}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {POWER_PRICES.map((p) => (
+        <tr>
+          <th scope="row">{t(p.en, p.ru)}</th>
+          <td>{usd(p.usd, 3)}</td>
+          {MODELS.map((m) => {
+            const net = asicDay(asicOf(m), { price: p.usd }).net;
+            return <td class={net > 0 ? 'up' : 'down'}>{net < 0 ? '−' : '+'}{usd(net, 2)}</td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .up { color: var(--color-accent-green); font-weight: 600; }
+  .down { color: var(--color-accent-red); font-weight: 600; }
+</style>

@@ -47,7 +47,9 @@ function setValue(f: Field, value: string): void {
 export function buildShareQuery(scope: Element): string {
   const params = new URLSearchParams();
   const all = fields(scope);
-  all.forEach((f, i) => params.set(keyOf(f, i), valueOf(f)));   // empty ones too: a cleared field must open cleared
+  // Empty ones too: a cleared field must open cleared. Not the ones the calculator filled in itself (data-share-auto):
+  // the coin that is best today may be another one when the link is opened, and the hash rate would land on the wrong coin.
+  all.forEach((f, i) => { if (f.dataset.shareAuto === undefined) params.set(keyOf(f, i), valueOf(f)); });
   const on = choices(scope).flatMap((b, i) => (isOn(b) ? [i] : []));
   if (on.length) params.set('_b', on.join('.'));
   if (scope.querySelector('[data-share-add], [data-share-row]')) params.set('_n', String(rows(scope).length));

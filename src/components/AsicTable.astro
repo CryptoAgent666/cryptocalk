@@ -1,0 +1,78 @@
+---
+/** Income of every ASIC on /asic-mining-calculator/. Computed, nothing is typed here. */
+import { asicDay, getHashrateUnit, NETWORK_DATA, NETWORK_SNAPSHOT_DATE } from './AsicMiningCalculator';
+import { ASIC_GROUPS, ASIC_MINERS, asicOf } from '../data/asic-miners';
+import { fmtDay, fmtFixed, fmtPreset } from '../i18n/format';
+
+// `models`: only these, in one group, with a link to the full table (the Bitcoin mining page).
+const { lang = 'en', models } = Astro.props as { lang?: 'en' | 'ru'; models?: string[] };
+const ru = lang === 'ru';
+const t = (en: string, r: string) => (ru ? r : en);
+const usd = (n: number, d = 2, sign = false) => {
+  const s = `$${fmtFixed(Math.abs(n), d, lang)}`;
+  if (!sign || Number(Math.abs(n).toFixed(d)) === 0) return s;
+  return (n < 0 ? '−' : '+') + s;
+};
+const on = fmtDay(NETWORK_SNAPSHOT_DATE, lang);
+const groups = models
+  ? [{ en: '', ru: '', rows: models.map(asicOf) }]
+  : ASIC_GROUPS.map((g) => ({ en: g.en, ru: g.ru, rows: ASIC_MINERS.filter((m) => m.coin === g.coin) }));
+const tone = (n: number) => (n >= 0.005 ? 'up' : n <= -0.005 ? 'down' : undefined);
+---
+
+<h2 id="asic-income">{models ? t('Popular Bitcoin Miners', 'Популярные биткоин-майнеры') : t('ASIC Miner Profitability Table', 'Таблица доходности ASIC')}</h2>
+<p>
+  {t(`Income per day with a 1% pool fee on ${on}, Bitcoin at ${usd(NETWORK_DATA.BTC.price, 0)}. Net income is shown for electricity at $0.05 and $0.10 per kWh. “Breaks even at” is the price of a kWh above which the miner loses money. Prices are the lowest offers in stock on `,
+    `Доход в день при комиссии пула 1% на ${on}, биткоин по ${usd(NETWORK_DATA.BTC.price, 0)}. Чистый доход показан для электричества по $0,05 и по $0,10 за кВт·ч. «В ноль при» — цена кВт·ч, дороже которой майнер работает в убыток. Цены майнеров — самые низкие предложения в наличии на `)}
+  <a href="https://www.asicminervalue.com/" target="_blank" rel="noopener noreferrer">asicminervalue.com</a>{t(', without delivery and duties.', ', без доставки и пошлин.')}
+</p>
+<div class="table-responsive ref-table asic-table">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{t('Model', 'Модель')}</th>
+        <th scope="col">{t('Hash rate', 'Хешрейт')}</th>
+        <th scope="col">{t('Power', 'Мощность')}</th>
+        <th scope="col">{t('Revenue', 'Доход')}</th>
+        <th scope="col">{t('Net at $0.05', 'Чистыми по $0,05')}</th>
+        <th scope="col">{t('Net at $0.10', 'Чистыми по $0,10')}</th>
+        <th scope="col">{t('Breaks even at', 'В ноль при')}</th>
+        <th scope="col">{t('Price from', 'Цена от')}</th>
+      </tr>
+    </thead>
+    {groups.map((g) => (
+      <tbody>
+        {g.en && <tr><th class="asic-group" scope="colgroup" colspan="8">{t(g.en, g.ru)}</th></tr>}
+        {g.rows.map((m) => {
+          const cheap = asicDay(m, { price: 0.05 });
+          const dear = asicDay(m, { price: 0.1 });
+          return (
+            <tr>
+              <th scope="row">{m.name}</th>
+              <td>{fmtPreset(m.hashrate, lang)} {getHashrateUnit(m.algo)}</td>
+              <td>{m.power} {t('W', 'Вт')}</td>
+              <td>{usd(cheap.revenue)}</td>
+              <td class={tone(cheap.net)}>{usd(cheap.net, 2, true)}</td>
+              <td class={tone(dear.net)}>{usd(dear.net, 2, true)}</td>
+              <td>{usd(cheap.breakEven, 3)}</td>
+              <td>{m.price === null ? '—' : `${usd(m.price, 0)}${m.used ? t(', used', ', б/у') : ''}`}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    ))}
+  </table>
+</div>
+<p>
+  {t('Hyd in the name means water cooling: besides the miner you need a pump, a heat exchanger and pipes. A dash in the last column means that no shop had the model in stock that day.',
+    'Hyd в названии означает водяное охлаждение: кроме майнера нужны насос, теплообменник и трубы. Прочерк в последнем столбце значит, что в тот день модели не было в наличии.')}
+  {models && <> {t('All models, also for other coins, are on the ', 'Все модели, в том числе для других монет, есть на странице ')}<a href={ru ? '/ru/kalkulyator-asic-mayninga/' : '/asic-mining-calculator/'}>{t('ASIC calculator', 'калькулятора ASIC')}</a>{t(' page.', '.')}</>}
+</p>
+
+<style>
+  .asic-table table { font-size: 0.88rem; }
+  .asic-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .asic-table .asic-group { text-align: left; color: var(--color-text-secondary); background: var(--color-bg); font-size: 0.8rem; }
+  .up { color: var(--color-accent-green); font-weight: 600; }
+  .down { color: var(--color-accent-red); font-weight: 600; }
+</style>

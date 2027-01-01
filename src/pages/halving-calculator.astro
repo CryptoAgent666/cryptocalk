@@ -6,6 +6,8 @@ import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
 import HalvingCalculator from '../components/HalvingCalculator.tsx';
+import { asicDay } from '../components/AsicMiningCalculator';
+import { asicOf } from '../data/asic-miners';
 import { Calculator, ChevronRight, ArrowLeft } from 'lucide-react';
 import SiteFooter from '../components/SiteFooter.astro';
 import ShareCalculator from '../components/ShareCalculator.astro';
@@ -15,13 +17,16 @@ import DataVerification from '../components/DataVerification.astro';
 // Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
 const buildDate = CALCULATOR_UPDATED['halving-calculator'] ?? '2026-03-31';
 
+/** Price of a kWh above which a miner loses money, today or with the block reward cut. */
+const breakEven = (name: string, cut = 1) => '$' + (asicDay(asicOf(name)).breakEven / cut).toFixed(3);
+
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
   { q: "When is the next Bitcoin halving?", a: "The next Bitcoin halving is estimated to occur around March–April 2028, at block height 1,050,000. The exact date depends on the average block mining time between now and that block. Our live countdown above provides a real-time estimate based on current network conditions." },
   { q: "What happens during a Bitcoin halving?", a: "During a halving, the block reward that miners receive for successfully mining a new block is cut in half. This reduces the rate of new Bitcoin entering circulation. The 2024 halving cut the reward from 6.25 BTC to 3.125 BTC per block. The next halving will reduce it to 1.5625 BTC. This mechanism ensures Bitcoin's total supply never exceeds 21 million coins." },
   { q: "Does Bitcoin price always go up after halving?", a: "It has been higher one year after each of the four halvings, but by less and less: about +8,800% after 2012, +285% after 2016, +560% after 2020 and +31% after 2024. The last gain did not hold: in December 2026 Bitcoin trades below its price on the day of the 2024 halving, about $65,000. Past performance does not guarantee future results. The price impact may diminish over time as each halving represents a smaller absolute reduction in supply. Market conditions, regulation, and macroeconomic factors also play major roles in price determination." },
-  { q: "How does halving affect miners?", a: "Halvings immediately cut miners' block reward revenue in half. Less efficient miners with higher electricity costs are forced offline, reducing network hash rate until difficulty adjusts. Surviving miners benefit from reduced competition. Transaction fees become a proportionally larger share of mining revenue after each halving event." },
-  { q: "Will Bitcoin mining still be profitable after the halving?", a: "Profitability after the halving depends on the BTC price, your electricity cost, and your hardware efficiency. If BTC price rises enough to compensate for the reward reduction, mining remains profitable. Miners with electricity costs below $0.05/kWh and latest-generation ASICs are best positioned to survive. Use our mining calculator to model your specific scenario." },
+  { q: "How does halving affect miners?", a: "Halvings immediately cut miners' block reward revenue in half. Less efficient miners with higher electricity costs are forced offline, reducing network hash rate until difficulty adjusts. Surviving miners benefit from reduced competition. Transaction fees do not fill the gap yet: in December 2026 they added about 0.8% to the reward." },
+  { q: "Will Bitcoin mining still be profitable after the halving?", a: `Only on cheaper electricity than today, unless Bitcoin rises. At the price and difficulty of {{asof}} an Antminer S21 XP covers its power up to ${breakEven('Antminer S21 XP')} per kWh; with half the reward the limit would be ${breakEven('Antminer S21 XP', 2)}. For an older Antminer S19 XP it would drop from ${breakEven('Antminer S19 XP')} to ${breakEven('Antminer S19 XP', 2)}. In practice the difficulty also falls when miners switch off, which gives part of the income back.` },
 ]);
 
 const LD_0 = {
@@ -136,7 +141,7 @@ const LD_1 = faqPageSchema(FAQ);
         <p>The most immediate and quantifiable impact of a halving event is on Bitcoin miners. On the day of the halving, mining revenue from block rewards drops by exactly 50%. For miners operating on thin margins, this can mean the difference between profitability and operating at a loss.</p>
         <p>Consider a mining operation producing 1 BTC per month at a cost of $40,000 in electricity and infrastructure. Before the 2024 halving, with a block reward of 6.25 BTC and a BTC price around $64,000, this operation was comfortably profitable. After the halving reduced the reward to 3.125 BTC, the same hash rate produces only 0.5 BTC per month in block rewards. At the same BTC price, monthly revenue drops from $64,000 to $32,000, while costs remain at $40,000, turning a profitable operation into a losing one unless the BTC price increases enough to compensate.</p>
         <p>This dynamic creates what miners call a "hash rate shakeout." Less efficient miners with higher electricity costs or older hardware are forced to shut down, reducing the total network hash rate. This in turn triggers a difficulty adjustment that makes mining easier (and more profitable) for the surviving, more efficient miners. The network thus self-corrects until a new equilibrium is reached.</p>
-        <p>Transaction fees become increasingly important to miners after each halving. As block rewards diminish, fees represent a larger proportion of total mining revenue. In 2024, transaction fees occasionally exceeded 20% of total block rewards during periods of high network activity, a trend that is expected to continue with future halvings.</p>
+        <p>Transaction fees are meant to replace the block reward over time, but so far they are small. In the 4,320 blocks up to 2 January 2027 (about 30 days) they added 0.8% to the reward, according to <a href="https://mempool.space/mining" target="_blank" rel="noopener noreferrer">mempool.space</a>. Busy days look different: the 2024 halving block itself, number 840,000, carried 37.6 BTC in fees against a reward of 3.125 BTC.</p>
 
         <h2>Price Impact of Bitcoin Halvings</h2>
         <p>The first three halvings were followed by a large rise, the fourth by a much smaller one. After the 2012 halving, Bitcoin rose from $12 to over $1,100 within a year. After the 2016 halving, Bitcoin climbed from $650 to nearly $20,000 by December 2017. After the 2020 halving, Bitcoin surged from $8,700 to $69,000 in November 2021. After the April 2024 halving it went from about $65,000 to a peak of about $126,000 in October 2025, less than double, and by December 2026 it was back below $65,000.</p>

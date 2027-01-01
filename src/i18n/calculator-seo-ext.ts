@@ -1,4 +1,6 @@
 import type { Lang } from './utils';
+import { GPU_EXT } from '../data/gpu-guide';
+import { ASIC_EXT } from '../data/asic-guide';
 import type { SeoBodyContent } from './seo-body-text';
 
 // Sections retired 2026-12-11 (scenarios, checklist, execution, hygiene, validation) are gone from the type too.
@@ -102,16 +104,16 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
   'mining-calculator': {
     ru: {
       interpret: [
-      "Суточный доход рассчитывается как: (ваш хешрейт / общий хешрейт сети) × вознаграждение за блок × блоков в день × цена монеты. Это предполагает, что вы последовательно сохраняете одинаковую долю хешрейта сети. Сложность корректируется каждые 2016 блоков (≈2 недели для Bitcoin).",
-      "Обращайте особое внимание на показатель прибыли после затрат на электроэнергию. Если чистая суточная прибыль отрицательна, ваша операция теряет деньги при текущей цене монеты даже до амортизации оборудования. Срок окупаемости оборудования — наиболее критичный долгосрочный показатель."
+      "Доход в день = ваш хешрейт ÷ хешрейт сети × 144 блока × 3,125 BTC × цена биткоина. Это среднее: в пуле выплаты идут почти ровно, а в одиночку можно не найти блок ни разу.",
+      "Смотрите на чистую прибыль после электричества. Если она отрицательная, майнер теряет деньги каждый день, и низкая цена покупки этого не исправит."
       ],
       mistakes: [
-      "Использование текущей цены монеты без тестирования сценариев более низких цен — наиболее опасная ошибка. Доход от майнинга фиксирован в монетах, но счёт за электроэнергию — в фиатных деньгах. Всегда моделируйте при 50% и 30% текущей цены: цена BTC здесь подтягивается онлайн и не редактируется, поэтому умножьте показатели «Доход (USD)» на 0,5 и 0,3 и вычтите те же затраты на электричество.",
-      "Игнорирование роста сложности: по мере присоединения новых майнеров к сети после роста цены сложность увеличивается, а ваша эффективная доля хешрейта падает. Консервативно добавьте 1–3% ежемесячного роста сложности к прогнозу вручную: сложность здесь подтягивается онлайн и не редактируется, а доход падает пропорционально, так что рост сложности на 10% означает деление дохода на 1,1."
+      "Считать доход только по сегодняшней цене. Майнер приносит биткоины, а счёт за электричество приходит в обычных деньгах. Умножьте доход в долларах на 0,7 и на 0,5, вычтите то же электричество и посмотрите, останется ли что-нибудь.",
+      "Забыть про сложность. В 2022–2025 годах она росла на 35–104% в год, а за 2026 год снизилась на 15%. Рост сложности на 10% уменьшает доход в 1,1 раза."
       ],
       benchmarks: [
-      "Здоровая майнинговая операция достигает стоимости электроэнергии ниже 60% валового дохода, оставляя более 40% маржи на оборудование, накладные расходы и прибыль.",
-      "Сравните свою стоимость за добытую монету (общие суточные затраты / монет добыто в сутки) с текущей спотовой ценой и средними затратами на майнинг в сети."
+      "С 2020 по 2026 год сложность биткоина менялась 185 раз. Половина изменений была меньше 3,5%, треть больше 5%. Следующая сложность и дата пересчёта — в <a href=\"/difficulty-calculator/\">калькуляторе сложности</a>.",
+      "Чтобы сравнить майнеры между собой, разделите мощность на хешрейт: получится расход в джоулях на терахеш. Чем он меньше, тем дороже может быть электричество, при котором майнер ещё работает в плюс."
       ],
     },
   },
@@ -455,66 +457,8 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
       ],
     },
   },
-  'gpu-mining-calculator': {
-    en: {
-      interpret: [
-      "The GPU mining calculator outputs daily, monthly, and annual revenue and profit for your GPU setup, accounting for hashrate, power consumption, electricity cost, and pool fees. Unlike ASIC calculators, GPU mining profitability changes dramatically with the market — GPUs can switch between Ethereum Classic, Ravencoin, Ergo, and other algorithms. The calculator's Mining Coin selector and its Coin Profitability Ranking compare daily profit across the four coins it covers (ETC, RVN, ERGO and KAS), but the ranking applies one hashrate figure to all of them, so enter your benchmarked hashrate for a coin and select it before trusting that coin's number.",
-      "The payback period (months to ROI) is the most important figure for GPU investment decisions. GPU hardware retains significant resale value (50–70% after 1 year vs. ASICs at 20–30%), which changes the break-even math. The \"effective cost\" for profitability analysis should be (GPU purchase price − estimated resale value after mining period), not the full purchase price."
-      ],
-      mistakes: [
-      "Using the GPU manufacturer's TDP spec for power consumption. Mining-optimized GPUs push hardware harder than spec. Measure actual wall draw using a kill-a-watt meter, the true figure can be 15–30% higher than spec, significantly impacting electricity cost projections.",
-      "Mining a single coin regardless of profitability changes. Algorithm switching rigs can be 20–40% more profitable annually by following profitability signals. Use this calculator weekly to compare its four coins (ETC, RVN, ERGO and KAS, each on a different algorithm), entering your benchmarked hashrate for each algorithm in turn, to identify switching opportunities."
-      ],
-      benchmarks: [
-      "GPU mining profitability benchmarks (December 2026): an RTX 4090 grosses about $0.28/day on Ergo, $0.19 on Ravencoin, about $0.04/day on Ethereum Classic and under a cent on Kaspa, which ASICs now dominate. Its power costs $0.42–0.54/day at $0.05/kWh (350–450 W) and twice that at $0.10/kWh, so every coin mines at a loss at either rate; break-even sits near $0.025/kWh. The $3–8/day once quoted for high-end GPUs dates from Ethereum mining, which ended with the Merge in September 2022.",
-      "Capital efficiency comparison: payback = rig cost ÷ daily net profit, so a $5,000 rig netting $5/day would pay back in 1,000 days (2.7 years). No GPU coin comes close in December 2026: with daily net profit negative at ordinary power prices, there is no payback period at all. GPU mining now needs electricity below about $0.02/kWh, or a card you already own for other work."
-      ],
-    },
-    ru: {
-      interpret: [
-      "Калькулятор GPU-майнинга выводит суточный, месячный и годовой доход и прибыль для вашей GPU-установки с учётом хешрейта, потребления энергии, стоимости электроэнергии и комиссий пула.",
-      "Срок окупаемости (месяцы до ROI) — наиболее важный показатель для инвестиционных решений по GPU."
-      ],
-      mistakes: [
-      "Использование TDP-спецификации производителя GPU для расчёта потребления. Реальное потребление при майнинге может быть на 15–30% выше.",
-      "Майнинг одной монеты вне зависимости от изменений доходности."
-      ],
-      benchmarks: [
-      "Ориентиры доходности GPU-майнинга (декабрь 2026): RTX 4090 приносит около $0,28/сутки брутто на Ergo, $0,19 на Ravencoin, около $0,04/сутки на Ethereum Classic и меньше цента на Kaspa, где теперь правят ASIC. Электричество при $0,05/кВт·ч стоит $0,42–0,54/сутки, при $0,10/кВт·ч вдвое больше, так что в минусе любая монета; безубыточность — около $0,025/кВт·ч. Цифры $3–8/сутки для топовых GPU остались от майнинга Ethereum, который закончился с Merge в сентябре 2022 года.",
-      "Сравнение эффективности капитала: окупаемость = стоимость rig ÷ чистая прибыль в сутки; rig за $5 000 с чистыми $5/сутки окупился бы за 1000 дней, но в декабре 2026 года ни одна GPU-монета к этому не приближается: при обычных тарифах суточная прибыль отрицательна, и срока окупаемости нет вовсе."
-      ],
-    },
-  },
-  'asic-mining-calculator': {
-    en: {
-      interpret: [
-      "The ASIC mining calculator outputs profitability for application-specific integrated circuit miners, which are purpose-built for a single hashing algorithm (SHA-256 for Bitcoin, Scrypt for Litecoin, X11 for Dash, etc.). Unlike GPU miners, ASICs cannot switch algorithms, their profitability is entirely dependent on one coin's price, difficulty, and block reward. The calculator's primary output is daily net profit after electricity, which tells you how many dollars per day the machine earns at current conditions.",
-      "The \"days to break even\" metric is the most actionable for ASIC investment decisions. Hardware pays for itself when (daily net profit × days) = hardware purchase price. At current conditions, if break-even exceeds 18 months, the investment carries significant risk because: 1) coin price may fall further; 2) network difficulty will increase as more ASICs deploy; 3) the next halving may cut block rewards. Always model break-even at 50% current coin price."
-      ],
-      mistakes: [
-      "Buying ASICs at market cycle peaks when prices and profitability are highest. ASICs ordered during bull markets often arrive 3–6 months later (manufacturer lead times), by which time the coin may be in a bear market and profitability negative. Time ASIC purchases to coin bear markets when hardware prices are depressed.",
-      "Ignoring ASIC resale depreciation in ROI calculations. Bitcoin ASICs lose 70–90% of value in the first 18–24 months as newer, more efficient models release. Factor this depreciation into your total cost model, the machine's value at the end of your mining period matters."
-      ],
-      benchmarks: [
-      "Bitcoin ASIC efficiency benchmarks (2026): frontier machines (Antminer S21, WhatsMiner M60) achieve 16–22 J/TH efficiency. Previous generation (Antminer S19 Pro) runs at 29.5 J/TH. With BTC at {{btc|usd}} and difficulty at {{btcDifficultyT|num}}T ({{asof}}), at $0.05/kWh and after a 1% pool fee the T21 nets about {{190e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.61*24*0.05|susd:2}}/day per unit, the S21 {{200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.5*24*0.05|susd:2}} and the S21 Pro {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.05|susd:2}}; at $0.10/kWh they lose {{-(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.1)|usd!:2}}–{{-(335e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-5.36*24*0.1)|num!:2}}/day (S21 Pro to S21 Hyd).",
-      "For institutional viability, break-even under 12 months at current prices is the industry benchmark. Retail miners with higher electricity rates (above about $0.05/kWh) find it difficult to compete with industrial operations at $0.02–0.04/kWh, which become profitable even in bear markets."
-      ],
-    },
-    ru: {
-      interpret: [
-      "Калькулятор ASIC-майнинга выводит доходность для специализированных интегральных схем, предназначенных для единственного алгоритма хеширования (SHA-256 для Bitcoin и т.д.). В отличие от GPU, ASIC не могут переключаться — их доходность полностью зависит от цены одной монеты, сложности и вознаграждения за блок.",
-      "Метрика \"дней до окупаемости\" наиболее важна для инвестиционных решений по ASIC. Оборудование окупается, когда (чистая суточная прибыль × дни) = цена покупки. При ожидании окупаемости свыше 18 месяцев инвестиция несёт значительный риск."
-      ],
-      mistakes: [
-      "Покупка ASIC на пиках рыночного цикла, когда цены и доходность максимальны. ASIC, заказанные во время бычьего рынка, часто поступают через 3–6 месяцев, когда монета может уже находиться в медвежьем рынке.",
-      "Игнорирование амортизации ASIC при расчёте ROI. Bitcoin ASIC теряют 70–90% стоимости в первые 18–24 месяца."
-      ],
-      benchmarks: [
-      "Ориентиры эффективности Bitcoin ASIC (2026): передовые машины (Antminer S21, WhatsMiner M60) достигают 16–22 Дж/ТХ. При BTC {{btc|rusd}}, сложности {{btcDifficultyT|rnum}}T ({{asof_ru}}) и тарифе $0,05/кВт·ч после 1% пула T21 даёт около {{190e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.61*24*0.05|rsusd:2}}/сут на единицу, S21 — {{200e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.5*24*0.05|rsusd:2}}, S21 Pro — {{234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.05|rsusd:2}}; при $0,10/кВт·ч они теряют {{-(234e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-3.51*24*0.1)|rusd!:2}}–{{-(335e12*86400*3.125/(btcDifficultyT*1e12*4294967296)*btc*0.99-5.36*24*0.1)|rnum!:2}}/сут (от S21 Pro до S21 Hyd).",
-      "Для институциональной жизнеспособности, окупаемость менее 12 месяцев при текущих ценах — отраслевой ориентир."
-      ],
-    },
-  },
+  'gpu-mining-calculator': GPU_EXT,
+  'asic-mining-calculator': ASIC_EXT,
   'difficulty-calculator': {
     en: {
       interpret: [
@@ -548,30 +492,28 @@ export const calculatorSeoExt: Partial<Record<string, ExtContent>> = {
   'hashrate-converter': {
     en: {
       interpret: [
-      "The hashrate converter translates between different hashing power units: H/s (hashes per second), KH/s (kilohashes), MH/s (megahashes), GH/s (gigahashes), TH/s (terahashes), PH/s (petahashes), and EH/s (exahashes). Each step is a 1000× increase. Bitcoin network hashrate is currently measured in EH/s (exahashes), while individual GPU miners might operate at MH/s, and ASICs at TH/s. Misreading the unit prefix by one step is a 1000× error that completely invalidates profitability calculations.",
-      "The converter has no \"network share\" output, but you can work it out: divide your hardware's hashrate by the total network hashrate, both converted to the same unit here, and that percentage directly determines your expected block reward share. A single S21 ASIC at 200 TH/s against a ~{{networkEh|num}} EH/s Bitcoin network ({{networkEh|num}} million TH/s) has a share of {{200/networkEh/1e6*100|num:6}}%, meaning you would statistically find one block about every {{networkEh*1e6/200/144/365.25|num}} years solo mining, demonstrating why pool mining is essential for predictable income."
+      "Each step is a factor of 1,000: 1 EH/s = 1,000 PH/s = 1,000,000 TH/s = 1,000,000,000 GH/s. Reading the prefix one step off makes the result 1,000 times too high or too low.",
+      "To find your share of a network, convert both hashrates to the same unit and divide. An Antminer S21 with 200 TH/s has {{200/networkEh/1e6*100|num:6}}% of the ~{{networkEh|num}} EH/s Bitcoin network. Mining alone, it would find a block about once in {{networkEh*1e6/200/144/365.25|num}} years, which is why almost everyone mines in a pool."
       ],
       mistakes: [
-      "Confusing MH/s (megahash) with TH/s (terahash) for GPU vs. ASIC comparisons. A GPU mining Ethereum Classic might achieve 60 MH/s = 0.00006 TH/s. An ASIC might achieve 110 TH/s. These are 1,833,000× different. Entering GPU hashrate in TH/s by accident overstates profitability by a factor of millions.",
-      "Using the wrong algorithm's hashrate unit for the mining calculator. Bitcoin uses SHA-256 (TH/s), Ethereum Classic uses Ethash (MH/s), Monero uses RandomX (KH/s or MH/s), Kaspa uses kHeavyHash (GH/s). The profitability calculator for each coin expects hashrate in that coin's algorithm's conventional unit."
+      "Comparing hashrates of different algorithms. An RTX 4090 does 127 MH/s on Ethereum Classic and 320 TH/s on Pearl. The second number is millions of times bigger, yet it is the same card doing different work. Only hashrates on the same algorithm can be compared.",
+      "Entering the value in the wrong unit. Miners and pools often show GH/s where a calculator expects TH/s. If the daily profit looks a thousand times too good, check the unit first."
       ],
       benchmarks: [
-      "Reference hashrate units by coin/algorithm (2026): Bitcoin (SHA-256): network ≈{{btcDifficultyT*1e12*4294967296/600/1e18|num}} EH/s; top ASIC ≈200 TH/s; GPU: negligible. Ethereum Classic (ETHhash): top GPU ≈60 MH/s; no viable ASIC. Kaspa (kHeavyHash): network ≈800 PH/s; top ASIC ≈100 TH/s. Monero (RandomX): network ≈3 GH/s; consumer CPU ≈1–12 KH/s.",
-      "For context: 1 EH/s = 1,000 PH/s = 1,000,000 TH/s = 1,000,000,000 GH/s = 10^18 H/s. Bitcoin's entire historical blockchain has been secured by progressively more hashrate over 15 years, from kilohashe in 2009 to exahashes today, a 10^15× (quadrillion-fold) increase in network security."
+      "Hashrates on 2 January 2027 (WhatToMine). Bitcoin: network about {{networkEh|num}} EH/s, the fastest single miners 580–600 TH/s. Kaspa: network about 270 PH/s, an Antminer KS7 up to 45 TH/s. Monero: network about 6.4 GH/s, an Antminer X9 1 MH/s. Ethereum Classic: network about 112 TH/s, an Antminer E11 9 GH/s, an RTX 4090 127 MH/s."
       ],
     },
     ru: {
       interpret: [
-      "Конвертер хешрейта переводит между различными единицами вычислительной мощности: H/s, KH/s, MH/s, GH/s, TH/s, PH/s и EH/s. Каждый шаг — увеличение в 1000 раз. Ошибка в одну единицу префикса означает ошибку в 1000 раз.",
-      "Отдельного вывода \"доля в сети\" у конвертера нет, но её легко посчитать самому: разделите хешрейт вашего оборудования на общий хешрейт сети, предварительно переведя оба здесь в одну единицу; этот процент и определяет ожидаемую долю в вознаграждениях за блок."
+      "Каждый шаг — это 1 000 раз: 1 EH/s = 1 000 PH/s = 1 000 000 TH/s = 1 000 000 000 GH/s. Если ошибиться на одну приставку, результат будет в тысячу раз больше или меньше настоящего.",
+      "Чтобы узнать свою долю в сети, переведите оба хешрейта в одну единицу и разделите. У Antminer S21 с 200 TH/s это {{200/networkEh/1e6*100|rnum:6}}% от ~{{networkEh|rnum}} EH/s сети биткоина. В одиночку он находил бы блок примерно раз в {{networkEh*1e6/200/144/365.25|rnum}} лет, поэтому почти все майнят в пуле."
       ],
       mistakes: [
-      "Путаница MH/s и TH/s при сравнении GPU и ASIC. GPU при майнинге Ethereum Classic даёт ≈60 MH/s = 0,00006 TH/s. ASIC может давать 110 TH/s. Разница в 1 833 000 раз.",
-      "Использование единиц хешрейта неправильного алгоритма. Bitcoin (SHA-256): TH/s; Ethereum Classic (ETHash): MH/s; Monero (RandomX): KH/s или MH/s."
+      "Сравнивать хешрейт на разных алгоритмах. RTX 4090 даёт 127 MH/s на Ethereum Classic и 320 TH/s на Pearl. Второе число больше в миллионы раз, хотя это одна и та же карта на разной работе. Сравнивать можно только хешрейт на одном алгоритме.",
+      "Вводить значение не в той единице. Майнер или пул часто показывает GH/s, а калькулятор ждёт TH/s. Если доход в день получился в тысячу раз больше ожидаемого, сначала проверьте единицу."
       ],
       benchmarks: [
-      "Референсные единицы хешрейта по монетам/алгоритмам (2026): Bitcoin: сеть ≈{{btcDifficultyT*1e12*4294967296/600/1e18|rnum}} EH/s, топ ASIC ≈200 TH/s. Ethereum Classic: топ GPU ≈60 MH/s. Kaspa: топ ASIC ≈100 TH/s. Monero: сеть ≈3 GH/s.",
-      "Для контекста: 1 EH/s = 1 000 PH/s = 1 000 000 TH/s = 10^18 H/s."
+      "Хешрейт на 2 января 2027 года (WhatToMine). Биткоин: сеть около {{networkEh|rnum}} EH/s, самые быстрые майнеры 580–600 TH/s. Kaspa: сеть около 270 PH/s, Antminer KS7 до 45 TH/s. Monero: сеть около 6,4 GH/s, Antminer X9 1 MH/s. Ethereum Classic: сеть около 112 TH/s, Antminer E11 9 GH/s, RTX 4090 127 MH/s."
       ],
     },
   },

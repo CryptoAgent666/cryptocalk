@@ -8,8 +8,8 @@ import GpuMiningCalculator from '../components/GpuMiningCalculator.tsx';
 <LocalizedCalculatorPage
   lang="en"
   slug="gpu-mining-calculator"
-  title="GPU Mining Profitability Calculator — RVN, ERGO, ETC, KAS"
-  description="GPU mining profitability calculator: turn hashrate and power draw into daily profit for Ravencoin, Ergo, Ethereum Classic, and Kaspa, with live network data."
+  title="GPU Mining Profitability Calculator: 70 Cards"
+  description="Daily mining income of 70 GeForce and Radeon cards on Pearl, Zano, Conflux, Ergo, Ravencoin and more, after electricity. With a hash rate table."
 >
   <SuiteTabs slot="calculator" lang={'en'} tabs={suiteTabs('gpu-mining-calculator', 'en')!} client:load />
   <GpuMiningCalculator slot="calculator" lang={'en'} client:load />
@@ -92,14 +92,6 @@ import GpuMiningCalculator from '../components/GpuMiningCalculator.tsx';
     font-weight: 600;
     font-size: 0.9rem;
     user-select: none;
-  }
-
-  .input-unit {
-    margin-left: auto;
-    padding-right: 10px;
-    color: var(--color-text-muted);
-    font-size: 0.8rem;
-    font-weight: 500;
   }
 
   .input-with-prefix input,

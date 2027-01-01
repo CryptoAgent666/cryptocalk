@@ -2,121 +2,64 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { Cpu, Info, RotateCcw, Pickaxe } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { UnitLabel } from './UnitLabel';
 import { loc, fmtFixed, fmtPreset } from '../i18n/format';
+import { GPU_CARDS } from '../data/gpu-cards';
+import { NETWORK_SNAPSHOT_DATE } from '../data/gpu-network';
+import { byNet, coinsOf, miningDay, pays } from '../utils/gpu-mining';
+import { useMiningCoins, type MiningCoins } from '../utils/use-mining-coins';
+import { formatSnapshotDate } from '../utils/whattomine';
 
-// Model constants re-derived from live network state on 2026-12-27 (first done
-// 2026-09-10). `dailyPerHash` is not a tuned figure: it is (daily network emission
-// / network hashrate), so hashRate x dailyPerHash is the real expected coin yield
-// for that hash rate. Prices are a hand-refreshed spot snapshot (still not fetched
-// at runtime), which is why the UI labels them as a dated snapshot rather than a
-// live quote.
-//
-// Why this is derived rather than tuned: the pre-September constants were calibrated
-// by hand and had drifted apart from the chains by 1.4x (ERG) to ~500x (KAS). Because
-// the page exists to RANK coins, that inverted the ranking.
-//
-// Network state, two independent reads each (2026-12-27):
-//   BTC  difficulty 126,670,117,964,737 since block 981,792 (mempool.space == blockstream.info),
-//        3.125 BTC/block -> 1/(D x 2^32) x 86400 x 3.125 = 4.9628338e-7 BTC per TH/s
-//   KAS  hashrate 2.73737e17 / 2.73903e17 H/s (api.kaspa.org / whattomine), 1.83540480 KAS/block x 10 BPS
-//        x 86400 = 1,585,790 KAS/day -> 0.005791360 per GH/s
-//   RVN  hashrate 344.3 / 346.5 GH/s (whattomine / 2miners node networkhashps),
-//        1250 RVN per 60s block = 1,800,000 RVN/day -> 5.211208 per MH/s
-//   ERG  hashrate 415.0 / 392.2 GH/s (whattomine / api.ergoplatform.com/info), 3 ERG miner
-//        reward per block, 115.7s measured over the last 700 blocks = 2,239 ERG/day
-//        -> 0.005548585 per MH/s
-//   ALPH hashrate 5.12238e15 / 4.75058e15 H/s (explorer backend daily / full node
-//        current, mean 4.93648e15); emission measured off the supply series,
-//        23,723 / 23,675 / 23,696 ALPH over three days -> 23,698 ALPH/day
-//        -> 0.004800549 per GH/s
-//
-// KAS and ALPH are kept in the table precisely because the honest numbers are tiny:
-// both chains are ASIC-dominated (an Antminer KS7 is 40 TH/s against a 4090's
-// 1.79 GH/s), so a GPU earns ~$0.0002/day on Kaspa (2026-12-27). Showing that is the useful
-// answer to "should I point my GPU at Kaspa?".
-//
-// KAS tracks Kaspa's monthly "chromatic halving": month 55 (since DAA 610,101,000,
-// 2026-12-05) pays 1.83540480/block. Month 56 opens at DAA 636,399,000 (~2027-01-04)
-// -> 1.73239145 (consensus table entry 1732391443 sompi / 10 BPS). Re-derive from the
-// hashrate at that point, do not scale this value. Handled by the
-// cryptocalk-kaspa-emission-* scheduled task.
-// FLUX removed 2026-09-10: the PoUW v2 hard fork at block 2,020,000 (Oct 2025)
-// ended GPU mining entirely - blocks are produced by FluxNodes (Proof of Nodes).
-// Verified on-chain: the coinbase pays 14 FLUX split across node tiers + dev
-// fund with no miner output at all. Same removal as GpuMiningCalculator (2026-06-30).
-const PRICE_SNAPSHOT = '2026-12-27';
+// Since 2027-01-02 this tab has no figures of its own. Prices, rewards and network hash rates are src/data/gpu-network.ts
+// (Kaspa's monthly reward step is changed THERE, once), cards are src/data/gpu-cards.ts, Bitcoin is the market snapshot, and
+// the live feed replaces all of it. Before that the tab carried `dailyPerHash` constants derived by hand once a month and
+// named a different best coin than the calculator next to it.
+const gpu = (id: string, label: string) => {
+  const rates = GPU_CARDS.find((c) => c[0] === label)!;
+  return { id, label, rates: Object.fromEntries(coinsOf(rates).map((k) => [k, rates[2][k]])) as Rates };
+};
+type Coin = keyof MiningCoins;
+type Rates = Partial<Record<Coin, readonly [hashrate: number, watts: number]>>;
 
-// Device hash rates are measured third-party benchmarks, not nameplate figures:
-// minerstat (per-algorithm, updated 2026-08-29) and 2CryptoCalc, averaged where both
-// carry the algorithm. Two minerstat entries were rejected as internally impossible
-// and the other source used instead: RTX 4090 KAWPOW 120 MH/s (its own ProgPoW-family
-// siblings sit at 64-68 MH/s, and KawPow is memory-bandwidth-bound while a 4090 has
-// only 1.08x a 3090's bandwidth), and RTX 4080 Blake3 3.6 GH/s (above its own 4090
-// figure of 2.8) - the 4080 is scaled from the 4090 by the same-architecture
-// kHeavyHash ratio instead. Power stays at card TDP / vendor spec, so these are
-// stock-cooling numbers; an undervolted rig does better than the page shows.
-// Antminer KS5 corrected 29 TH/s -> 20 TH/s (Bitmain spec, 20 Th/s at 3150 W;
-// minerstat lists the same 20 TH/s). 29 TH/s matched no shipped KS-series model.
-const HARDWARE = [
-  { id: 'rtx-4090', label: 'RTX 4090', power: '450', hashes: { kaspa: '1.79', ravencoin: '65', ergo: '325', alephium: '2.8' } },
-  { id: 'rtx-4080', label: 'RTX 4080', power: '320', hashes: { kaspa: '1.42', ravencoin: '45', ergo: '168', alephium: '2.2' } },
-  { id: 'rtx-3090', label: 'RTX 3090', power: '350', hashes: { kaspa: '0.99', ravencoin: '64', ergo: '248', alephium: '1.6' } },
-  { id: 'rtx-3080', label: 'RTX 3080', power: '320', hashes: { kaspa: '0.83', ravencoin: '52', ergo: '192', alephium: '1.3' } },
-  { id: 'antminer-s21', label: 'Antminer S21 (BTC)', power: '3500', hashes: { bitcoin: '200' } },
-  { id: 'antminer-ks5', label: 'Antminer KS5 (KAS)', power: '3150', hashes: { kaspa: '20000' } },
-] as const;
-
-const COINS = [
-  { id: 'bitcoin', label: 'BTC', algo: 'SHA-256', price: '49180', dailyPerHash: 0.00000049628338, hashUnit: 'TH/s' },
-  { id: 'kaspa', label: 'KAS', algo: 'kHeavyHash', price: '0.0241', dailyPerHash: 0.005791360, hashUnit: 'GH/s' },
-  { id: 'ravencoin', label: 'RVN', algo: 'KAWPOW', price: '0.000565', dailyPerHash: 5.211208, hashUnit: 'MH/s' },
-  { id: 'ergo', label: 'ERG', algo: 'Autolykos', price: '0.1527', dailyPerHash: 0.005548585, hashUnit: 'MH/s' },
-  { id: 'alephium', label: 'ALPH', algo: 'Blake3', price: '0.0257', dailyPerHash: 0.004800549, hashUnit: 'GH/s' },
-] as const;
+/** ASICs by Bitmain's spec: S21 200 TH/s at 3,500 W, KS5 20 TH/s at 3,150 W. */
+const HARDWARE: { id: string; label: string; rates: Rates }[] = [
+  gpu('rtx-4090', 'RTX 4090'), gpu('rtx-4080', 'RTX 4080'), gpu('rtx-3090', 'RTX 3090'), gpu('rtx-3080', 'RTX 3080'),
+  { id: 'antminer-s21', label: 'Antminer S21 (BTC)', rates: { BTC: [200, 3500] } },
+  { id: 'antminer-ks5', label: 'Antminer KS5 (KAS)', rates: { KAS: [20_000, 3150] } },
+];
 
 function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
-  const [hardware, setHardware] = useState<typeof HARDWARE[number]['id']>('rtx-4090');
+  const [hardware, setHardware] = useState('rtx-4090');
   const [electricityRate, setElectricityRate] = useState('0.10');
   const [poolFee, setPoolFee] = useState('1');
   const [efficiency, setEfficiency] = useState('100');
 
-  const applyHardware = (id: typeof HARDWARE[number]['id']) => setHardware(id);
+  const { coins, status } = useMiningCoins();
 
   const result = useMemo(() => {
     const hw = HARDWARE.find((x) => x.id === hardware);
     if (!hw) return null;
 
-    const power = Number(hw.power);
     const er = Number(electricityRate);
-    const fee = Number(poolFee) / 100;
+    const fee = Number(poolFee);
     const eff = Number(efficiency) / 100;
 
-    if (![power, er, fee, eff].every(Number.isFinite)) return null;
-    if (power <= 0 || er < 0 || eff <= 0) return null;
+    if (![er, fee, eff].every(Number.isFinite)) return null;
+    if (er < 0 || eff <= 0) return null;
 
-    const dailyKwh = (power * 24) / 1000;
-    const dailyElectricity = dailyKwh * er;
-
-    const coinResults = COINS.map((coin) => {
-      const hashStr = (hw.hashes as Record<string, string | undefined>)[coin.id];
-      if (!hashStr) return null;
-      const hashRate = Number(hashStr) * eff;
-      const dailyGrossCoin = hashRate * coin.dailyPerHash;
-      const dailyGrossUsd = dailyGrossCoin * Number(coin.price);
-      const dailyAfterPoolFee = dailyGrossUsd * (1 - fee);
-      const dailyNet = dailyAfterPoolFee - dailyElectricity;
-      const monthlyNet = dailyNet * 30;
-      const yearlyNet = dailyNet * 365;
-      const profitMargin = dailyGrossUsd > 0 ? (dailyNet / dailyGrossUsd) * 100 : 0;
+    const coinResults = (Object.entries(hw.rates) as [Coin, readonly [number, number]][]).map(([key, [hashRate, watts]]) => {
+      const day = miningDay(coins[key], hashRate * eff, watts, { price: er, feePct: fee });
       return {
-        ...coin, hashRate, dailyGrossCoin, dailyGrossUsd, dailyAfterPoolFee,
-        dailyNet, monthlyNet, yearlyNet, profitMargin,
+        id: key, label: coins[key].name, algo: coins[key].algo, ...day, dailyNet: day.net,
+        monthlyNet: day.net * 30.44, yearlyNet: day.net * 365,
+        profitMargin: day.revenue > 0 ? (day.net / day.revenue) * 100 : 0,
       };
-    }).filter((x): x is NonNullable<typeof x> => x !== null);
+    }).sort(byNet);
 
-    coinResults.sort((a, b) => b.dailyNet - a.dailyNet);
     const best = coinResults[0];
     const second = coinResults[1];
+    const dailyElectricity = best.electricity;
+    const dailyKwh = (best.watts * 24) / 1000;
     const advantage = second ? best.dailyNet - second.dailyNet : 0;
     // A percentage is only meaningful against a positive baseline: when the #2 coin is itself
     // losing money, `advantage / second.dailyNet` flips sign and reads as nonsense. The old guard
@@ -134,9 +77,9 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
 
     return {
       dailyKwh, dailyElectricity, coinResults, best, second, advantage, advantagePct,
-      advantagePctMeaningful, zone, rating, hardwareLabel: hw.label,
+      advantagePctMeaningful, zone, rating, hardwareLabel: hw.label, watts: best.watts,
     };
-  }, [hardware, electricityRate, poolFee, efficiency]);
+  }, [hardware, electricityRate, poolFee, efficiency, coins]);
 
   const reset = () => { setHardware('rtx-4090'); setElectricityRate('0.10'); setPoolFee('1'); setEfficiency('100'); };
 
@@ -157,7 +100,7 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
               {HARDWARE.map((h) => (
                 <button key={h.id}
                   className={`pill-btn ${hardware === h.id ? 'active' : ''}`} aria-pressed={hardware === h.id}
-                  onClick={() => applyHardware(h.id)}>
+                  onClick={() => setHardware(h.id)}>
                   {h.label}
                 </button>
               ))}
@@ -165,13 +108,13 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
           </div>
 
           <div className="input-group">
-            <label htmlFor="ms-power">{getUiString(lang, 'Power Draw')} (W)</label>
-            <input type="number" inputMode="decimal" id="ms-power" value={HARDWARE.find((x) => x.id === hardware)?.power || ''}
+            <label htmlFor="ms-power"><UnitLabel text={getUiString(lang, 'Power Draw')} unit={getUiString(lang, 'W')} /></label>
+            <input type="number" inputMode="decimal" id="ms-power" value={result?.watts ?? ''}
               readOnly disabled />
           </div>
 
           <div className="input-group">
-            <label htmlFor="ms-rate">{getUiString(lang, 'Electricity Rate')} (USD/{getUiString(lang, 'kWh')})</label>
+            <label htmlFor="ms-rate"><UnitLabel text={getUiString(lang, 'Electricity Rate')} unit={`$/${getUiString(lang, 'kWh')}`} /></label>
             <div className="pills-row">
               {['0.05', '0.10', '0.12', '0.15', '0.25', '0.40'].map((p) => (
                 <button key={p}
@@ -202,10 +145,9 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
 
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>
           <span className="input-hint">
-            {getUiString(lang, 'Estimates use a dated snapshot of network difficulty and prices, not live quotes. Actual yields fluctuate hourly with difficulty, price, and network share.')}
-          </span>
-          <span className="input-hint">
-            {getUiString(lang, 'Coin prices are a reference snapshot, not live quotes')} — {PRICE_SNAPSHOT}
+            {status === 'live'
+              ? getUiString(lang, 'Live Network Data')
+              : getUiString(lang, 'Showing network data from {date}').replace('{date}', formatSnapshotDate(NETWORK_SNAPSHOT_DATE, lang))}
           </span>
         </div>
 
@@ -229,7 +171,7 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Daily power use')}</span>
-                  <span className="result-value">{fmtFixed(result.dailyKwh, 2, lang)} kWh</span>
+                  <span className="result-value">{fmtFixed(result.dailyKwh, 2, lang)} {getUiString(lang, 'kWh')}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Daily electricity cost')}</span>
@@ -251,7 +193,7 @@ function MiningCoinSwitcherCalculator({ lang = 'en' }: { lang?: string }) {
                   <span className="result-label" style={{ fontWeight: 600 }}>{getUiString(lang, 'Coin profitability ranking')}</span>
                   <span className="result-value"></span>
                 </div>
-                {result.coinResults.map((c, idx) => (
+                {result.coinResults.filter((c, i) => i === 0 || pays(c)).map((c, idx) => (
                   <div key={c.id} className="result-row">
                     <span className="result-label">
                       {idx + 1}. {c.label} ({c.algo})

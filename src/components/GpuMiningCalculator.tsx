@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import {
     Cpu,
     Zap,
@@ -13,304 +13,100 @@ import {
     Monitor,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue, fmtPeriod, fmtPreset } from '../i18n/format';
-import { fetchWhattomine, formatSnapshotDate } from '../utils/whattomine';
+import { UnitLabel } from './UnitLabel';
+import { fmtFixed, fmtPctValue, fmtPayback, fmtPreset } from '../i18n/format';
+import { formatSnapshotDate } from '../utils/whattomine';
+import { useMiningCoins } from '../utils/use-mining-coins';
+import { GPU_CARDS, GPU_SERIES } from '../data/gpu-cards';
+import { COINS, COIN_KEYS, NETWORK_SNAPSHOT_DATE, type GpuCoin } from '../data/gpu-network';
+import { breakEvenPrice, byNet, coinDay, coinsOf, fits, minCardGb, pays } from '../utils/gpu-mining';
 
-interface GpuPreset {
-    name: string;
-    hashrate: number; // MH/s
-    power: number; // Watts
-    algo: string;
-}
+// Cards: src/data/gpu-cards.ts. Coins, rewards (COINS.KAS.blockReward included) and the dated snapshot: src/data/gpu-network.ts.
+// Until 2027-01-02 every coin was computed with the card's Ethash rate: an RTX 4090 "did" 120 MH/s on Ergo (260 in
+// reality), on Ravencoin (67) and on Kaspa (2,000), and the coins that pay best on cards were missing altogether.
 
-interface CoinData {
-    symbol: string;
-    name: string;
-    price: number;
-    blockReward: number;
-    networkHashrate: number; // MH/s
-    algo: string;
-    blockTime: number; // seconds
-}
-
-interface PeriodResult {
-    period: string;
-    revenue: number;
-    electricity: number;
-    poolFee: number;
-    netProfit: number;
-}
-
-interface CoinRanking {
-    symbol: string;
-    name: string;
-    dailyProfit: number;
-    algo: string;
-}
-
-const GPU_PRESETS: GpuPreset[] = [
-    { name: 'RTX 4090', hashrate: 120, power: 350, algo: 'Ethash' },
-    { name: 'RTX 4080', hashrate: 95, power: 320, algo: 'Ethash' },
-    { name: 'RTX 4070 Ti', hashrate: 78, power: 285, algo: 'Ethash' },
-    { name: 'RTX 3090', hashrate: 110, power: 350, algo: 'Ethash' },
-    { name: 'RTX 3080', hashrate: 95, power: 320, algo: 'Ethash' },
-    { name: 'RTX 3070', hashrate: 60, power: 220, algo: 'Ethash' },
-    { name: 'RX 7900 XTX', hashrate: 100, power: 350, algo: 'Ethash' },
-    { name: 'RX 6800 XT', hashrate: 63, power: 250, algo: 'Ethash' },
-];
-
-// Network data snapshot, used only when the live feed (/api/whattomine) is unreachable —
-// the calculator then tells the visitor which date the figures are from. Price and
-// networkHashrate are whattomine's exchange_rate / nethash on NETWORK_SNAPSHOT_DATE (prices
-// matched CoinGecko within 0.5% that day). networkHashrate is in MH/s like the GPU presets:
-// whattomine's nethash is H/s, so divide by 1e6. (The previous snapshot had ETC at 200,000,
-// ERGO 15,000 and KAS 300,000,000 — GH/s-scale numbers in an MH/s field, which overstated
-// GPU revenue ~700–1,100× whenever the snapshot was in use.)
-const NETWORK_SNAPSHOT_DATE = '2026-12-27';
-const COINS: Record<string, CoinData> = {
-    ETC: { symbol: 'ETC', name: 'Ethereum Classic', price: 4.86, blockReward: 1.6384, networkHashrate: 153900000, algo: 'Ethash', blockTime: 13 }, // ECIP-1017 era 6 since block 25,000,000 (22 Jul 2026); -20% to 1.31072 at block 30,000,001 (~2028)
-    RVN: { symbol: 'RVN', name: 'Ravencoin', price: 0.000565, blockReward: 1250, networkHashrate: 344300, algo: 'KawPow', blockTime: 60 },
-    ERGO: { symbol: 'ERGO', name: 'Ergo', price: 0.1525, blockReward: 3, networkHashrate: 415000, algo: 'Autolykos2', blockTime: 120 },
-    // Kaspa's chromatic halving steps the reward down ~5.6% EVERY MONTH, so this fallback is a
-    // dated snapshot by nature — the live whattomine/API value is authoritative. 1.83540480 = emission
-    // month 55 (consensus SUBSIDY_BY_MONTH_TABLE[55] 1835404799 sompi / 10 BPS, div_ceil; api.kaspa.org
-    // 2026-12-06, DAA 611,248,882, past 610,101,000). Next step month 56 at DAA 636,399,000 (~2027-01-04) → 1.73239145.
-    KAS: { symbol: 'KAS', name: 'Kaspa', price: 0.0241, blockReward: 1.83540480, networkHashrate: 273900000000, algo: 'kHeavyHash', blockTime: 0.1 },
-    // FLUX removed 2026-06: Proof-of-Useful-Work v2 hard fork (block 2,020,000, ~Oct 2025) eliminated GPU mining entirely; Flux now produced by FluxNodes (Proof of Nodes), not GPUs.
-};
-
-// Map whattomine generic names to our symbols. Kaspa is ASIC-mined now and whattomine lists
-// it only in asic.json (per-block reward at 10 BPS, matching blockTime 0.1 here), so the GPU
-// feed is checked first and the ASIC feed second.
-const COIN_MAPPING: Record<string, string> = {
-    EthereumClassic: 'ETC',
-    Ravencoin: 'RVN',
-    Ergo: 'ERGO',
-    Kaspa: 'KAS'
-};
-
-const COIN_KEYS = Object.keys(COINS);
+const DEFAULT_CARD = 'RTX 4090';
 const GPU_COUNT_PILLS = [1, 2, 4, 6, 8, 12];
-const ELECTRICITY_PILLS = [0.05, 0.08, 0.10, 0.15, 0.20];
+const ELECTRICITY_PILLS = ['0.05', '0.08', '0.10', '0.15', '0.20'];
 const POOL_FEE_PILLS = [0.5, 1, 1.5, 2, 3];
 const HARDWARE_COST_PILLS = [2000, 5000, 10000, 20000];
 const GPU_SCENARIOS = [
-    {
-        label: 'Solo 4090',
-        selectedGpu: 'RTX 4090',
-        numGpus: '1',
-        electricityCost: '0.10',
-        poolFee: '1',
-        selectedCoin: 'ETC',
-        hardwareCost: '5000',
-    },
-    {
-        label: '6x 3070 RVN',
-        selectedGpu: 'RTX 3070',
-        numGpus: '6',
-        electricityCost: '0.08',
-        poolFee: '1.5',
-        selectedCoin: 'RVN',
-        hardwareCost: '10000',
-    },
-    {
-        label: '4x 4080 KAS',
-        selectedGpu: 'RTX 4080',
-        numGpus: '4',
-        electricityCost: '0.10',
-        poolFee: '1',
-        selectedCoin: 'KAS',
-        hardwareCost: '20000',
-    },
+    { label: '6 × RTX 3070', card: 'RTX 3070', numGpus: '6', electricityCost: '0.08', poolFee: '1' },
+    { label: '4 × RTX 4080', card: 'RTX 4080', numGpus: '4', electricityCost: '0.10', poolFee: '1' },
+    { label: '1 × GTX 1060', card: 'GTX 1060', numGpus: '1', electricityCost: '0.05', poolFee: '1' },
 ] as const;
+const PERIODS = [['Daily', 1], ['Monthly', 30.44], ['Yearly', 365]] as const;
 
 function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
-    // Inputs
-    const [selectedGpu, setSelectedGpu] = useState('RTX 4090');
+    const [cardName, setCardName] = useState(DEFAULT_CARD);
+    const [coinChoice, setCoinChoice] = useState<GpuCoin | 'best'>('best');
+    const [own, setOwn] = useState<{ hashrate?: string; power?: string }>({}); // typed by the visitor instead of the card's figures
     const [numGpus, setNumGpus] = useState('1');
-    const [hashrate, setHashrate] = useState('120');
-    const [power, setPower] = useState('350');
     const [electricityCost, setElectricityCost] = useState('0.10');
     const [poolFee, setPoolFee] = useState('1');
-    const [selectedCoin, setSelectedCoin] = useState('ETC');
     const [hardwareCost, setHardwareCost] = useState('');
 
-    // Live Data & Results
-    const [coinData, setCoinData] = useState<Record<string, CoinData>>(COINS);
-    const [liveDataStatus, setLiveDataStatus] = useState<'loading' | 'live' | 'fallback'>('loading');
+    const { coins: coinData, status: liveDataStatus } = useMiningCoins();
 
-    const [results, setResults] = useState<PeriodResult[]>([]);
-    const [coinRanking, setCoinRanking] = useState<CoinRanking[]>([]);
-    const [breakEvenDays, setBreakEvenDays] = useState<number | null>(null);
+    const card = GPU_CARDS.find((c) => c[0] === cardName) ?? GPU_CARDS[0];
+    const available = coinsOf(card);
+    const chosen = coinChoice !== 'best' && available.includes(coinChoice) ? coinChoice : 'best';
 
-    useEffect(() => {
-        let isMounted = true;
-        setLiveDataStatus('loading');
+    const opts = useMemo(() => ({
+        cards: Math.max(1, parseInt(numGpus) || 1),
+        price: Math.max(0, parseFloat(electricityCost) || 0),
+        feePct: Math.min(100, Math.max(0, parseFloat(poolFee) || 0)),
+        data: coinData,
+    }), [numGpus, electricityCost, poolFee, coinData]);
 
-        Promise.all([fetchWhattomine('asic'), fetchWhattomine('gpu')])
-            .then(([asicFeed, gpuFeed]) => {
-                if (!isMounted) return;
-                const btcPrice = asicFeed.coins['Bitcoin']?.exchange_rate;
-                if (!btcPrice) throw new Error('whattomine: no BTC price');
-                const updatedData = { ...COINS };
+    const preset = (k: GpuCoin) => coinDay(k, ...card[2][k]!, opts);
+    const coin = chosen === 'best' ? available.map(preset).sort(byNet)[0].coin : chosen;
+    const { symbol, unit } = COINS[coin];
+    const hashrate = own.hashrate ?? String(card[2][coin]![0]);
+    const power = own.power ?? String(card[2][coin]![1]);
 
-                for (const [name, symbol] of Object.entries(COIN_MAPPING)) {
-                    const coinInfo = gpuFeed.coins[name] ?? asicFeed.coins[name];
-                    if (!coinInfo) continue;
-                    const snapshot = updatedData[symbol];
-                    updatedData[symbol] = {
-                        ...snapshot,
-                        blockReward: coinInfo.block_reward24 || coinInfo.block_reward || snapshot.blockReward,
-                        // exchange_rate is quoted in BTC
-                        price: coinInfo.exchange_rate ? coinInfo.exchange_rate * btcPrice : snapshot.price,
-                        // whattomine's nethash is H/s; this component works in MH/s
-                        networkHashrate: coinInfo.nethash ? coinInfo.nethash / 1e6 : snapshot.networkHashrate,
-                    };
-                }
+    const typedRate = parseFloat(hashrate);
+    const result = typedRate > 0 ? coinDay(coin, typedRate, Math.max(0, parseFloat(power) || 0), opts) : null;
+    const ranking = result ? available.map((k) => (k === coin ? result : preset(k))).sort(byNet) : [];
+    const payPrice = result && result.watts > 0 ? breakEvenPrice(result, opts.cards) : null;
+    const tooBig = COIN_KEYS.filter((k) => !fits(k, card[1]));
+    const hwCost = parseFloat(hardwareCost);
+    const breakEvenDays = result && hwCost > 0 ? (result.net > 0 ? Math.ceil(hwCost / result.net) : -1) : null;
 
-                setCoinData(updatedData);
-                setLiveDataStatus('live');
-            })
-            .catch(() => {
-                if (isMounted) setLiveDataStatus('fallback');
-            });
+    const selectCard = (name: string) => { setCardName(name); setOwn({}); };
+    const selectCoin = (k: GpuCoin | 'best') => { setCoinChoice(k); setOwn({}); };
+    // A typed figure belongs to the coin it was typed for, so "best coin" turns into that coin and does not jump away.
+    const typeOwn = (patch: typeof own) => { setCoinChoice(coin); setOwn({ ...own, ...patch }); };
 
-        return () => { isMounted = false; };
-    }, []);
-
-    // Select GPU preset
-    const selectGpu = (gpuName: string) => {
-        setSelectedGpu(gpuName);
-        const preset = GPU_PRESETS.find((g) => g.name === gpuName);
-        if (preset) {
-            setHashrate(String(preset.hashrate));
-            setPower(String(preset.power));
-        }
+    const applyScenario = (s: (typeof GPU_SCENARIOS)[number]) => {
+        selectCard(s.card);
+        setCoinChoice('best');
+        setNumGpus(s.numGpus);
+        setElectricityCost(s.electricityCost);
+        setPoolFee(s.poolFee);
     };
-    const applyScenario = (scenario: (typeof GPU_SCENARIOS)[number]) => {
-        selectGpu(scenario.selectedGpu);
-        setNumGpus(scenario.numGpus);
-        setElectricityCost(scenario.electricityCost);
-        setPoolFee(scenario.poolFee);
-        setSelectedCoin(scenario.selectedCoin);
-        setHardwareCost(scenario.hardwareCost);
-    };
-    const isScenarioActive = (scenario: (typeof GPU_SCENARIOS)[number]) => (
-        selectedGpu === scenario.selectedGpu
-        && numGpus === scenario.numGpus
-        && electricityCost === scenario.electricityCost
-        && poolFee === scenario.poolFee
-        && selectedCoin === scenario.selectedCoin
-        && hardwareCost === scenario.hardwareCost
-    );
+    const isScenarioActive = (s: (typeof GPU_SCENARIOS)[number]) =>
+        cardName === s.card && numGpus === s.numGpus && Number(electricityCost) === Number(s.electricityCost)
+        && poolFee === s.poolFee && chosen === 'best';
 
-    // Calculate daily profit for a given coin with current GPU settings
-    const calcDailyProfit = useCallback(
-        (coin: CoinData, hr: number, gpus: number, elCost: number, pFee: number): number => {
-            const totalHashrate = hr * gpus;
-            // daily_revenue = (totalHashrate / networkHashrate) * blockReward * (86400 / blockTime) * price
-            const dailyNetworkReward = coin.blockReward * (86400 / coin.blockTime);
-            const dailyRevenue = (totalHashrate / coin.networkHashrate) * dailyNetworkReward * coin.price;
-            const dailyElectricity = (((parseFloat(String(power)) || 0) * gpus) / 1000) * 24 * elCost;
-            const dailyPoolFee = dailyRevenue * (pFee / 100);
-            return dailyRevenue - dailyElectricity - dailyPoolFee;
-        },
-        [power]
-    );
-
-    // Main calculation
-    const calculate = useCallback(() => {
-        const hr = parseFloat(hashrate);
-        const gpus = parseInt(numGpus) || 1;
-        const pw = parseFloat(power);
-        const elCost = parseFloat(electricityCost);
-        const pFee = parseFloat(poolFee);
-        const coin = coinData[selectedCoin];
-
-        if (!hr || hr <= 0 || !coin) {
-            setResults([]);
-            setCoinRanking([]);
-            return;
-        }
-
-        const totalHashrate = hr * gpus;
-
-        // daily_revenue = (totalHashrate / networkHashrate) * daily_network_reward * price
-        const dailyNetworkReward = coin.blockReward * (86400 / coin.blockTime);
-        const dailyRevenue = (totalHashrate / coin.networkHashrate) * dailyNetworkReward * coin.price;
-        const dailyElectricity = ((pw || 0) * gpus / 1000) * 24 * (elCost || 0);
-        const dailyPoolFee = dailyRevenue * ((pFee || 0) / 100);
-        const dailyProfit = dailyRevenue - dailyElectricity - dailyPoolFee;
-
-        const periods = [
-            { period: 'Daily', multiplier: 1 },
-            { period: 'Monthly', multiplier: 30.44 },
-            { period: 'Yearly', multiplier: 365 },
-        ];
-
-        const newResults = periods.map(({ period, multiplier }) => ({
-            period,
-            revenue: dailyRevenue * multiplier,
-            electricity: dailyElectricity * multiplier,
-            poolFee: dailyPoolFee * multiplier,
-            netProfit: dailyProfit * multiplier,
-        }));
-
-        setResults(newResults);
-
-        // Coin ranking
-        const rankings: CoinRanking[] = COIN_KEYS.map((key) => {
-            const c = coinData[key];
-            const profit = calcDailyProfit(c, hr, gpus, elCost || 0, pFee || 0);
-            return { symbol: c.symbol, name: c.name, dailyProfit: profit, algo: c.algo };
-        }).sort((a, b) => b.dailyProfit - a.dailyProfit);
-
-        setCoinRanking(rankings);
-
-        // Break-even
-        const hwCost = parseFloat(hardwareCost);
-        if (hwCost > 0) {
-            if (dailyProfit > 0) {
-                setBreakEvenDays(Math.ceil(hwCost / dailyProfit));
-            } else {
-                setBreakEvenDays(-1);
-            }
-        } else {
-            setBreakEvenDays(null);
-        }
-    }, [hashrate, numGpus, power, electricityCost, poolFee, selectedCoin, hardwareCost, calcDailyProfit, coinData]);
-
-    // Auto-calculate on input change
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
-
-    // Reset
     const reset = () => {
-        setSelectedGpu('RTX 4090');
+        selectCard(DEFAULT_CARD);
+        setCoinChoice('best');
         setNumGpus('1');
-        setHashrate('120');
-        setPower('350');
         setElectricityCost('0.10');
         setPoolFee('1');
-        setSelectedCoin('ETC');
         setHardwareCost('');
-        setResults([]);
-        setCoinRanking([]);
-        setBreakEvenDays(null);
     };
 
     const formatUSD = (n: number) =>
-        new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
+        new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, {
             style: 'currency',
             currency: 'USD',
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
         }).format(n);
-
-    const hasInputs = parseFloat(hashrate) > 0;
-    const isProfit = results.length > 0 && results[0].netProfit >= 0;
-    const gpu = GPU_PRESETS.find((g) => g.name === selectedGpu);
+    const rate = (n: number, k: GpuCoin) => `${fmtPreset(n, lang)} ${COINS[k].unit}`;
+    const isProfit = !!result && result.net >= 0;
 
     return (
         <div className="calc-wrapper">
@@ -326,7 +122,7 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
-                                    {getUiString(lang, scenario.label)}
+                                    {scenario.label}
                                 </button>
                             ))}
                         </div>
@@ -340,19 +136,52 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                         </label>
                         <div className="select-wrap">
                             <select
-                                value={selectedGpu}
-                                onChange={(e) => selectGpu(e.target.value)}
+                                value={cardName}
+                                onChange={(e) => selectCard(e.target.value)}
                                 className="input-select"
                                 id="gpu-select"
                             >
-                                {GPU_PRESETS.map((g) => (
-                                    <option key={g.name} value={g.name}>
-                                        {g.name} — {g.hashrate} MH/s
+                                {GPU_SERIES.map((s) => (
+                                    <optgroup key={s.series} label={s.series}>
+                                        {s.cards.map(([name, vram]) => (
+                                            <option key={name} value={name}>
+                                                {/ GB$/.test(name) ? name.replace('GB', getUiString(lang, 'GB')) : `${name} · ${vram} ${getUiString(lang, 'GB')}`}
+                                            </option>
+                                        ))}
+                                    </optgroup>
+                                ))}
+                            </select>
+                            <ChevronDown size={14} className="select-arrow" />
+                        </div>
+                    </div>
+
+                    {/* Mining Coin */}
+                    <div className="input-group">
+                        <label htmlFor="coin-select">
+                            <DollarSign size={14} />
+                            {getUiString(lang, 'Mining Coin')}
+                        </label>
+                        <div className="select-wrap">
+                            <select
+                                value={chosen}
+                                onChange={(e) => selectCoin(e.target.value as GpuCoin | 'best')}
+                                className="input-select"
+                                id="coin-select"
+                            >
+                                <option value="best">{getUiString(lang, 'Best for this card')}{chosen === 'best' ? ` (${symbol})` : ''}</option>
+                                {available.map((key) => (
+                                    <option key={key} value={key}>
+                                        {COINS[key].symbol} — {COINS[key].name}
                                     </option>
                                 ))}
                             </select>
                             <ChevronDown size={14} className="select-arrow" />
                         </div>
+                        {tooBig.length > 0 && (
+                            <span className="input-hint">
+                                {getUiString(lang, 'Not enough memory on this card for')} {tooBig.map((k) => `${COINS[k].name} (${minCardGb(k)} ${getUiString(lang, 'GB')})`).join(', ')}
+                            </span>
+                        )}
                     </div>
 
                     {/* Number of GPUs */}
@@ -389,22 +218,20 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="hashrate-input">
                             <Hash size={14} />
-                            {getUiString(lang, 'Hashrate (MH/s)')}
-                            <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>
+                            <UnitLabel text={getUiString(lang, 'Hashrate per GPU')} unit={unit} />
+                            {own.hashrate === undefined && <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>}
                         </label>
                         <div className="input-with-prefix">
                             <input
                                 type="number" inputMode="decimal"
                                 value={hashrate}
-                                onChange={(e) => {
-                                    setHashrate(e.target.value);
-                                }}
+                                onChange={(e) => typeOwn({ hashrate: e.target.value })}
                                 placeholder=""
                                 id="hashrate-input"
+                                data-share-auto={own.hashrate === undefined ? '' : undefined}
                                 step="any"
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
-                            <span className="input-unit" style={{ marginLeft: 'auto', paddingRight: '10px', color: 'var(--color-text-muted)', fontSize: '0.8rem' }}>MH/s</span>
                         </div>
                     </div>
 
@@ -412,22 +239,20 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="power-input">
                             <Zap size={14} />
-                            {getUiString(lang, 'Power per GPU (W)')}
-                            <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>
+                            <UnitLabel text={getUiString(lang, 'Power per GPU')} unit={getUiString(lang, 'W')} />
+                            {own.power === undefined && <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>}
                         </label>
                         <div className="input-with-prefix">
                             <input
                                 type="number" inputMode="decimal"
                                 value={power}
-                                onChange={(e) => {
-                                    setPower(e.target.value);
-                                }}
+                                onChange={(e) => typeOwn({ power: e.target.value })}
                                 placeholder=""
                                 id="power-input"
+                                data-share-auto={own.power === undefined ? '' : undefined}
                                 step="any"
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
-                            <span className="input-unit" style={{ marginLeft: 'auto', paddingRight: '10px', color: 'var(--color-text-muted)', fontSize: '0.8rem' }}>W</span>
                         </div>
                     </div>
 
@@ -435,14 +260,14 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="electricity-input">
                             <DollarSign size={14} />
-                            {getUiString(lang, 'Electricity Cost ($/kWh)')}
+                            <UnitLabel text={getUiString(lang, 'Electricity Cost')} unit={`$/${getUiString(lang, 'kWh')}`} />
                         </label>
                         <div className="pills-row">
                             {ELECTRICITY_PILLS.map((c) => (
                                 <button
                                     key={c}
-                                    className={`pill-btn ${electricityCost === String(c) ? 'active' : ''}`} aria-pressed={electricityCost === String(c)}
-                                    onClick={() => setElectricityCost(String(c))}
+                                    className={`pill-btn ${Number(electricityCost) === Number(c) ? 'active' : ''}`} aria-pressed={Number(electricityCost) === Number(c)}
+                                    onClick={() => setElectricityCost(c)}
                                 >
                                     ${fmtPreset(c, lang)}
                                 </button>
@@ -489,29 +314,6 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                 min="0"
                                 max="100"
                                 onFocus={(e) => e.target.select()} />
-                        </div>
-                    </div>
-
-                    {/* Mining Coin */}
-                    <div className="input-group">
-                        <label htmlFor="coin-select">
-                            <DollarSign size={14} />
-                            {getUiString(lang, 'Mining Coin')}
-                        </label>
-                        <div className="select-wrap">
-                            <select
-                                value={selectedCoin}
-                                onChange={(e) => setSelectedCoin(e.target.value)}
-                                className="input-select"
-                                id="coin-select"
-                            >
-                                {COIN_KEYS.map((key) => (
-                                    <option key={key} value={key}>
-                                        {COINS[key].symbol} — {COINS[key].name}
-                                    </option>
-                                ))}
-                            </select>
-                            <ChevronDown size={14} className="select-arrow" />
                         </div>
                     </div>
 
@@ -571,76 +373,94 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                             </span>
                         )}
                     </div>
-                    {hasInputs && results.length > 0 ? (
+                    {result ? (
                         <>
                             {/* Hero */}
                             <div className={`result-hero ${isProfit ? 'profit' : 'loss'}`}>
                                 <span className="result-hero-label">
-                                    {getUiString(lang, 'Daily Profit')} ({COINS[selectedCoin].symbol})
+                                    {getUiString(lang, 'Daily Profit')} · {COINS[coin].name}
                                 </span>
                                 <span className="result-hero-value">
                                     {isProfit ? <TrendingUp size={28} /> : <Zap size={28} />}
-                                    {formatUSD(results[0].netProfit)}
+                                    {formatUSD(result.net)}
                                 </span>
                                 <span className={`result-hero-roi ${isProfit ? 'profit' : 'loss'}`}>
                                     {isProfit ? getUiString(lang, 'Profitable') : getUiString(lang, 'Unprofitable')} {getUiString(lang, 'at')} ${fmtPreset(electricityCost, lang)}/{getUiString(lang, 'kWh')}
                                 </span>
                             </div>
 
-                            {/* Profitability Table */}
+                            <div className="result-breakdown" style={{ marginBottom: '20px' }}>
+                                <div className="result-row">
+                                    <span className="result-label">{getUiString(lang, 'Mined per day')}</span>
+                                    <span className="result-value">{fmtFixed(result.coins, result.coins >= 100 ? 0 : result.coins >= 1 ? 2 : 4, lang)} {symbol}</span>
+                                </div>
+                                {payPrice !== null && (
+                                    <div className="result-row">
+                                        <span className="result-label">{getUiString(lang, 'Covers its power if a kWh costs less than')}</span>
+                                        <span className="result-value">${fmtFixed(payPrice, 3, lang)}</span>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Periods */}
                             <div className="result-breakdown">
-                                {results.map((r, i) => (
-                                    <div key={r.period}>
+                                {PERIODS.map(([period, days], i) => (
+                                    <div key={period}>
                                         {i > 0 && <div className="result-divider" />}
                                         <div className="result-row" style={{ marginTop: i > 0 ? '4px' : 0 }}>
-                                            <span className="result-label"><strong>{getUiString(lang, r.period)}</strong></span>
-                                            <span className="result-value"><strong>{getUiString(lang, r.period)}</strong></span>
+                                            <strong>{getUiString(lang, period)}</strong>
                                         </div>
                                         <div className="result-row">
                                             <span className="result-label">{getUiString(lang, 'Revenue')}</span>
-                                            <span className="result-value profit">{formatUSD(r.revenue)}</span>
+                                            <span className="result-value profit">{formatUSD(result.revenue * days)}</span>
                                         </div>
                                         <div className="result-row">
                                             <span className="result-label">{getUiString(lang, 'Electricity')}</span>
-                                            <span className="result-value fee">-{formatUSD(r.electricity)}</span>
+                                            <span className="result-value fee">-{formatUSD(result.electricity * days)}</span>
                                         </div>
                                         <div className="result-row">
                                             <span className="result-label">{getUiString(lang, 'Pool Fee')}</span>
-                                            <span className="result-value fee">-{formatUSD(r.poolFee)}</span>
+                                            <span className="result-value fee">-{formatUSD(result.poolFee * days)}</span>
                                         </div>
                                         <div className="result-row">
                                             <span className="result-label"><strong>{getUiString(lang, 'Net Profit')}</strong></span>
-                                            <span className={`result-value ${r.netProfit >= 0 ? 'profit' : 'fee'}`}>
-                                                <strong>{r.netProfit >= 0 ? '+' : ''}{formatUSD(r.netProfit)}</strong>
+                                            <span className={`result-value ${isProfit ? 'profit' : 'fee'}`}>
+                                                <strong>{isProfit ? '+' : ''}{formatUSD(result.net * days)}</strong>
                                             </span>
                                         </div>
                                     </div>
                                 ))}
                             </div>
 
-                            {/* Coin Ranking */}
-                            {coinRanking.length > 0 && (
-                                <div style={{ marginTop: '20px' }}>
-                                    <h3 style={{ fontSize: '0.9rem', fontWeight: 600, marginBottom: '10px', color: 'var(--color-text)' }}>
-                                        {getUiString(lang, 'Coin Profitability Ranking')}
-                                    </h3>
-                                    <div className="result-breakdown">
-                                        {coinRanking.map((cr, i) => (
-                                            <div key={cr.symbol}>
-                                                {i > 0 && <div className="result-divider" />}
-                                                <div className="result-row">
-                                                    <span className="result-label">
-                                                        {i + 1}. {cr.symbol} ({cr.algo})
-                                                    </span>
-                                                    <span className={`result-value ${cr.dailyProfit >= 0 ? 'profit' : 'fee'}`}>
-                                                        {cr.dailyProfit >= 0 ? '+' : ''}{formatUSD(cr.dailyProfit)}/{getUiString(lang, 'day')}
-                                                    </span>
-                                                </div>
+                            {/* Coins of this card */}
+                            <div style={{ marginTop: '20px' }}>
+                                <h3 style={{ fontSize: '0.9rem', fontWeight: 600, marginBottom: '10px', color: 'var(--color-text)' }}>
+                                    {getUiString(lang, 'What this card earns on each coin')}
+                                </h3>
+                                <div className="result-breakdown">
+                                    {ranking.filter(pays).map((r, i) => (
+                                        <div key={r.coin}>
+                                            {i > 0 && <div className="result-divider" />}
+                                            <div className="result-row">
+                                                <span className="result-label">
+                                                    {i + 1}. {r.coin === coin ? <strong>{COINS[r.coin].name}</strong> : COINS[r.coin].name}
+                                                    <small style={{ display: 'block', color: 'var(--color-text-muted)' }}>
+                                                        {rate(r.hashrate, r.coin)}, {fmtPreset(r.watts, lang)} {getUiString(lang, 'W')}
+                                                    </small>
+                                                </span>
+                                                <span className={`result-value ${r.net >= 0 ? 'profit' : 'fee'}`}>
+                                                    {r.net >= 0 ? '+' : ''}{formatUSD(r.net)}/{getUiString(lang, 'day')}
+                                                </span>
                                             </div>
-                                        ))}
-                                    </div>
+                                        </div>
+                                    ))}
+                                    {!ranking.every(pays) && (
+                                        <p style={{ margin: '12px 0 0', fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
+                                            {getUiString(lang, 'Less than a cent a day:')} {ranking.filter((r) => !pays(r)).map((r) => COINS[r.coin].name).join(', ')}
+                                        </p>
+                                    )}
                                 </div>
-                            )}
+                            </div>
 
                             {/* Break-even */}
                             {breakEvenDays !== null && (
@@ -658,48 +478,13 @@ function GpuMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     <Calendar size={16} />
                                     {breakEvenDays > 0 ? (
                                         <span>
-                                            {getUiString(lang, 'Break-even in')} <strong>{fmtPeriod(breakEvenDays, 'd', lang)}</strong> (~{fmtPeriod(breakEvenDays / 30, 'mo', lang, 1)})
+                                            {getUiString(lang, 'Break-even in')} <strong>{fmtPayback(breakEvenDays, lang)}</strong>
                                         </span>
                                     ) : (
                                         <span style={{ color: 'var(--color-accent-red)' }}>
                                             {getUiString(lang, 'Mining is')} <strong>{getUiString(lang, 'not profitable')}</strong> {getUiString(lang, 'at current rates — hardware cost will not be recovered')}
                                         </span>
                                     )}
-                                </div>
-                            )}
-
-                            {/* GPU Specs Info Card */}
-                            {gpu && (
-                                <div style={{
-                                    marginTop: '16px',
-                                    padding: '12px 14px',
-                                    background: 'var(--color-bg-card)',
-                                    border: '1px solid var(--color-border)',
-                                    borderRadius: '10px',
-                                    fontSize: '0.8rem',
-                                }}>
-                                    <h3 style={{ fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px', color: 'var(--color-text)' }}>
-                                        <Monitor size={14} style={{ verticalAlign: 'middle', marginRight: '6px' }} />
-                                        {getUiString(lang, 'GPU Specs')}
-                                    </h3>
-                                    <div className="result-breakdown" style={{ border: 'none', padding: 0 }}>
-                                        <div className="result-row">
-                                            <span className="result-label">{getUiString(lang, 'Model')}</span>
-                                            <span className="result-value">{gpu.name}</span>
-                                        </div>
-                                        <div className="result-row">
-                                            <span className="result-label">{getUiString(lang, 'Hashrate')}</span>
-                                            <span className="result-value">{gpu.hashrate} MH/s</span>
-                                        </div>
-                                        <div className="result-row">
-                                            <span className="result-label">{getUiString(lang, 'Power')}</span>
-                                            <span className="result-value">{gpu.power} W</span>
-                                        </div>
-                                        <div className="result-row">
-                                            <span className="result-label">{getUiString(lang, 'Algorithm')}</span>
-                                            <span className="result-value">{gpu.algo}</span>
-                                        </div>
-                                    </div>
                                 </div>
                             )}
 
