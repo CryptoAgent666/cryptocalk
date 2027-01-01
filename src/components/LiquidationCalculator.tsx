@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { maintenanceFor } from '../data/btc-maintenance-margin';
 import { withErrorBoundary } from './ErrorBoundary';
+import { RISK_COLOR, RISK_LABEL, riskByDistance, type RiskLevel } from '../utils/position-risk';
 import { fmtPercent, loc } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
@@ -36,7 +37,7 @@ interface Results {
     initialMargin: number;
     pnlAtLiquidation: number;
     effectiveMMR: number;
-    riskLevel: 'safe' | 'moderate' | 'danger' | 'extreme';
+    riskLevel: RiskLevel;
 }
 
 const EXCHANGES = [
@@ -260,11 +261,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
         const marginRatio = initialMargin > 0 ? (maintenanceMargin / initialMargin) * 100 : 0;
 
         // Risk level
-        let riskLevel: Results['riskLevel'];
-        if (distancePercent > 20) riskLevel = 'safe';
-        else if (distancePercent > 10) riskLevel = 'moderate';
-        else if (distancePercent > 5) riskLevel = 'danger';
-        else riskLevel = 'extreme';
+        const riskLevel = riskByDistance(distancePercent);
 
         setResults({
             liquidationPrice,
@@ -309,23 +306,8 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
     const lev = parseFloat(leverage) || 1;
     const highLev = lev > 20;
 
-    const getRiskColor = (level: Results['riskLevel']) => {
-        switch (level) {
-            case 'safe': return 'var(--color-accent-green)';
-            case 'moderate': return 'var(--color-accent-amber)';
-            case 'danger': return 'var(--color-accent-orange)';
-            case 'extreme': return 'var(--color-accent-red)';
-        }
-    };
-
-    const getRiskLabel = (level: Results['riskLevel']) => {
-        switch (level) {
-            case 'safe': return getUiString(lang, 'Low Risk');
-            case 'moderate': return getUiString(lang, 'Moderate Risk');
-            case 'danger': return getUiString(lang, 'High Risk');
-            case 'extreme': return getUiString(lang, 'Extreme Risk');
-        }
-    };
+    const getRiskColor = (level: RiskLevel) => RISK_COLOR[level];
+    const getRiskLabel = (level: RiskLevel) => getUiString(lang, RISK_LABEL[level]);
 
     const getSafetyTip = (level: Results['riskLevel']) => {
         switch (level) {

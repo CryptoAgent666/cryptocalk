@@ -14,7 +14,7 @@ import {
     TrendingDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue, fmtSpan } from '../i18n/format';
+import { fmtPercent, loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -429,7 +429,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-divider" />
 
                                 <div className="result-row">
-                                    <span className="result-label">{getUiString(lang, 'Fee Earnings')} ({days} {getUiString(lang, 'days')})</span>
+                                    <span className="result-label">{getUiString(lang, 'Fee Earnings')} ({fmtPeriod(days, 'd', lang)})</span>
                                     <span className="result-value profit">+{formatUSD(feeEarnings)}</span>
                                 </div>
                                 <div className="result-row">

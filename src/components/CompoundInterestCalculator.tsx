@@ -13,7 +13,7 @@ import {
     Layers,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue, fmtSpan } from '../i18n/format';
+import { fmtPercent, loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
 
 const COMPOUND_FREQUENCIES = [
     { id: 'daily', label: 'Daily', n: 365 },
@@ -290,7 +290,7 @@ function CompoundInterestCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Monthly Contributions')}</span>
-                                    <span className="result-value">{formatUSD(monthly)} × {Math.floor(t * 12)} {getUiString(lang, 'months')}</span>
+                                    <span className="result-value">{formatUSD(monthly)} × {fmtPeriod(Math.floor(t * 12), 'mo', lang)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Total Deposited')}</span>

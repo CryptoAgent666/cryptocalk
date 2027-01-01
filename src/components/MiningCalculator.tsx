@@ -11,7 +11,7 @@ import {
     Info,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtPeriod } from '../i18n/format';
 import { MARKET_SNAPSHOT, MARKET_TEXT } from '../data/market-snapshot';
 
 interface AsicPreset {
@@ -596,8 +596,7 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
                                     <Calendar size={16} />
                                     {breakEvenDays > 0 ? (
                                         <span>
-                                            {getUiString(lang, 'Break-even in')} <strong>{breakEvenDays.toLocaleString(loc(lang))} {getUiString(lang, 'days')}</strong> (~
-                                            {(breakEvenDays / 30).toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} {getUiString(lang, 'months')})
+                                            {getUiString(lang, 'Break-even in')} <strong>{fmtPeriod(breakEvenDays, 'd', lang)}</strong> (~{fmtPeriod(breakEvenDays / 30, 'mo', lang, 1)})
                                         </span>
                                     ) : (
                                         <span className="break-even-never">

@@ -12,7 +12,7 @@ import {
     Layers,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, fmtPctValue, fmtSpan } from '../i18n/format';
+import { fmtPercent, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
 
 const COMPOUND_FREQUENCIES = [
     { id: 'daily', label: 'Daily', n: 365 },
@@ -351,7 +351,7 @@ function ApyAprCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Period')}</span>
-                                    <span className="result-value">{t} {t !== 1 ? getUiString(lang, 'years') : getUiString(lang, 'year')}</span>
+                                    <span className="result-value">{fmtPeriod(t, 'y', lang)}</span>
                                 </div>
                                 <div className="result-divider" />
                                 <div className="result-row">

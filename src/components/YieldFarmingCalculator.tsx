@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { bestInterval, daysToCoverGas, farmResult, nominalRate, type FarmInput } from '../utils/farm-yield';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtSpan } from '../i18n/format';
+import { loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
 
 const HARVEST_FREQUENCIES = [
     { id: 'daily', label: 'Daily', days: 1 },
@@ -354,7 +354,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                         <>
                             {/* Hero */}
                             <div className="result-hero" style={{ borderColor: netYield >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
-                                <span className="result-hero-label">{getUiString(lang, 'Net Yield')} — {lang === 'ru' ? fmtSpan(days, 'd', lang) : `${days} ${getUiString(lang, 'Days')}`}</span>
+                                <span className="result-hero-label">{getUiString(lang, 'Net Yield')} — {fmtPeriod(days, 'd', lang)}</span>
                                 <span className="result-hero-value" style={{ color: netYield >= 0 ? 'var(--color-accent-green)' : 'var(--color-accent-red)' }}>
                                     <Sprout size={28} />
                                     {signed(netYield, formatUSD)}
@@ -439,7 +439,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                 <Info size={16} style={{ flexShrink: 0, color: breakEvenDays !== null ? 'var(--color-accent-green)' : 'var(--color-accent-orange)' }} />
                                 <span>
                                     {breakEvenDays !== null
-                                        ? `${getUiString(lang, 'Your gas costs are covered after')} ${lang === 'ru' ? fmtSpan(breakEvenDays, 'd', lang) : `${breakEvenDays} ${breakEvenDays !== 1 ? 'days' : 'day'}`}.`
+                                        ? `${getUiString(lang, 'Your gas costs are covered after')} ${fmtPeriod(breakEvenDays, 'd', lang)}.`
                                         : getUiString(lang, 'Gas costs may never be recovered at this rate and deposit size.')}
                                 </span>
                             </div>

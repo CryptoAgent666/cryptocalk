@@ -16,7 +16,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed, fmtSpan } from '../i18n/format';
+import { loc, fmtPctValue, fmtFixed, fmtPeriod, fmtSpan } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -404,7 +404,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                         <>
                             {/* Hero */}
                             <div className="result-hero" style={{ borderColor: 'var(--color-accent-green)' }}>
-                                <span className="result-hero-label">{getUiString(lang, 'Total After')} {days >= 365 ? `${fmtFixed((days / 365), 1, lang)} ${getUiString(lang, 'Years')}` : `${days} ${getUiString(lang, 'Days')}`}</span>
+                                <span className="result-hero-label">{getUiString(lang, 'Total After')} {days >= 365 ? fmtPeriod(days / 365, 'y', lang, 1) : fmtPeriod(days, 'd', lang)}</span>
                                 <span className="result-hero-value" style={{ color: 'var(--color-accent-green)' }}>
                                     <Coins size={28} />
                                     {formatUSD(finalValueCompound)}
@@ -465,7 +465,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                                 )}
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Staking Period')}</span>
-                                    <span className="result-value">{days} {getUiString(lang, 'days')} ({fmtFixed(years, 1, lang)} {getUiString(lang, 'years')})</span>
+                                    <span className="result-value">{fmtPeriod(days, 'd', lang)} ({fmtPeriod(years, 'y', lang, 1)})</span>
                                 </div>
                                 <div className="result-divider" />
                                 <div className="result-row">

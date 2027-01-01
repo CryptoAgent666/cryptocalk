@@ -13,7 +13,7 @@ import {
     TrendingDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { countNoun, loc, fmtPctValue, fmtPeriod } from '../i18n/format';
 
 type UnlockFrequency = 'monthly' | 'quarterly' | 'linear';
 
@@ -502,7 +502,7 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                                     {formatUSD(totalValue)}
                                 </span>
                                 <span className="result-hero-roi" style={{ color: 'var(--color-text-muted)' }}>
-                                    {formatTokens(total)} {getUiString(lang, 'tokens')} @ {formatUSD(price)} {getUiString(lang, 'each')}
+                                    {formatTokens(total)} {countNoun(formatTokens(total), 'token', lang)} @ {formatUSD(price)} {getUiString(lang, 'each')}
                                 </span>
                             </div>
 
@@ -516,11 +516,11 @@ function VestingCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Cliff Period')}</span>
-                                    <span className="result-value">{cliff} {cliff !== 1 ? getUiString(lang, 'months') : getUiString(lang, 'month')}</span>
+                                    <span className="result-value">{fmtPeriod(cliff, 'mo', lang)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Vesting Duration')}</span>
-                                    <span className="result-value">{vesting} {vesting !== 1 ? getUiString(lang, 'months') : getUiString(lang, 'month')} {getUiString(lang, 'after cliff')}</span>
+                                    <span className="result-value">{fmtPeriod(vesting, 'mo', lang)} {getUiString(lang, 'after cliff')}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Unlock Frequency')}</span>

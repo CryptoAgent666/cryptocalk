@@ -11,7 +11,7 @@ import {
     AlertTriangle,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { countNoun, loc, fmtPctValue } from '../i18n/format';
 
 interface Asset {
     id: number;
@@ -388,7 +388,7 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                                                 <div style={{ fontSize: '1rem', fontWeight: 700, color: scoreColor }}>{score}</div>
                                             </div>
                                             <div style={{ textAlign: 'right' }}>
-                                                <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>{count} {getUiString(lang, 'assets, largest')} {maxPct.toLocaleString(loc(lang), { minimumFractionDigits: 0, maximumFractionDigits: 0 })}%</div>
+                                                <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>{count} {countNoun(count, 'asset', lang)}, {getUiString(lang, 'largest')} {maxPct.toLocaleString(loc(lang), { minimumFractionDigits: 0, maximumFractionDigits: 0 })}%</div>
                                             </div>
                                         </div>
                                     );

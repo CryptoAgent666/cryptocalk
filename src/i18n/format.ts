@@ -112,7 +112,38 @@ const RU_SPAN = {
 /** A period on a button or in a label: "30d" / "30 дней", "5y" / "5 лет". */
 export const fmtSpan = (n: number | string, unit: keyof typeof RU_SPAN, lang?: string): string => {
   if (lang !== 'ru') return `${n}${unit}`;
-  const v = Math.abs(Number(n)), d = v % 10, h = v % 100;
-  const form = !Number.isInteger(v) ? 1 : d === 1 && h !== 11 ? 0 : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 1 : 2;
-  return `${n} ${RU_SPAN[unit][form]}`;
+  return `${n} ${RU_SPAN[unit][ruForm(Number(n))]}`;
+};
+
+/** 0 for "1 день", 1 for "2 дня" and fractions, 2 for "5 дней". */
+const ruForm = (n: number): 0 | 1 | 2 => {
+  const v = Math.abs(n), d = v % 10, h = v % 100;
+  return !Number.isInteger(v) ? 1 : d === 1 && h !== 11 ? 0 : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 1 : 2;
+};
+
+const NOUN = {
+  token: ['токен', 'токена', 'токенов'],
+  coin: ['монета', 'монеты', 'монет'],
+  transaction: ['транзакция', 'транзакции', 'транзакций'],
+  asset: ['актив', 'актива', 'активов'],
+} as const;
+/**
+ * The noun after a number that is already formatted: "1 token", "2 tokens" / "1 токен", "22 токена", "1,0000 монеты".
+ * It looks at the text, not the value: what the reader sees decides the form.
+ */
+export const countNoun = (shown: string | number, noun: keyof typeof NOUN, lang?: string): string => {
+  const text = String(shown);
+  if (lang !== 'ru') return text === '1' ? noun : `${noun}s`;
+  return NOUN[noun][text.includes(',') ? 1 : ruForm(Number(text.replace(/\D/g, '')))];
+};
+
+const EN_UNIT = { h: 'hour', d: 'day', w: 'week', mo: 'month', y: 'year' } as const;
+/**
+ * A period in a result or a sentence: "12 months" / "12 месяцев", "1 day" / "1 день". With `digits` the number is shown
+ * with that many decimals, and Russian takes the form for fractions: "2,5 года", "12,0 месяца".
+ */
+export const fmtPeriod = (n: number, unit: keyof typeof RU_SPAN, lang?: string, digits = 0): string => {
+  const text = digits ? fmtFixed(n, digits, lang) : fmtNumber(n, lang, { maximumFractionDigits: 20 });
+  if (lang !== 'ru') return `${text} ${EN_UNIT[unit]}${n === 1 && !digits ? '' : 's'}`;
+  return `${text} ${(unit === 'mo' ? ['месяц', 'месяца', 'месяцев'] : RU_SPAN[unit])[digits ? 1 : ruForm(n)]}`;
 };

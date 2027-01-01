@@ -11,8 +11,10 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
+import { MOVES_YEARS, reached, riskRows } from '../utils/position-risk';
 // Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
 const buildDate = CALCULATOR_UPDATED['margin-calculator'] ?? '2026-04-19';
+const share = (n: number) => `${n < 1 ? n : Math.round(n)}%`;
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
@@ -107,14 +109,14 @@ const LD_0 = [
 
     <section class="seo-content">
       <div class="section-container">
-        <div class="quick-answer"><strong>Quick answer:</strong> Required margin = Position Size / Leverage. Opening a $50,000 BTC position at 10x leverage requires $5,000 margin. Your margin ratio (equity/position) determines how close you are to liquidation.</div>
+        <div class="quick-answer"><strong>Quick answer:</strong> Required margin = Position Size / Leverage. Opening a $50,000 BTC position at 10x leverage requires $5,000 margin. Equity ÷ position minus the maintenance rate is how far the price can move before the margin call: 10% − 0.5% = 9.5%.</div>
         <h2>How to Use the Margin Calculator</h2>
         <ol>
           <li>Enter your <strong>position size</strong>: the total value of your leveraged trade in dollars or your preferred currency.</li>
           <li>Select your <strong>leverage multiplier</strong>: common options include 5x, 10x, 20x, 50x, or 100x depending on your exchange and risk tolerance.</li>
           <li>Input your <strong>account balance</strong> (equity), this is the total funds available in your trading account.</li>
           <li>Review the calculated <strong>required margin</strong>, which shows how much collateral is needed to open the position.</li>
-          <li>Check your <strong>margin level</strong> to assess position health and see how much buffer you have before liquidation.</li>
+          <li>Read the <strong>risk line</strong> under it: it shows how far the price can move against you before the margin call.</li>
           <li>View the <strong>margin call price</strong> to understand at what price point your position becomes at risk of liquidation.</li>
         </ol>
 
@@ -129,7 +131,7 @@ const LD_0 = [
         <ul>
           <li><strong>Initial Margin</strong>: The minimum collateral required to open a leveraged position. This is calculated as Position Value ÷ Leverage. For example, a $10,000 position with 10x leverage requires $1,000 in initial margin. The higher your leverage, the lower the initial margin requirement, but this also means less room for adverse price movement.</li>
           <li><strong>Maintenance Margin</strong>: The minimum equity level required to keep a position open. This is always lower than the initial margin. If your account equity falls below the maintenance margin due to unrealized losses, your position will be automatically liquidated. Exchanges typically set maintenance margins between 0.4% to 2% of position value depending on leverage and asset.</li>
-          <li><strong>Margin Level</strong>: A percentage calculated as (Equity ÷ Used Margin) × 100%. This metric shows the health of your position. A margin level of 100% means your used margin equals your equity, indicating high liquidation risk. Most traders aim to maintain margin levels well above 200% for safety.</li>
+          <li><strong>Margin Level</strong>: A percentage calculated as (Equity ÷ Used Margin) × 100%. A margin level of 100% only means that your whole balance is in use, which is the case for every new isolated position. Crypto exchanges close the position much later, when equity falls to the maintenance margin: at 10x leverage with a 0.5% maintenance rate that is a margin level of 5%.</li>
           <li><strong>Free Margin</strong>: The portion of your account balance not currently locked in open positions. Calculated as Equity − Used Margin. Free margin allows you to open additional positions or acts as a buffer against unrealized losses on existing positions. When free margin reaches zero, you cannot open new positions.</li>
           <li><strong>Margin Call</strong>: A warning or notification when your equity approaches the maintenance margin threshold. Some exchanges issue margin calls before liquidation, giving you time to add funds or close positions. However, many crypto exchanges liquidate immediately at the maintenance margin level without a formal margin call step, making continuous monitoring essential.</li>
         </ul>
@@ -152,7 +154,7 @@ const LD_0 = [
           <li><strong>Free Margin:</strong> $6,000 − $5,000 = $1,000 (available buffer)</li>
           <li><strong>Margin Level:</strong> ($6,000 ÷ $5,000) × 100% = 120%</li>
         </ul>
-        <p>In this scenario, you have $1,000 in free margin acting as a buffer. If BTC moves against you and you lose $1,000, your equity drops to $5,000, your margin level falls to 100%, and you'll be at high risk of liquidation. This demonstrates why maintaining adequate free margin is critical for surviving market volatility.</p>
+        <p>If BTC falls 2%, you lose $1,000: your equity drops to $5,000, your margin level to 100%, and there is no free margin left for another position. The position itself stays open. With a maintenance margin of 0.5% ($250), the margin call comes after a loss of $5,750, which is a fall of 11.5%. Without the extra $1,000 it would come after 9.5%.</p>
 
         <h2>Isolated vs Cross Margin</h2>
         <p>Most crypto exchanges offer two margin modes that determine how your collateral is allocated across positions. Understanding the difference is crucial for risk management.</p>
@@ -196,41 +198,33 @@ const LD_0 = [
         </div>
         <p><strong>Isolated Margin</strong> is ideal when you want to test a high-risk strategy without endangering your entire account. You allocate a specific amount to a position, and if liquidated, only that margin is lost. <strong>Cross Margin</strong> provides more flexibility and prevents premature liquidation by automatically using your full wallet balance as collateral, but a single bad position can wipe out your entire account if not monitored carefully.</p>
 
-        <h2>Margin Level Health Guide</h2>
-        <p>Your margin level percentage is the most important real-time indicator of position health. Here's how to interpret it:</p>
+        <h2>How Often Does Bitcoin Reach the Margin Call?</h2>
+        <p>The risk of a position depends on how far the price can move before the margin call, not on the margin level. The table shows an isolated long with a 0.5% maintenance margin. The columns for 7 and 30 days show the share of days in {MOVES_YEARS} after which Bitcoin fell at least that far.</p>
         <div class="table-responsive">
           <table>
             <thead>
               <tr>
-                <th>Margin Level</th>
-                <th>Status</th>
-                <th>Action Required</th>
+                <th>Leverage</th>
+                <th>Fall to margin call</th>
+                <th>Within 7 days</th>
+                <th>Within 30 days</th>
+                <th>Risk</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>Above 500%</strong></td>
-                <td>🟢 Healthy</td>
-                <td>Position has plenty of buffer. Safe to hold or open additional positions.</td>
-              </tr>
-              <tr>
-                <td><strong>200% – 500%</strong></td>
-                <td>🟡 Moderate</td>
-                <td>Worth monitoring but generally safe. Consider scaling down if volatility increases.</td>
-              </tr>
-              <tr>
-                <td><strong>100% – 200%</strong></td>
-                <td>🟠 At Risk</td>
-                <td>Position vulnerable to liquidation. Add margin, reduce position size, or close partially.</td>
-              </tr>
-              <tr>
-                <td><strong>Below 100%</strong></td>
-                <td>🔴 Critical</td>
-                <td>Margin call or liquidation imminent. Immediate action required to avoid total loss.</td>
-              </tr>
+              {riskRows().map((r) => (
+                <tr>
+                  <td><strong>{r.leverage}x</strong></td>
+                  <td>{r.distance.toFixed(1)}%</td>
+                  <td>{share(r.week)}</td>
+                  <td>{share(r.month)}</td>
+                  <td>{r.risk.replace(' Risk', '')}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
+        <p>The calculator calls a distance of up to 5% extreme risk, up to 10% high, up to 20% moderate, and anything above that low. Shorts fared about the same: Bitcoin rose 10% within a week after {share(reached('BTC', 'short', 10, 'week'))} of days. Ethereum moves more: it fell 20% within a month after {share(reached('ETH', 'long', 20, 'month'))} of days, Bitcoin after {share(reached('BTC', 'long', 20, 'month'))}. Measured on daily highs and lows from Binance.</p>
 
         <AuthoritativeSources category="trading-tools" />
 

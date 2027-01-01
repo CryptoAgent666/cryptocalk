@@ -15,7 +15,7 @@ import {
     Crosshair,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { countNoun, fmtPercent, loc, fmtPctValue, fmtFixed } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
 interface CoinSuggestion {
@@ -627,7 +627,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                                     {formatUSD(results.positionSize)}
                                 </span>
                                 <span className="result-hero-roi profit">
-                                    {formatCoins(results.numberOfCoins)} {selectedCoin ? selectedCoin.symbol.toUpperCase() : getUiString(lang, 'coins')}
+                                    {formatCoins(results.numberOfCoins)} {selectedCoin ? selectedCoin.symbol.toUpperCase() : countNoun(formatCoins(results.numberOfCoins), 'coin', lang)}
                                 </span>
                             </div>
 

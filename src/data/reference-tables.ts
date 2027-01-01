@@ -14,6 +14,8 @@ import { gridBot } from '../utils/grid-bot';
 import { growWithContributions } from '../utils/compound-growth';
 import { rangeEfficiency, impermanentLoss } from '../utils/concentrated-liquidity';
 import { breakEvenPrice } from '../utils/trade-levels';
+import { MOVES_YEARS, reached, riskRows } from '../utils/position-risk';
+import ruUi from '../i18n/ui-strings/ru';
 
 type L = 'en' | 'ru';
 type Text = Record<L, string>;
@@ -304,6 +306,16 @@ const both: Record<string, Def> = {
 
 const ruText = (ru: string): Text => ({ en: '', ru });
 const ruOnly: Record<string, Def> = {
+  'margin-calculator': {
+    title: ruText('Как часто биткоин проходит расстояние до маржин-колла?'),
+    intro: ruText(`Изолированная маржа, поддерживающая маржа 0,5%, лонг. Столбцы «За 7 дней» и «За 30 дней» — доля дней ${MOVES_YEARS} годов, после которых биткоин за такой срок упал не меньше.`),
+    head: ['Плечо', 'До маржин-колла', 'За 7 дней', 'За 30 дней', 'Риск'].map(ruText),
+    rows: (f) => riskRows().map((r) => {
+      const share = (n: number) => f.pct(n, n > 0 && n < 1 ? 1 : 0);
+      return [`${r.leverage}x`, f.pct(r.distance, 1), share(r.week), share(r.month), ruUi[r.risk].replace(' риск', '')];
+    }),
+    note: ruText(`Для шорта цифры близкие. Посчитано по дневным минимумам и максимумам на Binance. Эфир двигается сильнее: за месяц он терял 20% в ${Math.round(reached('ETH', 'long', 20, 'month'))}% случаев, биткоин — в ${Math.round(reached('BTC', 'long', 20, 'month'))}%.`),
+  },
   'liquidation-calculator': {
     title: ruText('На каком расстоянии ликвидация при разном плече?'),
     intro: ruText(`Изолированная маржа, поддерживающая маржа 0,4%, позиция на $10 000, цена входа ${usdText(btc).ru}.`),

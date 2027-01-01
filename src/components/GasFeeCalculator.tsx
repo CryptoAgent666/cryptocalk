@@ -8,7 +8,7 @@ import {
     Zap,
     ArrowRight,
 } from 'lucide-react';
-import { loc, fmtFixed, fmtPctValue } from '../i18n/format';
+import { countNoun, loc, fmtFixed, fmtPctValue } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 import { MARKET_SNAPSHOT, ethx } from '../data/market-snapshot';
 
@@ -359,7 +359,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                     <>
                                         <div className="result-divider" />
                                         <div className="result-row">
-                                            <span className="result-label">× {count} {getUiString(lang, 'transactions')}</span>
+                                            <span className="result-label">× {count} {countNoun(count, 'transaction', lang)}</span>
                                             <span className="result-value fee"><strong>{formatUSD(totalCostUSD)}</strong></span>
                                         </div>
                                     </>

@@ -13,7 +13,7 @@ import {
     ArrowUpDown,
     Ruler,
 } from 'lucide-react';
-import { fmtFixed, fmtUsdFixed } from '../i18n/format';
+import { countNoun, fmtFixed, fmtUsdFixed } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 
 interface CoinSuggestion {
@@ -511,7 +511,7 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Position in Coins')}</span>
                                     <span className="result-value">
-                                        {formatCoins(results.positionCoins)} {selectedCoin ? selectedCoin.symbol.toUpperCase() : getUiString(lang, 'coins')}
+                                        {formatCoins(results.positionCoins)} {selectedCoin ? selectedCoin.symbol.toUpperCase() : countNoun(formatCoins(results.positionCoins), 'coin', lang)}
                                     </span>
                                 </div>
                                 <div className="result-row">

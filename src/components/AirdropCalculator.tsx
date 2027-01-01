@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { AIRDROPS, AIRDROPS_AS_OF, sinceFirstDay } from '../data/airdrops';
-import { loc, fmtCoinPrice, fmtDay, fmtDayShort, fmtPctValue, fmtPercent } from '../i18n/format';
+import { countNoun, loc, fmtCoinPrice, fmtDay, fmtDayShort, fmtPctValue, fmtPercent } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -488,7 +488,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Tokens Received')}</span>
                                     <span className="result-value">
-                                        {results.amount.toLocaleString(loc(lang))} {selectedCoin ? selectedCoin.symbol.toUpperCase() : getUiString(lang, 'tokens')}
+                                        {results.amount.toLocaleString(loc(lang))} {selectedCoin ? selectedCoin.symbol.toUpperCase() : countNoun(results.amount.toLocaleString(loc(lang)), 'token', lang)}
                                     </span>
                                 </div>
                                 <div className="result-row">

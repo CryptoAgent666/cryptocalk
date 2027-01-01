@@ -12,7 +12,7 @@ import {
     BarChart3,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { loc, fmtPeriod } from '../i18n/format';
 
 type Scenario = 'optimistic' | 'realistic' | 'pessimistic';
 
@@ -442,7 +442,7 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                 <span className="result-hero-value">
                                     {isProfit ? <TrendingUp size={28} /> : <TrendingDown size={28} />}
                                     {chosenBreakEven
-                                        ? <>{chosenBreakEven} {getUiString(lang, 'months')}</>
+                                        ? fmtPeriod(chosenBreakEven, 'mo', lang)
                                         : getUiString(lang, 'Never (within 36mo)')}
                                 </span>
                                 <span className={`result-hero-roi ${isProfit ? 'profit' : 'fee'}`}>

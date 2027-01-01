@@ -182,7 +182,7 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "lightning-network-fee-calculator": "2026-12-12",
   "liquidation-calculator": "2026-12-28",
   "looping-yield-calculator": "2026-12-29",
-  "margin-calculator": "2026-12-11",
+  "margin-calculator": "2027-01-02",
   "market-cap-calculator": "2026-12-27",
   "methodology": "2026-12-28",
   "mining-calculator": "2026-12-27",

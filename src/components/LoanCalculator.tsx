@@ -10,7 +10,7 @@ import {
     TrendingDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtPeriod } from '../i18n/format';
 
 const LTV_PRESETS = [25, 33, 50, 67, 75];
 const COLLATERAL_PRESETS = [5000, 10000, 25000, 50000];
@@ -339,7 +339,7 @@ function LoanCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Loan Term')}</span>
-                                    <span className="result-value">{months} {getUiString(lang, 'months')}</span>
+                                    <span className="result-value">{fmtPeriod(months, 'mo', lang)}</span>
                                 </div>
                                 <div className="result-divider" />
                                 <div className="result-row">

@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { AlertTriangle, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
+import { loc, fmtPctValue, fmtPeriod } from '../i18n/format';
 
 const MONTHLY_RETURN_PRESETS = [2, 5, 10, 15];
 const DRAWDOWN_SCENARIOS = [
@@ -166,7 +166,7 @@ function DrawdownCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Estimated months to recover')}</span>
                   <span className="result-value">
-                    {result.monthsToRecover === null ? getUiString(lang, 'N/A (no positive monthly return)') : `${fmtFixed(result.monthsToRecover, 1, lang)} ${getUiString(lang, 'months')}`}
+                    {result.monthsToRecover === null ? getUiString(lang, 'N/A (no positive monthly return)') : fmtPeriod(result.monthsToRecover, 'mo', lang, 1)}
                   </span>
                 </div>
               </div>

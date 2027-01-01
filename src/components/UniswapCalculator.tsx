@@ -2,7 +2,7 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { ArrowRightLeft, Info, RotateCcw, TrendingUp } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPctValue, fmtFixed, fmtSpan } from '../i18n/format';
+import { loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
 import { uniswapProtocolShare } from '../utils/uniswap-fee';
 
 const DEPOSIT_PRESETS = [1000, 5000, 10000, 25000];
@@ -276,7 +276,7 @@ function UniswapCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="result-row">
                   <span className="result-label"><strong>{getUiString(lang, 'Break-even time')}</strong></span>
                   <span className="result-value">
-                    {result.breakEvenDays ? `${fmtFixed(result.breakEvenDays, 1, lang)} ${getUiString(lang, 'days')}` : getUiString(lang, 'N/A')}
+                    {result.breakEvenDays ? fmtPeriod(result.breakEvenDays, 'd', lang, 1) : getUiString(lang, 'N/A')}
                   </span>
                 </div>
               </div>

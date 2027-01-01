@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import { MOVES_YEARS, reached } from '../../utils/position-risk';
 import type { Lang } from '../../i18n/utils';
 
 export function getStaticPaths() {
@@ -38,6 +39,18 @@ const content: Record<Exclude<Lang, 'en'>, UpdatesContent> = {
     heading: 'Что нового',
     subtitle: 'Последние обновления, новые калькуляторы и улучшения CryptoCalk.',
     updates: [
+      {
+        date: '2027-01-02',
+        dateLabel: '2 января 2027',
+        title: 'Риск маржи по расстоянию, а не по пустому полю',
+        body: 'Исправили предупреждение, которое пугало зря, и посчитали, как часто цена доходит до маржин-колла:',
+        items: [
+          '<strong>Маржа, исправлено:</strong> <a href="/ru/kalkulyator-marzhi/">калькулятор маржи</a> писал о критическом уровне для любой позиции, если не указать баланс кошелька. Теперь риск зависит от того, сколько цена может пройти до маржин-колла, по той же шкале, что и в <a href="/ru/kalkulyator-likvidacii/">калькуляторе ликвидации</a>.',
+          `<strong>Новая таблица:</strong> как часто биткоин проходил такое расстояние. При плече 10x до маржин-колла 9,5%, и в ${MOVES_YEARS} годах биткоин падал на столько за неделю после ${Math.round(reached('BTC', 'long', 9.5, 'week'))}% дней.`,
+          '<strong>Стёртые поля, исправлено:</strong> калькуляторы маржи, <a href="/ru/kalkulyator-proskalzyvaniya-dex/">проскальзывания</a> и <a href="/ru/kalkulyator-bezubytochnosti/">безубыточности</a> показывали «NaN» или бесконечную цену, если поле пустое или комиссия 100%.',
+          '<strong>Перевод:</strong> слова после чисел стоят в нужной форме: «22 дня», «4,1 дня», «24 месяца», «4 актива» вместо «22 дней» и «24 месяцев».',
+        ],
+      },
       {
         date: '2026-12-29',
         dateLabel: '29 декабря 2026',

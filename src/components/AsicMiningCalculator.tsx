@@ -13,7 +13,7 @@ import {
     Server,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPctValue, fmtFixed } from '../i18n/format';
+import { fmtPctValue, fmtFixed, fmtPeriod } from '../i18n/format';
 import { fetchWhattomine, formatSnapshotDate } from '../utils/whattomine';
 
 interface AsicPreset {
@@ -733,7 +733,7 @@ function AsicMiningCalculator({ lang = 'en' }: { lang?: string }) {
                                             <span className="result-label"><strong>{getUiString(lang, 'Break-Even')}</strong></span>
                                             <span className="result-value">
                                                 {roiDays > 0 ? (
-                                                    <strong>{fmtFixed((roiDays / 30.44), 1, lang)} {getUiString(lang, 'months')} ({roiDays} {getUiString(lang, 'days')})</strong>
+                                                    <strong>{fmtPeriod(roiDays / 30.44, 'mo', lang, 1)} ({fmtPeriod(roiDays, 'd', lang)})</strong>
                                                 ) : (
                                                     <strong style={{ color: 'var(--color-accent-red)' }}>
                                                         {getUiString(lang, 'Never (unprofitable)')}

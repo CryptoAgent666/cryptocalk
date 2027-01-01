@@ -14,7 +14,7 @@ import {
     Zap,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtPercent, loc, fmtPctValue, fmtSpan } from '../i18n/format';
+import { fmtPercent, loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -434,7 +434,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                                 <span className="result-hero-roi" style={{
                                     color: results.direction === 'pay' ? 'var(--color-accent-orange)' : 'var(--color-accent-green)'
                                 }}>
-                                    {results.direction === 'pay' ? '−' : '+'}{totalAsPercent.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% {getUiString(lang, 'over')} {selectedPeriod ? getUiString(lang, selectedPeriod.label) : `${holdingDays} ${getUiString(lang, 'days')}`}
+                                    {results.direction === 'pay' ? '−' : '+'}{totalAsPercent.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% {getUiString(lang, 'over')} {selectedPeriod ? getUiString(lang, selectedPeriod.label) : fmtPeriod(holdingDays, 'd', lang)}
                                 </span>
                             </div>
 

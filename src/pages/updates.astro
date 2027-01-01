@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { MOVES_YEARS, reached } from '../utils/position-risk';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -19,7 +20,7 @@ const webPageSchema = {
   description: 'See what\'s new on CryptoCalk, new calculators, features, and improvements to our free crypto calculator suite.',
   url: 'https://cryptocalk.com/updates/',
   inLanguage: 'en',
-  dateModified: '2026-12-29T00:00:00+00:00',
+  dateModified: '2027-01-02T00:00:00+00:00',
 };
 ---
 
@@ -36,6 +37,18 @@ const webPageSchema = {
     </header>
 
     <div class="updates-content">
+
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2027-01-02">January 2, 2027</time>
+        </div>
+        <h2>Margin Risk by Distance, Not by an Empty Field</h2>
+        <ul>
+          <li><strong>Margin, corrected:</strong> the <a href="/margin-calculator/">margin calculator</a> warned about a critical margin level for every position unless you entered a wallet balance. It now rates the risk by how far the price can move before the margin call, with the same bands as the <a href="/liquidation-calculator/">liquidation calculator</a>.</li>
+          <li><strong>New table:</strong> how often Bitcoin actually moved that far. At 10x leverage the margin call is 9.5% away, and Bitcoin fell that much within a week after {Math.round(reached('BTC', 'long', 9.5, 'week'))}% of days in {MOVES_YEARS}.</li>
+          <li><strong>Cleared fields, corrected:</strong> the margin, <a href="/slippage-calculator/">slippage</a> and <a href="/break-even-calculator/">break-even</a> calculators showed &ldquo;NaN&rdquo; or an infinite price when a field was empty or a fee was 100%.</li>
+        </ul>
+      </article>
 
       <article class="update-entry">
         <div class="update-date">
