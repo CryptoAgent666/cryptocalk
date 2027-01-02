@@ -6,6 +6,10 @@
  * one of its scripts hangs shows a calculator that does not react. A file that has reached the cache is safe, so every
  * address is asked again until Cloudflare answers from its cache (HIT), for at most MAX_MINUTES.
  *
+ * Scripts and fonts are asked for twice. Chrome and Safari send an Origin header with them, Firefox does not, and
+ * Cloudflare keeps a separate copy for each. Until January 2, 2027 only Firefox's copy was filled here, so for everybody
+ * else the calculators still waited for the host.
+ *
  *   node scripts/warm-edge.mjs            # pages of the sitemap, hashed assets, dictionary, price history, link pictures
  *   MAX_MINUTES=5 node scripts/warm-edge.mjs
  *
@@ -29,14 +33,18 @@ const pictures = new Set(pages.flatMap((url) => {
   const html = path.join(DIST, new URL(url).pathname, 'index.html');
   return fs.existsSync(html) ? (fs.readFileSync(html, 'utf8').match(/(?<=property="og:image" content=")[^"]+/) ?? []) : [];
 }));
-const all = [...filesOf('_astro'), `${SITE}/i18n/ru.js`, ...pages, ...filesOf('data/price-history'),
-  ...pictures];
+const WITH_ORIGIN = ' (as Chrome and Safari ask)';
+const assets = filesOf('_astro');
+const all = [...assets.filter((url) => /\.(js|woff2)$/.test(url)).map((url) => url + WITH_ORIGIN),
+  ...assets, `${SITE}/i18n/ru.js`, ...pages, ...filesOf('data/price-history'), ...pictures];
 
 const state = new Map(all.map((url) => [url, 'not asked']));
 
-async function ask(url) {
+async function ask(entry) {
+  const url = entry.replace(WITH_ORIGIN, '');
+  const headers = { 'user-agent': 'CryptoCalk-cache-warmer', 'accept-encoding': 'br, gzip', ...(url !== entry && { origin: SITE }) };
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT), headers: { 'user-agent': 'CryptoCalk-cache-warmer', 'accept-encoding': 'br, gzip' } });
+    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT), headers });
     await res.arrayBuffer(); // an answer that is not read to the end may not be stored
     if (res.status !== 200) return String(res.status);
     return res.headers.get('cf-cache-status') || 'no cache header';
