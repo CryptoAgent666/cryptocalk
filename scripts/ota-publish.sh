@@ -120,12 +120,23 @@ EOF
   # GET therefore reads the PREVIOUS publish and fails a good one. Always bust the cache. Devices are
   # not affected by that cache: updates.php reads the manifest file on the server.
   CB="cb=$(date +%s)$$"
-  REMOTE_CODE="$(curl -s -o /dev/null -w '%{http_code}' -m 180 "${BUNDLE_URL}?${CB}" || echo 000)"
+  # Some requests from Cloudflare to the host hang or end in 522 (since January 2027). On 2027-01-02 one of them made this
+  # step say "NOT published" although 1.7.36 was already being offered. So ask again when there was no answer from the host;
+  # an answer such as 404 is final.
+  VERIFY_PAUSE="${VERIFY_PAUSE:-10}"
+  for TRY in 1 2 3 4 5 6 7 8; do
+    REMOTE_CODE="$(curl -s -o /dev/null -w '%{http_code}' -m 60 "${BUNDLE_URL}?${CB}${TRY}" || true)"
+    case "$REMOTE_CODE" in ""|000|429|5??) echo "    bundle: HTTP ${REMOTE_CODE:-000}, try $TRY of 8"; sleep "$VERIFY_PAUSE" ;; *) break ;; esac
+  done
   if [ "$REMOTE_CODE" != "200" ]; then
     echo "❌ bundle unreachable: $BUNDLE_URL -> HTTP $REMOTE_CODE. NOT published." >&2
     exit 1
   fi
-  REMOTE_MANIFEST="$(curl -s -m 30 "https://${OTA_HOST}/manifest/${APP_KEY}.json?${CB}" || true)"
+  for TRY in 1 2 3 4 5 6 7 8; do
+    REMOTE_MANIFEST="$(curl -sf -m 30 "https://${OTA_HOST}/manifest/${APP_KEY}.json?${CB}${TRY}" || true)"
+    if [ -n "$REMOTE_MANIFEST" ]; then break; fi
+    echo "    manifest: no answer, try $TRY of 8"; sleep "$VERIFY_PAUSE"
+  done
   case "$REMOTE_MANIFEST" in
     *"\"version\":\"${VERSION}\""*"\"checksum\":\"${CHECKSUM}\""*) ;;
     *) echo "❌ manifest reads: $REMOTE_MANIFEST (expected $VERSION / $CHECKSUM). NOT published." >&2; exit 1 ;;

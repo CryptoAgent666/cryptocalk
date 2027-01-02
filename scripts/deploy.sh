@@ -102,24 +102,16 @@ lftp -f "$LFTP_SCRIPT"
 echo "✅ Deploy complete."
 
 # --- Cloudflare cache purge: pages in Cloudflare's cache must refresh to reflect this deploy.
-# Only what carries the label "page" (public/.htaccess sets Cache-Tag on everything except the hashed files in _astro).
-# A hashed file never changes, so throwing it out only made every visitor wait for the host again, and when the host
-# hung (522) the calculator stayed dead. `--purge-all` still empties everything: needed once after the label was
-# introduced (2 January 2027), because files cached before that do not carry it.
+# Everything except the hashed files in _astro, which never change. `--purge-all` empties the whole cache. The script checks
+# on real pages that the old copies are gone; if they are not, everything is purged. See scripts/purge-edge.mjs.
 # Needs a gitignored .cf-credentials with:  zone_id=<id>   api_token=<token with Zone:Cache Purge>
 # Without it this step is skipped (no-op), so the script stays usable as-is.
-PURGE='{"tags":["page"]}'
-for arg in "$@"; do if [ "$arg" = "--purge-all" ]; then PURGE='{"purge_everything":true}'; fi; done
-CF_CREDS=".cf-credentials"
-if [ -f "$CF_CREDS" ]; then
-  eval "$(grep -E '^(zone_id|api_token)=' "$CF_CREDS" | sed 's/^/CF_/')"
-  if [ -n "${CF_zone_id:-}" ] && [ -n "${CF_api_token:-}" ]; then
-    echo "▶ Purging Cloudflare cache…"
-    CF_RESP="$(curl -s -X POST "https://api.cloudflare.com/client/v4/zones/${CF_zone_id}/purge_cache" \
-      -H "Authorization: Bearer ${CF_api_token}" -H "Content-Type: application/json" \
-      --data "$PURGE")"
-    if echo "$CF_RESP" | grep -q '"success":true'; then echo "✅ Cloudflare cache purged."; else echo "⚠️ Cloudflare purge failed: $CF_RESP"; fi
-  fi
+if [ -f ".cf-credentials" ]; then
+  echo "▶ Purging Cloudflare cache…"
+  PURGE_ARG=""
+  for arg in "$@"; do if [ "$arg" = "--purge-all" ]; then PURGE_ARG="--all"; fi; done
+  if node scripts/purge-edge.mjs $PURGE_ARG || node scripts/purge-edge.mjs --all; then echo "✅ Cloudflare cache purged."
+  else echo "⚠️ Cloudflare purge failed: visitors may see old pages. Purge by hand in the Cloudflare panel."; fi
 else
   echo "ℹ️ No .cf-credentials — skipping Cloudflare purge (add zone_id + api_token to enable edge-cache refresh)."
 fi
