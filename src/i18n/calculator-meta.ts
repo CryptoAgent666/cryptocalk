@@ -8,7 +8,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'profit-calculator': {
       title: 'Crypto Profit Calculator',
-      description: 'Free Crypto Profit Calculator. Enter buy and sell prices to see ROI, total fees, and net profit for 500+ cryptocurrencies. No signup required.'
+      description: 'Free Crypto Profit Calculator. Enter buy and sell prices to see ROI, total fees, and net profit for any coin on CoinGecko. No signup required.'
     },
     'mining-calculator': {
       title: 'Bitcoin Mining Calculator',
@@ -48,7 +48,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'pip-calculator': {
       title: 'Pip / Tick Value Calculator',
-      description: 'Free Pip and Tick Value Calculator for crypto traders. Calculate the dollar value of price movements for any position size across BTC, ETH, SOL, and 500+ coins.'
+      description: 'Free Pip and Tick Value Calculator for crypto traders. Calculate the dollar value of price movements for any position size in BTC, ETH, SOL or any other coin.'
     },
     'break-even-calculator': {
       title: 'Break-Even Calculator',
@@ -230,7 +230,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'profit-calculator': {
       title: 'Калькулятор прибыли криптовалют',
-      description: 'Бесплатный калькулятор прибыли. Введите цены покупки и продажи, чтобы увидеть ROI, общие комиссии и чистую прибыль для 500+ криптовалют.'
+      description: 'Бесплатный калькулятор прибыли. Введите цены покупки и продажи, чтобы увидеть ROI, общие комиссии и чистую прибыль для любой монеты с CoinGecko.'
     },
     'mining-calculator': {
       title: 'Калькулятор майнинга биткоина: доход и окупаемость',
@@ -270,7 +270,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
     },
     'pip-calculator': {
       title: 'Калькулятор стоимости пипса и тика',
-      description: 'Бесплатный калькулятор стоимости пипса. Сколько долларов стоит движение цены при вашем размере позиции: BTC, ETH, SOL и 500+ монет.'
+      description: 'Бесплатный калькулятор стоимости пипса. Сколько долларов стоит движение цены при вашем размере позиции: BTC, ETH, SOL или любая другая монета.'
     },
     'break-even-calculator': {
       title: 'Калькулятор безубыточности',

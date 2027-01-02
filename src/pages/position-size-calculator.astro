@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
@@ -18,7 +19,7 @@ const buildDate = CALCULATOR_UPDATED['position-size-calculator'] ?? '2026-04-19'
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
   { q: "How do I calculate the right position size for a crypto trade?", a: "Divide your risk amount by the stop-loss distance as a percentage. For example, with a $10,000 account risking 2% ($200) and a 5% stop-loss distance, your position size is $200 / 0.05 = $4,000. This ensures you lose exactly $200 if your stop-loss is hit, regardless of the asset or leverage used. Enter your parameters in this position size calculator for instant results." },
-  { q: "What percentage of my account should I risk per trade?", a: "Professional traders risk 1-2% per trade. At 1% risk, you can survive 69 consecutive losses before a 50% drawdown. At 5% risk, just 14 losses wipe half your account. Beginners should start at 0.5-1% until their strategy proves profitable over at least 50-100 trades. Never exceed 3% on any single trade, no matter how strong the setup looks." },
+  { q: "What percentage of my account should I risk per trade?", a: "A common limit is 1-2% per trade. At 1% risk, you can survive 69 consecutive losses before a 50% drawdown. At 5% risk, just 14 losses wipe half your account. Beginners should start at 0.5-1% until their strategy proves profitable over at least 50-100 trades. Never exceed 3% on any single trade, no matter how strong the setup looks." },
   { q: "Does leverage increase my risk in crypto trading?", a: "Leverage itself does not increase your dollar risk if you keep position size constant. A $4,000 position at 1x and 10x leverage risks the same $200 at a 5% stop-loss. However, leverage moves your liquidation price closer to entry, at 10x, a 10% drop liquidates you; at 50x, a 2% drop does. The danger is that liquidation can occur before your stop-loss triggers during flash crashes." },
   { q: "What is a good risk-to-reward ratio for crypto trading?", a: "A minimum 1:2 risk-to-reward ratio is recommended for most strategies. This means risking $100 to potentially make $200. With a 1:2 R:R, you only need a 34% win rate to break even. Swing traders often target 1:3 to 1:5 R:R. Higher ratios are better mathematically but harder to achieve since targets are further away and less likely to be reached." },
   { q: "How do I size my position when trading volatile altcoins?", a: "Volatile altcoins require wider stop-losses (8-15% vs 2-5% for Bitcoin) to avoid being stopped out by normal price noise. Since position size = risk amount / stop-loss distance, a wider stop automatically produces a smaller position. For a $200 risk with a 10% stop-loss, your position is only $2,000 versus $4,000 with a 5% stop. Some traders also reduce their risk percentage from 2% to 1% for altcoins." },
@@ -92,14 +93,7 @@ const LD_0 = [
         <div class="calc-header">
           <h1>Crypto Position Size Calculator</h1>
           <p>Calculate your optimal position size based on risk management rules. Never risk more than you can afford to lose.</p>
-          <div class="calc-byline">
-            <a href="/about/" class="byline-link">
-              <span class="byline-by">By</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">&middot;</span>
-            <span class="byline-date">Updated {buildDate}</span>
-          </div>
+          <Byline date={buildDate} />
         </div>
 
         <div class="calc-scope">
@@ -142,7 +136,7 @@ const LD_0 = [
         <p><strong>Worked Example:</strong> Let's say you have a $10,000 account and want to risk 2% ($200) on a Bitcoin trade. Your entry price is ${market('btc')} and your stop-loss is at ${market('btc*(1-0.05)')}. First, calculate the stop-loss distance: (${market('btc')} - ${market('btc*(1-0.05)')}) ÷ ${market('btc')} × 100 = 5%. Then calculate position size: $200 ÷ 0.05 = $4,000. Your optimal position size is $4,000 worth of Bitcoin, which at ${market('btc')} per BTC equals {market('4000/btc','num:2')} BTC. If the trade hits your stop-loss, you'll lose exactly $200 (2% of your account).</p>
 
         <h2>The 1-2% Rule Explained</h2>
-        <p>Professional traders understand that protecting capital is more important than chasing profits. The 1-2% rule, risking only 1-2% of your account per trade, is the golden standard of risk management. This approach ensures your trading career survives inevitable losing streaks and gives you enough runway to let your edge play out over hundreds of trades.</p>
+        <p>The 1-2% rule means risking only 1-2% of your account per trade. Its point is the losing streak: ten losses in a row take 9.6% of the account at 1% risk, 18.3% at 2% and 40.1% at 5%. The smaller the risk, the more trades your edge has to show itself.</p>
 
         <p>Here's why amateur traders who risk 5-10% per trade eventually blow up: trading is a probabilistic game where even the best strategies have losing streaks. If you risk too much per trade, a normal variance can destroy your account before you have a chance to recover. The math is unforgiving:</p>
 

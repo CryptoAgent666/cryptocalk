@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     DollarSign,
     Percent,
@@ -65,17 +65,17 @@ const SCENARIOS = [
         iv: '60',
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = SCENARIOS[0];
 
 function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
-    const [optionType, setOptionType] = useState<'call' | 'put'>('call');
-    const [spotPrice, setSpotPrice] = useState('');
-    const [strikePrice, setStrikePrice] = useState('');
-    const [premium, setPremium] = useState('');
-    const [contracts, setContracts] = useState('1');
-    const [daysToExpiry, setDaysToExpiry] = useState('30');
-    const [iv, setIv] = useState('60');
-    const [results, setResults] = useState<Results | null>(null);
-    const [payoffTable, setPayoffTable] = useState<PayoffRow[]>([]);
+    const [optionType, setOptionType] = useState<'call' | 'put'>(EXAMPLE.optionType);
+    const [spotPrice, setSpotPrice] = useState<string>(EXAMPLE.spotPrice);
+    const [strikePrice, setStrikePrice] = useState<string>(EXAMPLE.strikePrice);
+    const [premium, setPremium] = useState<string>(EXAMPLE.premium);
+    const [contracts, setContracts] = useState<string>(EXAMPLE.contracts);
+    const [daysToExpiry, setDaysToExpiry] = useState<string>(EXAMPLE.daysToExpiry);
+    const [iv, setIv] = useState<string>(EXAMPLE.iv);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setOptionType(s.optionType);
@@ -90,7 +90,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
         optionType === s.optionType && spotPrice === s.spotPrice && strikePrice === s.strikePrice &&
         premium === s.premium && contracts === s.contracts && daysToExpiry === s.daysToExpiry && iv === s.iv;
 
-    const calculate = useCallback(() => {
+    const { results, payoffTable } = useMemo<{ results: Results | null; payoffTable: PayoffRow[] }>(() => {
         const spot = parseFloat(spotPrice) || 0;
         const strike = parseFloat(strikePrice) || 0;
         const prem = parseFloat(premium) || 0;
@@ -98,7 +98,7 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
         const days = parseFloat(daysToExpiry) || 0;
         const ivPct = parseFloat(iv) || 0;
 
-        if (spot <= 0 || strike <= 0 || prem <= 0 || qty <= 0) { setResults(null); setPayoffTable([]); return; }
+        if (spot <= 0 || strike <= 0 || prem <= 0 || qty <= 0) return { results: null, payoffTable: [] };
 
         const totalPremium = prem * qty;
 
@@ -127,10 +127,10 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
         const delta = bs.delta;
         const impliedMispricing = fairValue > 0 ? ((prem - fairValue) / fairValue) * 100 : 0;
 
-        setResults({
+        const results = {
             breakEven, maxProfit, maxLoss, intrinsicValue, timeValue, pnlAtExpiry,
             fairValue, delta, impliedMispricing,
-        });
+        };
 
         // Payoff table at different spot prices
         const offsets = [-50, -30, -20, -10, 0, 10, 20, 30, 50];
@@ -145,15 +145,12 @@ function OptionsCalculator({ lang = 'en' }: { lang?: string }) {
                 pnl: futurePnl,
             };
         });
-        setPayoffTable(rows);
+        return { results, payoffTable: rows };
     }, [spotPrice, strikePrice, premium, contracts, optionType, daysToExpiry, iv]);
-
-    useEffect(() => { calculate(); }, [calculate]);
 
     const reset = () => {
         setOptionType('call'); setSpotPrice(''); setStrikePrice(''); setPremium('');
         setContracts('1'); setDaysToExpiry('30'); setIv('60');
-        setResults(null); setPayoffTable([]);
     };
 
     const formatUSD = (n: number) => {

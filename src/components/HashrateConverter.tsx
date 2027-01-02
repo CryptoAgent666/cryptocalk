@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     Cpu,
     Zap,
@@ -36,10 +36,12 @@ interface ConversionResult {
     value: number;
 }
 
+/** TH/s of an Antminer S21: the page opens with an answer. */
+const EXAMPLE = '200';
+
 function HashrateConverter({ lang = 'en' }: { lang?: string }) {
-    const [inputValue, setInputValue] = useState('');
+    const [inputValue, setInputValue] = useState<string>(EXAMPLE);
     const [selectedUnit, setSelectedUnit] = useState('th');
-    const [results, setResults] = useState<ConversionResult[]>([]);
 
     const formatNumber = (n: number): string => {
         if (n === 0) return '0';
@@ -79,34 +81,26 @@ function HashrateConverter({ lang = 'en' }: { lang?: string }) {
         });
     };
 
-    const calculate = useCallback(() => {
+    const results = useMemo<ConversionResult[]>(() => {
         const val = parseFloat(inputValue);
         if (isNaN(val) || val <= 0) {
-            setResults([]);
-            return;
+            return [];
         }
 
         const fromUnit = UNITS.find(u => u.id === selectedUnit)!;
         // Convert input to H/s first, then to each unit
         const valueInHashes = val * Math.pow(10, fromUnit.power);
 
-        const conversions: ConversionResult[] = UNITS.map(unit => ({
+        return UNITS.map(unit => ({
             unitId: unit.id,
             label: unit.label,
             value: valueInHashes / Math.pow(10, unit.power),
         }));
-
-        setResults(conversions);
     }, [inputValue, selectedUnit]);
-
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
 
     const reset = () => {
         setInputValue('');
         setSelectedUnit('th');
-        setResults([]);
     };
 
     const handleQuickFill = (value: string, unitId: string) => {
@@ -222,7 +216,7 @@ function HashrateConverter({ lang = 'en' }: { lang?: string }) {
                                     >
                                         <span className="result-label" style={{
                                             fontWeight: r.unitId === selectedUnit ? 700 : 400,
-                                            color: r.unitId === selectedUnit ? 'var(--color-primary)' : undefined,
+                                            color: r.unitId === selectedUnit ? 'var(--color-primary-text)' : undefined,
                                         }}>
                                             {r.label}
                                         </span>
@@ -230,7 +224,7 @@ function HashrateConverter({ lang = 'en' }: { lang?: string }) {
                                             fontWeight: r.unitId === selectedUnit ? 700 : 500,
                                             fontFamily: "'SF Mono', 'Fira Code', monospace",
                                             fontSize: '0.88rem',
-                                            color: r.unitId === selectedUnit ? 'var(--color-primary)' : undefined,
+                                            color: r.unitId === selectedUnit ? 'var(--color-primary-text)' : undefined,
                                         }}>
                                             {formatNumber(r.value)}
                                         </span>

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { useLivePrice } from '../utils/useCoinPrice';
+import { btcx } from '../data/market-snapshot';
 import { loc, fmtFixed } from '../i18n/format';
 import { s2fModelPrice } from '../utils/stock-to-flow';
 
@@ -40,7 +41,7 @@ const SCENARIOS = [
 function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
     const [supply, setSupply] = useState(DEFAULT_SUPPLY);
     const [annualFlow, setAnnualFlow] = useState(DEFAULT_FLOW);
-    const { value: btcPrice, set: setBtcPrice, reset: resetPrice, note: priceNote } = useLivePrice('bitcoin', 'BTC', '', lang);
+    const { value: btcPrice, set: setBtcPrice, reset: resetPrice, note: priceNote } = useLivePrice('bitcoin', 'BTC', btcx(1), lang);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setSupply(s.supply);

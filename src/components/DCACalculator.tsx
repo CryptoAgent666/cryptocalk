@@ -480,7 +480,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                     {/* Calculate Button */}
                     <button
                         className="calculate-btn"
-                        data-share-run
+                        data-share-run data-share-example
                         onClick={calculate}
                         disabled={loading || !selectedCoin || !startDate}
                     >

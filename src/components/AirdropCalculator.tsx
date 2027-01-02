@@ -35,21 +35,28 @@ const AIRDROP_SCENARIOS = [
     { label: 'Sold Winner', tokenAmount: '1000', priceAtReceipt: '0.5', currentPrice: '10', sold: true, sellPrice: '8', taxCountry: 'usa' },
     { label: 'Underwater Bag', tokenAmount: '2500', priceAtReceipt: '10', currentPrice: '2', sold: false, sellPrice: '', taxCountry: 'germany' },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = AIRDROP_SCENARIOS[0];
 
 function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
     // Coin search state
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
 
     // Input state
-    const [tokenAmount, setTokenAmount] = useState('');
-    const [priceAtReceipt, setPriceAtReceipt] = useState('');
-    const [currentPrice, setCurrentPrice] = useState('');
-    const [sold, setSold] = useState(false);
-    const [sellPrice, setSellPrice] = useState('');
-    const [taxCountry, setTaxCountry] = useState('usa');
+    const [tokenAmount, setTokenAmount] = useState<string>(EXAMPLE.tokenAmount);
+    const [priceAtReceipt, setPriceAtReceipt] = useState<string>(EXAMPLE.priceAtReceipt);
+    const [currentPrice, setCurrentPrice] = useState<string>(EXAMPLE.currentPrice);
+    const [sold, setSold] = useState<boolean>(EXAMPLE.sold);
+    const [sellPrice, setSellPrice] = useState<string>(EXAMPLE.sellPrice);
+    const [taxCountry, setTaxCountry] = useState<string>(EXAMPLE.taxCountry);
 
     const quote = useCoinPrice(lang);
-    const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setCurrentPrice); };
+    const selectCoin = (coin: Coin) => {
+        // The example's price belongs to another coin
+        if (AIRDROP_SCENARIOS.some(isScenarioActive)) setPriceAtReceipt('');
+        setSelectedCoin(coin);
+        void quote.load(coin, setCurrentPrice);
+    };
 
     const typeCurrentPrice = (value: string) => { quote.cancel(); setCurrentPrice(value); };
     const clearCoin = () => { setSelectedCoin(null); quote.cancel(); setCurrentPrice(''); };

@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
@@ -91,14 +92,7 @@ const LD_0 = [
         <div class="calc-header">
           <h1>Crypto Margin Calculator</h1>
           <p>Calculate required margin, margin level, free margin, and the exact price that triggers a margin call for your leveraged position.</p>
-          <div class="calc-byline">
-            <a href="/about/" class="byline-link">
-              <span class="byline-by">By</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">&middot;</span>
-            <span class="byline-date">Updated {buildDate}</span>
-          </div>
+          <Byline date={buildDate} />
         </div>
         <div class="calc-scope">
         <MarginCalculator lang={'en'} client:load />

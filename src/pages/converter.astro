@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
@@ -37,7 +38,7 @@ const LD_0 = {
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Free crypto converter and price calculator. Convert Bitcoin, Ethereum, and 500+ cryptocurrencies to 16 currencies, including USD, EUR and GBP, and back.",
+  "description": "Free crypto converter and price calculator. Convert Bitcoin, Ethereum or any coin on CoinGecko to 16 currencies, including USD, EUR and GBP, and back.",
   "datePublished": "2025-11-01",
   "dateModified": buildDate,
   "author": {
@@ -51,7 +52,7 @@ const LD_1 = faqPageSchema(FAQ);
 
 <Layout
   title="Crypto Converter"
-  description="Free crypto converter. Convert Bitcoin, Ethereum, and 500+ cryptocurrencies to 16 currencies, including USD, EUR and GBP, and back. Live prices."
+  description="Free crypto converter. Convert Bitcoin, Ethereum or any coin on CoinGecko to 16 currencies, including USD, EUR and GBP, and back. Live prices."
   lang="en"
   pageType="calculator"
   dateModified={`${buildDate}T00:00:00+00:00`}
@@ -92,14 +93,7 @@ const LD_1 = faqPageSchema(FAQ);
         <div class="calc-header">
           <h1>Crypto Converter</h1>
           <p>Convert any cryptocurrency to 16 currencies and back, with live prices.</p>
-          <div class="calc-byline">
-            <a href="/about/" class="byline-link">
-              <span class="byline-by">By</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">·</span>
-            <span class="byline-date">Updated {buildDate}</span>
-          </div>
+          <Byline date={buildDate} />
         </div>
 
         <div class="calc-scope">
@@ -126,7 +120,7 @@ const LD_1 = faqPageSchema(FAQ);
 
         <h3>Key Features</h3>
         <ul>
-          <li><strong>500+ cryptocurrencies</strong>: any coin tracked by CoinGecko. The best-known ones are stored on our site, so they can be found even when CoinGecko does not answer.</li>
+          <li><strong>Any coin tracked by CoinGecko</strong>: more than 20,000 in January 2027. The best-known ones are stored on our site, so they can be found even when CoinGecko does not answer.</li>
           <li><strong>16 currencies</strong>: USD, EUR, GBP, JPY, AUD, CAD, CHF, CNY, KRW, BRL, TRY, INR, PLN, RUB, UAH and KZT, at official daily rates.</li>
           <li><strong>Quick pair buttons</strong>: one-click access to the most popular conversion pairs.</li>
           <li><strong>24h price change</strong>: see whether the price has gone up or down in the last 24 hours.</li>

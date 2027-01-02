@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
@@ -87,14 +88,7 @@ const LD_1 = faqPageSchema(FAQ);
         <div class="calc-header">
           <h1>APY vs APR Calculator</h1>
           <p>Convert between APR and APY instantly. Compare how different compounding frequencies affect your real yield on DeFi protocols, staking rewards, and crypto savings accounts.</p>
-          <div class="calc-byline">
-            <a href="/about/" class="byline-link">
-              <span class="byline-by">By</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">&middot;</span>
-            <span class="byline-date">Updated {buildDate}</span>
-          </div>
+          <Byline date={buildDate} />
         </div>
         <div class="calc-scope">
         <ApyAprCalculator lang={'en'} client:load />

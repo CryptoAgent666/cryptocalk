@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     TrendingUp, TrendingDown, ArrowUpDown, DollarSign, Percent, Info, RotateCcw, ChevronDown,
 } from 'lucide-react';
@@ -61,23 +61,29 @@ const PROFIT_SCENARIOS = [
         isShort: false,
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = PROFIT_SCENARIOS[0];
 
 function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
     // Inputs
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
-    const [buyPrice, setBuyPrice] = useState('');
-    const [sellPrice, setSellPrice] = useState('');
-    const [quantity, setQuantity] = useState('');
-    const [investmentAmount, setInvestmentAmount] = useState('');
-    const [inputMode, setInputMode] = useState<'quantity' | 'investment'>('investment');
-    const [entryFee, setEntryFee] = useState('0.1');
-    const [exitFee, setExitFee] = useState('0.1');
-    const [isShort, setIsShort] = useState(false);
+    const [buyPrice, setBuyPrice] = useState<string>(EXAMPLE.buyPrice);
+    const [sellPrice, setSellPrice] = useState<string>(EXAMPLE.sellPrice);
+    const [quantity, setQuantity] = useState<string>(EXAMPLE.quantity);
+    const [investmentAmount, setInvestmentAmount] = useState<string>(EXAMPLE.investmentAmount);
+    const [inputMode, setInputMode] = useState<'quantity' | 'investment'>(EXAMPLE.inputMode);
+    const [entryFee, setEntryFee] = useState<string>(EXAMPLE.entryFee);
+    const [exitFee, setExitFee] = useState<string>(EXAMPLE.exitFee);
+    const [isShort, setIsShort] = useState<boolean>(EXAMPLE.isShort);
     const [showFees, setShowFees] = useState(false);
-    const [results, setResults] = useState<Results | null>(null);
 
     const quote = useCoinPrice(lang);
-    const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setSellPrice); };
+    const selectCoin = (coin: Coin) => {
+        // The example's buy price belongs to another coin
+        if (PROFIT_SCENARIOS.some(isScenarioActive)) setBuyPrice('');
+        setSelectedCoin(coin);
+        void quote.load(coin, setSellPrice);
+    };
 
     const typeSellPrice = (value: string) => { quote.cancel(); setSellPrice(value); };
     const clearCoin = () => { setSelectedCoin(null); quote.cancel(); };
@@ -104,15 +110,14 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
     );
 
     // Calculate results
-    const calculate = useCallback(() => {
+    const results = useMemo<Results | null>(() => {
         const buy = parseFloat(buyPrice);
         const sell = parseFloat(sellPrice);
         const entryFeePercent = parseFloat(entryFee) || 0;
         const exitFeePercent = parseFloat(exitFee) || 0;
 
         if (isNaN(buy) || isNaN(sell) || buy <= 0) {
-            setResults(null);
-            return;
+            return null;
         }
 
         let qty: number;
@@ -121,16 +126,14 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
         if (inputMode === 'investment') {
             const inv = parseFloat(investmentAmount);
             if (isNaN(inv) || inv <= 0) {
-                setResults(null);
-                return;
+                return null;
             }
             totalInvested = inv;
             qty = inv / buy;
         } else {
             qty = parseFloat(quantity);
             if (isNaN(qty) || qty <= 0) {
-                setResults(null);
-                return;
+                return null;
             }
             totalInvested = qty * buy;
         }
@@ -146,7 +149,7 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
         const roi = totalCost > 0 ? (profitLoss / totalCost) * 100 : 0;
         const totalFees = entryFeeAmount + exitFeeAmount;
 
-        setResults({
+        return {
             totalInvested: totalCost,
             totalReturn,
             profitLoss,
@@ -156,13 +159,8 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
             totalFees,
             effectiveBuyPrice: buy * (1 + entryFeePercent / 100),
             effectiveSellPrice: sell * (1 - exitFeePercent / 100),
-        });
+        };
     }, [buyPrice, sellPrice, quantity, investmentAmount, inputMode, entryFee, exitFee, isShort]);
-
-    // Auto-calculate on input change
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
 
     const reset = () => {
         setBuyPrice('');
@@ -172,7 +170,6 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
         setEntryFee('0.1');
         setExitFee('0.1');
         setIsShort(false);
-        setResults(null);
         clearCoin();
     };
 

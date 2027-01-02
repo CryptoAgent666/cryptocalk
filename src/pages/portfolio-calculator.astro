@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
@@ -16,8 +17,8 @@ const buildDate = CALCULATOR_UPDATED['portfolio-calculator'] ?? '2026-04-19';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
-  { q: "How often should I rebalance my crypto portfolio?", a: "Most investors rebalance monthly or quarterly. Calendar-based rebalancing is simple and effective. Some prefer threshold-based rebalancing, only adjusting when an asset drifts 5-10% from its target. In highly volatile crypto markets, quarterly rebalancing strikes a good balance between maintaining targets and avoiding excessive trading fees." },
-  { q: "What is a good diversification level for crypto?", a: "Having 5-10 assets with no single position over 40% of the portfolio provides good diversification. A core of BTC (30-50%) and ETH (20-30%) with smaller allocations to altcoins and stablecoins works well for most investors. Over-diversifying into 20+ coins can dilute returns and make tracking difficult." },
+  { q: "How often should I rebalance my crypto portfolio?", a: "Monthly and quarterly rebalancing come out close: half Bitcoin, half Ether returned 16.8% a year with monthly and 15.5% with quarterly rebalancing from 2018 to 2026, against 12.5% without any. Rebalancing by the calendar is the simplest. Some prefer threshold-based rebalancing, only adjusting when an asset drifts 5-10% from its target. In highly volatile crypto markets, quarterly rebalancing strikes a good balance between maintaining targets and avoiding excessive trading fees." },
+  { q: "What is a good diversification level for crypto?", a: "Having 5-10 assets with no single position over 40% of the portfolio provides good diversification. A core of BTC (30-50%) and ETH (20-30%) with smaller allocations to altcoins and stablecoins is a common starting point; only the stablecoins soften a fall, because coins drop together. Over-diversifying into 20+ coins can dilute returns and make tracking difficult." },
   { q: "Should I include stablecoins in my portfolio?", a: "Yes, maintaining a 5-20% stablecoin allocation is recommended. Stablecoins provide stability during downturns, liquidity for buying opportunities, and can earn yield through lending or staking (typically 3-8% APY). They also reduce overall portfolio volatility." },
   { q: "What is buy-only rebalancing?", a: "Buy-only rebalancing means directing new investments into underweight assets instead of selling overweight ones. This avoids triggering taxable events from selling and reduces trading fees. It works best when you regularly add new capital to your portfolio through DCA or periodic deposits." },
   { q: "How do I handle a coin that has dropped 80%?", a: "First, evaluate whether the fundamentals have changed. If you still believe in the project, it may be underweight and a rebalancing buy. If fundamentals have deteriorated, consider selling even at a loss to redeploy capital into stronger assets. Tax-loss harvesting can offset gains from profitable trades." },
@@ -87,14 +88,7 @@ const LD_1 = faqPageSchema(FAQ);
         <div class="calc-header">
           <h1>Crypto Portfolio Allocation Calculator</h1>
           <p>Visualize your portfolio allocation, set target weights, and see rebalancing suggestions. Choose from preset portfolios or build your own.</p>
-          <div class="calc-byline">
-            <a href="/about/" class="byline-link">
-              <span class="byline-by">By</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">&middot;</span>
-            <span class="byline-date">Updated {buildDate}</span>
-          </div>
+          <Byline date={buildDate} />
         </div>
         <div class="calc-scope">
         <PortfolioCalculator lang={'en'} client:load />
@@ -176,7 +170,7 @@ const LD_1 = faqPageSchema(FAQ);
         <ul>
           <li><strong>No rebalancing at all</strong>: letting winners run indefinitely creates concentration risk. The 2021 cycle showed that today's top performer can lose 90% in the next bear market.</li>
           <li><strong>Over-diversifying into 30+ coins</strong>: spreading capital too thin means even a 10x on one asset barely moves the portfolio. Focus on quality over quantity.</li>
-          <li><strong>100% altcoins, 0% BTC/ETH</strong>: altcoins can outperform in bull markets but typically lose 90-99% in bear markets. A core BTC/ETH position provides stability.</li>
+          <li><strong>100% altcoins, 0% BTC/ETH</strong>: altcoins can outperform in bull markets and fall further afterwards. From the 2021 peak to the 2022 low Solana lost 96%, Dogecoin, Cardano and Avalanche 92%, Litecoin 89%; Ether lost 79% and Bitcoin 77%.</li>
           <li><strong>No stablecoin allocation</strong>: having 5-20% in stablecoins gives you liquidity to buy during major dips without selling other positions at a loss.</li>
           <li><strong>Emotional rebalancing</strong>: selling everything that has dropped and buying everything that has pumped is the opposite of disciplined rebalancing.</li>
         </ul>

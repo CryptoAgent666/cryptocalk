@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { market, marketText } from '../utils/market-template';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
@@ -89,14 +90,7 @@ const LD_1 = faqPageSchema(FAQ);
         <div class="calc-header">
           <h1>Yield Farming Calculator</h1>
           <p>Calculate real yield farming returns after gas fees, impermanent loss, and harvest costs. Find the optimal harvest frequency for your deposit size.</p>
-          <div class="calc-byline">
-            <a href="/about/" class="byline-link">
-              <span class="byline-by">By</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">&middot;</span>
-            <span class="byline-date">Updated {buildDate}</span>
-          </div>
+          <Byline date={buildDate} />
         </div>
         <div class="calc-scope">
         <YieldFarmingCalculator lang={'en'} client:load />

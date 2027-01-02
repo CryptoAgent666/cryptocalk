@@ -329,7 +329,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Calculate */}
                     <div className="btn-row">
-                        <button className="calculate-btn" data-share-run onClick={() => calculate()} disabled={loading}>
+                        <button className="calculate-btn" data-share-run data-share-example onClick={() => calculate()} disabled={loading}>
                             {loading ? <><Loader2 size={16} className="spin" /> {getUiString(lang, 'Calculating...')}</> : <>
                                 <Sparkles size={16} />
                                 {getUiString(lang, 'Calculate')}

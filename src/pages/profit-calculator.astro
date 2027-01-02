@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
@@ -64,7 +65,7 @@ const LD_1 = faqPageSchema(FAQ);
 
 <Layout
   title="Crypto Profit Calculator — ADA, ATOM, SUI, Any Coin"
-  description="Free crypto profit calculator for ADA, ATOM, SUI, LINK, BONK and 500+ coins. Enter buy and sell price to see net profit, ROI and fees. No signup."
+  description="Free crypto profit calculator for ADA, ATOM, SUI, LINK, BONK or any coin on CoinGecko. Enter buy and sell price to see net profit, ROI and fees. No signup."
   lang="en"
   pageType="calculator"
   dateModified={`${buildDate}T00:00:00+00:00`}
@@ -105,14 +106,7 @@ const LD_1 = faqPageSchema(FAQ);
         <div class="calc-header">
           <h1>Crypto Profit Calculator</h1>
           <p>Calculate your cryptocurrency profit & loss instantly. Supports Long & Short positions with fee breakdown.</p>
-          <div class="calc-byline">
-            <a href="/about/" class="byline-link">
-              <span class="byline-by">By</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">·</span>
-            <span class="byline-date">Updated {buildDate}</span>
-          </div>
+          <Byline date={buildDate} />
         </div>
 
         <div class="calc-scope">

@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     TrendingUp,
     TrendingDown,
@@ -68,17 +68,17 @@ const MARGIN_SCENARIOS = [
         isShort: false,
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = MARGIN_SCENARIOS[0];
 
 function MarginCalculator({ lang = 'en' }: { lang?: string }) {
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
-    const [entryPrice, setEntryPrice] = useState('');
-    const [positionSize, setPositionSize] = useState('');
-    const [leverage, setLeverage] = useState('10');
-    const [walletBalance, setWalletBalance] = useState('');
-    const [isShort, setIsShort] = useState(false);
-    const [maintenanceRate, setMaintenanceRate] = useState('0.5');
-    const [results, setResults] = useState<Results | null>(null);
-    const [validationHint, setValidationHint] = useState('');
+    const [entryPrice, setEntryPrice] = useState<string>(EXAMPLE.entryPrice);
+    const [positionSize, setPositionSize] = useState<string>(EXAMPLE.positionSize);
+    const [leverage, setLeverage] = useState<string>(EXAMPLE.leverage);
+    const [walletBalance, setWalletBalance] = useState<string>(EXAMPLE.walletBalance);
+    const [isShort, setIsShort] = useState<boolean>(EXAMPLE.isShort);
+    const [maintenanceRate, setMaintenanceRate] = useState<string>(EXAMPLE.maintenanceRate);
 
     const quote = useCoinPrice(lang);
     const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setEntryPrice); };
@@ -104,7 +104,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
     );
 
     // Calculate
-    const calculate = useCallback(() => {
+    const { results, validationHint } = useMemo<{ results: Results | null; validationHint: string }>(() => {
         const entry = parseFloat(entryPrice);
         const size = parseFloat(positionSize);
         const lev = parseFloat(leverage) || 1;
@@ -112,11 +112,8 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
         const mmr = parseFloat(maintenanceRate) / 100;
 
         if (isNaN(entry) || isNaN(size) || entry <= 0 || size <= 0 || lev < 1) {
-            setResults(null);
-            setValidationHint(getUiString(lang, 'Enter a valid entry price, position size, and leverage (≥ 1).'));
-            return;
+            return { results: null, validationHint: getUiString(lang, 'Enter a valid entry price, position size, and leverage (≥ 1).') };
         }
-        setValidationHint('');
 
         const positionValue = size;
         const requiredMargin = positionValue / lev;
@@ -147,7 +144,7 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
             : distance <= 0 ? 'closed'
             : riskByDistance(distance);
 
-        setResults({
+        return { validationHint: '', results: {
             requiredMargin,
             positionValue,
             marginLevel,
@@ -158,15 +155,13 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
             marginUsagePercent: Math.min(marginUsagePercent, 100),
             distance,
             risk,
-        });
-    }, [entryPrice, positionSize, leverage, walletBalance, isShort, maintenanceRate]);
-
-    useEffect(() => { calculate(); }, [calculate]);
+        } };
+    }, [entryPrice, positionSize, leverage, walletBalance, isShort, maintenanceRate, lang]);
 
     const reset = () => {
         setEntryPrice(''); setPositionSize(''); setLeverage('10');
         setWalletBalance(''); setIsShort(false); setMaintenanceRate('0.5');
-        setResults(null); clearCoin();
+        clearCoin();
     };
 
     // A cleared maintenance rate leaves the call price unknown: a dash, not "$NaN".

@@ -71,20 +71,27 @@ const TPSL_SCENARIOS = [
         ],
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = TPSL_SCENARIOS[0];
 
 function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
-    const [entryPrice, setEntryPrice] = useState('');
-    const [positionSize, setPositionSize] = useState('');
-    const [isShort, setIsShort] = useState(false);
-    const [rrRatio, setRrRatio] = useState('2');
-    const [stopLoss, setStopLoss] = useState('');
-    const [tpLevelCount, setTpLevelCount] = useState(1);
-    const [tpLevels, setTpLevels] = useState<TpLevel[]>([{ price: '', percent: 100 }]);
-    const [autoCalcTP, setAutoCalcTP] = useState(true);
+    const [entryPrice, setEntryPrice] = useState<string>(EXAMPLE.entryPrice);
+    const [positionSize, setPositionSize] = useState<string>(EXAMPLE.positionSize);
+    const [isShort, setIsShort] = useState<boolean>(EXAMPLE.isShort);
+    const [rrRatio, setRrRatio] = useState<string>(EXAMPLE.rrRatio);
+    const [stopLoss, setStopLoss] = useState<string>(EXAMPLE.stopLoss);
+    const [tpLevelCount, setTpLevelCount] = useState<number>(EXAMPLE.tpLevelCount);
+    const [tpLevels, setTpLevels] = useState<TpLevel[]>(EXAMPLE.tpLevels.map((level) => ({ ...level })));
+    const [autoCalcTP, setAutoCalcTP] = useState<boolean>(EXAMPLE.autoCalcTP);
 
     const quote = useCoinPrice(lang);
-    const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setEntryPrice); };
+    const selectCoin = (coin: Coin) => {
+        // The example's stop belongs to another coin
+        if (TPSL_SCENARIOS.some(isScenarioActive)) { setStopLoss(''); setTpLevels((levels) => levels.map((level) => ({ ...level, price: '' }))); }
+        setSelectedCoin(coin);
+        void quote.load(coin, setEntryPrice);
+    };
 
     const typeEntryPrice = (value: string) => { quote.cancel(); setEntryPrice(value); };
     const clearCoin = () => { setSelectedCoin(null); quote.cancel(); };
@@ -94,7 +101,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
     ) => {
         if (currentLevels.length !== scenarioLevels.length) return false;
         return currentLevels.every((level, idx) =>
-            level.price === scenarioLevels[idx].price && level.percent === scenarioLevels[idx].percent
+            Number(level.price) === Number(scenarioLevels[idx].price) && level.percent === scenarioLevels[idx].percent
         );
     };
     const applyScenario = (scenario: (typeof TPSL_SCENARIOS)[number]) => {

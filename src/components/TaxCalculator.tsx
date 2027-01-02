@@ -444,13 +444,14 @@ interface Purchase {
 }
 
 function TaxCalculator({ lang = 'en' }: { lang?: string }) {
-    const [country, setCountry] = useState(homeCountry(lang));
+    const [example] = scenarios(lang);   // the page opens with it; Reset empties the prices
+    const [country, setCountry] = useState<string>(example.country);
     const [taxYear, setTaxYear] = useState<'2026' | '2027'>('2026');
-    const [buyPrice, setBuyPrice] = useState('');
-    const [sellPrice, setSellPrice] = useState('');
-    const [quantity, setQuantity] = useState('1');
-    const [holdingPeriod, setHoldingPeriod] = useState<'short' | 'long'>('short');
-    const [bracketIndex, setBracketIndex] = useState(COUNTRIES[homeCountry(lang)].defaultBracket ?? 0);
+    const [buyPrice, setBuyPrice] = useState<string>(example.buyPrice);
+    const [sellPrice, setSellPrice] = useState<string>(example.sellPrice);
+    const [quantity, setQuantity] = useState<string>(example.quantity);
+    const [holdingPeriod, setHoldingPeriod] = useState<'short' | 'long'>(example.holdingPeriod);
+    const [bracketIndex, setBracketIndex] = useState<number>(example.bracketIndex);
     const [reliefAvailable, setReliefAvailable] = useState(true);
     // With one purchase its quantity is the quantity sold. Further purchases turn the form into a list
     // of lots, oldest first; only then does the accounting method change anything.

@@ -1,4 +1,5 @@
 import { onRequestPost } from "./functions/api/contact.js";
+import { handleAstroFile } from "./functions/astro-files.js";
 import { handleFx } from "./functions/api/fx.js";
 import { handleGas } from "./functions/api/gas.js";
 import { handleWhattomine } from "./functions/api/whattomine.js";
@@ -42,6 +43,11 @@ export default {
 
     if (url.pathname === "/api/gas") {
       return handleGas(request, ctx);
+    }
+
+    // The files of the current build never get here: Cloudflare serves them before it runs this code.
+    if (url.pathname.startsWith("/_astro/")) {
+      return handleAstroFile(request, ctx);
     }
 
     return env.ASSETS.fetch(request);

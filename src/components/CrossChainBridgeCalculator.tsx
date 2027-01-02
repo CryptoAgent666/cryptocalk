@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     DollarSign,
     Percent,
@@ -50,16 +50,17 @@ const SCENARIOS = [
         bridgeFee: '0.02', gasFeeSource: '0.01', gasFeeDest: '0.01',
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = SCENARIOS[0];
 
 function CrossChainBridgeCalculator({ lang = 'en' }: { lang?: string }) {
     const loc = lang === 'en' ? 'en-US' : lang;
-    const [transferAmount, setTransferAmount] = useState('');
-    const [sourceChain, setSourceChain] = useState<ChainName>('Ethereum');
-    const [destChain, setDestChain] = useState<ChainName>('Arbitrum');
-    const [bridgeFee, setBridgeFee] = useState('0.01');
-    const [gasFeeSource, setGasFeeSource] = useState('0.09');
-    const [gasFeeDest, setGasFeeDest] = useState('0.01');
-    const [results, setResults] = useState<Results | null>(null);
+    const [transferAmount, setTransferAmount] = useState<string>(EXAMPLE.transferAmount);
+    const [sourceChain, setSourceChain] = useState<ChainName>(EXAMPLE.sourceChain);
+    const [destChain, setDestChain] = useState<ChainName>(EXAMPLE.destChain);
+    const [bridgeFee, setBridgeFee] = useState<string>(EXAMPLE.bridgeFee);
+    const [gasFeeSource, setGasFeeSource] = useState<string>(EXAMPLE.gasFeeSource);
+    const [gasFeeDest, setGasFeeDest] = useState<string>(EXAMPLE.gasFeeDest);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setTransferAmount(s.transferAmount);
@@ -74,13 +75,13 @@ function CrossChainBridgeCalculator({ lang = 'en' }: { lang?: string }) {
         destChain === s.destChain && bridgeFee === s.bridgeFee &&
         gasFeeSource === s.gasFeeSource && gasFeeDest === s.gasFeeDest;
 
-    const calculate = useCallback(() => {
+    const results = useMemo<Results | null>(() => {
         const amt = parseFloat(transferAmount) || 0;
         const feePct = parseFloat(bridgeFee) || 0;
         const gasSrc = parseFloat(gasFeeSource) || 0;
         const gasDst = parseFloat(gasFeeDest) || 0;
 
-        if (amt <= 0) { setResults(null); return; }
+        if (amt <= 0) return null;
 
         const bridgeFeeUsd = amt * (feePct / 100);
         const gasFeeTotal = gasSrc + gasDst;
@@ -89,14 +90,12 @@ function CrossChainBridgeCalculator({ lang = 'en' }: { lang?: string }) {
         const effectiveAmount = amt - totalCost;
         const estimatedTime = getTransferTime(sourceChain, destChain);
 
-        setResults({ bridgeFeeUsd, gasFeeTotal, totalCost, costPct, effectiveAmount, estimatedTime });
+        return { bridgeFeeUsd, gasFeeTotal, totalCost, costPct, effectiveAmount, estimatedTime };
     }, [transferAmount, bridgeFee, gasFeeSource, gasFeeDest, sourceChain, destChain]);
-
-    useEffect(() => { calculate(); }, [calculate]);
 
     const reset = () => {
         setTransferAmount(''); setSourceChain('Ethereum'); setDestChain('Arbitrum');
-        setBridgeFee('0.01'); setGasFeeSource('0.09'); setGasFeeDest('0.01'); setResults(null);
+        setBridgeFee('0.01'); setGasFeeSource('0.09'); setGasFeeDest('0.01');
     };
 
     const formatUSD = (n: number) => {

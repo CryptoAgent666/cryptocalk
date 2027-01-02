@@ -1,0 +1,17 @@
+---
+// "By … · Updated …" under the title of a calculator. `date` comes from CALCULATOR_UPDATED.
+import { fmtDay } from '../i18n/format';
+import { AUTHOR_NAME, AUTHOR_NAME_RU } from '../data/entity';
+interface Props { lang?: string; date: string }
+const { lang = 'en', date } = Astro.props;
+const ru = lang === 'ru';
+---
+
+<div class="calc-byline">
+  <a href={ru ? '/ru/about/' : '/about/'} class="byline-link">
+    <span class="byline-by">{ru ? 'Автор' : 'By'}</span>
+    <span class="byline-name">{ru ? AUTHOR_NAME_RU : AUTHOR_NAME}</span>
+  </a>
+  <span class="byline-sep">·</span>
+  <span class="byline-date">{ru ? 'Обновлено' : 'Updated'} <time datetime={date}>{fmtDay(date, lang)}</time></span>
+</div>

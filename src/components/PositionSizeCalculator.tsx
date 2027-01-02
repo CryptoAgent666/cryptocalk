@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     TrendingUp,
     TrendingDown,
@@ -73,23 +73,28 @@ const POSITION_SIZE_SCENARIOS = [
         isShort: false,
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = POSITION_SIZE_SCENARIOS[0];
 
 function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
     // Inputs
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
-    const [accountBalance, setAccountBalance] = useState('');
-    const [riskPercent, setRiskPercent] = useState('2');
-    const [entryPrice, setEntryPrice] = useState('');
-    const [stopLoss, setStopLoss] = useState('');
-    const [takeProfit, setTakeProfit] = useState('');
-    const [leverage, setLeverage] = useState('1');
-    const [exchangeFee, setExchangeFee] = useState('0.1');
-    const [isShort, setIsShort] = useState(false);
-    const [results, setResults] = useState<Results | null>(null);
-    const [validationHint, setValidationHint] = useState('');
+    const [accountBalance, setAccountBalance] = useState<string>(EXAMPLE.accountBalance);
+    const [riskPercent, setRiskPercent] = useState<string>(EXAMPLE.riskPercent);
+    const [entryPrice, setEntryPrice] = useState<string>(EXAMPLE.entryPrice);
+    const [stopLoss, setStopLoss] = useState<string>(EXAMPLE.stopLoss);
+    const [takeProfit, setTakeProfit] = useState<string>(EXAMPLE.takeProfit);
+    const [leverage, setLeverage] = useState<string>(EXAMPLE.leverage);
+    const [exchangeFee, setExchangeFee] = useState<string>(EXAMPLE.exchangeFee);
+    const [isShort, setIsShort] = useState<boolean>(EXAMPLE.isShort);
 
     const quote = useCoinPrice(lang);
-    const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setEntryPrice); };
+    const selectCoin = (coin: Coin) => {
+        // The example's stop and target belong to another coin
+        if (POSITION_SIZE_SCENARIOS.some(isScenarioActive)) { setStopLoss(''); setTakeProfit(''); }
+        setSelectedCoin(coin);
+        void quote.load(coin, setEntryPrice);
+    };
 
     const typeEntryPrice = (value: string) => { quote.cancel(); setEntryPrice(value); };
     const clearCoin = () => { setSelectedCoin(null); quote.cancel(); };
@@ -116,7 +121,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
     );
 
     // Calculate results
-    const calculate = useCallback(() => {
+    const { results, validationHint } = useMemo<{ results: Results | null; validationHint: string }>(() => {
         const balance = parseFloat(accountBalance);
         const risk = parseFloat(riskPercent);
         const entry = parseFloat(entryPrice);
@@ -125,23 +130,16 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
         const fee = parseFloat(exchangeFee) || 0;
 
         if (isNaN(balance) || isNaN(risk) || isNaN(entry) || isNaN(sl) || balance <= 0 || entry <= 0 || sl <= 0) {
-            setResults(null);
-            setValidationHint((accountBalance || entryPrice || stopLoss) ? getUiString(lang, 'Please enter valid account balance, entry price, and stop-loss.') : '');
-            return;
+            return { results: null, validationHint: (accountBalance || entryPrice || stopLoss) ? getUiString(lang, 'Please enter valid account balance, entry price, and stop-loss.') : '' };
         }
 
         // Validate SL direction
         if (!isShort && sl >= entry) {
-            setResults(null);
-            setValidationHint(getUiString(lang, 'Stop-loss must be below entry price for Long positions.'));
-            return;
+            return { results: null, validationHint: getUiString(lang, 'Stop-loss must be below entry price for Long positions.') };
         }
         if (isShort && sl <= entry) {
-            setResults(null);
-            setValidationHint(getUiString(lang, 'Stop-loss must be above entry price for Short positions.'));
-            return;
+            return { results: null, validationHint: getUiString(lang, 'Stop-loss must be above entry price for Short positions.') };
         }
-        setValidationHint('');
 
         // Risk amount in dollars
         const riskAmount = balance * (risk / 100);
@@ -174,7 +172,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
             liquidationPrice = entry * (1 - 1 / lev);
         }
 
-        setResults({
+        return { validationHint: '', results: {
             positionSize,
             numberOfCoins,
             riskAmount,
@@ -186,13 +184,8 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
             liquidationPrice,
             totalFees,
             effectiveRisk,
-        });
-    }, [accountBalance, riskPercent, entryPrice, stopLoss, leverage, exchangeFee, isShort]);
-
-    // Auto-calculate on input change
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
+        } };
+    }, [accountBalance, riskPercent, entryPrice, stopLoss, leverage, exchangeFee, isShort, lang]);
 
     // Risk:Reward ratio
     const getRiskReward = () => {
@@ -215,7 +208,6 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
         setLeverage('1');
         setExchangeFee('0.1');
         setIsShort(false);
-        setResults(null);
         clearCoin();
     };
 

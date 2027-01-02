@@ -81,12 +81,14 @@ const SCENARIOS = [
         filingStatus: 'joint' as const,
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = SCENARIOS[0];
 
 function TaxLossHarvestingCalculator({ lang = 'en' }: { lang?: string }) {
-    const [positions, setPositions] = useState<Position[]>([emptyPosition()]);
-    const [taxBracket, setTaxBracket] = useState('24');
-    const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
-    const [realizedGains, setRealizedGains] = useState('');
+    const [positions, setPositions] = useState<Position[]>(EXAMPLE.positions.map((p) => ({ ...p })));
+    const [taxBracket, setTaxBracket] = useState<string>(EXAMPLE.taxBracket);
+    const [filingStatus, setFilingStatus] = useState<FilingStatus>(EXAMPLE.filingStatus);
+    const [realizedGains, setRealizedGains] = useState<string>(EXAMPLE.realizedGains);
 
     const updatePosition = (index: number, field: keyof Position, value: string | boolean) => {
         setPositions((prev) => prev.map((p, i) => i === index ? { ...p, [field]: value } : p));
@@ -220,7 +222,7 @@ function TaxLossHarvestingCalculator({ lang = 'en' }: { lang?: string }) {
                                     {getUiString(lang, 'Position')} {idx + 1}
                                 </span>
                                 {positions.length > 1 && (
-                                    <button data-share-remove onClick={() => removePosition(idx)}
+                                    <button type="button" data-share-remove aria-label={getUiString(lang, 'Remove position')} onClick={() => removePosition(idx)}
                                         style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-accent-red)', padding: '4px', minWidth: '44px', minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                         <Trash2 size={14} />
                                     </button>

@@ -13,6 +13,7 @@ import {
 import { withErrorBoundary } from './ErrorBoundary';
 import { getLatestPrice } from '../utils/cryptoPriceService';
 import { getFiatRates, STORED_RATES } from '../utils/fiat-rates';
+import { SUPPLY_DAY, storedMarket } from '../utils/market-cap';
 import { staleNote } from '../utils/useCoinPrice';
 
 const SATS_PER_BTC = 100_000_000;
@@ -29,11 +30,11 @@ const QUICK_BTC = [0.001, 0.01, 0.1, 0.25, 0.5, 1];
 
 function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
     const [inputMode, setInputMode] = useState<InputMode>('satoshi');
-    const [amount, setAmount] = useState('');
+    const [amount, setAmount] = useState('100000');   // the page opens with an answer
     const [fiat, setFiat] = useState<FiatCurrency>('usd');
 
-    // The price in USD. `stale`: the day it is from, if it is not today's.
-    const [quote, setQuote] = useState<{ price: number; stale: number | null; at: Date } | null>(null);
+    // The price in USD. `stale`: the day it is from, if it is not today's. Starts with the price stored on the site.
+    const [quote, setQuote] = useState<{ price: number; stale: number | null; at: Date | null }>({ price: storedMarket('bitcoin')!.price, stale: null, at: null });
     const [rates, setRates] = useState(STORED_RATES);
     const [loading, setLoading] = useState(true);
 
@@ -41,14 +42,14 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
         setLoading(true);
         const [price, fiatRates] = await Promise.all([getLatestPrice('bitcoin', 'BTC').catch(() => null), getFiatRates()]);
         setRates(fiatRates);
-        if (price) setQuote({ ...price, at: new Date() });
+        setQuote((now) => (price ? { ...price, at: new Date() } : now.at ? now : { ...now, stale: SUPPLY_DAY }));
         setLoading(false);
     }, []);
 
     useEffect(() => { void fetchPrice(); }, [fetchPrice]);
 
     const [perDollar, rateDay] = fiat === 'eur' ? rates.EUR : [1, ''];
-    const currentPrice = quote && quote.price * perDollar;
+    const currentPrice = quote.price * perDollar;
     const parsedAmount = parseFloat(amount) || 0;
 
     // Compute conversions based on input mode
@@ -56,7 +57,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
     let btc = 0;
     let fiatValue = 0;
 
-    if (currentPrice && parsedAmount > 0) {
+    if (parsedAmount > 0) {
         if (inputMode === 'satoshi') {
             sats = parsedAmount;
             btc = sats / SATS_PER_BTC;
@@ -72,7 +73,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
         }
     }
 
-    const hasResult = parsedAmount > 0 && currentPrice !== null;
+    const hasResult = parsedAmount > 0;
 
     // Quick reference: how many sats for $1, $10, $100, $1000
     const fiatAmounts = [1, 10, 100, 1000];
@@ -190,14 +191,12 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                         <label><RefreshCw size={14} /> {getUiString(lang, 'BTC Price')}</label>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <span style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--color-text)' }}>
-                                {loading && !quote ? (
+                                {loading && !quote.at ? (
                                     <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--color-text-muted)' }}>
                                         <Loader2 size={14} className="spin-icon" /> {getUiString(lang, 'Fetching...')}
                                     </span>
-                                ) : currentPrice ? (
-                                    `${FIAT_SYMBOLS[fiat]}${new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US').format(currentPrice)}`
                                 ) : (
-                                    getUiString(lang, 'Unavailable')
+                                    `${FIAT_SYMBOLS[fiat]}${new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US').format(currentPrice)}`
                                 )}
                             </span>
                             <button
@@ -212,12 +211,12 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                 <RefreshCw size={12} /> {getUiString(lang, 'Refresh')}
                             </button>
                         </div>
-                        {quote?.stale === null && (
+                        {quote.at && quote.stale === null && (
                             <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginTop: '4px' }}>
                                 {getUiString(lang, 'Updated')} {quote.at.toLocaleTimeString(loc(lang))}
                             </span>
                         )}
-                        {quote && quote.stale !== null && <span className="input-hint">{staleNote(lang, quote.stale)}</span>}
+                        {quote.stale !== null && <span className="input-hint">{staleNote(lang, quote.stale)}</span>}
                         {fiat === 'eur' && <span className="input-hint">{getUiString(lang, 'Currency rate')}: {getUiString(lang, 'European Central Bank')}, {fmtDay(rateDay, lang)}</span>}
                     </div>
 
@@ -269,11 +268,11 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-divider" />
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'BTC Price')}</span>
-                                    <span className="result-value">{FIAT_SYMBOLS[fiat]}{new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US').format(currentPrice!)}</span>
+                                    <span className="result-value">{FIAT_SYMBOLS[fiat]}{new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US').format(currentPrice)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, '1 Sat Value')}</span>
-                                    <span className="result-value">{FIAT_SYMBOLS[fiat]}{fmtFixed((currentPrice! / SATS_PER_BTC), 8, lang)}</span>
+                                    <span className="result-value">{FIAT_SYMBOLS[fiat]}{fmtFixed((currentPrice / SATS_PER_BTC), 8, lang)}</span>
                                 </div>
                             </div>
 
@@ -293,8 +292,8 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                         </thead>
                                         <tbody>
                                             {fiatAmounts.map((val) => {
-                                                const s = (val / currentPrice!) * SATS_PER_BTC;
-                                                const b = val / currentPrice!;
+                                                const s = (val / currentPrice) * SATS_PER_BTC;
+                                                const b = val / currentPrice;
                                                 return (
                                                     <tr key={val} style={{ borderBottom: '1px solid var(--color-border)' }}>
                                                         <td style={{ padding: '8px', fontWeight: 500 }}>{FIAT_SYMBOLS[fiat]}{val}</td>
@@ -325,7 +324,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                         <tbody>
                                             {satAmounts.map((val) => {
                                                 const b = val / SATS_PER_BTC;
-                                                const f = b * currentPrice!;
+                                                const f = b * currentPrice;
                                                 return (
                                                     <tr key={val} style={{ borderBottom: '1px solid var(--color-border)' }}>
                                                         <td style={{ padding: '8px', fontWeight: 500 }}>{formatSats(val)} sats</td>

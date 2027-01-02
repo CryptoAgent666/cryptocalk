@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
@@ -88,14 +89,7 @@ const LD_1 = faqPageSchema(FAQ);
         <div class="calc-header">
           <h1>Crypto Break-Even Price Calculator</h1>
           <p>Two modes: calculate the gain needed to recover from a loss, or find the exact exit price that covers your entry and exit trading fees.</p>
-          <div class="calc-byline">
-            <a href="/about/" class="byline-link">
-              <span class="byline-by">By</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">&middot;</span>
-            <span class="byline-date">Updated {buildDate}</span>
-          </div>
+          <Byline date={buildDate} />
         </div>
         <div class="calc-scope">
         <BreakEvenCalculator lang={'en'} client:load />
@@ -153,7 +147,7 @@ const LD_1 = faqPageSchema(FAQ);
           </table>
         </div>
 
-        <p>Notice how losses beyond 50% become almost impossible to recover from in practical terms. A 90% loss, common in altcoin bear markets, requires a 900% gain (a 10x) just to get back to the starting point. This is why professional traders emphasize cutting losses early and never letting a small loss turn into a large one.</p>
+        <p>Notice how losses beyond 50% become almost impossible to recover from in practical terms. A 90% loss requires a 900% gain (a 10x) just to get back to the starting point, and it is not rare: Cardano, Avalanche and Dogecoin each fell 90–92% from peak to low both in 2021–2022 and from late 2024 to 2026. A small loss is far easier to win back than a large one.</p>
 
         <h3>How Trading Fees Affect Break-Even</h3>
         <p>Every trade involves fees: maker/taker commissions, spread costs, slippage, and sometimes withdrawal fees. These costs must be overcome before you start profiting. Many beginners overlook fees, but for active traders they compound quickly.</p>
@@ -172,7 +166,7 @@ const LD_1 = faqPageSchema(FAQ);
 
         <h2>Common Break-Even Mistakes in Crypto</h2>
         <ul>
-          <li><strong>Ignoring fees in break-even calculations</strong>: fees push your actual break-even further from your entry than most traders realize, especially with frequent trading.</li>
+          <li><strong>Ignoring fees in break-even calculations</strong>: fees push your actual break-even away from your entry, and frequent trading pays them again and again.</li>
           <li><strong>Averaging down without a plan</strong>: buying more as the price drops lowers your break-even but increases your total exposure. Always have a maximum position size and a stop-loss for the averaged position.</li>
           <li><strong>Forgetting funding fees on futures</strong>: perpetual futures charge funding every 8 hours. Over days or weeks, this can meaningfully shift your break-even price.</li>
           <li><strong>Not accounting for slippage</strong>: large market orders or illiquid pairs can move your actual fill price 0.1-0.5% from the expected price, effectively raising your break-even.</li>

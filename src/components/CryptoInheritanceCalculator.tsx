@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     DollarSign,
     Percent,
@@ -40,6 +40,8 @@ const SCENARIOS = [
         hasWill: true, custodyMethod: 'Multi-sig' as CustodyMethod,
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = SCENARIOS[0];
 
 function getCustodyRecommendation(method: CustodyMethod, totalValue: number, lang: string): string {
     if (totalValue > 1000000) {
@@ -72,13 +74,12 @@ function getMultiSigSuggestion(totalValue: number, beneficiaries: number, lang: 
 
 function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
     const loc = lang === 'en' ? 'en-US' : lang;
-    const [totalValue, setTotalValue] = useState('');
-    const [beneficiaries, setBeneficiaries] = useState('2');
-    const [taxRate, setTaxRate] = useState('40');
-    const [allowance, setAllowance] = useState('15000000');
-    const [hasWill, setHasWill] = useState(true);
-    const [custodyMethod, setCustodyMethod] = useState<CustodyMethod>('Hardware Wallet');
-    const [results, setResults] = useState<Results | null>(null);
+    const [totalValue, setTotalValue] = useState<string>(EXAMPLE.totalValue);
+    const [beneficiaries, setBeneficiaries] = useState<string>(EXAMPLE.beneficiaries);
+    const [taxRate, setTaxRate] = useState<string>(EXAMPLE.taxRate);
+    const [allowance, setAllowance] = useState<string>(EXAMPLE.allowance);
+    const [hasWill, setHasWill] = useState<boolean>(EXAMPLE.hasWill);
+    const [custodyMethod, setCustodyMethod] = useState<CustodyMethod>(EXAMPLE.custodyMethod);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setTotalValue(s.totalValue);
@@ -92,11 +93,11 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
         totalValue === s.totalValue && beneficiaries === s.beneficiaries &&
         taxRate === s.taxRate && allowance === s.allowance && hasWill === s.hasWill && custodyMethod === s.custodyMethod;
 
-    const calculate = useCallback(() => {
+    const results = useMemo<Results | null>(() => {
         const value = parseFloat(totalValue) || 0;
         const numBeneficiaries = parseInt(beneficiaries, 10) || 1;
         const rate = parseFloat(taxRate) || 0;
-        if (value <= 0) { setResults(null); return; }
+        if (value <= 0) return null;
 
         const taxFree = Math.max(0, parseFloat(allowance) || 0);
         const taxOwed = Math.max(0, value - taxFree) * (rate / 100);
@@ -106,14 +107,12 @@ function CryptoInheritanceCalculator({ lang = 'en' }: { lang?: string }) {
         const custodyRecommendation = getCustodyRecommendation(custodyMethod, value, lang);
         const multiSigSuggestion = getMultiSigSuggestion(value, numBeneficiaries, lang);
 
-        setResults({ taxOwed, netEstate, perBeneficiary, custodyRecommendation, multiSigSuggestion, effectiveTaxRate });
+        return { taxOwed, netEstate, perBeneficiary, custodyRecommendation, multiSigSuggestion, effectiveTaxRate };
     }, [totalValue, beneficiaries, taxRate, allowance, hasWill, custodyMethod, lang]);
-
-    useEffect(() => { calculate(); }, [calculate]);
 
     const reset = () => {
         setTotalValue(''); setBeneficiaries('2'); setTaxRate('40'); setAllowance('15000000');
-        setHasWill(true); setCustodyMethod('Hardware Wallet'); setResults(null);
+        setHasWill(true); setCustodyMethod('Hardware Wallet');
     };
 
     const formatUSD = (n: number) => {

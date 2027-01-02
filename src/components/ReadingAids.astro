@@ -1,9 +1,11 @@
 ---
-// Two aids for people who do not use a mouse or do not see the screen (every page, no visible change):
+// Three aids on every page. The first two are for people who do not use a mouse or do not see the screen:
 // 1. A table that scrolls inside its box can be reached with Tab and moved with the arrow keys (Safari does not do this
 //    by itself). Marked at the first Tab press, when it is needed and the page has its final width.
 // 2. When a calculator's main result changes, a screen reader announces it: one short phrase, a second after the last
 //    keystroke, and only after the visitor has changed something.
+// 3. On a phone a row of buttons scrolls sideways. The chosen one is brought into view: it may have been chosen by a
+//    scenario, a shared link or the page itself.
 interface Props { lang?: string }
 const { lang = 'en' } = Astro.props;
 ---
@@ -30,6 +32,21 @@ const { lang = 'en' } = Astro.props;
 
   const scope = document.querySelector('.calc-scope');
   if (scope) {
+    const show = (chip: Element) => {
+      const row = chip.closest('.pills-row, .scenario-chips');
+      if (!row || row.scrollWidth <= row.clientWidth + 1) return;
+      const r = row.getBoundingClientRect();
+      const c = chip.getBoundingClientRect();
+      const fade = r.width * 0.08; // the right edge of the row fades out
+      if (c.left >= r.left && c.right <= r.right - fade) return;
+      row.scrollLeft += c.left + c.width / 2 - (r.left + r.width / 2);
+    };
+    const chosen = '[aria-pressed="true"]';
+    scope.querySelectorAll(chosen).forEach(show);
+    new MutationObserver((list) => {
+      for (const { target } of list) if (target instanceof Element && target.matches(chosen)) show(target);
+    }).observe(scope, { attributes: true, attributeFilter: ['aria-pressed'], subtree: true });
+
     let touched = false;
     let timer = 0;
     let last = '';

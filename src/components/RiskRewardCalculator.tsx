@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     Target,
     DollarSign,
@@ -66,13 +66,14 @@ const RISK_REWARD_SCENARIOS = [
         positionSize: '5000',
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = RISK_REWARD_SCENARIOS[0];
 
 function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
-    const [entryPrice, setEntryPrice] = useState('');
-    const [stopLoss, setStopLoss] = useState('');
-    const [takeProfit, setTakeProfit] = useState('');
-    const [positionSize, setPositionSize] = useState('');
-    const [results, setResults] = useState<Results | null>(null);
+    const [entryPrice, setEntryPrice] = useState<string>(EXAMPLE.entryPrice);
+    const [stopLoss, setStopLoss] = useState<string>(EXAMPLE.stopLoss);
+    const [takeProfit, setTakeProfit] = useState<string>(EXAMPLE.takeProfit);
+    const [positionSize, setPositionSize] = useState<string>(EXAMPLE.positionSize);
     const applyScenario = (scenario: (typeof RISK_REWARD_SCENARIOS)[number]) => {
         setEntryPrice(scenario.entryPrice);
         setStopLoss(scenario.stopLoss);
@@ -86,28 +87,26 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
         && positionSize === scenario.positionSize
     );
 
-    const calculate = useCallback(() => {
+    const results = useMemo<Results | null>(() => {
         const entry = parseFloat(entryPrice);
         const sl = parseFloat(stopLoss);
         const tp = parseFloat(takeProfit);
         const size = parseFloat(positionSize);
 
         if (isNaN(entry) || isNaN(sl) || isNaN(tp) || entry <= 0 || sl <= 0 || tp <= 0) {
-            setResults(null);
-            return;
+            return null;
         }
 
         // Determine direction automatically
         const direction: 'long' | 'short' = sl < entry ? 'long' : 'short';
         // A target on the stop's side of the entry would be a second loss, not a reward.
-        if (sl !== entry && !levelsMakeSense(entry, sl, [tp], direction === 'short')) { setResults(null); return; }
+        if (sl !== entry && !levelsMakeSense(entry, sl, [tp], direction === 'short')) return null;
 
         const riskAmount = Math.abs(entry - sl);
         const rewardAmount = Math.abs(tp - entry);
 
         if (riskAmount === 0) {
-            setResults(null);
-            return;
+            return null;
         }
 
         const rrRatio = rewardAmount / riskAmount;
@@ -132,7 +131,7 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
             return { winRate: wr, wins, losses, grossProfit, grossLoss, netPnl };
         });
 
-        setResults({
+        return {
             rrRatio,
             riskAmount,
             rewardAmount,
@@ -143,12 +142,8 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
             rewardDollars,
             simulation,
             direction,
-        });
+        };
     }, [entryPrice, stopLoss, takeProfit, positionSize]);
-
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
 
     const [entryN, stopN, targetN] = [entryPrice, stopLoss, takeProfit].map((v) => parseFloat(v) || 0);
     const wrongSide = entryN > 0 && stopN > 0 && targetN > 0 && entryN !== stopN
@@ -159,7 +154,6 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
         setStopLoss('');
         setTakeProfit('');
         setPositionSize('');
-        setResults(null);
     };
 
     const applyStopLossPercent = (percent: number, isLong: boolean) => {

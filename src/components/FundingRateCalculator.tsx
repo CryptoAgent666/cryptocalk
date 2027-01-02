@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     DollarSign, Percent, Info, RotateCcw, Clock, TrendingUp, TrendingDown, Calendar, Zap,
 } from 'lucide-react';
@@ -61,16 +61,16 @@ const FUNDING_SCENARIOS = [
         isShort: false,
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = FUNDING_SCENARIOS[0];
 
 function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
-    const [positionSize, setPositionSize] = useState('');
-    const [fundingRate, setFundingRate] = useState('0.01');
-    const [intervalsPerDay, setIntervalsPerDay] = useState(3);
-    const [holdingDays, setHoldingDays] = useState(30);
-    const [isShort, setIsShort] = useState(false);
-    const [results, setResults] = useState<Results | null>(null);
-    const [validationHint, setValidationHint] = useState('');
+    const [positionSize, setPositionSize] = useState<string>(EXAMPLE.positionSize);
+    const [fundingRate, setFundingRate] = useState<string>(EXAMPLE.fundingRate);
+    const [intervalsPerDay, setIntervalsPerDay] = useState<number>(EXAMPLE.intervalsPerDay);
+    const [holdingDays, setHoldingDays] = useState<number>(EXAMPLE.holdingDays);
+    const [isShort, setIsShort] = useState<boolean>(EXAMPLE.isShort);
 
     const clearCoin = () => setSelectedCoin(null);
     const applyScenario = (scenario: (typeof FUNDING_SCENARIOS)[number]) => {
@@ -90,16 +90,13 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
     );
 
     // Calculate
-    const calculate = useCallback(() => {
+    const { results, validationHint } = useMemo<{ results: Results | null; validationHint: string }>(() => {
         const size = parseFloat(positionSize);
         const rate = parseFloat(fundingRate);
 
         if (isNaN(size) || isNaN(rate) || size <= 0) {
-            setResults(null);
-            setValidationHint(getUiString(lang, 'Enter a valid position size and funding rate.'));
-            return;
+            return { results: null, validationHint: getUiString(lang, 'Enter a valid position size and funding rate.') };
         }
-        setValidationHint('');
 
         // Funding rate is in % — e.g. 0.01 means 0.01%
         const rateDecimal = rate / 100;
@@ -124,7 +121,7 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
         const direction: 'pay' | 'receive' =
             (rate > 0 && !isShort) || (rate < 0 && isShort) ? 'pay' : 'receive';
 
-        setResults({
+        return { validationHint: '', results: {
             costPerInterval: Math.abs(costPerInterval),
             dailyCost: Math.abs(dailyCost),
             weeklyCost: Math.abs(weeklyCost),
@@ -133,10 +130,8 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
             dailyAsPercent: Math.abs(dailyAsPercent),
             annualAsPercent: Math.abs(annualAsPercent),
             direction,
-        });
-    }, [positionSize, fundingRate, intervalsPerDay, isShort]);
-
-    useEffect(() => { calculate(); }, [calculate]);
+        } };
+    }, [positionSize, fundingRate, intervalsPerDay, isShort, lang]);
 
     const totalCost = results ? results.dailyCost * holdingDays : 0;
     const totalAsPercent = results ? (totalCost / (parseFloat(positionSize) || 1)) * 100 : 0;
@@ -147,7 +142,6 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
         setIntervalsPerDay(3);
         setHoldingDays(30);
         setIsShort(false);
-        setResults(null);
         clearCoin();
     };
 

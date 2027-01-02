@@ -186,12 +186,17 @@ export default defineConfig({
     build: {
       rollupOptions: {
         output: {
-          manualChunks(id) {
-            // Split UI translation dictionaries into per-language chunks.
-            // Each localized page loads only its language (~80KB instead of ~424KB).
-            // EN pages load zero translation data (getUiString returns the key directly).
-            if (id.includes('ui-strings/ru')) return 'ui-strings-ru';
-            if (id.includes('ui-string-registry')) return 'ui-string-registry';
+          // A calculator starts only when every file it imports has arrived, and the host sometimes lets one hang.
+          // Left alone, the bundler makes a file of each icon (200 bytes): up to 34 files on a page.
+          codeSplitting: {
+            groups: [
+              // Each localized page loads only its language; English pages load no dictionary at all.
+              { name: 'ui-strings-ru', test: /ui-strings\/ru/, priority: 3 },
+              // What most calculators use
+              { name: 'shared', priority: 2, test: /node_modules\/(lucide-react|react|scheduler)\/|vite\/preload-helper|src\/(i18n\/(format|utils|ui-string-registry)|components\/(ErrorBoundary|UnitLabel)|utils\/(input-limits|use-today|whattomine)|data\/market-snapshot)\./ },
+              // Choosing a coin and its price
+              { name: 'coins', priority: 1, test: /src\/(components\/(CoinSearch|SharedCoin)|utils\/(coin-search|useCoinPrice|cryptoPriceService)|data\/(coins|price-history-coins))\./ },
+            ],
           },
         },
       },

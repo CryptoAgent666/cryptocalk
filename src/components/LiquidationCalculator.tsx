@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     TrendingUp,
     TrendingDown,
@@ -76,18 +76,18 @@ const LIQUIDATION_SCENARIOS = [
         walletBalance: '10000',
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = LIQUIDATION_SCENARIOS[0];
 
 function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
-    const [exchange, setExchange] = useState('binance');
-    const [isShort, setIsShort] = useState(false);
-    const [leverage, setLeverage] = useState('10');
-    const [entryPrice, setEntryPrice] = useState('');
-    const [positionSize, setPositionSize] = useState('');
-    const [marginType, setMarginType] = useState<typeof MARGIN_TYPES[number]>('isolated');
-    const [walletBalance, setWalletBalance] = useState('');
-    const [results, setResults] = useState<Results | null>(null);
-    const [validationHint, setValidationHint] = useState('');
+    const [exchange, setExchange] = useState<string>(EXAMPLE.exchange);
+    const [isShort, setIsShort] = useState<boolean>(EXAMPLE.isShort);
+    const [leverage, setLeverage] = useState<string>(EXAMPLE.leverage);
+    const [entryPrice, setEntryPrice] = useState<string>(EXAMPLE.entryPrice);
+    const [positionSize, setPositionSize] = useState<string>(EXAMPLE.positionSize);
+    const [marginType, setMarginType] = useState<typeof MARGIN_TYPES[number]>(EXAMPLE.marginType);
+    const [walletBalance, setWalletBalance] = useState<string>(EXAMPLE.walletBalance);
 
     const currentExchange = EXCHANGES.find((e) => e.id === exchange)!;
 
@@ -117,17 +117,14 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
     );
 
     // Calculate results
-    const calculate = useCallback(() => {
+    const { results, validationHint } = useMemo<{ results: Results | null; validationHint: string }>(() => {
         const entry = parseFloat(entryPrice);
         const size = parseFloat(positionSize);
         const lev = parseFloat(leverage) || 1;
 
         if (isNaN(entry) || isNaN(size) || entry <= 0 || size <= 0 || lev < 1) {
-            setResults(null);
-            setValidationHint(entryPrice || positionSize ? getUiString(lang, 'Please enter valid entry price and position size.') : '');
-            return;
+            return { results: null, validationHint: entryPrice || positionSize ? getUiString(lang, 'Please enter valid entry price and position size.') : '' };
         }
-        setValidationHint('');
 
         // Maintenance margin of the BTC contract for this position size
         const { amount: maintenanceMargin, rate: mmr } = maintenanceFor(currentExchange.id, size);
@@ -182,7 +179,7 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
         // Risk level
         const riskLevel = riskByDistance(distancePercent);
 
-        setResults({
+        return { validationHint: '', results: {
             liquidationPrice,
             distanceToLiquidation: distancePercent,
             maintenanceMargin,
@@ -191,12 +188,8 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
             pnlAtLiquidation,
             effectiveMMR: mmr * 100,
             riskLevel,
-        });
-    }, [entryPrice, positionSize, leverage, exchange, isShort, marginType, walletBalance, currentExchange.id]);
-
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
+        } };
+    }, [entryPrice, positionSize, leverage, exchange, isShort, marginType, walletBalance, currentExchange.id, lang]);
 
     const reset = () => {
         setEntryPrice('');
@@ -206,7 +199,6 @@ function LiquidationCalculator({ lang = 'en' }: { lang?: string }) {
         setIsShort(false);
         setMarginType('isolated');
         setWalletBalance('');
-        setResults(null);
         clearCoin();
     };
 

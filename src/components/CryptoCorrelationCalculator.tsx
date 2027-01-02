@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     Info,
     RotateCcw,
@@ -16,23 +16,28 @@ interface Results {
     diversificationBenefit: string;
 }
 
+// Monthly returns for January to December 2026, in percent. Coins and gold (the PAXG token): month-end closes at
+// Binance, the same as in public/data/price-history. S&P 500: Yahoo Finance, checked against FRED.
+const BTC_2026 = '-10.2, -14.9, 2.0, 11.8, -3.5, -20.4, 7.3, 25.0, 6.4, -7.2, -23.2, -17.2';
 const SCENARIOS = [
     {
         label: 'BTC vs ETH (High)',
-        returnsA: '8.2,5.1,-3.4,12.0,-1.2,6.5,9.3,-4.1,7.8,3.2,-2.5,11.4',
-        returnsB: '10.5,6.3,-4.8,15.2,-2.1,7.9,11.0,-5.6,9.1,4.0,-3.2,13.8',
+        returnsA: BTC_2026,
+        returnsB: '-17.5, -19.9, 7.2, 7.2, -11.1, -21.7, 18.5, 32.5, 8.8, -16.0, -26.2, -4.0',
     },
     {
         label: 'BTC vs Gold (Low)',
-        returnsA: '8.2,5.1,-3.4,12.0,-1.2,6.5,9.3,-4.1,7.8,3.2,-2.5,11.4',
-        returnsB: '1.2,0.8,2.1,-0.5,1.8,0.3,-1.0,2.5,0.6,1.4,1.9,-0.2',
+        returnsA: BTC_2026,
+        returnsB: '11.6, 10.9, -12.7, -1.5, -1.8, -11.7, 1.1, 10.0, -6.4, -6.4, -7.3, -1.5',
     },
     {
         label: 'BTC vs S&P500 (Medium)',
-        returnsA: '8.2,5.1,-3.4,12.0,-1.2,6.5,9.3,-4.1,7.8,3.2,-2.5,11.4',
-        returnsB: '3.1,2.0,-1.8,4.5,1.2,2.8,3.5,-2.0,3.0,1.5,-0.9,4.2',
+        returnsA: BTC_2026,
+        returnsB: '1.4, -0.9, -5.1, 10.4, 5.1, -1.1, -0.1, 2.6, -0.5, -0.9, -3.1, -1.1',
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = SCENARIOS[0];
 
 function pearsonCorrelation(x: number[], y: number[]): number {
     const n = Math.min(x.length, y.length);
@@ -80,9 +85,8 @@ function parseReturns(str: string): number[] {
 }
 
 function CryptoCorrelationCalculator({ lang = 'en' }: { lang?: string }) {
-    const [returnsA, setReturnsA] = useState('');
-    const [returnsB, setReturnsB] = useState('');
-    const [results, setResults] = useState<Results | null>(null);
+    const [returnsA, setReturnsA] = useState<string>(EXAMPLE.returnsA);
+    const [returnsB, setReturnsB] = useState<string>(EXAMPLE.returnsB);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setReturnsA(s.returnsA);
@@ -91,24 +95,22 @@ function CryptoCorrelationCalculator({ lang = 'en' }: { lang?: string }) {
     const isScenarioActive = (s: (typeof SCENARIOS)[number]) =>
         returnsA === s.returnsA && returnsB === s.returnsB;
 
-    const calculate = useCallback(() => {
+    const results = useMemo<Results | null>(() => {
         const a = parseReturns(returnsA);
         const b = parseReturns(returnsB);
         const n = Math.min(a.length, b.length);
-        if (n < 2) { setResults(null); return; }
+        if (n < 2) return null;
 
         const correlation = pearsonCorrelation(a, b);
         const rSquared = correlation * correlation;
         const interpretation = getInterpretation(correlation, lang);
         const diversificationBenefit = getDiversificationBenefit(correlation, lang);
 
-        setResults({ correlation, rSquared, interpretation, diversificationBenefit });
+        return { correlation, rSquared, interpretation, diversificationBenefit };
     }, [returnsA, returnsB, lang]);
 
-    useEffect(() => { calculate(); }, [calculate]);
-
     const reset = () => {
-        setReturnsA(''); setReturnsB(''); setResults(null);
+        setReturnsA(''); setReturnsB('');
     };
 
     const getCorrelationColor = (r: number): string => {
@@ -131,6 +133,7 @@ function CryptoCorrelationCalculator({ lang = 'en' }: { lang?: string }) {
                                 </button>
                             ))}
                         </div>
+                        <span className="input-hint">{getUiString(lang, 'Real monthly returns for 2026. Gold is the PAXG token.')}</span>
                     </div>
 
                     <div className="input-group">
@@ -140,8 +143,7 @@ function CryptoCorrelationCalculator({ lang = 'en' }: { lang?: string }) {
                             value={returnsA}
                             onChange={(e) => setReturnsA(e.target.value)}
                             rows={3}
-                            placeholder="8.2, 5.1, -3.4, 12.0, ..."
-                            style={{ width: '100%', resize: 'vertical', fontFamily: 'inherit', fontSize: 'inherit', padding: '0.5rem' }}
+                            placeholder="-10.2, -14.9, 2.0, 11.8, ..."
                         />
                     </div>
 
@@ -152,8 +154,7 @@ function CryptoCorrelationCalculator({ lang = 'en' }: { lang?: string }) {
                             value={returnsB}
                             onChange={(e) => setReturnsB(e.target.value)}
                             rows={3}
-                            placeholder="10.5, 6.3, -4.8, 15.2, ..."
-                            style={{ width: '100%', resize: 'vertical', fontFamily: 'inherit', fontSize: 'inherit', padding: '0.5rem' }}
+                            placeholder="-17.5, -19.9, 7.2, 7.2, ..."
                         />
                     </div>
 

@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     DollarSign, TrendingUp, Target, Info, RotateCcw, BarChart3,
 } from 'lucide-react';
@@ -72,6 +72,8 @@ const REVERSE_ROI_SCENARIOS = [
         selectedProfitPill: '$500K',
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = REVERSE_ROI_SCENARIOS[0];
 
 const MILESTONE_MULTIPLIERS = [
     { multiplier: 2, label: '2x' },
@@ -104,13 +106,12 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [coinMarketData, setCoinMarketData] = useState<CoinMarketData | null>(null);
 
-    const [investmentAmount, setInvestmentAmount] = useState('');
-    const [targetProfit, setTargetProfit] = useState('');
-    const [currentPrice, setCurrentPrice] = useState('');
-    const [selectedInvestmentPill, setSelectedInvestmentPill] = useState('');
-    const [selectedProfitPill, setSelectedProfitPill] = useState('');
+    const [investmentAmount, setInvestmentAmount] = useState<string>(EXAMPLE.investmentAmount);
+    const [targetProfit, setTargetProfit] = useState<string>(EXAMPLE.targetProfit);
+    const [currentPrice, setCurrentPrice] = useState<string>(EXAMPLE.currentPrice);
+    const [selectedInvestmentPill, setSelectedInvestmentPill] = useState<string>(EXAMPLE.selectedInvestmentPill);
+    const [selectedProfitPill, setSelectedProfitPill] = useState<string>(EXAMPLE.selectedProfitPill);
 
-    const [results, setResults] = useState<Results | null>(null);
 
     // Select a coin and fetch its price + market cap
     /** `keepFields`: coming back to the page or opening a shared link, where the fields hold the visitor's own numbers. */
@@ -139,14 +140,13 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
     );
 
     // Calculate results
-    const calculate = useCallback(() => {
+    const results = useMemo<Results | null>(() => {
         const investment = parseFloat(investmentAmount);
         const profit = parseFloat(targetProfit);
         const price = parseFloat(currentPrice);
 
         if (isNaN(investment) || isNaN(profit) || isNaN(price) || investment <= 0 || profit <= 0 || price <= 0) {
-            setResults(null);
-            return;
+            return null;
         }
 
         const coinsHeld = investment / price;
@@ -170,7 +170,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
             value: investment * m.multiplier,
         }));
 
-        setResults({
+        return {
             coinsHeld,
             requiredPrice,
             growthMultiplier,
@@ -183,13 +183,8 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
             currentMarketCap,
             probability,
             milestones,
-        });
+        };
     }, [investmentAmount, targetProfit, currentPrice, coinMarketData]);
-
-    // Auto-calculate on input change
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
 
     const handleInvestmentPill = (label: string, value: number) => {
         setSelectedInvestmentPill(label);
@@ -217,7 +212,6 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
         setCurrentPrice('');
         setSelectedInvestmentPill('');
         setSelectedProfitPill('');
-        setResults(null);
         setCoinMarketData(null);
         clearCoin();
     };
@@ -535,7 +529,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                                             background: isTarget ? 'rgba(99,102,241,0.06)' : 'transparent',
                                                         }}
                                                     >
-                                                        <td style={{ padding: '8px', fontWeight: isTarget ? 700 : 500, color: isTarget ? 'var(--color-primary)' : 'var(--color-text)' }}>
+                                                        <td style={{ padding: '8px', fontWeight: isTarget ? 700 : 500, color: isTarget ? 'var(--color-primary-text)' : 'var(--color-text)' }}>
                                                             {m.label}
                                                         </td>
                                                         <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>

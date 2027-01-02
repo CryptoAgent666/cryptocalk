@@ -33,5 +33,6 @@ export const PUBLISHING_PRINCIPLES = `${SITE_URL}/editorial-policy/`;
 export const CORRECTIONS_POLICY = `${SITE_URL}/updates/`;
 
 export const AUTHOR_NAME = 'Konstantin Iakovlev';
+export const AUTHOR_NAME_RU = 'Константин Яковлев';
 export const AUTHOR_URL = `${SITE_URL}/about/`;
 export const AUTHOR_ID = `${SITE_URL}/about/#founder`;

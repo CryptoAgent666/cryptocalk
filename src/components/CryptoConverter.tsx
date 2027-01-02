@@ -246,8 +246,8 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                     <p>{getUiString(lang, 'Coin prices come from CoinGecko, or from Binance if CoinGecko does not answer. Press Refresh for the latest price.')}</p>
                 </div>
                 <div className="info-card">
-                    <h2>{getUiString(lang, '500+ Cryptocurrencies')}</h2>
-                    <p>{getUiString(lang, 'Search and convert any cryptocurrency — from Bitcoin to the latest altcoins and meme tokens.')}</p>
+                    <h2>{getUiString(lang, 'Any Coin on CoinGecko')}</h2>
+                    <p>{getUiString(lang, 'More than 20,000 coins in January 2027: search by name or ticker.')}</p>
                 </div>
                 <div className="info-card">
                     <h2>{getUiString(lang, '16 Currencies')}</h2>

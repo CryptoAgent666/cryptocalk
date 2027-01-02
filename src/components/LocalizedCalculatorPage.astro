@@ -1,4 +1,5 @@
 ---
+import Byline from './Byline.astro';
 import Layout from "../layouts/Layout.astro";
 import ThemeToggle from "./ThemeToggle.tsx";
 import LanguageSwitcher from "./LanguageSwitcher.tsx";
@@ -437,14 +438,7 @@ const howToSchema = howToSteps.length >= 3 ? {
         <div class="calc-header">
           <h1>{localizedTitle}</h1>
           <p>{localizedDescription}</p>
-          <div class="calc-byline">
-            <a href={`${prefix}/about/`} class="byline-link">
-              <span class="byline-by">{lang === 'ru' ? 'Автор' : 'By'}</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">·</span>
-            <span class="byline-date">{lang === 'ru' ? 'Обновлено' : 'Updated'} {buildDate}</span>
-          </div>
+          <Byline lang={lang} date={buildDate} />
         </div>
         <div class="calc-scope" data-slug={slug}>
           <slot name="calculator" />

@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     DollarSign,
     Percent,
@@ -25,22 +25,23 @@ interface Results {
     breakEvenSpread: number;
 }
 
+// Exchanges whose entry taker fee is 0.1% (exchange-fees.ts). At 0.8-0.9% (Kraken, Coinbase) such a gap loses money.
 const SCENARIOS = [
     {
-        label: 'BTC Binance→Coinbase',
+        label: 'BTC Binance→Bybit',
         buyPrice: btcx(1),
         sellPrice: btcx(1 + 0.0052),
         feeA: '0.1',
-        feeB: '0.15',
+        feeB: '0.1',
         withdrawalFee: '1',
         tradeAmount: '5000',
     },
     {
-        label: 'ETH OKX→Kraken',
+        label: 'ETH OKX→Bitget',
         buyPrice: ethx(1),
         sellPrice: ethx(1 + 0.00733),
-        feeA: '0.08',
-        feeB: '0.12',
+        feeA: '0.1',
+        feeB: '0.1',
         withdrawalFee: '0.12',
         tradeAmount: '3000',
     },
@@ -54,17 +55,18 @@ const SCENARIOS = [
         tradeAmount: '2000',
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = SCENARIOS[0];
 
 const AMOUNT_PILLS = ['1000', '2500', '5000', '10000'];
 
 function ArbitrageCalculator({ lang = 'en' }: { lang?: string }) {
-    const [buyPrice, setBuyPrice] = useState('');
-    const [sellPrice, setSellPrice] = useState('');
-    const [feeA, setFeeA] = useState('0.1');
-    const [feeB, setFeeB] = useState('0.1');
-    const [withdrawalFee, setWithdrawalFee] = useState('1'); // ~0.00002 BTC at Binance, Dec 2026
-    const [tradeAmount, setTradeAmount] = useState('');
-    const [results, setResults] = useState<Results | null>(null);
+    const [buyPrice, setBuyPrice] = useState<string>(EXAMPLE.buyPrice);
+    const [sellPrice, setSellPrice] = useState<string>(EXAMPLE.sellPrice);
+    const [feeA, setFeeA] = useState<string>(EXAMPLE.feeA);
+    const [feeB, setFeeB] = useState<string>(EXAMPLE.feeB);
+    const [withdrawalFee, setWithdrawalFee] = useState<string>(EXAMPLE.withdrawalFee); // ~0.00002 BTC at Binance, Dec 2026
+    const [tradeAmount, setTradeAmount] = useState<string>(EXAMPLE.tradeAmount);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setBuyPrice(s.buyPrice);
@@ -78,7 +80,7 @@ function ArbitrageCalculator({ lang = 'en' }: { lang?: string }) {
         buyPrice === s.buyPrice && sellPrice === s.sellPrice && feeA === s.feeA &&
         feeB === s.feeB && withdrawalFee === s.withdrawalFee && tradeAmount === s.tradeAmount;
 
-    const calculate = useCallback(() => {
+    const results = useMemo<Results | null>(() => {
         const buy = parseFloat(buyPrice) || 0;
         const sell = parseFloat(sellPrice) || 0;
         const amount = parseFloat(tradeAmount) || 0;
@@ -86,7 +88,7 @@ function ArbitrageCalculator({ lang = 'en' }: { lang?: string }) {
         const fBPct = parseFloat(feeB) || 0;
         const wFee = parseFloat(withdrawalFee) || 0;
 
-        if (buy <= 0 || sell <= 0 || amount <= 0) { setResults(null); return; }
+        if (buy <= 0 || sell <= 0 || amount <= 0) return null;
 
         const qty = amount / buy;
         const grossSpread = (sell - buy) * qty;
@@ -98,17 +100,15 @@ function ArbitrageCalculator({ lang = 'en' }: { lang?: string }) {
         const netRoi = amount > 0 ? (netProfit / amount) * 100 : 0;
         const breakEvenSpread = buy > 0 ? ((totalFees / qty) / buy) * 100 : 0;
 
-        setResults({
+        return {
             grossSpread, grossSpreadPct, feeA: costFeeA, feeB: costFeeB,
             withdrawalFee: wFee, totalFees, netProfit, netRoi, breakEvenSpread,
-        });
+        };
     }, [buyPrice, sellPrice, tradeAmount, feeA, feeB, withdrawalFee]);
-
-    useEffect(() => { calculate(); }, [calculate]);
 
     const reset = () => {
         setBuyPrice(''); setSellPrice(''); setFeeA('0.1'); setFeeB('0.1');
-        setWithdrawalFee('1'); setTradeAmount(''); setResults(null);
+        setWithdrawalFee('1'); setTradeAmount('');
     };
 
     const formatUSD = (n: number) => {

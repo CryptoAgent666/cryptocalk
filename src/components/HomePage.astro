@@ -88,7 +88,7 @@ const COPY: Record<Lang, Copy> = {
       title: 'What is CryptoCalk?',
       html: [
         `CryptoCalk is a free, open-source set of crypto calculators in English and Russian. Traders use it to size positions and find the ${link('/liquidation-calculator', 'liquidation price')}, miners to check whether ${link('/asic-mining-calculator', 'an ASIC')} or ${link('/gpu-mining-calculator', 'a graphics card')} pays for its electricity, and investors to compare ${link('/dca-calculator', 'regular purchases')}, ${link('/staking-calculator', 'staking')} and ${link('/tax-calculator', 'tax in 19 countries')}.`,
-        `Live prices come from CoinGecko. The formulas are described on the ${link('/methodology', 'methodology page')}, and changes to calculators and rates are listed in ${link('/updates', 'Updates')}.`,
+        `Live prices come from CoinGecko, or from Binance when CoinGecko does not answer. The formulas are described on the ${link('/methodology', 'methodology page')}, and changes to calculators and rates are listed in ${link('/updates', 'Updates')}.`,
       ],
     },
     faqTitle: 'Common questions',
@@ -96,7 +96,7 @@ const COPY: Record<Lang, Copy> = {
       { q: 'Is CryptoCalk free?', a: `Yes. All ${PAGES} calculators work without signup, payment or a premium tier. The site is funded by display advertising, and its code is open on GitHub.` },
       { q: 'Who can see the numbers I enter?', a: 'Nobody but you: they are processed in your browser and are not sent to our servers. If you press the share button, the numbers are written into the link you copy, so anyone who gets that link can see them.' },
       { q: 'How accurate are the results?', a: `The calculators use standard formulas, described on the ${link('/methodology', 'methodology page')}, so a result is as good as the inputs. Prices, fees and gas change all the time: check them with your exchange or wallet before you act.` },
-      { q: 'Which coins are supported?', a: 'The Profit Calculator and the Converter cover more than 500 coins with CoinGecko prices. Mining calculators cover Bitcoin, Litecoin, Dogecoin, Dash, Zcash, Pearl, Quantus, Conflux, Zano, Ergo, Ravencoin, Ethereum Classic and Kaspa. Most of the others work for any coin, because you enter the price yourself.' },
+      { q: 'Which coins are supported?', a: 'The Profit Calculator and the Converter find any coin listed on CoinGecko, more than 20,000 in January 2027. Mining calculators cover Bitcoin, Litecoin, Dogecoin, Dash, Zcash, Pearl, Quantus, Conflux, Zano, Ergo, Ravencoin, Ethereum Classic and Kaspa. Most of the others work for any coin, because you enter the price yourself.' },
       { q: 'Who made CryptoCalk?', a: `${link('/about', 'Konstantin Iakovlev')}, a developer with more than 10 years in finance and technology who has been active in crypto since 2017.` },
     ],
     author: { label: 'Built by', name: 'Konstantin Iakovlev', note: '10+ years in finance and technology', link: 'About the author' },
@@ -133,7 +133,7 @@ const COPY: Record<Lang, Copy> = {
       title: 'Что такое CryptoCalk?',
       html: [
         `CryptoCalk — бесплатный набор криптокалькуляторов с открытым кодом на русском и английском. Трейдеры считают размер позиции и ${link('/liquidation-calculator', 'цену ликвидации')}, майнеры проверяют, окупает ли электричество ${link('/asic-mining-calculator', 'ASIC')} или ${link('/gpu-mining-calculator', 'видеокарта')}, инвесторы сравнивают ${link('/dca-calculator', 'регулярные покупки')}, ${link('/staking-calculator', 'стейкинг')} и ${link('/tax-calculator', 'налоги в 19 странах')}.`,
-        `Текущие цены приходят из CoinGecko. Формулы описаны в ${link('/methodology', 'методологии')}, а изменения в калькуляторах и ставках перечислены в ${link('/updates', 'обновлениях')}.`,
+        `Текущие цены приходят из CoinGecko, а если он не отвечает — с Binance. Формулы описаны в ${link('/methodology', 'методологии')}, а изменения в калькуляторах и ставках перечислены в ${link('/updates', 'обновлениях')}.`,
       ],
     },
     faqTitle: 'Частые вопросы',
@@ -141,7 +141,7 @@ const COPY: Record<Lang, Copy> = {
       { q: 'CryptoCalk бесплатный?', a: `Да. Все ${PAGES} калькуляторов работают без регистрации, оплаты и премиум-тарифа. Сайт зарабатывает на медийной рекламе, а его код открыт на GitHub.` },
       { q: 'Кто видит числа, которые я ввожу?', a: 'Только вы: они обрабатываются в вашем браузере и не отправляются на наши серверы. Если нажать «Поделиться», числа запишутся в скопированную ссылку, и их увидит каждый, кто её получит.' },
       { q: 'Насколько точны результаты?', a: `Калькуляторы считают по стандартным формулам, они описаны в ${link('/methodology', 'методологии')}, поэтому точность зависит от введённых данных. Цены, комиссии и газ постоянно меняются: перед сделкой сверьте их со своей биржей или кошельком.` },
-      { q: 'Какие монеты поддерживаются?', a: 'Калькулятор прибыли и конвертер работают более чем с 500 монетами по ценам CoinGecko. Калькуляторы майнинга — с Bitcoin, Litecoin, Dogecoin, Dash, Zcash, Pearl, Quantus, Conflux, Zano, Ergo, Ravencoin, Ethereum Classic и Kaspa. Большинство остальных подходит для любой монеты: цену вы вводите сами.' },
+      { q: 'Какие монеты поддерживаются?', a: 'Калькулятор прибыли и конвертер находят любую монету с CoinGecko: в январе 2027 года их больше 20 000. Калькуляторы майнинга — с Bitcoin, Litecoin, Dogecoin, Dash, Zcash, Pearl, Quantus, Conflux, Zano, Ergo, Ravencoin, Ethereum Classic и Kaspa. Большинство остальных подходит для любой монеты: цену вы вводите сами.' },
       { q: 'Кто сделал CryptoCalk?', a: `${link('/about', 'Константин Яковлев')}, разработчик с опытом более 10 лет в финансах и технологиях, в криптовалюте с 2017 года.` },
     ],
     author: { label: 'Автор', name: 'Константин Яковлев', note: '10+ лет в финансах и технологиях', link: 'Об авторе' },
@@ -366,7 +366,7 @@ const schemas = [
         </div>
 
         <div class="author">
-          <p><span>{c.author.label}</span> <strong>{c.author.name}</strong> <span>{c.author.note}</span></p>
+          <p><span>{c.author.label}</span> <strong>{c.author.name}</strong>, <span>{c.author.note}</span></p>
           <a href={path('/about')}>{c.author.link}</a>
         </div>
       </div>

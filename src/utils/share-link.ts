@@ -8,7 +8,8 @@
  * Query keys: a field's id or name (older links keep working), `_f<n>` for a field without one, `_b` for the chosen
  * buttons, `_n` for the number of rows in a list the visitor can extend (marked `data-share-row`, `data-share-add`
  * and `data-share-remove` in the component) and `_r` when an answer that needs a press of Calculate was on screen
- * (`data-share-run` on the button, `data-share-result` on the answer). Coins found by search travel under the name given
+ * (`data-share-run` on the button, `data-share-result` on the answer). With `data-share-example` the button is also
+ * pressed when the page opens without a saved state, so that it opens with an answer. Coins found by search travel under the name given
  * to <SharedCoin>, with `_` in front. The open tab stays in the hash.
  *
  * The same text is kept in the browser's history entry, for the Back button and a reload. Browsers put the typed
@@ -97,9 +98,11 @@ async function ready(scope: Element): Promise<boolean> {
   return false;
 }
 
-export async function restoreFromQuery(scope: Element, params: URLSearchParams): Promise<void> {
+/** True when there was something to restore. */
+export async function restoreFromQuery(scope: Element, params: URLSearchParams): Promise<boolean> {
   const known = [...params.keys()].some((k) => k.startsWith('_')) || fields(scope).some((f, i) => params.has(keyOf(f, i)));
-  if (!known || !(await ready(scope))) return;
+  if (!known) return false;
+  if (!(await ready(scope))) return true;
 
   const apply = async (onlySelects: boolean) => {
     for (let i = 0; i < fields(scope).length; i++) {
@@ -139,9 +142,12 @@ export async function restoreFromQuery(scope: Element, params: URLSearchParams):
   }
   await matchRows();
   await apply(false);
-  if (params.has('_r') && !answered(scope)) {
-    Array.from(scope.querySelectorAll<HTMLButtonElement>('[data-share-run]')).find((b) => visible(b) && !b.disabled)?.click();
-  }
+  if (params.has('_r') && !answered(scope)) pressRun(scope, '[data-share-run]');
+  return true;
+}
+
+function pressRun(scope: Element, which: string): void {
+  Array.from(scope.querySelectorAll<HTMLButtonElement>(which)).find((b) => visible(b) && !b.disabled)?.click();
 }
 
 /** What the page itself put into a field. React keeps the attribute equal to its own value. */
@@ -200,7 +206,8 @@ async function restoreVisit(scope: Element): Promise<void> {
     await tick();
   }
   const query = saved ?? window.location.search;
-  if (query.length > 1) await restoreFromQuery(scope, new URLSearchParams(query));
+  if (query.length > 1 && (await restoreFromQuery(scope, new URLSearchParams(query)))) return;
+  if (scope.querySelector('[data-share-example]') && (await ready(scope)) && !answered(scope)) pressRun(scope, '[data-share-example]');
 }
 
 /** Keeps the state in the history entry: it goes nowhere else and is gone with the tab. */

@@ -634,10 +634,10 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
 
   'crypto-correlation-calculator': {
     en: {
-      quickAnswer: 'Correlation measures how two assets move together (−1 to +1). BTC and ETH historically show ~0.85 correlation. Diversifying into assets with low correlation reduces overall portfolio risk.',
+      quickAnswer: 'Correlation measures how two assets move together (−1 to +1). Bitcoin and Ether scored 0.90 on daily prices in 2026, and between 0.76 and 0.90 in every year since 2018. A second asset lowers the risk of a portfolio only when its correlation is low.',
       how: [
         `The Crypto Correlation Calculator measures how closely two cryptocurrency prices move together over a chosen time period. Paste a comma-separated list of returns in percent for each asset (for example 12 monthly returns for BTC and for ETH), or load one of three sample pairs, and the tool returns a Pearson correlation coefficient from -1.0 (perfect inverse) to +1.0 (perfect lockstep). A score above +0.7 means the pair tends to rise and fall together; below -0.3 suggests meaningful diversification benefit.`,
-        `Use correlation data to build a portfolio where assets don't all crash simultaneously. For example, BTC-ETH correlation typically hovers around +0.85, meaning they offer minimal diversification from each other. Pairing crypto with stablecoins (correlation near 0) or certain DeFi tokens that track protocol revenue rather than market sentiment can lower overall portfolio volatility.`
+        `Use correlation data to build a portfolio where assets don't all crash simultaneously. Other coins help little: on daily prices in 2026 Ether, Solana, XRP, Dogecoin, Chainlink, Cardano and Litecoin all scored between 0.75 and 0.90 against Bitcoin. Stablecoins barely move, so they lower the volatility in proportion to their share.`
       ],
       inputs: [
         `The two fields, Asset A Returns and Asset B Returns, accept comma-separated return percentages rather than tickers, and no prices are downloaded. The period covered is set by the data you paste: the calculator pairs the two lists in order, uses as many points as the shorter list holds (shown as Data Points) and needs at least two. Shorter windows (7-30 days) capture recent regime changes; longer windows (90-365 days) provide more stable, statistically significant results.`,
@@ -645,11 +645,11 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
     },
     ru: {
-      quickAnswer: 'Корреляция измеряет, как два актива движутся вместе (от −1 до +1). BTC и ETH исторически показывают ~0,85 корреляции. Диверсификация в активы с низкой корреляцией снижает общий риск портфеля.',
+      quickAnswer: 'Корреляция измеряет, как два актива движутся вместе (от −1 до +1). У биткоина и эфира по дневным ценам за 2026 год она 0,90, а во все годы с 2018-го — от 0,76 до 0,90. Второй актив снижает риск портфеля, только если корреляция низкая.',
 
       how: [
         `Калькулятор корреляции криптовалют измеряет, насколько синхронно движутся цены двух активов за выбранный период. Вставьте для каждого актива список доходностей в процентах через запятую (например, 12 месячных доходностей BTC и ETH) или загрузите одну из трёх примерных пар — инструмент вернёт коэффициент Пирсона от -1,0 до +1,0. Значение выше +0,7 означает, что пара растёт и падает синхронно.`,
-        `Используйте данные корреляции для построения портфеля, где активы не обваливаются одновременно. BTC-ETH обычно около +0,85 — минимальная диверсификация. Сочетание крипто со стейблкоинами может снизить общую волатильность портфеля.`
+        `Используйте данные корреляции для построения портфеля, где активы не обваливаются одновременно. Другие монеты помогают мало: по дневным ценам за 2026 год корреляция эфира, Solana, XRP, Dogecoin, Chainlink, Cardano и Litecoin с биткоином — от 0,75 до 0,90. Стейблкоины почти не двигаются, поэтому снижают волатильность пропорционально своей доле.`
       ],
       inputs: [
         `Поля «Доходность актива A» и «Доходность актива B» принимают не тикеры, а доходности в процентах через запятую; цены автоматически не подгружаются. Период задают сами данные: калькулятор сопоставляет списки по порядку, берёт столько точек, сколько в более коротком списке (их число видно в строке «Точки данных»), и требует минимум две. Короткие окна (7-30 дней) улавливают свежие сдвиги; длинные (90-365 дней) дают статистически устойчивые результаты.`,
@@ -719,7 +719,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
         `The two required prices are the buy price (lower exchange) and sell price (higher exchange). Fee fields accept separate percentages for each exchange's trading fee plus a flat withdrawal/network fee in USD. Position size determines the dollar amount you plan to move.`,
-        `Trade Amount ($) can also be set with the $1,000, $2,500, $5,000 and $10,000 buttons, and three Quick Scenarios (BTC Binance→Coinbase, ETH OKX→Kraken, SOL Bybit→KuCoin) fill in every field at once. The calculator outputs net profit, ROI percentage, break-even spread, the gross spread and each fee separately (Exchange A Fee, Exchange B Fee, Withdrawal Fee and Total Fees); transfer time and slippage are not modelled, so leave a margin above the break-even spread.`
+        `Trade Amount ($) can also be set with the $1,000, $2,500, $5,000 and $10,000 buttons, and three Quick Scenarios (BTC Binance→Bybit, ETH OKX→Bitget, SOL Bybit→KuCoin) fill in every field at once. The calculator outputs net profit, ROI percentage, break-even spread, the gross spread and each fee separately (Exchange A Fee, Exchange B Fee, Withdrawal Fee and Total Fees); transfer time and slippage are not modelled, so leave a margin above the break-even spread.`
       ],
     },
     ru: {
@@ -730,7 +730,7 @@ export const calculatorSeoContent: Partial<Record<string, CalcContent>> = {
       ],
       inputs: [
         `Два обязательных поля — цена покупки (на бирже с низкой ценой) и цена продажи (на бирже с высокой ценой). Поля комиссий принимают отдельные проценты для каждой биржи плюс фиксированную комиссию за вывод в USD. Размер позиции определяет сумму, которую вы переводите.`,
-        `Сумму сделки ($) можно задать и кнопками $1 000, $2 500, $5 000 и $10 000, а три быстрых сценария (BTC Binance→Coinbase, ETH OKX→Kraken, SOL Bybit→KuCoin) заполняют все поля сразу. Калькулятор выдаёт чистую прибыль, процент ROI, безубыточный спред, валовый спред и каждую комиссию отдельно (биржи A, биржи B, за вывод и итог); время перевода и проскальзывание не моделируются, поэтому оставляйте запас над безубыточным спредом.`
+        `Сумму сделки ($) можно задать и кнопками $1 000, $2 500, $5 000 и $10 000, а три быстрых сценария (BTC Binance→Bybit, ETH OKX→Bitget, SOL Bybit→KuCoin) заполняют все поля сразу. Калькулятор выдаёт чистую прибыль, процент ROI, безубыточный спред, валовый спред и каждую комиссию отдельно (биржи A, биржи B, за вывод и итог); время перевода и проскальзывание не моделируются, поэтому оставляйте запас над безубыточным спредом.`
       ],
     },
   },

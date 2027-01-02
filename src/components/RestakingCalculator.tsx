@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { useLivePrice } from '../utils/useCoinPrice';
+import { ethx } from '../data/market-snapshot';
 import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 // Refreshed 2026-12-28. The large restaking tokens paid 2.3-2.85% in total (weETH, rsETH, ezETH; DefiLlama), at most about
@@ -55,7 +56,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
     const [avsCount, setAvsCount] = useState('3');
     const [avsRewardRate, setAvsRewardRate] = useState('0.1');
     const [protocolFee, setProtocolFee] = useState('10');
-    const { value: ethPrice, set: setEthPrice, reset: resetPrice, note: priceNote } = useLivePrice('ethereum', 'ETH', '', lang);
+    const { value: ethPrice, set: setEthPrice, reset: resetPrice, note: priceNote } = useLivePrice('ethereum', 'ETH', ethx(1), lang);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setEthStaked(s.ethStaked);

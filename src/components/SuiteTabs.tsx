@@ -119,7 +119,10 @@ export default function SuiteTabs({ lang = 'en', tabs }: Props) {
   useEffect(() => {
     const island = rootRef.current?.closest('astro-island') ?? rootRef.current?.parentElement;
     const own = island?.nextElementSibling as HTMLElement | null;
+    const { dataset } = document.documentElement;
+    if (dataset.tab && active === primary) return;   // the tab named in the hash is about to open
     if (own) own.style.display = active === primary ? '' : 'none';
+    delete dataset.tab;
   }, [active, primary]);
 
   const select = (id: string) => {
@@ -132,6 +135,8 @@ export default function SuiteTabs({ lang = 'en', tabs }: Props) {
 
   return (
     <div ref={rootRef} className="suite-tabs">
+      {/* Runs while the page is being read: with a tab in the hash the page's own calculator is never shown */}
+      <script dangerouslySetInnerHTML={{ __html: `if(${JSON.stringify(tabs.slice(1).map((t) => t.id))}.includes(location.hash.slice(1)))document.documentElement.dataset.tab=1` }} />
       <div className="pills-row suite-tabs__bar" role="tablist" aria-label={ARIA[lang] ?? ARIA.en}>
         {tabs.map((t) => (
           <button
@@ -156,9 +161,12 @@ export default function SuiteTabs({ lang = 'en', tabs }: Props) {
         </div>
       )}
       <style>{`
+        html[data-tab] .suite-tabs { min-height: 100vh; }
+        html[data-tab] astro-island:has(.suite-tabs) + astro-island { display: none; }
         .suite-tabs__bar { margin-bottom: 1rem; flex-wrap: wrap; }
         .suite-tabs__panel { margin-bottom: 1rem; }
-        .suite-tabs__loading { padding: 2rem 0; color: var(--color-text-muted); }
+        /* as tall as the screen: otherwise the text below jumps up and back while a tab is loading */
+        .suite-tabs__loading { padding: 2rem 0; min-height: 100vh; color: var(--color-text-muted); }
       `}</style>
     </div>
   );

@@ -70,15 +70,17 @@ const NFT_SCENARIOS = [
         ethPrice: ethx(1),
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = NFT_SCENARIOS[0];
 
 function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
-    const [buyPrice, setBuyPrice] = useState('');
-    const [sellPrice, setSellPrice] = useState('');
-    const [marketplace, setMarketplace] = useState('opensea');
-    const [marketplaceFee, setMarketplaceFee] = useState('1');
-    const [royalty, setRoyalty] = useState('5');
-    const [gasBuy, setGasBuy] = useState('0.05');
-    const [gasSell, setGasSell] = useState('0.05');
+    const [buyPrice, setBuyPrice] = useState<string>(EXAMPLE.buyPrice);
+    const [sellPrice, setSellPrice] = useState<string>(EXAMPLE.sellPrice);
+    const [marketplace, setMarketplace] = useState<string>(EXAMPLE.marketplace);
+    const [marketplaceFee, setMarketplaceFee] = useState<string>(EXAMPLE.marketplaceFee);
+    const [royalty, setRoyalty] = useState<string>(EXAMPLE.royalty);
+    const [gasBuy, setGasBuy] = useState<string>(EXAMPLE.gasBuy);
+    const [gasSell, setGasSell] = useState<string>(EXAMPLE.gasSell);
     const { value: ethPrice, set: setEthPrice, reset: resetEthPrice, note: priceNote } = useLivePrice('ethereum', 'ETH', ethx(1), lang);
 
     // Handle marketplace change

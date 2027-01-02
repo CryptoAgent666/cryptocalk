@@ -12,9 +12,9 @@ import {
     Timer,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { NETWORK_EH } from '../data/market-snapshot';
+import { btcx, NETWORK_EH } from '../data/market-snapshot';
 import { useLivePrice } from '../utils/useCoinPrice';
-import { loc, fmtFixed, fmtDayShort, fmtPreset, fmtTiny } from '../i18n/format';
+import { loc, fmtFixed, fmtUsdFixed, fmtDayShort, fmtPreset, fmtTiny } from '../i18n/format';
 
 /* ------------------------------------------------------------------ */
 /*  Halving history (hardcoded, accurate)                             */
@@ -93,7 +93,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
     const [hashrate, setHashrate] = useState('200');
     const [electricityCost, setElectricityCost] = useState('0.08');
     const [powerConsumption, setPowerConsumption] = useState('3500');
-    const { value: btcPrice, set: setBtcPrice, reset: resetBtcPrice, note: priceNote } = useLivePrice('bitcoin', 'BTC', '', lang);
+    const { value: btcPrice, set: setBtcPrice, reset: resetBtcPrice, note: priceNote } = useLivePrice('bitcoin', 'BTC', btcx(1), lang);
 
     /* ---- Countdown calculations ----
        Computed on the CLIENT only (post-mount). Date.now() differs between SSR
@@ -393,7 +393,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                         </div>
                     </div>
 
-                    <div className="result-divider" />
+                    <div className="result-divider" style={{ margin: '20px 0' }} />
 
                     {/* Part 2 — Mining Impact Results */}
                     {hasInputs ? (
@@ -504,24 +504,24 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                                         <tr key={h.number} style={{ borderBottom: '1px solid var(--color-border)' }}>
                                             <td style={{ padding: '8px', fontWeight: 600 }}>#{h.number}</td>
                                             <td style={{ padding: '8px', color: 'var(--color-text-muted)', whiteSpace: 'nowrap' }}>{fmtDayShort(h.timestamp, lang)}</td>
-                                            <td style={{ padding: '8px', textAlign: 'right' }}>{formatUSD(h.priceAtHalving)}</td>
+                                            <td style={{ padding: '8px', textAlign: 'right' }}>{fmtUsdFixed(h.priceAtHalving, 0, lang)}</td>
                                             <td style={{
                                                 padding: '8px', textAlign: 'right',
                                                 color: h.priceAfter6m && h.priceAfter6m > h.priceAtHalving ? 'var(--color-accent-green)' : 'var(--color-text)',
                                             }}>
-                                                {h.priceAfter6m !== null ? formatUSD(h.priceAfter6m) : getUiString(lang, 'TBD')}
+                                                {h.priceAfter6m !== null ? fmtUsdFixed(h.priceAfter6m, 0, lang) : getUiString(lang, 'TBD')}
                                             </td>
                                             <td style={{
                                                 padding: '8px', textAlign: 'right',
                                                 color: h.priceAfter12m && h.priceAfter12m > h.priceAtHalving ? 'var(--color-accent-green)' : 'var(--color-text)',
                                             }}>
-                                                {h.priceAfter12m !== null ? formatUSD(h.priceAfter12m) : getUiString(lang, 'TBD')}
+                                                {h.priceAfter12m !== null ? fmtUsdFixed(h.priceAfter12m, 0, lang) : getUiString(lang, 'TBD')}
                                             </td>
                                             <td style={{
                                                 padding: '8px', textAlign: 'right',
                                                 color: h.priceAfter18m && h.priceAfter18m > h.priceAtHalving ? 'var(--color-accent-green)' : 'var(--color-text)',
                                             }}>
-                                                {h.priceAfter18m !== null ? formatUSD(h.priceAfter18m) : getUiString(lang, 'TBD')}
+                                                {h.priceAfter18m !== null ? fmtUsdFixed(h.priceAfter18m, 0, lang) : getUiString(lang, 'TBD')}
                                             </td>
                                         </tr>
                                     ))}

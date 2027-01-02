@@ -15,7 +15,7 @@ import { fmtCoinPrice, fmtCompact, fmtCompactUsd, loc, fmtFixed } from '../i18n/
 import CoinSearch from './CoinSearch';
 import { coinById, type Coin } from '../data/coins';
 import { useCoinPrice } from '../utils/useCoinPrice';
-import { getCoinMarket, getMarketCaps, type CoinMarket } from '../utils/market-cap';
+import { getCoinMarket, getMarketCaps, storedCap, storedMarket, type CoinMarket } from '../utils/market-cap';
 
 interface CoinData {
     id: string;
@@ -55,16 +55,21 @@ const QUICK_SCENARIOS = [
     { targetId: 'ripple', targetLabel: 'XRP', refId: 'bitcoin', refLabel: 'BTC' },
 ];
 
+const dataOf = (coin: Coin, { price, marketCap, supply }: CoinMarket): CoinData => ({ id: coin.id, name: coin.name, symbol: coin.symbol, price, marketCap, circulatingSupply: supply });
+/** The page opens with the first scenario: stored figures at once, live ones a moment later. */
+const EXAMPLE = { target: coinById(QUICK_SCENARIOS[0].targetId)!, ref: coinById(QUICK_SCENARIOS[0].refId)! };
+const stored = (coin: Coin): CoinData | null => { const market = storedMarket(coin.id); return market && dataOf(coin, market); };
+
 function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
     // Target coin (A) state
-    const [targetCoin, setTargetCoin] = useState<Coin | null>(null);
-    const [targetData, setTargetData] = useState<CoinData | null>(null);
+    const [targetCoin, setTargetCoin] = useState<Coin | null>(EXAMPLE.target);
+    const [targetData, setTargetData] = useState<CoinData | null>(() => stored(EXAMPLE.target));
 
     // Reference coin (B) state
-    const [refCoin, setRefCoin] = useState<Coin | null>(null);
-    const [refData, setRefData] = useState<CoinData | null>(null);
+    const [refCoin, setRefCoin] = useState<Coin | null>(EXAMPLE.ref);
+    const [refData, setRefData] = useState<CoinData | null>(() => stored(EXAMPLE.ref));
 
-    const [top, setTop] = useState<{ caps: Record<string, number>; stale: number | null }>({ caps: {}, stale: null });
+    const [top, setTop] = useState<{ caps: Record<string, number>; stale: number | null }>(() => ({ caps: Object.fromEntries(TOP_COINS.map((coin) => [coin.id, storedCap(coin.id)])), stale: null }));
 
     // Market caps for the table under the answer
     useEffect(() => {
@@ -75,7 +80,11 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
 
     const targetQuote = useCoinPrice(lang, getCoinMarket);
     const refQuote = useCoinPrice(lang, getCoinMarket);
-    const dataOf = (coin: Coin, { price, marketCap, supply }: CoinMarket): CoinData => ({ id: coin.id, name: coin.name, symbol: coin.symbol, price, marketCap, circulatingSupply: supply });
+
+    useEffect(() => {
+        void targetQuote.load(EXAMPLE.target).then((now) => { if (now) setTargetData(dataOf(EXAMPLE.target, now)); });
+        void refQuote.load(EXAMPLE.ref).then((now) => { if (now) setRefData(dataOf(EXAMPLE.ref, now)); });
+    }, []);
 
     const selectTargetCoin = async (coin: Coin) => {
         setTargetCoin(coin);
@@ -94,6 +103,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
     const clearTargetCoin = () => { setTargetCoin(null); setTargetData(null); targetQuote.cancel(); };
     const clearRefCoin = () => { setRefCoin(null); setRefData(null); refQuote.cancel(); };
 
+    const isActive = (scenario: typeof QUICK_SCENARIOS[0]) => targetCoin?.id === scenario.targetId && refCoin?.id === scenario.refId;
     const handleQuickScenario = (scenario: typeof QUICK_SCENARIOS[0]) => {
         const coin = (id: string, symbol: string) => coinById(id) ?? { id, name: symbol, symbol };
         void selectTargetCoin(coin(scenario.targetId, scenario.targetLabel));
@@ -228,7 +238,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                             {QUICK_SCENARIOS.map((s, i) => (
                                 <button
                                     key={i}
-                                    className="pill-btn"
+                                    className={`pill-btn ${isActive(s) ? 'active' : ''}`} aria-pressed={isActive(s)}
                                     onClick={() => handleQuickScenario(s)}
                                 >
                                     {s.targetLabel} → {s.refLabel}
@@ -331,7 +341,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                             <button
                                 className="pill-btn active"
                                 onClick={shareOnX}
-                                style={{ width: '100%', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '12px' }}
+                                style={{ width: '100%', padding: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', margin: '12px 0' }}
                             >
                                 <Share2 size={14} />
                                 {getUiString(lang, 'Share on X')}

@@ -325,7 +325,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                         <>
                             {/* Hero */}
                             <div className="result-hero" style={{ borderColor: 'var(--color-accent-green)' }}>
-                                <span className="result-hero-label">{getUiString(lang, 'Total After')} {days >= 365 ? fmtPeriod(days / 365, 'y', lang, 1) : fmtPeriod(days, 'd', lang)}</span>
+                                <span className="result-hero-label">{getUiString(lang, 'Total After')} {days >= 365 ? fmtPeriod(years, 'y', lang, years % 1 ? 1 : 0) : fmtPeriod(days, 'd', lang)}</span>
                                 <span className="result-hero-value" style={{ color: 'var(--color-accent-green)' }}>
                                     <Coins size={28} />
                                     {formatUSD(finalValueCompound)}
@@ -386,7 +386,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                                 )}
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Staking Period')}</span>
-                                    <span className="result-value">{fmtPeriod(days, 'd', lang)} ({fmtPeriod(years, 'y', lang, 1)})</span>
+                                    <span className="result-value">{fmtPeriod(days, 'd', lang)} ({fmtPeriod(years, 'y', lang, years % 1 ? 1 : 0)})</span>
                                 </div>
                                 <div className="result-divider" />
                                 <div className="result-row">

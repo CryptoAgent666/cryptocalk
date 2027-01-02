@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
     DollarSign,
     Info,
@@ -16,7 +16,7 @@ import { fmtCoinPrice, fmtCompact, fmtCompactUsd, fmtFixed, fmtUsdFixed } from '
 import CoinSearch from './CoinSearch';
 import type { Coin } from '../data/coins';
 import { useCoinPrice } from '../utils/useCoinPrice';
-import { getCoinMarket, getMarketCaps } from '../utils/market-cap';
+import { getCoinMarket, getMarketCaps, storedCap } from '../utils/market-cap';
 
 interface CoinData {
     id: string;
@@ -91,17 +91,18 @@ const MARKET_CAP_SCENARIOS = [
         circulatingSupply: '1000000000',
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = MARKET_CAP_SCENARIOS[0];
 
 function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [coinData, setCoinData] = useState<CoinData | null>(null);
-    const [mode, setMode] = useState<'price' | 'marketcap'>('price');
-    const [targetMarketCap, setTargetMarketCap] = useState('');
-    const [targetPrice, setTargetPrice] = useState('');
-    const [circulatingSupply, setCirculatingSupply] = useState('');
-    const [results, setResults] = useState<Results | null>(null);
-    const [topCoins, setTopCoins] = useState<ComparisonCoin[]>(TOP_COMPARISON_COINS);
-    const [btcMarketCap, setBtcMarketCap] = useState(0);
+    const [mode, setMode] = useState<'price' | 'marketcap'>(EXAMPLE.mode);
+    const [targetMarketCap, setTargetMarketCap] = useState<string>(EXAMPLE.targetMarketCap);
+    const [targetPrice, setTargetPrice] = useState<string>(EXAMPLE.targetPrice);
+    const [circulatingSupply, setCirculatingSupply] = useState<string>(EXAMPLE.circulatingSupply);
+    const [topCoins, setTopCoins] = useState<ComparisonCoin[]>(() => TOP_COMPARISON_COINS.map((coin) => ({ ...coin, marketCap: storedCap(coin.id) })));
+    const [btcMarketCap, setBtcMarketCap] = useState(() => storedCap('bitcoin'));
 
     // Market caps of the large coins: for the comparisons and for the verdict against Bitcoin
     useEffect(() => {
@@ -133,7 +134,6 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
         setCirculatingSupply('');
         setTargetMarketCap('');
         setTargetPrice('');
-        setResults(null);
     };
     const applyScenario = (scenario: (typeof MARKET_CAP_SCENARIOS)[number]) => {
         clearCoin();
@@ -156,11 +156,10 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
         return { realism: 'red', label: getUiString(lang, 'Extremely unlikely — exceeds 2x BTC market cap') };
     };
 
-    const calculate = useCallback(() => {
+    const results = useMemo<Results | null>(() => {
         const supply = parseFloat(circulatingSupply);
         if (isNaN(supply) || supply <= 0) {
-            setResults(null);
-            return;
+            return null;
         }
 
         const currentPrice = coinData?.price || 0;
@@ -170,8 +169,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
             // User enters target market cap -> get price
             const tmc = parseFloat(targetMarketCap);
             if (isNaN(tmc) || tmc <= 0) {
-                setResults(null);
-                return;
+                return null;
             }
             const calcPrice = tmc / supply;
             const multiplier = currentMarketCap > 0 ? tmc / currentMarketCap : 0;
@@ -193,7 +191,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                     };
                 });
 
-            setResults({
+            return {
                 mode: 'price',
                 calculatedPrice: calcPrice,
                 currentPrice,
@@ -205,13 +203,12 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                 coinName: coinData?.name || selectedCoin?.name || 'Unknown',
                 coinSymbol: coinData?.symbol || selectedCoin?.symbol || '???',
                 comparisons,
-            });
+            };
         } else {
             // User enters target price -> get market cap
             const tp = parseFloat(targetPrice);
             if (isNaN(tp) || tp <= 0) {
-                setResults(null);
-                return;
+                return null;
             }
             const calcMC = tp * supply;
             const multiplier = currentMarketCap > 0 ? calcMC / currentMarketCap : 0;
@@ -233,7 +230,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                     };
                 });
 
-            setResults({
+            return {
                 mode: 'marketcap',
                 calculatedMarketCap: calcMC,
                 currentPrice,
@@ -245,13 +242,9 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                 coinName: coinData?.name || selectedCoin?.name || 'Unknown',
                 coinSymbol: coinData?.symbol || selectedCoin?.symbol || '???',
                 comparisons,
-            });
+            };
         }
     }, [mode, targetMarketCap, targetPrice, circulatingSupply, coinData, selectedCoin, topCoins, btcMarketCap]);
-
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
 
     const handleQuickCompare = (compareId: string) => {
         const coin = topCoins.find(c => c.id === compareId);
@@ -271,7 +264,6 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
         setTargetMarketCap('');
         setTargetPrice('');
         setCirculatingSupply('');
-        setResults(null);
         clearCoin();
     };
 

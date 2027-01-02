@@ -1,6 +1,6 @@
 import { getUiString } from '../i18n/ui-strings';
 import { btcx, ethx } from '../data/market-snapshot';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import {
     TrendingUp, TrendingDown, DollarSign, Info, RotateCcw, Hash, ArrowUpDown, Ruler,
 } from 'lucide-react';
@@ -54,6 +54,8 @@ const PIP_SCENARIOS = [
         isShort: true,
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = PIP_SCENARIOS[0];
 
 function getDefaultTickSize(price: number): number {
     if (price >= 10000) return 1;
@@ -67,12 +69,11 @@ function getDefaultTickSize(price: number): number {
 
 function PipCalculator({ lang = 'en' }: { lang?: string }) {
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
-    const [currentPrice, setCurrentPrice] = useState('');
-    const [positionSize, setPositionSize] = useState('');
-    const [sizeMode, setSizeMode] = useState<'usd' | 'coins'>('usd');
-    const [tickSize, setTickSize] = useState('');
-    const [isShort, setIsShort] = useState(false);
-    const [results, setResults] = useState<Results | null>(null);
+    const [currentPrice, setCurrentPrice] = useState<string>(EXAMPLE.currentPrice);
+    const [positionSize, setPositionSize] = useState<string>(EXAMPLE.positionSize);
+    const [sizeMode, setSizeMode] = useState<'usd' | 'coins'>(EXAMPLE.sizeMode);
+    const [tickSize, setTickSize] = useState<string>(EXAMPLE.tickSize);
+    const [isShort, setIsShort] = useState<boolean>(EXAMPLE.isShort);
 
     const quote = useCoinPrice(lang);
     const selectCoin = async (coin: Coin, tick?: number) => {
@@ -102,14 +103,13 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
         && isShort === scenario.isShort
     );
 
-    const calculate = useCallback(() => {
+    const results = useMemo<Results | null>(() => {
         const price = parseFloat(currentPrice);
         const size = parseFloat(positionSize);
         const tick = parseFloat(tickSize);
 
         if (isNaN(price) || isNaN(size) || isNaN(tick) || price <= 0 || size <= 0 || tick <= 0) {
-            setResults(null);
-            return;
+            return null;
         }
 
         const positionCoins = sizeMode === 'usd' ? size / price : size;
@@ -121,19 +121,15 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
             value: pipValue * pips,
         }));
 
-        setResults({
+        return {
             pipValue,
             positionCoins,
             positionUSD,
             currentPrice: price,
             tickSize: tick,
             pnlTable,
-        });
+        };
     }, [currentPrice, positionSize, tickSize, sizeMode]);
-
-    useEffect(() => {
-        calculate();
-    }, [calculate]);
 
     const reset = () => {
         setPositionSize('');
@@ -141,7 +137,6 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
         setTickSize('');
         setSizeMode('usd');
         setIsShort(false);
-        setResults(null);
         clearCoin();
     };
 

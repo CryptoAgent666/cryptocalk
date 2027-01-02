@@ -569,6 +569,7 @@
 .input-with-prefix input,
 .input-with-unit input,
 .input-group>input,
+.input-group>textarea,
 .input-group>div:not([class])>input:not([type="checkbox"]),
 .input-group>div:not([class])>div:not([class])>input:not([type="checkbox"]) {
   width: 100%;
@@ -587,6 +588,7 @@
 
 /* Fields laid out in rows sit one or two plain divs below the group; without these they had no box at all. */
 .input-group>input,
+.input-group>textarea,
 .input-group>div:not([class])>input:not([type="checkbox"]),
 .input-group>div:not([class])>div:not([class])>input:not([type="checkbox"]) {
   background-color: var(--color-bg);
@@ -596,6 +598,7 @@
 }
 
 .input-group>input:hover,
+.input-group>textarea:hover,
 .input-group>div:not([class])>input:not([type="checkbox"]):hover,
 .input-group>div:not([class])>div:not([class])>input:not([type="checkbox"]):hover {
   border-color: var(--color-border-hover);
@@ -603,11 +606,16 @@
 }
 
 .input-group>input:focus,
+.input-group>textarea:focus,
 .input-group>div:not([class])>input:not([type="checkbox"]):focus,
 .input-group>div:not([class])>div:not([class])>input:not([type="checkbox"]):focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px var(--color-primary-light);
   background-color: var(--color-bg-card);
+}
+
+.input-group>textarea {
+  resize: vertical;
 }
 
 .input-with-prefix input::placeholder,
@@ -1264,6 +1272,10 @@ input:placeholder-shown {
   background: rgba(239, 68, 68, 0.12);
 }
 
+.result-breakdown + .result-breakdown {
+  margin-top: 12px;
+}
+
 .result-breakdown {
   display: flex;
   flex-direction: column;
@@ -1508,12 +1520,12 @@ h2 {
   overflow-wrap: break-word;
 }
 
-main :is(p, h2, h3, h4, strong, .result-hero-label, .result-label, .result-value, .selected-coin) > svg {
+main :is(p, h2, h3, h4, strong, .result-hero-label, .result-hero-roi, .result-label, .result-value, .selected-coin) > svg {
   display: inline-block;
   vertical-align: -0.15em;
 }
 
-main :is(.result-hero-label, .result-value) > svg:first-child {
+main :is(.result-hero-label, .result-hero-roi, .result-label, .result-value) > svg:first-child {
   margin-inline-end: 0.35em;
 }
 

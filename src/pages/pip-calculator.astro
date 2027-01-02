@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
@@ -89,14 +90,7 @@ const LD_1 = faqPageSchema(FAQ);
         <div class="calc-header">
           <h1>Crypto Pip / Tick Value Calculator</h1>
           <p>Calculate the exact dollar value of each price movement for your position size. Essential for precise stop-loss, take-profit, and risk planning.</p>
-          <div class="calc-byline">
-            <a href="/about/" class="byline-link">
-              <span class="byline-by">By</span>
-              <span class="byline-name">Konstantin Iakovlev</span>
-            </a>
-            <span class="byline-sep">·</span>
-            <span class="byline-date">Updated {buildDate}</span>
-          </div>
+          <Byline date={buildDate} />
         </div>
         <div class="calc-scope">
         <PipCalculator lang={'en'} client:load />
@@ -191,7 +185,7 @@ const LD_1 = faqPageSchema(FAQ);
 
         <h2>Why Pip Value Matters for Risk Management</h2>
         <p>Understanding the dollar value of each tick is the foundation of position sizing. When you set a stop-loss 50 ticks away, you need to know whether that means a $25 loss or a $2,500 loss, the difference comes entirely from your position size.</p>
-        <p>Professional traders use pip value to reverse-engineer their position size: decide the maximum dollar loss first, then determine how many coins to trade based on the stop distance in ticks.</p>
+        <p>Pip value also works backwards, from the loss to the position size: decide the maximum dollar loss first, then determine how many coins to trade based on the stop distance in ticks.</p>
 
         <h3>Connecting Pip Value to Position Sizing</h3>
         <p>If your maximum acceptable loss is $200 and your stop-loss is 100 pips away:</p>

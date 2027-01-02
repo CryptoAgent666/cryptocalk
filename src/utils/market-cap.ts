@@ -6,6 +6,9 @@ const STORED = SUPPLY.coins as unknown as Record<string, [supply: number, price:
 /** The day the stored figures were read, in ms. */
 export const SUPPLY_DAY = Date.parse(`${SUPPLY.day}T00:00:00Z`);
 
+/** Market cap from the stored figures, until the live one arrives. 0 for a coin that is not stored. */
+export const storedCap = (id: string): number => (STORED[id] ? STORED[id][0] * STORED[id][1] : 0);
+
 export interface CoinMarket {
   price: number;
   marketCap: number;
@@ -20,6 +23,10 @@ const ask = (ids: string[], timeoutMs: number): Promise<Answer> => getJson(
   `https://api.coingecko.com/api/v3/simple/price?ids=${ids.map(encodeURIComponent).join(',')}&vs_currencies=usd&include_market_cap=true&x_cg_demo_api_key=${COINGECKO_KEY}`,
   timeoutMs,
 );
+
+/** The same as getCoinMarket, but at once and as of SUPPLY_DAY. */
+export const storedMarket = (id: string): CoinMarket | null =>
+  STORED[id] ? { price: STORED[id][1], marketCap: storedCap(id), supply: STORED[id][0], stale: SUPPLY_DAY } : null;
 
 export async function getCoinMarket(id: string, symbol: string): Promise<CoinMarket> {
   const stored = STORED[id];
@@ -40,5 +47,5 @@ export async function getMarketCaps(ids: string[]): Promise<{ caps: Record<strin
     Object.fromEntries(ids.map((id) => [id, cap(id) ?? 0]).filter(([, value]) => (value as number) > 0)) as Record<string, number>;
   const caps = from((id) => live?.[id]?.usd_market_cap);
   if (Object.keys(caps).length > 0) return { caps, stale: null };
-  return { caps: from((id) => STORED[id] && STORED[id][0] * STORED[id][1]), stale: SUPPLY_DAY };
+  return { caps: from(storedCap), stale: SUPPLY_DAY };
 }

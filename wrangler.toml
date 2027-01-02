@@ -6,6 +6,8 @@ workers_dev = true
 routes = [
   { pattern = "cryptocalk.com/contact*", zone_name = "cryptocalk.com" },
   { pattern = "cryptocalk.com/api/*", zone_name = "cryptocalk.com" },
+  # Scripts, styles, fonts: from the files below, so that a calculator does not wait for the host (functions/astro-files.js)
+  { pattern = "cryptocalk.com/_astro/*", zone_name = "cryptocalk.com" },
   { pattern = "cryptocalk.com/ru/contact*", zone_name = "cryptocalk.com" },
   { pattern = "cryptocalk.com/es/contact*", zone_name = "cryptocalk.com" },
   { pattern = "cryptocalk.com/pt/contact*", zone_name = "cryptocalk.com" },

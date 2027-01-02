@@ -40,14 +40,16 @@ const LEVERAGE_SCENARIOS = [
         isShort: false,
     },
 ] as const;
+/** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */
+const EXAMPLE = LEVERAGE_SCENARIOS[0];
 
 function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
     const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
-    const [entryPrice, setEntryPrice] = useState('');
-    const [positionSize, setPositionSize] = useState('1000');
-    const [leverage, setLeverage] = useState('10');
-    const [priceChange, setPriceChange] = useState('10');
-    const [isShort, setIsShort] = useState(false);
+    const [entryPrice, setEntryPrice] = useState<string>(EXAMPLE.entryPrice);
+    const [positionSize, setPositionSize] = useState<string>(EXAMPLE.positionSize);
+    const [leverage, setLeverage] = useState<string>(EXAMPLE.leverage);
+    const [priceChange, setPriceChange] = useState<string>(EXAMPLE.priceChange);
+    const [isShort, setIsShort] = useState<boolean>(EXAMPLE.isShort);
 
     const quote = useCoinPrice(lang);
     const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setEntryPrice); };
@@ -397,7 +399,6 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
                                                 <tr key={s.pct} style={{
                                                     borderBottom: '1px solid var(--color-border)',
                                                     background: s.pct === change ? 'rgba(99,102,241,0.06)' : undefined,
-                                                    opacity: s.liquidated ? 0.6 : 1,
                                                 }}>
                                                     <td style={{ padding: '8px', fontWeight: s.pct === change ? 600 : 400 }}>
                                                         {s.pct > 0 ? '+' : ''}{fmtPctValue(s.pct, lang)}%

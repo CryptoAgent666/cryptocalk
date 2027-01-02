@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/page-dictionaries.mjs && node scripts/postbuild-platform-files.mjs",
+    "build": "astro build && node scripts/page-dictionaries.mjs && node scripts/preload-scripts.mjs && node scripts/postbuild-platform-files.mjs",
     "preview": "astro preview",
     "verify:slug-migration": "node scripts/verify-slug-migration.mjs",
     "verify:localized-styles": "node scripts/verify-localized-styles.mjs",
