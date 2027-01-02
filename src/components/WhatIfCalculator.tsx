@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { getUiString } from '../i18n/ui-strings';
-import { getHistoricalPrice, getCurrentPrice, getDailyCloses, PriceDataError } from '../utils/cryptoPriceService';
+import { getHistoricalPrice, getLatestPrice, getDailyCloses, PriceDataError } from '../utils/cryptoPriceService';
 import {
     Search,
     Calendar,
@@ -16,6 +16,7 @@ import {
 import { withErrorBoundary } from './ErrorBoundary';
 import { useToday } from '../utils/use-today';
 import { fmtCoinPrice, fmtCompactUsd, fmtDay, loc, fmtFixed, fmtSpan } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -28,6 +29,8 @@ interface WhatIfResult {
     coinsBought: number;
     priceThen: number;
     priceNow: number;
+    /** Day of the last stored price (ms), when today's could not be loaded. */
+    pricesUntil: number | null;
     investedAmount: number;
     currentValue: number;
     profit: number;
@@ -141,13 +144,13 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
 
         try {
             // Get historical and current price via fallback service
-            const [priceThen, priceNow] = await Promise.all([
+            const [priceThen, latest, chartPrices] = await Promise.all([
                 getHistoricalPrice(cid, dt, finalSymbol),
-                getCurrentPrice(cid, finalSymbol),
+                getLatestPrice(cid, finalSymbol),
+                // The chart is an extra: without it the result still stands
+                getDailyCloses(cid, Date.parse(dt), Date.now(), finalSymbol).catch(() => []),
             ]);
-
-            // The chart is an extra: without it the result still stands
-            const chartPrices = await getDailyCloses(cid, Date.parse(dt), Date.now(), finalSymbol).catch(() => []);
+            const priceNow = latest.price;
 
             // Sample ~60 points for the chart
             let priceHistory: { date: string; value: number }[] = [];
@@ -170,6 +173,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                 coinsBought,
                 priceThen,
                 priceNow,
+                pricesUntil: latest.stale,
                 investedAmount: amt,
                 currentValue,
                 profit,
@@ -328,6 +332,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin */}
                     <div className="input-group" ref={dropdownRef}>
+                        <SharedCoin name="coin" coin={{ id: coinId, symbol: coinSymbol, name: coinName }} onRestore={(coin) => { if (coin) { setCoinId(coin.id); setCoinName(coin.name); setCoinSymbol(coin.symbol); } }} />
                         <label htmlFor="whatif-coin-search" className="input-label">
                             <Search size={14} />
                             {getUiString(lang, 'IN CRYPTOCURRENCY')}
@@ -338,7 +343,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="input-with-icon">
                             <input
                                 type="text"
-                                value={searchQuery}
+                                value={searchQuery} data-share-skip
                                 onChange={(e) => searchCoins(e.target.value)}
                                 onFocus={() => suggestions.length > 0 && setShowDropdown(true)}
                                 placeholder={getUiString(lang, 'Search another coin...')}
@@ -399,7 +404,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Calculate */}
                     <div className="btn-row">
-                        <button className="calculate-btn" onClick={() => calculate()} disabled={loading}>
+                        <button className="calculate-btn" data-share-run onClick={() => calculate()} disabled={loading}>
                             {loading ? <><Loader2 size={16} className="spin" /> {getUiString(lang, 'Calculating...')}</> : <>
                                 <Sparkles size={16} />
                                 {getUiString(lang, 'Calculate')}
@@ -437,7 +442,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                     {result ? (
                         <>
                             {/* Hero */}
-                            <div className={`whatif-hero ${result.roi >= 0 ? 'gain' : 'loss'}`}>
+                            <div className={`whatif-hero ${result.roi >= 0 ? 'gain' : 'loss'}`} data-share-result>
                                 <span className="whatif-hero-label">{getUiString(lang, 'Your {amount} would be worth').replace('{amount}', formatBig(result.investedAmount))}</span>
                                 <span className="whatif-hero-value">{formatBig(result.currentValue)}</span>
                                 <span className={`whatif-hero-roi ${result.roi >= 0 ? 'positive' : 'negative'}`}>
@@ -445,6 +450,13 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                                     {result.roi >= 0 ? '+' : ''}{result.roi.toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% {getUiString(lang, 'ROI')}
                                 </span>
                             </div>
+
+                            {result.pricesUntil !== null && (
+                                <p className="calc-disclaimer">
+                                    <Info size={12} />
+                                    {getUiString(lang, "Today's prices did not load. The last price used is from {date}.").replace('{date}', fmtDay(result.pricesUntil, lang))}
+                                </p>
+                            )}
 
                             {/* Chart */}
                             {renderChart()}
@@ -480,10 +492,12 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                             </div>
 
                             {/* Share */}
-                            <button className="share-btn" onClick={shareOnX}>
-                                <Share2 size={14} />
-                                {getUiString(lang, 'Share Result on X')}
-                            </button>
+                            {result.pricesUntil === null && (
+                                <button className="share-btn" onClick={shareOnX}>
+                                    <Share2 size={14} />
+                                    {getUiString(lang, 'Share Result on X')}
+                                </button>
+                            )}
 
                             <p className="calc-disclaimer">
                                 <Info size={12} />

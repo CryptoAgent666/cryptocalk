@@ -43,6 +43,24 @@ import { RETURNS_YEAR, YEAR_SUMMARY } from '../data/coin-returns';
         <div class="update-date">
           <time datetime="2027-01-02">January 2, 2027</time>
         </div>
+        <h2>The Numbers You Type Stay as You Typed Them</h2>
+        <ul>
+          <li><strong>Going back, fixed:</strong> after the Back button, and in Firefox after a reload, the fields showed your numbers while the answer next to them was still for our starting example. Now the fields, the chosen buttons, the open tab and the answer come back together.</li>
+          <li><strong>Coins found by search, fixed:</strong> a "Share" link lost the coin if you had searched for it, and <a href="/dca-calculator/">DCA</a> and <a href="/what-if/">What If</a> opened with Bitcoin instead. The coin now travels with the link and is still there when you come back.</li>
+          <li><strong>Language switch:</strong> the Russian version of a calculator now opens with the numbers, buttons and tab you had chosen in the English one, and the other way round.</li>
+          <li><strong>Mouse wheel, fixed:</strong> in Chrome, turning the wheel over a field you had just filled in changed the number: 1,000 could become 996 while you scrolled down to the answer. The page now scrolls and the number stays.</li>
+          <li><strong>Typing and pasting amounts, fixed:</strong> commas and spaces between the thousands are understood when you type "1,234.50" or "49 000", and "$49,000.25", "49 000,25", "0.05 BTC" and "1.2M" can be pasted into any number field. Before, the browser could drop such text without a word or read it as 49.00025.</li>
+          <li><strong>Mining data, fixed:</strong> anyone who returned to the <a href="/asic-mining-calculator/">ASIC</a> or <a href="/gpu-mining-calculator/">graphics card</a> calculator in the same browser saw the network data of their first visit shown as live. Since October the site had been keeping that answer in the browser; now it is asked for every time.</li>
+          <li><strong>Blocked price services, fixed:</strong> some networks do not let the browser reach CoinGecko and Binance, and What If showed only an error there. It now uses the prices stored on our site and names the day of the last one.</li>
+          <li><strong>Enter key:</strong> in DCA and What If it does the same as the Calculate button. "Share" links from these two pages now open with the answer, and links from the <a href="/crypto-correlation-calculator/">correlation calculator</a> include your data.</li>
+          <li><strong>Polymarket:</strong> the <a href="/polymarket-odds-calculator/">answer about the United States</a> now covers the public opening in May 2026 and the court order in Nevada.</li>
+        </ul>
+      </article>
+
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2027-01-02">January 2, 2027</time>
+        </div>
         <h2>What {YEAR_SUMMARY.coins} Coins Did in {RETURNS_YEAR}</h2>
         <ul>
           <li><strong>New table:</strong> the <a href="/what-if/#returns">What If page</a> lists the price change of {YEAR_SUMMARY.coins} coins over {RETURNS_YEAR}, what $1,000 invested three and five years ago was worth at the end of the year, and how far each coin is below its highest price. {YEAR_SUMMARY.up} of them ended the year higher than they began it.</li>

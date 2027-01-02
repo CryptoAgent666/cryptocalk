@@ -16,6 +16,7 @@ import {
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -206,9 +207,10 @@ function LeverageCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin Search */}
                     <div className="input-group" ref={suggestionsRef}>
+                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
                         <label htmlFor="leverage-coin-search"><Search size={14} /> {getUiString(lang, 'Cryptocurrency (optional)')}</label>
                         <div className="coin-search-wrapper">
-                            <input type="text" value={coinSearch} onChange={(e) => handleCoinSearch(e.target.value)}
+                            <input type="text" value={coinSearch} data-share-skip onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin...')} id="leverage-coin-search" />
                             {selectedCoin && (
                                 <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>

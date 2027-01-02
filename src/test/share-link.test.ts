@@ -1,5 +1,8 @@
+import { act, createElement } from 'react';
+import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { buildShareQuery, restoreFromQuery } from '../utils/share-link';
+import SharedCoin from '../components/SharedCoin';
+import { buildShareQuery, restoreFromQuery, undoBrowserRestore } from '../utils/share-link';
 
 // jsdom has no layout, so every element would look hidden; here only [hidden] ones are.
 const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetParent');
@@ -70,5 +73,64 @@ describe('shared calculator links', () => {
     const before = values(foreign);
     await restoreFromQuery(foreign, new URLSearchParams('utm_source=x&gclid=1'));
     expect(values(foreign)).toEqual(before);
+  });
+});
+
+describe('coming back to a page', () => {
+  it('a field the browser filled in goes back to the value the page works with', () => {
+    const el = document.createElement('div');
+    el.innerHTML = '<input type="number" value="100"><select><option value="a">a</option><option value="b" selected>b</option></select><textarea>1,2</textarea>';
+    document.body.replaceChildren(el);
+    const [input, select, box] = [el.querySelector('input')!, el.querySelector('select')!, el.querySelector('textarea')!];
+    input.value = '250'; select.value = 'a'; box.value = '9';
+    let heard = 0;
+    el.addEventListener('input', () => { heard += 1; });
+    undoBrowserRestore(el);
+    expect([input.value, select.value, box.value, heard]).toEqual(['100', 'b', '1,2', 3]);
+  });
+
+  it('a text box is part of the link, after the numbered fields', () => {
+    const el = document.createElement('div');
+    el.innerHTML = '<textarea>0.1,0.2</textarea><input type="number" value="7">';
+    document.body.replaceChildren(el);
+    expect(buildShareQuery(el)).toBe('_f0=7&_f1=0.1%2C0.2');
+  });
+
+  describe('a coin found by search', () => {
+    const page = (coin: { id: string; symbol: string; name: string } | null) => {
+      const el = document.createElement('div');
+      document.body.replaceChildren(el);
+      const seen: unknown[] = [];
+      const root = createRoot(el);
+      act(() => root.render(createElement('div', null,
+        createElement(SharedCoin, { name: 'coin', coin, onRestore: (c) => { seen.push(c); } }),
+        createElement('input', { id: 'coin-search', defaultValue: coin?.name ?? '', 'data-share-skip': true }),
+        createElement('input', { id: 'price', type: 'number', defaultValue: '5' }))));
+      const pick = (value: string) => el.querySelector<HTMLElement>('[data-share-state]')!.setAttribute('data-value', value);
+      return { el, seen, pick };
+    };
+
+    it('travels with the link, the text in the search box does not', async () => {
+      const sender = page(null);
+      sender.pick('dogwifcoin~WIF~dogwifhat');
+      const query = new URLSearchParams(buildShareQuery(sender.el));
+      expect(query.get('_coin')).toBe('dogwifcoin~WIF~dogwifhat');
+      expect(query.has('coin-search')).toBe(false);
+
+      const receiver = page(null);
+      await restoreFromQuery(receiver.el, query);
+      expect(receiver.seen).toEqual([{ id: 'dogwifcoin', symbol: 'WIF', name: 'dogwifhat' }]);
+    });
+
+    it('is left out while it is the one the page starts with', () => {
+      expect(buildShareQuery(page({ id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' }).el)).toBe('price=5');
+    });
+
+    it.each(['../../x~X~X', 'a b~X~X', `x~X~${'y'.repeat(61)}`, 'x~~'])('ignores %s from a link', async (value) => {
+      const receiver = page(null);
+      await restoreFromQuery(receiver.el, new URLSearchParams({ _coin: value, price: '7' }));
+      expect(receiver.seen).toEqual([]);
+      expect(receiver.el.querySelector<HTMLInputElement>('#price')!.value).toBe('7');
+    });
   });
 });

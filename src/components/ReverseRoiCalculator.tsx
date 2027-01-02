@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtCoinPrice, fmtCompactUsd, loc, fmtFixed, fmtPreset } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -166,7 +167,8 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
     };
 
     // Select a coin and fetch its price + market cap
-    const selectCoin = async (coin: CoinSuggestion) => {
+    /** `keepFields`: coming back to the page or opening a shared link, where the fields hold the visitor's own numbers. */
+    const selectCoin = async (coin: CoinSuggestion, keepFields = false) => {
         setSelectedCoin(coin);
         setCoinSearch(coin.name);
         setShowSuggestions(false);
@@ -179,7 +181,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
             const price = data[coin.id]?.usd;
             const marketCap = data[coin.id]?.usd_market_cap || null;
             if (price) {
-                setCurrentPrice(String(price));
+                if (!keepFields) setCurrentPrice(String(price));
                 setCoinMarketData({ price, marketCap });
             }
         } catch {
@@ -354,6 +356,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin Search */}
                     <div className="input-group" ref={suggestionsRef}>
+                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { if (coin) void selectCoin(coin as CoinSuggestion, true); else clearCoin(); }} />
                         <label htmlFor="reverse-roi-coin-search">
                             <Search size={14} />
                             {getUiString(lang, 'Cryptocurrency (optional)')}
@@ -361,7 +364,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="coin-search-wrapper">
                             <input
                                 type="text"
-                                value={coinSearch}
+                                value={coinSearch} data-share-skip
                                 onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin (e.g. Bitcoin)...')}
                                 id="reverse-roi-coin-search"

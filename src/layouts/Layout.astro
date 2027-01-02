@@ -66,6 +66,7 @@ const shouldNoindex = noindex || !isCanonicalPath || isPruned;
 // Localized pages generate their own schemas in LocalizedCalculatorPage.astro.
 // WebApplication schemas live inline in each EN .astro page.
 import { CALCULATOR_CATEGORY, CATEGORY_NAMES } from '../data/calculator-category-map';
+import OG_IMAGES from '../data/og-images.json';
 
 const calcName = title.split(' — ')[0].split(' | ')[0].trim();
 const calcSlug = basePath.replace(/^\//, '').replace(/\/$/, '');
@@ -103,9 +104,11 @@ const breadcrumbSchema = pageType === 'calculator' ? {
   ],
 } : null;
 
-// Per-calculator OG image: use /og/{slug}.png for top-10 calculators, else default
-const OG_IMAGE_SLUGS = new Set(['profit-calculator','dca-calculator','mining-calculator','tax-calculator','staking-calculator','converter','liquidation-calculator','position-size-calculator','impermanent-loss-calculator','gas-calculator']);
-const ogImagePath = OG_IMAGE_SLUGS.has(calcSlug) ? `/og/${calcSlug}.png` : '/og-image.png';
+// Link-preview picture: the page's own, or the home page's in the same language (scripts/generate-og-images.mjs).
+// Messengers keep a picture for weeks under its address, hence the hash.
+const ogImages: Record<string, { file: string; v: string; name: string; about: string }> = OG_IMAGES;
+const ogImage = ogImages[canonicalPath] ?? ogImages[getLocalizedPath('/', lang)];
+const ogImageUrl = `https://cryptocalk.com/og/${ogImage.file}?v=${ogImage.v}`;
 
 const hreflangRegionMap: Record<string, string> = { en: 'en', ru: 'ru' };
 
@@ -278,16 +281,17 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={ogLocale} />
-    <meta property="og:image" content={`https://cryptocalk.com${ogImagePath}`} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${ogImage.name} — CryptoCalk`} />
     <meta property="og:site_name" content="CryptoCalk" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@yakovlevka3" />
     <meta name="twitter:creator" content="@yakovlevka3" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`https://cryptocalk.com${ogImagePath}`} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Schema.org: WebPage + BreadcrumbList for EN calculator pages -->
     {webPageSchema && <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />}
@@ -296,9 +300,11 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
     <script>
       import { installCoinGeckoFetchInterceptor } from '../utils/coingecko-fetch-client';
       import { protectDom } from '../utils/domGuard';
+      import { readAmountsEverywhere } from '../utils/number-entry';
 
       // Ad links and browser translation replace text nodes that React still owns (utils/domGuard.ts).
       protectDom();
+      readAmountsEverywhere();
       installCoinGeckoFetchInterceptor();
     </script>
 

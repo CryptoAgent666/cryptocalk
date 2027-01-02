@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtCoinPrice, fmtCompact, fmtCompactUsd, loc, fmtFixed, fmtUsdFixed } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -174,7 +175,8 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
         searchTimeout.current = setTimeout(() => searchCoins(value), 400);
     };
 
-    const selectCoin = async (coin: CoinSuggestion) => {
+    /** `keepFields`: coming back to the page or opening a shared link, where the fields hold the visitor's own numbers. */
+    const selectCoin = async (coin: CoinSuggestion, keepFields = false) => {
         setSelectedCoin(coin);
         setCoinSearch(coin.name);
         setShowSuggestions(false);
@@ -197,7 +199,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                     marketCap: mc,
                     circulatingSupply: supply,
                 });
-                setCirculatingSupply(String(Math.round(supply)));
+                if (!keepFields) setCirculatingSupply(String(Math.round(supply)));
             }
         } catch {
             // Silently fail
@@ -413,6 +415,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin Search */}
                     <div className="input-group" ref={suggestionsRef}>
+                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { if (coin) void selectCoin(coin as CoinSuggestion, true); else clearCoin(); }} />
                         <label htmlFor="mcap-coin-search">
                             <Search size={14} />
                             {getUiString(lang, 'Select Cryptocurrency')}
@@ -420,7 +423,7 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="coin-search-wrapper">
                             <input
                                 type="text"
-                                value={coinSearch}
+                                value={coinSearch} data-share-skip
                                 onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin (e.g. Bitcoin)...')}
                                 id="mcap-coin-search"

@@ -18,6 +18,7 @@ import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 import { finiteOr } from '../utils/input-limits';
 import { MOVES_YEARS, RISK_COLOR, RISK_LABEL, reached, riskByDistance, type RiskLevel } from '../utils/position-risk';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -292,9 +293,10 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin Search */}
                     <div className="input-group" ref={suggestionsRef}>
+                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
                         <label htmlFor="margin-coin-search"><Search size={14} /> {getUiString(lang, 'Cryptocurrency (optional)')}</label>
                         <div className="coin-search-wrapper">
-                            <input type="text" value={coinSearch} onChange={(e) => handleCoinSearch(e.target.value)}
+                            <input type="text" value={coinSearch} data-share-skip onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin...')} id="margin-coin-search" />
                             {selectedCoin && (
                                 <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>

@@ -16,6 +16,7 @@ import {
 import { withErrorBoundary } from './ErrorBoundary';
 import { AIRDROPS, AIRDROPS_AS_OF, sinceFirstDay } from '../data/airdrops';
 import { countNoun, loc, fmtCoinPrice, fmtDay, fmtDayShort, fmtPctValue, fmtPercent, fmtPreset } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -250,6 +251,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin Search */}
                     <div className="input-group" ref={dropdownRef}>
+                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setSearchQuery(coin?.name ?? ''); }} />
                         <label htmlFor="airdrop-coin-search">
                             <Search size={14} />
                             {getUiString(lang, 'Airdrop Token')}
@@ -258,7 +260,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="coin-search-wrapper">
                             <input
                                 type="text"
-                                value={searchQuery}
+                                value={searchQuery} data-share-skip
                                 onChange={(e) => searchCoins(e.target.value)}
                                 onFocus={() => suggestions.length > 0 && setShowDropdown(true)}
                                 placeholder={getUiString(lang, 'Search coin (e.g. Uniswap)...')}

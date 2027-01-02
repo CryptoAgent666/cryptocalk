@@ -1458,7 +1458,7 @@ AddType font/woff2 .woff2
   # (Cache-Tag and Cloudflare-CDN-Cache-Control never arrived, and the security headers above come from a Cloudflare rule).
   # No "s-maxage": it switches off the "stale-*" directives. Fresh for an hour; for a week after that the copy is shown at
   # once while a new one is fetched; for 30 days it is shown when the host does not answer (522).
-  <FilesMatch "(\.(html|json|txt|xml|webmanifest)|^ru\.js)$">
+  <FilesMatch "(\.(html|json|txt|xml|webmanifest)|^(ru|sw)\.js)$">
     Header set Cache-Control "public, max-age=3600, stale-while-revalidate=604800, stale-if-error=2592000"
   </FilesMatch>
   # An answer "not found" must not outlive the upload of the missing file.

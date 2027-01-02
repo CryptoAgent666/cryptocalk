@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinData {
     id: string;
@@ -224,6 +225,7 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
 
                 {/* From Selector */}
                 <div className="converter-row" ref={fromRef}>
+                    <SharedCoin name="from" coin={fromCoin} onRestore={(coin) => { if (coin) setFromCoin(POPULAR_CRYPTOS.find((c) => c.id === coin.id) ?? { ...coin, thumb: '' }); }} />
                     <label htmlFor="to-selector" className="converter-label">{getUiString(lang, 'From')}</label>
                     <button
                         className="selector-btn"
@@ -246,7 +248,7 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                                 <Search size={14} />
                                 <input
                                     type="text"
-                                    value={searchFrom}
+                                    value={searchFrom} data-share-skip
                                     onChange={(e) => handleSearchFrom(e.target.value)}
                                     placeholder={getUiString(lang, 'Search cryptocurrency...')}
                                     autoFocus
@@ -279,6 +281,7 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
 
                 {/* To Selector */}
                 <div className="converter-row" ref={toRef}>
+                    <SharedCoin name="to" coin={toCurrency} onRestore={(coin) => setToCurrency(FIAT_CURRENCIES.find((f) => f.id === coin?.id) ?? FIAT_CURRENCIES[0])} />
                     <label className="converter-label">{getUiString(lang, 'To')}</label>
                     <button
                         className="selector-btn"

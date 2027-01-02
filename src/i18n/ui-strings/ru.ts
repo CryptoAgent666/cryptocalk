@@ -8,6 +8,7 @@ const dict: Record<string, string> = {
   'Historical simulation only. Past performance does not guarantee future results. Prices from Binance, CryptoCompare and CoinGecko.': 'Это расчёт по прошлым ценам. Прошлые результаты не гарантируют будущих. Цены: Binance, CryptoCompare и CoinGecko.',
   'Prices for {coin} start on {date}, so the purchases begin on that day.': 'Цены {coin} есть с {date}, поэтому покупки начинаются с этого дня.',
   'Prices for {coin} start on {date}. Choose that day or a later one.': 'Цены {coin} есть с {date}. Выберите этот день или более поздний.',
+  "Today's prices did not load. The last price used is from {date}.": 'Сегодняшние цены не загрузились, поэтому последняя цена взята за {date}.',
   'Prices could not be loaded. Check your connection and try again.': 'Не удалось загрузить цены. Проверьте соединение и попробуйте ещё раз.',
   'Please fill in all fields.': 'Заполните все поля.',
   'Quick Scenarios': 'Быстрые сценарии',

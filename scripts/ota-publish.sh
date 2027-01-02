@@ -76,7 +76,8 @@ test -f dist/index.html || { echo "ERROR: build failed (dist/index.html missing)
 echo "==> [2/4] Zipping bundle (index.html at archive root)…"
 TMP="$(mktemp -d)"
 BUNDLE="$TMP/bundle.zip"
-( cd dist && zip -qr -X "$BUNDLE" . )
+# The link-preview pictures (og/) are for messengers, no page of the app shows them.
+( cd dist && zip -qr -X "$BUNDLE" . -x 'og/*' og-image.png )
 CHECKSUM="$(shasum -a 256 "$BUNDLE" | awk '{print $1}')"
 echo "    version=$VERSION  size=$(du -h "$BUNDLE" | awk '{print $1}')  sha256=$CHECKSUM"
 printf '{"version":"%s","checksum":"%s"}\n' "$VERSION" "$CHECKSUM" > "$TMP/$APP_KEY.json"

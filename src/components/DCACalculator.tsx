@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { getDailyCloses, PriceDataError, type PricePoint } from '../utils/cryptoPriceService';
+import { getDailyCloses, staleDay, PriceDataError, type PricePoint } from '../utils/cryptoPriceService';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import {
     TrendingUp,
@@ -16,6 +16,7 @@ import {
 import { withErrorBoundary } from './ErrorBoundary';
 import { useToday } from '../utils/use-today';
 import { fmtCoinPrice, fmtDay, fmtFixed, fmtPercent, loc, fmtSpan } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -37,6 +38,8 @@ interface DCAResult {
     lumpSumRoi: number;
     /** Set when the coin's prices begin later than the chosen date: the simulation starts there. */
     pricesFrom: number | null;
+    /** Day of the last stored price, when today's could not be loaded. */
+    pricesUntil: number | null;
 }
 
 const POPULAR_COINS: CoinSuggestion[] = [
@@ -274,6 +277,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                 lumpSumValue,
                 lumpSumRoi,
                 pricesFrom: prices[0][0] - start.getTime() > 2 * 86_400_000 ? prices[0][0] : null,
+                pricesUntil: staleDay(prices[prices.length - 1][0]),
             });
 
             setChartData(chart);
@@ -454,6 +458,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin Selector */}
                     <div className="input-group" ref={searchRef}>
+                        <SharedCoin name="coin" coin={selectedCoin} onRestore={setSelectedCoin} />
                         <label className="input-label" htmlFor="dca-coin-search">
                             <Search size={14} />
                             {getUiString(lang, 'CRYPTOCURRENCY')}
@@ -468,7 +473,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                             <div className="search-input-wrap">
                                 <input
                                     type="text"
-                                    value={coinSearch}
+                                    value={coinSearch} data-share-skip
                                     onChange={(e) => handleCoinSearch(e.target.value)}
                                     placeholder={getUiString(lang, 'Search cryptocurrency...')}
                                     className="search-input"
@@ -594,6 +599,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                     {/* Calculate Button */}
                     <button
                         className="calculate-btn"
+                        data-share-run
                         onClick={calculate}
                         disabled={loading || !selectedCoin || !startDate}
                     >
@@ -626,7 +632,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                     ) : result ? (
                         <>
                             {/* Hero */}
-                            <div className={`dca-hero ${isProfit ? 'profit' : 'loss'}`}>
+                            <div className={`dca-hero ${isProfit ? 'profit' : 'loss'}`} data-share-result>
                                 <span className="dca-hero-label">{getUiString(lang, 'Portfolio Value')}</span>
                                 <span className="dca-hero-value">
                                     {isProfit ? <TrendingUp size={24} /> : <TrendingDown size={24} />}
@@ -636,6 +642,12 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                                     {formatPercent(result.roi)} {getUiString(lang, 'ROI')}
                                 </span>
                             </div>
+
+                            {result.pricesUntil !== null && (
+                                <p className="comparison-note">
+                                    {getUiString(lang, "Today's prices did not load. The last price used is from {date}.").replace('{date}', fmtDay(result.pricesUntil, lang))}
+                                </p>
+                            )}
 
                             {result.pricesFrom !== null && selectedCoin && (
                                 <p className="comparison-note">

@@ -17,6 +17,7 @@ import {
 import { withErrorBoundary } from './ErrorBoundary';
 import { countNoun, fmtPercent, loc, fmtPctValue, fmtFixed } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -348,6 +349,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin Search */}
                     <div className="input-group" ref={suggestionsRef}>
+                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
                         <label htmlFor="position-coin-search">
                             <Search size={14} />
                             {getUiString(lang, 'Cryptocurrency (optional)')}
@@ -355,7 +357,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="coin-search-wrapper">
                             <input
                                 type="text"
-                                value={coinSearch}
+                                value={coinSearch} data-share-skip
                                 onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin (e.g. Bitcoin)...')}
                                 id="position-coin-search"

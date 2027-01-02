@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -300,6 +301,7 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin Search */}
                     <div className="input-group" ref={suggestionsRef}>
+                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
                         <label htmlFor="coin-search">
                             <Search size={14} />
                             {getUiString(lang, 'Cryptocurrency (optional)')}
@@ -307,7 +309,7 @@ function ProfitCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="coin-search-wrapper">
                             <input
                                 type="text"
-                                value={coinSearch}
+                                value={coinSearch} data-share-skip
                                 onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin (e.g. Bitcoin)...')}
                                 id="coin-search"

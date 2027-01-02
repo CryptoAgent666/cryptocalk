@@ -12,6 +12,9 @@
  * reads the same list). Any other coin is tried on Binance by its ticker, and the pair is used only
  * if it trades now and its price agrees with CoinGecko: tickers repeat, and a pair that Binance has
  * closed keeps answering with its last price.
+ *
+ * Some networks block one or both services, or let requests to them hang. Then the other one is asked
+ * after 3 seconds, and if neither answers the stored closes are used: the caller says how old they are.
  */
 import COINS from '../data/price-history-coins.json';
 
@@ -64,6 +67,16 @@ async function getJson(url: string, timeoutMs = 10_000): Promise<any> {
     } finally {
         clearTimeout(timer);
     }
+}
+
+/** Asks the second source when the first one fails or has been silent for 3 seconds. Whoever answers first wins. */
+async function withBackup<T>(first: () => Promise<T>, second: () => Promise<T>): Promise<T> {
+    const asked = first();
+    const answered = await Promise.race([
+        asked.then(() => true, () => false),
+        new Promise<false>((resolve) => setTimeout(resolve, 3_000, false)),
+    ]);
+    return answered ? asked : Promise.any([asked, second()]);
 }
 
 /** One point per UTC day, the last one of that day, in order. CoinGecko sends hours for short ranges. */
@@ -159,18 +172,19 @@ async function coinGeckoCloses(id: string, fromMs: number, toMs: number): Promis
 
 /** Closes from Binance if the coin has a pair there, otherwise (or if that fails) from CoinGecko. */
 async function liveCloses(id: string, symbol: string | undefined, fromMs: number, toMs: number): Promise<PricePoint[]> {
+    const some = async (points: Promise<PricePoint[]>) => {
+        if ((await points).length === 0) throw new Error('no prices');
+        return points;
+    };
     const pair = await pairOf(id, symbol);
-    if (pair) {
-        const points = await binanceCloses(pair, fromMs, toMs).catch(() => []);
-        if (points.length > 0) return points;
-    }
-    return coinGeckoCloses(id, fromMs, toMs).catch(() => []);
+    const gecko = () => some(coinGeckoCloses(id, fromMs, toMs));
+    return (pair ? withBackup(() => some(binanceCloses(pair, fromMs, toMs)), gecko) : gecko()).catch(() => []);
 }
 
 /**
  * Daily closes between two moments. The first point can be later than `fromMs` if the coin has no
- * earlier price. An outdated or broken series is refused: a calculator must not value a portfolio
- * at a price from months ago.
+ * earlier price, and the last one can be older than `toMs` if only the stored closes are at hand: say
+ * so next to the result (`staleDay`). Any other outdated or broken series is refused.
  */
 export async function getDailyCloses(id: string, fromMs: number, toMs: number, symbol?: string): Promise<PricePoint[]> {
     const from = startOfDay(fromMs);
@@ -180,7 +194,9 @@ export async function getDailyCloses(id: string, fromMs: number, toMs: number, s
     let points = stored.filter(([ms]) => ms >= from && ms <= toMs);
     if (lastStored === null || startOfDay(toMs) > lastStored) {
         const tailFrom = lastStored === null ? from : Math.max(from, lastStored + DAY);
-        points = points.concat(await liveCloses(id, symbol, tailFrom, toMs));
+        const live = await liveCloses(id, symbol, tailFrom, toMs);
+        if (live.length === 0 && points.length > 0) return points;
+        points = points.concat(live);
     }
 
     const outdated = points.length === 0 || toMs - points[points.length - 1][0] > (MAX_LAG_DAYS + 1) * DAY;
@@ -188,6 +204,9 @@ export async function getDailyCloses(id: string, fromMs: number, toMs: number, s
     if (outdated || broken) throw new PriceDataError('unavailable');
     return points;
 }
+
+/** The day of the last price in ms, if it is older than yesterday and cannot pass for today's. */
+export const staleDay = (lastDay: number): number | null => (startOfDay(Date.now()) - lastDay > DAY ? lastDay : null);
 
 /** The first day we have a price for, as YYYY-MM-DD, or null if nothing answers. */
 export async function getFirstPriceDay(id: string, symbol?: string): Promise<string | null> {
@@ -219,12 +238,20 @@ export async function getHistoricalPrice(id: string, date: string, symbol?: stri
     throw new PriceDataError('unavailable');
 }
 
-/** The price now: CoinGecko, then the coin's Binance pair if it still trades. */
-export async function getCurrentPrice(id: string, symbol?: string): Promise<number> {
-    const gecko = await coinGeckoPrice(id).catch(() => null);
-    if (gecko) return gecko;
-    const pair = await pairOf(id, symbol);
-    const binance = pair ? await livePairPrice(pair) : null;
-    if (binance) return binance;
-    throw new PriceDataError('unavailable');
+/**
+ * The price now: CoinGecko, then the coin's Binance pair if it still trades, then the last stored close.
+ * `stale` is the day of that close when it is too old to pass for today's price.
+ */
+export async function getLatestPrice(id: string, symbol?: string): Promise<{ price: number; stale: number | null }> {
+    const binance = async () => {
+        const pair = await pairOf(id, symbol);
+        const price = pair ? await livePairPrice(pair) : null;
+        if (!price) throw new Error('no price');
+        return price;
+    };
+    const live = await withBackup(() => coinGeckoPrice(id), binance).catch(() => null);
+    if (live) return { price: live, stale: null };
+    const last = (await storedCloses(id)).at(-1);
+    if (!last) throw new PriceDataError('unavailable');
+    return { price: last[1], stale: staleDay(last[0]) };
 }

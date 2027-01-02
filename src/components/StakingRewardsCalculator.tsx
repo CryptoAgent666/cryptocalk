@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue, fmtFixed, fmtPeriod, fmtSpan } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -44,6 +45,7 @@ const STAKING_AMOUNT_PRESETS = ['500', '1000', '2500', '5000', '10000'];
 const STAKING_SCENARIOS = [
     {
         label: 'ETH Conservative',
+        coinId: 'ethereum',
         stakingAmount: '1000',
         tokenPrice: ethx(1),
         stakingApy: '2.8',
@@ -53,6 +55,7 @@ const STAKING_SCENARIOS = [
     },
     {
         label: 'SOL Growth',
+        coinId: 'solana',
         stakingAmount: '2500',
         tokenPrice: solx(1),
         stakingApy: '5.2',
@@ -63,7 +66,8 @@ const STAKING_SCENARIOS = [
     {
         label: 'High APY 180d',
         stakingAmount: '5000',
-        tokenPrice: '10',
+        coinId: undefined, // any coin: no price, so no amount in coins
+        tokenPrice: '',
         stakingApy: '15',
         validatorFee: '8',
         stakingDays: '180',
@@ -135,6 +139,8 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
     const applyScenario = (scenario: (typeof STAKING_SCENARIOS)[number]) => {
         clearCoin();
         setShowSuggestions(false);
+        const coin = POPULAR_STAKES.find((s) => s.id === scenario.coinId);
+        if (coin) { setSelectedCoin({ id: coin.id, name: coin.name, symbol: coin.symbol }); setCoinSearch(coin.name); }
         setStakingAmount(scenario.stakingAmount);
         setTokenPrice(scenario.tokenPrice);
         setStakingApy(scenario.stakingApy);
@@ -143,7 +149,8 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
         setAutoCompound(scenario.autoCompound);
     };
     const isScenarioActive = (scenario: (typeof STAKING_SCENARIOS)[number]) => (
-        stakingAmount === scenario.stakingAmount
+        selectedCoin?.id === scenario.coinId
+        && stakingAmount === scenario.stakingAmount
         && tokenPrice === scenario.tokenPrice
         && stakingApy === scenario.stakingApy
         && validatorFee === scenario.validatorFee
@@ -269,9 +276,10 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Coin Search */}
                     <div className="input-group" ref={suggestionsRef}>
+                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
                         <label htmlFor="stk-coin-search"><Search size={14} /> {getUiString(lang, 'Or search any coin')}</label>
                         <div className="coin-search-wrapper">
-                            <input type="text" value={coinSearch} onChange={(e) => handleCoinSearch(e.target.value)}
+                            <input type="text" value={coinSearch} data-share-skip onChange={(e) => handleCoinSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin...')} id="stk-coin-search" />
                             {selectedCoin && (
                                 <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>

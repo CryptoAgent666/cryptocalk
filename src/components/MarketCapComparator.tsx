@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtCoinPrice, fmtCompact, fmtCompactUsd, loc, fmtFixed } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -287,6 +288,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                 <div className="calc-input-panel">
                     {/* Target Coin (A) Search */}
                     <div className="input-group" ref={targetSuggestionsRef}>
+                        <SharedCoin name="target" coin={targetCoin} onRestore={(coin) => { if (coin) void selectTargetCoin(coin); else clearTargetCoin(); }} />
                         <label htmlFor="mcc-target-search">
                             <Search size={14} />
                             {getUiString(lang, 'Target Token (A)')}
@@ -294,7 +296,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                         <div className="coin-search-wrapper">
                             <input
                                 type="text"
-                                value={targetSearch}
+                                value={targetSearch} data-share-skip
                                 onChange={(e) => handleTargetSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin (e.g. Dogecoin)...')}
                                 id="mcc-target-search"
@@ -349,6 +351,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Reference Coin (B) Search */}
                     <div className="input-group" ref={refSuggestionsRef}>
+                        <SharedCoin name="ref" coin={refCoin} onRestore={(coin) => { if (coin) void selectRefCoin(coin); else clearRefCoin(); }} />
                         <label htmlFor="mcc-ref-search">
                             <Search size={14} />
                             {getUiString(lang, 'Reference Token (B)')}
@@ -356,7 +359,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                         <div className="coin-search-wrapper">
                             <input
                                 type="text"
-                                value={refSearch}
+                                value={refSearch} data-share-skip
                                 onChange={(e) => handleRefSearch(e.target.value)}
                                 placeholder={getUiString(lang, 'Search coin (e.g. Ethereum)...')}
                                 id="mcc-ref-search"

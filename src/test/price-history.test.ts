@@ -104,10 +104,34 @@ describe('price service', () => {
     expect(asked.some((url) => url.includes('XMRUSDT'))).toBe(false);
   });
 
-  it('refuses a series that ends weeks ago instead of using its last price', async () => {
+  it('falls back on the stored closes and names their last day when no service answers', async () => {
     replies = (url) => (url.includes('/price-history/XMR.json') ? stored('2020-01-01', '2026-11-01', 118.7) : undefined);
+    const { getDailyCloses, getLatestPrice, staleDay } = await import('../utils/cryptoPriceService');
+    const prices = await getDailyCloses('monero', day('2024-01-01'), NOW);
+    expect(staleDay(prices.at(-1)![0])).toBe(day('2026-11-01'));
+    expect(await getLatestPrice('monero', 'XMR')).toEqual({ price: 118.7, stale: day('2026-11-01') });
+  });
+
+  it('does not call yesterday\'s close stale', async () => {
+    replies = (url) => (url.includes('/price-history/XMR.json') ? stored('2020-01-01', '2027-01-09', 118.7) : undefined);
+    const { getLatestPrice } = await import('../utils/cryptoPriceService');
+    expect(await getLatestPrice('monero')).toEqual({ price: 118.7, stale: null });
+  });
+
+  it('refuses when a service answers with a series that ended weeks ago', async () => {
+    replies = (url) => {
+      if (url.includes('/price-history/POL.json')) return stored('2024-01-01', '2026-10-01', 0.1);
+      if (url.includes('klines?symbol=POLUSDT')) return candles(url, '2024-09-13', '2026-11-20', 0.2);
+    };
     const { getDailyCloses, PriceDataError } = await import('../utils/cryptoPriceService');
-    await expect(getDailyCloses('monero', day('2024-01-01'), NOW)).rejects.toBeInstanceOf(PriceDataError);
+    await expect(getDailyCloses('polygon-ecosystem-token', day('2024-01-01'), NOW)).rejects.toBeInstanceOf(PriceDataError);
+  });
+
+  it('has nothing to fall back on for a coin without a stored file', async () => {
+    replies = () => undefined;
+    const { getDailyCloses, getLatestPrice, PriceDataError } = await import('../utils/cryptoPriceService');
+    await expect(getLatestPrice('new-coin', 'NEW')).rejects.toBeInstanceOf(PriceDataError);
+    await expect(getDailyCloses('new-coin', day('2026-01-01'), NOW, 'NEW')).rejects.toBeInstanceOf(PriceDataError);
   });
 
   const other = (binancePrice: string, closeTime: number) => (url: string) => {

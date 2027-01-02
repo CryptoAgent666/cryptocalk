@@ -20,6 +20,8 @@
 // hashrate-converter and difficulty (examples). Labels, wrapping and removed duplicate units do not move a page's date.
 // 2027-01-02 (third pass, same date): what-if and profit (returns of 2026 coin by coin), halving (examples are real miners).
 // Translated labels on Russian pages do not move a page's date.
+// 2027-01-02 (fourth pass, same date): polymarket (access in the US), yield-farming, halving and validator (wording with its date).
+// Shorter breadcrumbs do not move a page's date.
 // 2026-12-28 (fourth pass): privacy (analytics loads only after consent, own fonts) and updates; both already carried this
 // date. Labels for screen readers, field widths and the removed invisible HowTo schema do not move a page's date.
 // 2026-12-28: tax-calculator (new IRS reporting and cost-basis section, US note under the accounting methods); privacy,
@@ -200,7 +202,7 @@ export const CALCULATOR_UPDATED: Record<string, string> = {
   "options-calculator": "2027-01-02",
   "perpetual-futures-calculator": "2027-01-02",
   "pip-calculator": "2027-01-02",
-  "polymarket-odds-calculator": "2026-12-28",
+  "polymarket-odds-calculator": "2027-01-02",
   "portfolio-calculator": "2026-12-29",
   "position-size-calculator": "2027-01-02",
   "privacy": "2026-12-28",

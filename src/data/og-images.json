@@ -1,0 +1,770 @@
+{
+ "/": {
+  "file": "home.png",
+  "v": "0a8ebf11",
+  "name": "Free crypto calculators",
+  "about": "85 tools for profit, tax, mining, trading, DeFi and portfolios. No sign-up."
+ },
+ "/calculators/profit-loss/": {
+  "file": "category-profit-loss.png",
+  "v": "11082dc9",
+  "name": "Crypto Profit & Loss Calculators",
+  "about": "Profit and ROI of a trade, NFT flips, break-even price and past purchases."
+ },
+ "/calculators/converters/": {
+  "file": "category-converters.png",
+  "v": "bc340540",
+  "name": "Crypto Converters",
+  "about": "Coins to dollars and euros, satoshis, gwei and hashrate units."
+ },
+ "/calculators/mining/": {
+  "file": "category-mining.png",
+  "v": "5851ed31",
+  "name": "Crypto Mining Calculators",
+  "about": "Bitcoin, GPU and ASIC mining profit, network difficulty and the next halving."
+ },
+ "/calculators/tax-reporting/": {
+  "file": "category-tax-reporting.png",
+  "v": "aedc9e77",
+  "name": "Crypto Tax Calculators",
+  "about": "Crypto tax in 19 countries, airdrops, token vesting and inheritance."
+ },
+ "/calculators/defi-yield/": {
+  "file": "category-defi-yield.png",
+  "v": "5e970fbc",
+  "name": "DeFi & Yield Calculators",
+  "about": "Staking, pools, farming, loans and the losses that eat into yield."
+ },
+ "/calculators/trading-tools/": {
+  "file": "category-trading-tools.png",
+  "v": "9845b53d",
+  "name": "Crypto Trading Calculators",
+  "about": "Position size, stops, liquidation, funding, options and strategy statistics."
+ },
+ "/calculators/investment/": {
+  "file": "category-investment.png",
+  "v": "2d018e79",
+  "name": "Crypto Investment Calculators",
+  "about": "Regular purchases, portfolio shares, market cap and bitcoin price models."
+ },
+ "/calculators/gas-fees/": {
+  "file": "category-gas-fees.png",
+  "v": "ceb99b83",
+  "name": "Gas & Fee Calculators",
+  "about": "Network gas, exchange fees, bridges, slippage and Lightning."
+ },
+ "/profit-calculator/": {
+  "file": "profit-calculator.png",
+  "v": "5701814e",
+  "name": "Profit Calculator",
+  "about": "Profit, ROI and fees of a trade from its buy price, sell price and amount."
+ },
+ "/nft-profit-calculator/": {
+  "file": "nft-profit-calculator.png",
+  "v": "8bd7212c",
+  "name": "NFT Profit Calculator",
+  "about": "Net profit from an NFT flip after the marketplace fee, royalty and gas."
+ },
+ "/what-if/": {
+  "file": "what-if.png",
+  "v": "b2d9ae83",
+  "name": "What If Calculator",
+  "about": "What a past purchase of a coin would be worth today, at historical prices."
+ },
+ "/break-even-calculator/": {
+  "file": "break-even-calculator.png",
+  "v": "36b5fd51",
+  "name": "Break-Even Calculator",
+  "about": "The gain that recovers a loss, or the exit price that covers your trading fees."
+ },
+ "/converter/": {
+  "file": "converter.png",
+  "v": "6204dc6c",
+  "name": "Crypto Converter",
+  "about": "Any amount of a coin in dollars, euros or another coin at the current rate."
+ },
+ "/satoshi-converter/": {
+  "file": "satoshi-converter.png",
+  "v": "3bd607d1",
+  "name": "Satoshi Converter",
+  "about": "Satoshis to bitcoin, dollars or euros and back."
+ },
+ "/gwei-converter/": {
+  "file": "gwei-converter.png",
+  "v": "e0fa5859",
+  "name": "Gwei Converter",
+  "about": "Wei, gwei and ether, with their value in dollars."
+ },
+ "/hashrate-converter/": {
+  "file": "hashrate-converter.png",
+  "v": "f82de18c",
+  "name": "Hashrate Converter",
+  "about": "Hashrate units from H/s to EH/s, with typical devices for comparison."
+ },
+ "/mining-calculator/": {
+  "file": "mining-calculator.png",
+  "v": "d198b243",
+  "name": "Bitcoin Mining Calculator",
+  "about": "Daily, monthly and yearly bitcoin mining profit for a miner, power price and pool fee."
+ },
+ "/gpu-mining-calculator/": {
+  "file": "gpu-mining-calculator.png",
+  "v": "f9194f4c",
+  "name": "GPU Mining Calculator",
+  "about": "What a graphics card or a rig earns per day after electricity, with a table of 70 cards."
+ },
+ "/asic-mining-calculator/": {
+  "file": "asic-mining-calculator.png",
+  "v": "08ba3af9",
+  "name": "ASIC Mining Calculator",
+  "about": "Profit of an ASIC miner after power and pool fee, with a table of 38 models."
+ },
+ "/difficulty-calculator/": {
+  "file": "difficulty-calculator.png",
+  "v": "0c847ebc",
+  "name": "Difficulty Calculator",
+  "about": "How a change in bitcoin mining difficulty changes your daily revenue."
+ },
+ "/halving-calculator/": {
+  "file": "halving-calculator.png",
+  "v": "354af44d",
+  "name": "Bitcoin Halving Calculator",
+  "about": "Countdown to the next halving and your mining profit before and after it."
+ },
+ "/staking-calculator/": {
+  "file": "staking-calculator.png",
+  "v": "18de8826",
+  "name": "Staking Rewards Calculator",
+  "about": "Staking rewards by day, month and year after the validator commission."
+ },
+ "/impermanent-loss-calculator/": {
+  "file": "impermanent-loss-calculator.png",
+  "v": "ff787bd7",
+  "name": "Impermanent Loss Calculator",
+  "about": "How much a liquidity pool lags behind simply holding the two coins."
+ },
+ "/compound-calculator/": {
+  "file": "compound-calculator.png",
+  "v": "8ed3bd4d",
+  "name": "Compound Interest Calculator",
+  "about": "Growth of a deposit with reinvested yield and monthly contributions."
+ },
+ "/apy-apr-calculator/": {
+  "file": "apy-apr-calculator.png",
+  "v": "bfbbf2a5",
+  "name": "APY vs APR Calculator",
+  "about": "APR to APY and back for daily to yearly compounding."
+ },
+ "/yield-farming-calculator/": {
+  "file": "yield-farming-calculator.png",
+  "v": "0fdf84b7",
+  "name": "Yield Farming Calculator",
+  "about": "Net farming income after gas, harvests and impermanent loss."
+ },
+ "/uniswap-calculator/": {
+  "file": "uniswap-calculator.png",
+  "v": "74c9bec1",
+  "name": "Uniswap Fee Calculator",
+  "about": "Fees a pool position earns per day, from the pool size, volume and fee tier."
+ },
+ "/crypto-loan-calculator/": {
+  "file": "crypto-loan-calculator.png",
+  "v": "ec683045",
+  "name": "Crypto Loan Calculator",
+  "about": "Interest on a loan against crypto, and the price drops that trigger a margin call or liquidation."
+ },
+ "/tax-calculator/": {
+  "file": "tax-calculator.png",
+  "v": "45d0ae16",
+  "name": "Crypto Tax Calculator",
+  "about": "Tax on crypto gains in 19 countries, with FIFO, LIFO, HIFO or average cost."
+ },
+ "/airdrop-calculator/": {
+  "file": "airdrop-calculator.png",
+  "v": "09634502",
+  "name": "Airdrop Calculator",
+  "about": "Value of an airdrop, tax when you receive it and tax when you sell."
+ },
+ "/vesting-calculator/": {
+  "file": "vesting-calculator.png",
+  "v": "c0e5d76d",
+  "name": "Token Vesting Calculator",
+  "about": "Month-by-month unlock schedule with a cliff, a first unlock and vesting."
+ },
+ "/dca-calculator/": {
+  "file": "dca-calculator.png",
+  "v": "a01b9e37",
+  "name": "DCA Calculator",
+  "about": "Result of regular fixed purchases on real past prices, next to a lump sum."
+ },
+ "/portfolio-calculator/": {
+  "file": "portfolio-calculator.png",
+  "v": "d0839584",
+  "name": "Portfolio Allocation Calculator",
+  "about": "Share of each coin in your portfolio and how far it is from the target."
+ },
+ "/rebalancing-calculator/": {
+  "file": "rebalancing-calculator.png",
+  "v": "f9b5d4fb",
+  "name": "Rebalancing Calculator",
+  "about": "What to buy and sell to bring a portfolio back to its target shares."
+ },
+ "/market-cap-calculator/": {
+  "file": "market-cap-calculator.png",
+  "v": "c288075c",
+  "name": "Market Cap Calculator",
+  "about": "Coin price at a chosen market cap, or market cap at a chosen price."
+ },
+ "/position-size-calculator/": {
+  "file": "position-size-calculator.png",
+  "v": "7d5c788e",
+  "name": "Position Size Calculator",
+  "about": "How much to buy so that a stop-loss costs only the risk you chose."
+ },
+ "/liquidation-calculator/": {
+  "file": "liquidation-calculator.png",
+  "v": "0f7f56b5",
+  "name": "Liquidation Calculator",
+  "about": "Price at which Binance, Bybit or OKX closes a leveraged position."
+ },
+ "/funding-rate-calculator/": {
+  "file": "funding-rate-calculator.png",
+  "v": "2b0ab122",
+  "name": "Funding Rate Calculator",
+  "about": "What funding costs or pays while you hold a perpetual position."
+ },
+ "/tp-sl-calculator/": {
+  "file": "tp-sl-calculator.png",
+  "v": "bf78db91",
+  "name": "TP/SL Calculator",
+  "about": "Take-profit and stop-loss prices for the risk-to-reward ratio you want."
+ },
+ "/margin-calculator/": {
+  "file": "margin-calculator.png",
+  "v": "4704598d",
+  "name": "Margin Calculator",
+  "about": "Required margin, margin level and margin-call price of a leveraged position."
+ },
+ "/leverage-calculator/": {
+  "file": "leverage-calculator.png",
+  "v": "85ac2249",
+  "name": "Leverage Calculator",
+  "about": "Profit and loss of the same price move at different leverage."
+ },
+ "/pip-calculator/": {
+  "file": "pip-calculator.png",
+  "v": "e5a09f98",
+  "name": "Pip / Tick Value Calculator",
+  "about": "Dollar value of one price tick for your position size."
+ },
+ "/var-calculator/": {
+  "file": "var-calculator.png",
+  "v": "d5e3d465",
+  "name": "Portfolio VaR Calculator",
+  "about": "Loss your portfolio should not exceed at 90, 95 or 99% confidence."
+ },
+ "/trade-expectancy-calculator/": {
+  "file": "trade-expectancy-calculator.png",
+  "v": "5db5195a",
+  "name": "Trade Expectancy Calculator",
+  "about": "Average result per trade from your win rate and average win and loss."
+ },
+ "/sharpe-calculator/": {
+  "file": "sharpe-calculator.png",
+  "v": "91f864e8",
+  "name": "Sharpe Ratio Calculator",
+  "about": "Return per unit of volatility above the risk-free rate."
+ },
+ "/gas-calculator/": {
+  "file": "gas-calculator.png",
+  "v": "cd34d06f",
+  "name": "Gas Fee Calculator",
+  "about": "Cost of a transfer, swap or mint on Ethereum and six other networks."
+ },
+ "/exchange-fees/": {
+  "file": "exchange-fees.png",
+  "v": "aa5a7c5a",
+  "name": "Exchange Fee Comparator",
+  "about": "Fee for your trade on 10 exchanges, spot or futures, maker or taker."
+ },
+ "/bridge-comparator/": {
+  "file": "bridge-comparator.png",
+  "v": "7907b222",
+  "name": "Bridge Comparator",
+  "about": "Cheapest and fastest bridge between two networks for your amount."
+ },
+ "/slippage-calculator/": {
+  "file": "slippage-calculator.png",
+  "v": "f52c19f0",
+  "name": "DEX Slippage Calculator",
+  "about": "Price impact and minimum received for a swap in a pool of a given size."
+ },
+ "/crypto-correlation-calculator/": {
+  "file": "crypto-correlation-calculator.png",
+  "v": "7fe31885",
+  "name": "Crypto Correlation Calculator",
+  "about": "How closely two assets move together, from the returns you enter."
+ },
+ "/flash-loan-calculator/": {
+  "file": "flash-loan-calculator.png",
+  "v": "0fb845be",
+  "name": "Flash Loan Calculator",
+  "about": "Profit of a flash-loan arbitrage after the protocol fee and gas."
+ },
+ "/nft-rarity-calculator/": {
+  "file": "nft-rarity-calculator.png",
+  "v": "0bb9185b",
+  "name": "NFT Rarity Calculator",
+  "about": "Rarity score and tier of an NFT from how common its traits are."
+ },
+ "/arbitrage-calculator/": {
+  "file": "arbitrage-calculator.png",
+  "v": "2729c100",
+  "name": "Arbitrage Calculator",
+  "about": "Profit from a price gap between two exchanges after all fees."
+ },
+ "/stock-to-flow-calculator/": {
+  "file": "stock-to-flow-calculator.png",
+  "v": "886cc5a1",
+  "name": "Stock-to-Flow Calculator",
+  "about": "Bitcoin price by the Stock-to-Flow scarcity model against the real price."
+ },
+ "/options-calculator/": {
+  "file": "options-calculator.png",
+  "v": "09bb41a7",
+  "name": "Options Calculator",
+  "about": "Break-even, payoff table, Black-Scholes fair value and delta of a call or put."
+ },
+ "/tax-loss-harvesting-calculator/": {
+  "file": "tax-loss-harvesting-calculator.png",
+  "v": "991da3cb",
+  "name": "Tax Loss Harvesting Calculator",
+  "about": "US tax saved by selling losing coins, with the 30-day rule for ETF shares."
+ },
+ "/perpetual-futures-calculator/": {
+  "file": "perpetual-futures-calculator.png",
+  "v": "e07f4d7d",
+  "name": "Perpetual Futures Calculator",
+  "about": "Result of a perpetual trade after leverage, funding and fees."
+ },
+ "/grid-trading-calculator/": {
+  "file": "grid-trading-calculator.png",
+  "v": "9f7c4874",
+  "name": "Grid Trading Calculator",
+  "about": "Net profit per completed grid after fees, and the loss if the price leaves the range."
+ },
+ "/inheritance-tax-calculator/": {
+  "file": "inheritance-tax-calculator.png",
+  "v": "34c87006",
+  "name": "Inheritance Tax Calculator",
+  "about": "Inheritance tax on crypto in 8 countries, by relationship and exemption."
+ },
+ "/validator-calculator/": {
+  "file": "validator-calculator.png",
+  "v": "5f0072a6",
+  "name": "Validator Economics",
+  "about": "Yearly profit of running your own validator after hardware and other costs."
+ },
+ "/lightning-network-fee-calculator/": {
+  "file": "lightning-network-fee-calculator.png",
+  "v": "fc38574c",
+  "name": "Lightning Network Fee Calculator",
+  "about": "Lightning routing fee over several hops, next to an on-chain payment."
+ },
+ "/looping-yield-calculator/": {
+  "file": "looping-yield-calculator.png",
+  "v": "834424b2",
+  "name": "Looping Calculator",
+  "about": "Net yield, leverage and liquidation distance when you borrow and deposit again in a loop."
+ },
+ "/polymarket-odds-calculator/": {
+  "file": "polymarket-odds-calculator.png",
+  "v": "9ec86662",
+  "name": "Polymarket Odds Calculator",
+  "about": "Implied probability, payout and expected value of a Polymarket bet."
+ },
+ "/ru/": {
+  "file": "ru/home.png",
+  "v": "99a320b9",
+  "name": "Бесплатные криптокалькуляторы",
+  "about": "85 инструментов: прибыль, налоги, майнинг, трейдинг, DeFi и портфель. Без регистрации."
+ },
+ "/ru/calculators/profit-loss/": {
+  "file": "ru/category-profit-loss.png",
+  "v": "a20e572c",
+  "name": "Калькуляторы прибыли и убытков",
+  "about": "Прибыль и ROI сделки, перепродажа NFT, точка безубыточности и давние покупки."
+ },
+ "/ru/calculators/converters/": {
+  "file": "ru/category-converters.png",
+  "v": "b1f08099",
+  "name": "Конвертеры криптовалют",
+  "about": "Монеты в доллары и евро, сатоши, gwei и единицы хешрейта."
+ },
+ "/ru/calculators/mining/": {
+  "file": "ru/category-mining.png",
+  "v": "8d9e4174",
+  "name": "Калькуляторы майнинга",
+  "about": "Доход от майнинга на ASIC и видеокартах, сложность сети и халвинг."
+ },
+ "/ru/calculators/tax-reporting/": {
+  "file": "ru/category-tax-reporting.png",
+  "v": "559ad6e0",
+  "name": "Калькуляторы налогов на криптовалюту",
+  "about": "Налог на криптовалюту в 19 странах, аирдропы, вестинг и наследство."
+ },
+ "/ru/calculators/defi-yield/": {
+  "file": "ru/category-defi-yield.png",
+  "v": "7f6253e7",
+  "name": "Калькуляторы DeFi и доходности",
+  "about": "Стейкинг, пулы, фарминг, займы и потери, которые съедают доходность."
+ },
+ "/ru/calculators/trading-tools/": {
+  "file": "ru/category-trading-tools.png",
+  "v": "411d5e9c",
+  "name": "Калькуляторы для трейдинга",
+  "about": "Размер позиции, стопы, ликвидация, фандинг, опционы и статистика стратегии."
+ },
+ "/ru/calculators/investment/": {
+  "file": "ru/category-investment.png",
+  "v": "afb2e2fb",
+  "name": "Калькуляторы для инвестиций",
+  "about": "Регулярные покупки, доли портфеля, капитализация и модели цены биткоина."
+ },
+ "/ru/calculators/gas-fees/": {
+  "file": "ru/category-gas-fees.png",
+  "v": "029cde55",
+  "name": "Калькуляторы газа и комиссий",
+  "about": "Газ, комиссии бирж, мосты, проскальзывание и Lightning."
+ },
+ "/ru/kalkulyator-pribyli-kripto/": {
+  "file": "ru/profit-calculator.png",
+  "v": "cdbd8d21",
+  "name": "Калькулятор прибыли",
+  "about": "Прибыль, ROI и комиссии сделки по цене покупки, цене продажи и сумме."
+ },
+ "/ru/kalkulyator-pribyli-nft/": {
+  "file": "ru/nft-profit-calculator.png",
+  "v": "dc07b2ff",
+  "name": "Калькулятор прибыли NFT",
+  "about": "Чистая прибыль с перепродажи NFT после комиссии площадки, роялти и газа."
+ },
+ "/ru/chto-esli/": {
+  "file": "ru/what-if.png",
+  "v": "08fb2d51",
+  "name": "Калькулятор «Что если»",
+  "about": "Сколько сегодня стоила бы давняя покупка монеты, по историческим ценам."
+ },
+ "/ru/kalkulyator-bezubytochnosti/": {
+  "file": "ru/break-even-calculator.png",
+  "v": "7a10e896",
+  "name": "Калькулятор точки безубыточности",
+  "about": "Какой рост отыграет убыток и при какой цене выхода окупятся комиссии."
+ },
+ "/ru/kripto-konverter/": {
+  "file": "ru/converter.png",
+  "v": "6b8416db",
+  "name": "Криптоконвертер",
+  "about": "Любая сумма в монете — в долларах, евро или другой монете по текущему курсу."
+ },
+ "/ru/konverter-satoshi/": {
+  "file": "ru/satoshi-converter.png",
+  "v": "da0c08f7",
+  "name": "Конвертер сатоши",
+  "about": "Сатоши в биткоины, доллары или евро и обратно."
+ },
+ "/ru/konverter-gwei/": {
+  "file": "ru/gwei-converter.png",
+  "v": "74343f13",
+  "name": "Конвертер Gwei",
+  "about": "Wei, gwei и эфир — друг в друга и в долларах."
+ },
+ "/ru/konverter-heshreyta/": {
+  "file": "ru/hashrate-converter.png",
+  "v": "887d81d9",
+  "name": "Конвертер хешрейта",
+  "about": "Единицы хешрейта от H/s до EH/s, с примерами устройств."
+ },
+ "/ru/kalkulyator-mayninga-bitkoin/": {
+  "file": "ru/mining-calculator.png",
+  "v": "fb018263",
+  "name": "Калькулятор майнинга",
+  "about": "Доход от майнинга биткоина за день, месяц и год с учётом электричества и комиссии пула."
+ },
+ "/ru/kalkulyator-gpu-mayninga/": {
+  "file": "ru/gpu-mining-calculator.png",
+  "v": "269f5a2f",
+  "name": "Калькулятор майнинга видеокарт",
+  "about": "Сколько приносит видеокарта или ферма в день после электричества, с таблицей по 70 картам."
+ },
+ "/ru/kalkulyator-asic-mayninga/": {
+  "file": "ru/asic-mining-calculator.png",
+  "v": "f2ddecfd",
+  "name": "Калькулятор ASIC-майнинга",
+  "about": "Доход ASIC после электричества и комиссии пула, с таблицей 38 моделей."
+ },
+ "/ru/kalkulyator-slozhnosti-mayninga/": {
+  "file": "ru/difficulty-calculator.png",
+  "v": "9bc479b1",
+  "name": "Калькулятор сложности майнинга",
+  "about": "Как изменение сложности сети биткоина изменит ваш доход в день."
+ },
+ "/ru/kalkulyator-khalvinga-bitkoina/": {
+  "file": "ru/halving-calculator.png",
+  "v": "ab0a441c",
+  "name": "Калькулятор халвинга биткоина",
+  "about": "Сколько осталось до халвинга и как он изменит доход от майнинга."
+ },
+ "/ru/kalkulyator-stakinga/": {
+  "file": "ru/staking-calculator.png",
+  "v": "51181349",
+  "name": "Калькулятор вознаграждений за стейкинг",
+  "about": "Награды за стейкинг за день, месяц и год после комиссии валидатора."
+ },
+ "/ru/kalkulyator-nepostoyannogo-ubytka/": {
+  "file": "ru/impermanent-loss-calculator.png",
+  "v": "ee12ac73",
+  "name": "Калькулятор непостоянных потерь",
+  "about": "Насколько пул ликвидности отстаёт от простого хранения двух монет."
+ },
+ "/ru/kalkulyator-slozhnogo-procenta/": {
+  "file": "ru/compound-calculator.png",
+  "v": "cad59d83",
+  "name": "Калькулятор сложных процентов",
+  "about": "Рост вклада с реинвестированием дохода и ежемесячными взносами."
+ },
+ "/ru/kalkulyator-apy-apr/": {
+  "file": "ru/apy-apr-calculator.png",
+  "v": "2c91169b",
+  "name": "Калькулятор APY и APR",
+  "about": "Перевод APR в APY и обратно при начислении от раза в день до раза в год."
+ },
+ "/ru/kalkulyator-yield-farming/": {
+  "file": "ru/yield-farming-calculator.png",
+  "v": "6a4c8281",
+  "name": "Калькулятор фарминга",
+  "about": "Чистый доход фарминга после газа на сбор наград и непостоянных потерь."
+ },
+ "/ru/kalkulyator-komissii-uniswap/": {
+  "file": "ru/uniswap-calculator.png",
+  "v": "8a40a461",
+  "name": "Калькулятор комиссий Uniswap",
+  "about": "Сколько комиссий в день приносит позиция при заданных объёме, размере пула и ставке."
+ },
+ "/ru/kalkulyator-kripto-zayma/": {
+  "file": "ru/crypto-loan-calculator.png",
+  "v": "8f55c3d2",
+  "name": "Калькулятор криптозайма",
+  "about": "Проценты по займу под залог криптовалюты и падение цены до маржин-колла и ликвидации."
+ },
+ "/ru/kalkulyator-nalogov-kripto/": {
+  "file": "ru/tax-calculator.png",
+  "v": "41167860",
+  "name": "Налоговый калькулятор",
+  "about": "Налог на прибыль с криптовалюты в 19 странах по FIFO, LIFO, HIFO или средней цене."
+ },
+ "/ru/kalkulyator-stoimosti-airdropa/": {
+  "file": "ru/airdrop-calculator.png",
+  "v": "72eabb0a",
+  "name": "Калькулятор аирдропа",
+  "about": "Стоимость аирдропа, налог при получении и налог при продаже."
+ },
+ "/ru/kalkulyator-vestinga-tokenov/": {
+  "file": "ru/vesting-calculator.png",
+  "v": "68ae67ac",
+  "name": "Калькулятор вестинга",
+  "about": "Помесячный график разблокировки токенов с клиффом и первой разблокировкой."
+ },
+ "/ru/kalkulyator-dca/": {
+  "file": "ru/dca-calculator.png",
+  "v": "5f5ad456",
+  "name": "DCA-калькулятор",
+  "about": "Итог регулярных покупок на реальных прошлых ценах и сравнение с разовой покупкой."
+ },
+ "/ru/kalkulyator-raspredeleniya-portfelya/": {
+  "file": "ru/portfolio-calculator.png",
+  "v": "7fb0b738",
+  "name": "Калькулятор портфеля",
+  "about": "Доля каждой монеты в портфеле и отклонение от цели."
+ },
+ "/ru/kalkulyator-rebalansirovki-portfelya/": {
+  "file": "ru/rebalancing-calculator.png",
+  "v": "f5840f88",
+  "name": "Калькулятор ребалансировки",
+  "about": "Что купить и продать, чтобы вернуть портфель к целевым долям."
+ },
+ "/ru/kalkulyator-rynochnoy-kapitalizacii/": {
+  "file": "ru/market-cap-calculator.png",
+  "v": "e9737b68",
+  "name": "Калькулятор рыночной капитализации",
+  "about": "Цена монеты при заданной капитализации и наоборот."
+ },
+ "/ru/kalkulyator-razmera-pozicii/": {
+  "file": "ru/position-size-calculator.png",
+  "v": "051b27ba",
+  "name": "Калькулятор размера позиции",
+  "about": "Сколько купить, чтобы стоп-лосс стоил не больше выбранного риска."
+ },
+ "/ru/kalkulyator-likvidacii/": {
+  "file": "ru/liquidation-calculator.png",
+  "v": "b124f4a0",
+  "name": "Калькулятор ликвидации",
+  "about": "Цена, при которой Binance, Bybit или OKX закроет позицию с плечом."
+ },
+ "/ru/kalkulyator-stavki-fandinga/": {
+  "file": "ru/funding-rate-calculator.png",
+  "v": "8c2b3266",
+  "name": "Калькулятор ставки финансирования",
+  "about": "Сколько стоит или приносит фандинг, пока открыта бессрочная позиция."
+ },
+ "/ru/kalkulyator-tp-sl/": {
+  "file": "ru/tp-sl-calculator.png",
+  "v": "eb702a60",
+  "name": "Калькулятор TP/SL",
+  "about": "Цены тейк-профита и стоп-лосса под нужное соотношение риска и прибыли."
+ },
+ "/ru/kalkulyator-marzhi/": {
+  "file": "ru/margin-calculator.png",
+  "v": "9480b831",
+  "name": "Калькулятор маржи",
+  "about": "Нужная маржа, уровень маржи и цена маржин-колла для позиции с плечом."
+ },
+ "/ru/kalkulyator-kreditnogo-plecha/": {
+  "file": "ru/leverage-calculator.png",
+  "v": "27b4329b",
+  "name": "Калькулятор кредитного плеча",
+  "about": "Прибыль и убыток от одного движения цены при разном плече."
+ },
+ "/ru/kalkulyator-stoimosti-pipa/": {
+  "file": "ru/pip-calculator.png",
+  "v": "b9383272",
+  "name": "Калькулятор стоимости пипса/тика",
+  "about": "Сколько долларов стоит один шаг цены при вашем объёме."
+ },
+ "/ru/kalkulyator-stoimosti-pod-riskom/": {
+  "file": "ru/var-calculator.png",
+  "v": "87cc809e",
+  "name": "Калькулятор VaR портфеля",
+  "about": "Убыток, который портфель не превысит с вероятностью 90, 95 или 99%."
+ },
+ "/ru/kalkulyator-ozhidaniya-sdelki/": {
+  "file": "ru/trade-expectancy-calculator.png",
+  "v": "ceeaabc6",
+  "name": "Калькулятор математического ожидания",
+  "about": "Средний результат сделки по доле прибыльных и среднему выигрышу и убытку."
+ },
+ "/ru/kalkulyator-koefficienta-sharpa/": {
+  "file": "ru/sharpe-calculator.png",
+  "v": "c417e4fc",
+  "name": "Калькулятор коэффициента Шарпа",
+  "about": "Доходность на единицу волатильности сверх безрисковой ставки."
+ },
+ "/ru/kalkulyator-gas-komissii/": {
+  "file": "ru/gas-calculator.png",
+  "v": "aa0b7136",
+  "name": "Калькулятор комиссий за газ",
+  "about": "Стоимость перевода, свопа или минта в Ethereum и ещё шести сетях."
+ },
+ "/ru/sravnenie-komissiy-birzh/": {
+  "file": "ru/exchange-fees.png",
+  "v": "63d42344",
+  "name": "Сравнение комиссий бирж",
+  "about": "Комиссия за вашу сделку на 10 биржах: спот и фьючерсы, мейкер и тейкер."
+ },
+ "/ru/sravnenie-stoimosti-bridzhey/": {
+  "file": "ru/bridge-comparator.png",
+  "v": "c8b6c9de",
+  "name": "Сравнение мостов",
+  "about": "Самый дешёвый и быстрый мост между двумя сетями для вашей суммы."
+ },
+ "/ru/kalkulyator-proskalzyvaniya-dex/": {
+  "file": "ru/slippage-calculator.png",
+  "v": "6968fbc1",
+  "name": "Калькулятор проскальзывания DEX",
+  "about": "Влияние на цену и минимум к получению при обмене в пуле заданного размера."
+ },
+ "/ru/kalkulyator-korrelyacii-kripto/": {
+  "file": "ru/crypto-correlation-calculator.png",
+  "v": "d0e6bb2a",
+  "name": "Калькулятор корреляции",
+  "about": "Насколько синхронно движутся два актива — по введённым доходностям."
+ },
+ "/ru/kalkulyator-flesh-zayma/": {
+  "file": "ru/flash-loan-calculator.png",
+  "v": "6cc3d67d",
+  "name": "Калькулятор флеш-займа",
+  "about": "Прибыль арбитража с флеш-займом после комиссии протокола и газа."
+ },
+ "/ru/kalkulyator-redkosti-nft/": {
+  "file": "ru/nft-rarity-calculator.png",
+  "v": "76addd42",
+  "name": "Калькулятор редкости NFT",
+  "about": "Оценка и уровень редкости NFT по частоте его свойств в коллекции."
+ },
+ "/ru/kalkulyator-arbitrazha-kripto/": {
+  "file": "ru/arbitrage-calculator.png",
+  "v": "975216e7",
+  "name": "Калькулятор арбитража",
+  "about": "Прибыль на разнице цен двух бирж после всех комиссий."
+ },
+ "/ru/kalkulyator-stock-to-flow/": {
+  "file": "ru/stock-to-flow-calculator.png",
+  "v": "cd7a7771",
+  "name": "Модель Stock-to-Flow",
+  "about": "Цена биткоина по модели дефицита Stock-to-Flow и реальная цена."
+ },
+ "/ru/kalkulyator-opcionov-kripto/": {
+  "file": "ru/options-calculator.png",
+  "v": "73800f9e",
+  "name": "Калькулятор опционов",
+  "about": "Безубыточность, таблица выплат, цена по Блэку — Шоулзу и дельта колла или пута."
+ },
+ "/ru/kalkulyator-sbora-nalogovyh-ubytkov/": {
+  "file": "ru/tax-loss-harvesting-calculator.png",
+  "v": "245c8f6e",
+  "name": "Сбор налоговых убытков",
+  "about": "Экономия на налоге США от продажи убыточных монет и правило 30 дней для ETF."
+ },
+ "/ru/kalkulyator-bessrochnyh-fyuchersov/": {
+  "file": "ru/perpetual-futures-calculator.png",
+  "v": "2f7e8a78",
+  "name": "Бессрочные фьючерсы",
+  "about": "Итог сделки с бессрочным фьючерсом с учётом плеча, фандинга и комиссий."
+ },
+ "/ru/kalkulyator-grid-treydinga/": {
+  "file": "ru/grid-trading-calculator.png",
+  "v": "e2cd454c",
+  "name": "Грид-трейдинг",
+  "about": "Чистая прибыль за цикл после комиссий и убыток при выходе цены из диапазона."
+ },
+ "/ru/kalkulyator-naloga-na-nasledstvo-kripto/": {
+  "file": "ru/inheritance-tax-calculator.png",
+  "v": "d9e5b368",
+  "name": "Налог на наследство",
+  "about": "Налог на наследство в криптовалюте в 8 странах с учётом родства и льгот."
+ },
+ "/ru/kalkulyator-ekonomiki-validatora/": {
+  "file": "ru/validator-calculator.png",
+  "v": "eafeed0f",
+  "name": "Экономика валидатора",
+  "about": "Годовая прибыль собственного валидатора после расходов на оборудование."
+ },
+ "/ru/kalkulyator-komissiy-lightning/": {
+  "file": "ru/lightning-network-fee-calculator.png",
+  "v": "6554de45",
+  "name": "Комиссии Lightning Network",
+  "about": "Комиссия за маршрут Lightning через несколько узлов и сравнение с обычным платежом."
+ },
+ "/ru/kalkulyator-looping-dohodnosti/": {
+  "file": "ru/looping-yield-calculator.png",
+  "v": "c366c584",
+  "name": "Калькулятор лупинга",
+  "about": "Чистая доходность, плечо и запас до ликвидации при повторном займе и депозите."
+ },
+ "/ru/kalkulyator-koefficientov-polymarket/": {
+  "file": "ru/polymarket-odds-calculator.png",
+  "v": "1c3f7927",
+  "name": "Калькулятор ставок Polymarket",
+  "about": "Вероятность, выплата и ожидаемая прибыль ставки на Polymarket."
+ }
+}

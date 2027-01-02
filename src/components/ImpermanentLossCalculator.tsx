@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
+import SharedCoin from './SharedCoin';
 
 interface CoinSuggestion {
     id: string;
@@ -200,9 +201,10 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Token A Search */}
                     <div className="input-group" ref={sugRefA}>
+                        <SharedCoin name="tokenA" coin={selectedTokenA} onRestore={(coin) => { setSelectedTokenA(coin); setTokenASearch(coin?.name ?? ''); }} />
                         <label htmlFor="il-token-a"><Search size={14} /> {getUiString(lang, 'Token A (optional)')}</label>
                         <div className="coin-search-wrapper">
-                            <input type="text" value={tokenASearch} onChange={(e) => handleSearchA(e.target.value)}
+                            <input type="text" value={tokenASearch} data-share-skip onChange={(e) => handleSearchA(e.target.value)}
                                 placeholder={getUiString(lang, 'e.g. Ethereum')} id="il-token-a" />
                             {selectedTokenA && (
                                 <button className="coin-clear" onClick={() => { setSelectedTokenA(null); setTokenASearch(''); }} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
@@ -223,9 +225,10 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Token B Search */}
                     <div className="input-group" ref={sugRefB}>
+                        <SharedCoin name="tokenB" coin={selectedTokenB} onRestore={(coin) => { setSelectedTokenB(coin); setTokenBSearch(coin?.name ?? ''); }} />
                         <label htmlFor="il-token-b"><Search size={14} /> {getUiString(lang, 'Token B (optional)')}</label>
                         <div className="coin-search-wrapper">
-                            <input type="text" value={tokenBSearch} onChange={(e) => handleSearchB(e.target.value)}
+                            <input type="text" value={tokenBSearch} data-share-skip onChange={(e) => handleSearchB(e.target.value)}
                                 placeholder={getUiString(lang, 'e.g. USDC')} id="il-token-b" />
                             {selectedTokenB && (
                                 <button className="coin-clear" onClick={() => { setSelectedTokenB(null); setTokenBSearch(''); }} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>

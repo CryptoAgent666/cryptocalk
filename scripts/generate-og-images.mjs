@@ -1,61 +1,66 @@
 /**
- * Generate per-calculator OG images (1200x630 PNG) using Sharp.
- * Run: node scripts/generate-og-images.mjs
+ * Link-preview pictures (1200×630): one per calculator page and category page in each language, plus the two home pages.
+ * The words come from src/data/tool-index.ts, so a picture says what the page says; src/data/og-images.json keeps the
+ * texts and a hash of every picture, and src/test/og-images.test.ts fails when a name has changed since.
+ *
+ *   CHROME=/path/to/chrome node scripts/generate-og-images.mjs     (about 15 seconds)
+ *
+ * Chrome draws the cards with the site's own fonts, 24 on one tall page; sharp cuts them apart.
  */
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import * as lucide from 'lucide-react';
 import sharp from 'sharp';
-import { mkdirSync, existsSync } from 'fs';
-import { join } from 'path';
+import { createServer } from 'vite';
 
-const OUT_DIR = join(import.meta.dirname, '..', 'public', 'og');
-if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
+const ROOT = path.join(import.meta.dirname, '..');
+const OUT = path.join(ROOT, 'public/og');
+const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const PER_PAGE = 24;   // 24 × 630 = 15,120 px, under Chrome's limit of 16,384
 
-const CALCS = [
-  { slug: 'profit-calculator', title: 'Crypto Profit\nCalculator', icon: '💰', color: '#10b981' },
-  { slug: 'dca-calculator', title: 'DCA\nCalculator', icon: '📊', color: '#6366f1' },
-  { slug: 'mining-calculator', title: 'Bitcoin Mining\nCalculator', icon: '⛏️', color: '#f59e0b' },
-  { slug: 'tax-calculator', title: 'Crypto Tax\nCalculator', icon: '🧾', color: '#ef4444' },
-  { slug: 'staking-calculator', title: 'Staking Rewards\nCalculator', icon: '🥩', color: '#8b5cf6' },
-  { slug: 'converter', title: 'Crypto\nConverter', icon: '🔄', color: '#06b6d4' },
-  { slug: 'liquidation-calculator', title: 'Liquidation Price\nCalculator', icon: '⚠️', color: '#dc2626' },
-  { slug: 'position-size-calculator', title: 'Position Size\nCalculator', icon: '📐', color: '#0ea5e9' },
-  { slug: 'impermanent-loss-calculator', title: 'Impermanent Loss\nCalculator', icon: '💧', color: '#a855f7' },
-  { slug: 'gas-calculator', title: 'Gas Fee\nCalculator', icon: '⛽', color: '#f97316' },
-];
+const vite = await createServer({ root: ROOT, configFile: false, logLevel: 'error', server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', optimizeDeps: { noDiscovery: true } });
+const cards = (await vite.ssrLoadModule('/src/data/og-cards.ts')).ogCards();
+await vite.close();
 
-async function generateOG(calc) {
-  const lines = calc.title.split('\n');
-  const line1 = lines[0];
-  const line2 = lines[1] || '';
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const icon = (name, size, strokeWidth) => renderToStaticMarkup(createElement(lucide[name], { size, strokeWidth }));
+const fonts = fs.readFileSync(path.join(ROOT, 'src/styles/fonts.css'), 'utf8')
+  .replace(/url\('\.\.\/assets\/fonts\//g, `url('file://${ROOT}/src/assets/fonts/`).replace(/font-display: swap/g, 'font-display: block');
 
-  const svg = `
-<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${calc.color}"/>
-      <stop offset="100%" stop-color="${calc.color}88"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect x="0" y="0" width="6" height="630" fill="${calc.color}"/>
-  <rect x="60" y="520" width="120" height="4" rx="2" fill="url(#accent)"/>
-  <text x="60" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" fill="white" letter-spacing="-2">${line1}</text>
-  <text x="60" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" fill="${calc.color}" letter-spacing="-2">${line2}</text>
-  <text x="60" y="400" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#94a3b8">Free, fast, privacy-first. No signup required.</text>
-  <text x="60" y="560" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="white">Crypto<tspan fill="${calc.color}">Calk</tspan></text>
-  <text x="1140" y="560" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#64748b" text-anchor="end">cryptocalk.com</text>
-</svg>`;
+const page = (list) => `<!doctype html><meta charset="utf-8"><style>${fonts}
+*{box-sizing:border-box;margin:0}body{width:1200px;font-family:'DM Sans','Onest',sans-serif}
+.card{position:relative;width:1200px;height:630px;padding:64px 72px;background:#f4fafb;color:#1a1a2e;display:flex;flex-direction:column;overflow:hidden}
+.text{width:700px;flex:1;display:flex;flex-direction:column;justify-content:center}
+h1{font:700 74px/1.06 'Plus Jakarta Sans','Onest',sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.long h1{font-size:60px}p{margin-top:28px;font-size:32px;line-height:1.38;color:#4b5563;text-wrap:pretty}
+.brand{display:flex;align-items:center;gap:16px;font:700 32px 'Plus Jakarta Sans',sans-serif}.brand b{color:#0e7490}
+.brand i{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;background:#0e7490;color:#fff}
+.side{position:absolute;right:0;top:0;bottom:0;width:330px;background:#0e7490;color:#fff;display:grid;place-items:center}
+</style>${list.map((c) => `<div class="card${Math.max(...c.name.split(/\s/).map((w) => w.length)) > 15 || c.name.length > 30 ? ' long' : ''}"><div class="text"><h1>${esc(c.name)}</h1><p>${esc(c.about)}</p></div><div class="brand"><i>${icon('Calculator', 30, 2)}</i><span>Crypto<b>Calk</b></span></div><div class="side">${icon(c.icon, 170, 1.4)}</div></div>`).join('')}`;
 
-  const outPath = join(OUT_DIR, `${calc.slug}.png`);
-  await sharp(Buffer.from(svg)).png({ quality: 90 }).toFile(outPath);
-  console.log(`  ${calc.slug}.png`);
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'og-'));
+const index = {};
+const written = new Set();
+for (let i = 0; i < cards.length; i += PER_PAGE) {
+  const list = cards.slice(i, i + PER_PAGE);
+  fs.writeFileSync(`${tmp}/p.html`, page(list));
+  execFileSync(CHROME, ['--headless', '--hide-scrollbars', '--allow-file-access-from-files', '--force-device-scale-factor=1', `--user-data-dir=${tmp}/u`,
+    `--window-size=1200,${630 * list.length}`, '--virtual-time-budget=3000', `--screenshot=${tmp}/p.png`, `file://${tmp}/p.html`], { stdio: 'ignore' });
+  for (const [k, card] of list.entries()) {
+    const png = await sharp(`${tmp}/p.png`).extract({ left: 0, top: 630 * k, width: 1200, height: 630 }).png({ palette: true, colours: 64, effort: 10 }).toBuffer();
+    const file = path.join(OUT, card.file);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, png);
+    written.add(file);
+    index[card.path] = { file: card.file, v: createHash('sha256').update(png).digest('hex').slice(0, 8), name: card.name, about: card.about };
+  }
 }
-
-console.log('Generating OG images...');
-for (const calc of CALCS) {
-  await generateOG(calc);
-}
-console.log(`Done! ${CALCS.length} images in public/og/`);
+fs.rmSync(tmp, { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'src/data/og-images.json'), `${JSON.stringify(index, null, 1)}\n`);
+const extra = fs.readdirSync(OUT, { recursive: true }).map((f) => path.join(OUT, f)).filter((f) => f.endsWith('.png') && !written.has(f));
+console.log(`${cards.length} pictures, ${Math.round([...written].reduce((s, f) => s + fs.statSync(f).size, 0) / 1024)} KB${extra.length ? `; no page uses ${extra.map((f) => path.relative(OUT, f)).join(', ')}` : ''}`);

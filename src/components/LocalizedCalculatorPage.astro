@@ -170,7 +170,8 @@ function buildHeadings(lt: string, lang: Lang) {
 }
 
 // The title without its search tail, and in Russian without the capital letter in mid-sentence.
-const toolTitle = localizedTitle.replace(/( — |: ).*$/, '').replace(/^\p{Lu}/u, (c) => (lang === 'ru' ? c.toLowerCase() : c));
+const toolName = localizedTitle.replace(/( — |: ).*$/, '');
+const toolTitle = toolName.replace(/^\p{Lu}/u, (c) => (lang === 'ru' ? c.toLowerCase() : c));
 const baseH = buildHeadings(toolTitle, lang);
 
 // Per-calculator heading overrides to reduce template uniformity across pages.
@@ -324,8 +325,8 @@ const breadcrumbItems = [
   { "@type": "ListItem", position: 1, name: "CryptoCalk", item: homeUrl },
   ...(categoryHubUrl
     ? [{ "@type": "ListItem", position: 2, name: categoryName, item: categoryHubUrl },
-       { "@type": "ListItem", position: 3, name: localizedTitle, item: pageUrl }]
-    : [{ "@type": "ListItem", position: 2, name: localizedTitle, item: pageUrl }]),
+       { "@type": "ListItem", position: 3, name: toolName, item: pageUrl }]
+    : [{ "@type": "ListItem", position: 2, name: toolName, item: pageUrl }]),
 ];
 
 const breadcrumbSchema = {
@@ -420,7 +421,7 @@ const howToSchema = howToSteps.length >= 3 ? {
           </>
         )}
         <ChevronRight size={12} />
-        <a href={pagePath} aria-current="page">{localizedTitle}</a>
+        <a href={pagePath} aria-current="page">{toolName}</a>
       </div>
     </nav>
 
