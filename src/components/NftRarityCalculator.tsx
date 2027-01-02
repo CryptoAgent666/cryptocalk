@@ -65,6 +65,14 @@ const SCENARIOS = [
     },
 ] as const;
 
+const START_TRAITS = [
+    { id: 0, name: 'Background', count: '2500' },
+    { id: 1, name: 'Body', count: '1500' },
+    { id: 2, name: 'Eyes', count: '800' },
+    { id: 3, name: 'Mouth', count: '2000' },
+    { id: 4, name: 'Hat', count: '500' },
+];
+
 function getRarityTier(score: number, numTraits: number): string {
     // Normalize score by number of traits for tier calculation
     // Each trait contributes 1/frequency, so a perfectly common NFT with all 50% traits scores numTraits * 2
@@ -77,26 +85,22 @@ function getRarityTier(score: number, numTraits: number): string {
 }
 
 function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
+    /** The trait names are the visitor's own text, so the examples are filled in the language of the page. */
+    const named = (list: readonly Trait[]): Trait[] => list.map((t) => ({ ...t, name: getUiString(lang, t.name) }));
     const [collectionSize, setCollectionSize] = useState('10000');
-    const [traits, setTraits] = useState<Trait[]>([
-        { id: 0, name: 'Background', count: '2500' },
-        { id: 1, name: 'Body', count: '1500' },
-        { id: 2, name: 'Eyes', count: '800' },
-        { id: 3, name: 'Mouth', count: '2000' },
-        { id: 4, name: 'Hat', count: '500' },
-    ]);
+    const [traits, setTraits] = useState<Trait[]>(() => named(START_TRAITS));
 
     const loc = lang === 'en' ? 'en-US' : lang;
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setCollectionSize(s.collectionSize);
-        setTraits(s.traits.map((t) => ({ ...t })));
+        setTraits(named(s.traits));
     };
 
     const isScenarioActive = (s: (typeof SCENARIOS)[number]) =>
         collectionSize === s.collectionSize &&
         traits.length === s.traits.length &&
-        traits.every((t, i) => t.name === s.traits[i]?.name && t.count === String(s.traits[i]?.count));
+        traits.every((t, i) => t.name === getUiString(lang, s.traits[i]?.name ?? '') && t.count === String(s.traits[i]?.count));
 
     const updateTrait = (id: number, field: 'name' | 'count', value: string) => {
         setTraits((prev) =>
@@ -155,13 +159,7 @@ function NftRarityCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setCollectionSize('10000');
-        setTraits([
-            { id: 0, name: 'Background', count: '2500' },
-            { id: 1, name: 'Body', count: '1500' },
-            { id: 2, name: 'Eyes', count: '800' },
-            { id: 3, name: 'Mouth', count: '2000' },
-            { id: 4, name: 'Hat', count: '500' },
-        ]);
+        setTraits(named(START_TRAITS));
     };
 
     const formatNumber = (n: number, decimals = 2) => {

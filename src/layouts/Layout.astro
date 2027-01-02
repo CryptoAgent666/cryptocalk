@@ -416,6 +416,40 @@ const hreflangBasePath = normalizeBasePathForHreflang(basePath);
         document.addEventListener('astro:after-swap', init);
       })();
     </script>
+    <!-- A calculator is drawn by the server and comes alive when its files arrive. If one of them hangs on the way from the
+         host (522, January 2027), the buttons do nothing and nothing says why: after 8 seconds say it and offer a reload. -->
+    <script is:inline>
+      (() => {
+        const T = document.documentElement.lang === 'ru'
+          ? ['Калькулятор ещё не загрузился: сервер отвечает медленно.', 'Обновить страницу']
+          : ['This calculator has not loaded yet: the server answers slowly.', 'Reload the page'];
+        const dead = () => document.querySelector('.calculator-section astro-island[ssr]');
+        let box = null;
+        const show = () => {
+          const island = dead();
+          if (box || !island) return;
+          box = document.createElement('div');
+          box.className = 'calc-stalled';
+          box.setAttribute('role', 'status');
+          const p = document.createElement('p');
+          p.textContent = T[0];
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = T[1];
+          b.addEventListener('click', () => location.reload());
+          box.append(p, b);
+          island.before(box);
+          const timer = setInterval(() => {
+            if (dead()) return;
+            clearInterval(timer);
+            box.remove();
+            box = null;
+          }, 500);
+        };
+        setTimeout(show, 8000);
+        window.addEventListener('astro:hydration-error', show);
+      })();
+    </script>
     <!-- Open external links in system browser (Capacitor app support) -->
     <script is:inline>
       document.addEventListener('click', function(e) {

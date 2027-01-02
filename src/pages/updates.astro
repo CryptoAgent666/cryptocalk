@@ -22,6 +22,7 @@ const webPageSchema = {
   inLanguage: 'en',
   dateModified: '2027-01-02T00:00:00+00:00',
 };
+import { RETURNS_YEAR, YEAR_SUMMARY } from '../data/coin-returns';
 ---
 
 <Layout
@@ -37,6 +38,20 @@ const webPageSchema = {
     </header>
 
     <div class="updates-content">
+
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2027-01-02">January 2, 2027</time>
+        </div>
+        <h2>What {YEAR_SUMMARY.coins} Coins Did in {RETURNS_YEAR}</h2>
+        <ul>
+          <li><strong>New table:</strong> the <a href="/what-if/#returns">What If page</a> lists the price change of {YEAR_SUMMARY.coins} coins over {RETURNS_YEAR}, what $1,000 invested three and five years ago was worth at the end of the year, and how far each coin is below its highest price. {YEAR_SUMMARY.up} of them ended the year higher than they began it.</li>
+          <li><strong>Profit by coin:</strong> the <a href="/profit-calculator/#by-coin">table on the profit page</a> shows the same figures next to the fees and delays of each coin, and Siacoin was added.</li>
+          <li><strong>Longer price history:</strong> 14 more coins, among them Bonk, Tezos, Algorand, VeChain and Bittensor, open in <a href="/dca-calculator/">DCA</a> and What If from the day they were listed. What If now opens with $1,000 in Bitcoin five years ago, so one press gives an answer.</li>
+          <li><strong>Examples from real miners:</strong> the <a href="/asic-mining-calculator/#mining-roi-calculator">payback tab</a> opened with round figures that belonged to no real machine: $5,000 of equipment, $300 a month. Its examples now take the price, income and power of an Antminer S21 and S21 XP. The <a href="/halving-calculator/">halving calculator</a> has the same miners on its buttons.</li>
+          <li><strong>Slow connections:</strong> if the files of a calculator do not arrive, the page now says so and offers to reload, instead of showing buttons that do nothing.</li>
+        </ul>
+      </article>
 
       <article class="update-entry">
         <div class="update-date">

@@ -39,5 +39,19 @@
   { "id": "polygon-ecosystem-token", "file": "POL", "pair": "POLUSDT", "before": { "pair": "MATICUSDT", "per": 1 } },
   { "id": "render-token", "file": "RENDER", "pair": "RENDERUSDT", "before": { "pair": "RNDRUSDT", "per": 1 } },
   { "id": "the-open-network", "file": "GRAM", "pair": "GRAMUSDT", "before": { "pair": "TONUSDT", "per": 1 } },
-  { "id": "sky", "file": "SKY", "pair": "SKYUSDT", "before": { "pair": "MKRUSDT", "per": 24000 } }
+  { "id": "sky", "file": "SKY", "pair": "SKYUSDT", "before": { "pair": "MKRUSDT", "per": 24000 } },
+  { "id": "bonk", "file": "BONK", "pair": "BONKUSDT" },
+  { "id": "nervos-network", "file": "CKB", "pair": "CKBUSDT" },
+  { "id": "tezos", "file": "XTZ", "pair": "XTZUSDT" },
+  { "id": "zilliqa", "file": "ZIL", "pair": "ZILUSDT" },
+  { "id": "ankr", "file": "ANKR", "pair": "ANKRUSDT" },
+  { "id": "siacoin", "file": "SC", "pair": "SCUSDT" },
+  { "id": "algorand", "file": "ALGO", "pair": "ALGOUSDT" },
+  { "id": "vechain", "file": "VET", "pair": "VETUSDT" },
+  { "id": "bittensor", "file": "TAO", "pair": "TAOUSDT" },
+  { "id": "worldcoin-wld", "file": "WLD", "pair": "WLDUSDT" },
+  { "id": "ethena", "file": "ENA", "pair": "ENAUSDT" },
+  { "id": "ondo-finance", "file": "ONDO", "pair": "ONDOUSDT" },
+  { "id": "jupiter-exchange-solana", "file": "JUP", "pair": "JUPUSDT" },
+  { "id": "quant-network", "file": "QNT", "pair": "QNTUSDT" }
 ]

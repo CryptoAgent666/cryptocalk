@@ -12,6 +12,7 @@
 #
 # Usage:  bash scripts/deploy.sh            # build + deploy
 #         bash scripts/deploy.sh --no-build # deploy existing dist/
+#         bash scripts/deploy.sh --no-build --purge-all # also empty Cloudflare of the hashed files
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -100,9 +101,15 @@ echo "▶ Deploying (assets first, then HTML)…"
 lftp -f "$LFTP_SCRIPT"
 echo "✅ Deploy complete."
 
-# --- Cloudflare cache purge: edge-cached HTML must refresh to reflect this deploy.
+# --- Cloudflare cache purge: pages in Cloudflare's cache must refresh to reflect this deploy.
+# Only what carries the label "page" (public/.htaccess sets Cache-Tag on everything except the hashed files in _astro).
+# A hashed file never changes, so throwing it out only made every visitor wait for the host again, and when the host
+# hung (522) the calculator stayed dead. `--purge-all` still empties everything: needed once after the label was
+# introduced (2 January 2027), because files cached before that do not carry it.
 # Needs a gitignored .cf-credentials with:  zone_id=<id>   api_token=<token with Zone:Cache Purge>
 # Without it this step is skipped (no-op), so the script stays usable as-is.
+PURGE='{"tags":["page"]}'
+for arg in "$@"; do if [ "$arg" = "--purge-all" ]; then PURGE='{"purge_everything":true}'; fi; done
 CF_CREDS=".cf-credentials"
 if [ -f "$CF_CREDS" ]; then
   eval "$(grep -E '^(zone_id|api_token)=' "$CF_CREDS" | sed 's/^/CF_/')"
@@ -110,28 +117,18 @@ if [ -f "$CF_CREDS" ]; then
     echo "▶ Purging Cloudflare cache…"
     CF_RESP="$(curl -s -X POST "https://api.cloudflare.com/client/v4/zones/${CF_zone_id}/purge_cache" \
       -H "Authorization: Bearer ${CF_api_token}" -H "Content-Type: application/json" \
-      --data '{"purge_everything":true}')"
+      --data "$PURGE")"
     if echo "$CF_RESP" | grep -q '"success":true'; then echo "✅ Cloudflare cache purged."; else echo "⚠️ Cloudflare purge failed: $CF_RESP"; fi
   fi
 else
   echo "ℹ️ No .cf-credentials — skipping Cloudflare purge (add zone_id + api_token to enable edge-cache refresh)."
 fi
 
-# --- STEP 3b: re-warm the edge for the pages that matter ---
-# A purge_everything leaves every HTML page cold, and Cloudflare evicts unpopular objects
-# anyway — a 2026-08-23 crawl of all 294 sitemap URLs got cf-cache MISS on 291 of them, with
-# origin TTFB p90 1.77s (warm hits are ~0.1s). The first visitor to a long-tail calculator
-# pays that. Warming the sitemap costs one cheap GET per URL and runs after the purge.
-echo "▶ Warming edge cache from sitemap…"
-# NB: the sitemap is emitted as ONE long line, so a line-based sed only ever returns a single
-# match (that bug shipped in the first version of this step and warmed exactly 1 URL).
-warm_urls="$(grep -o '<loc>[^<]*</loc>' dist/sitemap-0.xml 2>/dev/null | sed 's:</\?loc>::g' || true)"
-warm_n=0
-for u in $warm_urls; do
-  curl -s -o /dev/null --max-time 20 -A "CryptoCalk-cache-warmer" "$u" || true
-  warm_n=$((warm_n+1))
-done
-if [ "$warm_n" -gt 0 ]; then echo "✅ Warmed $warm_n URLs."; else echo "ℹ️ No dist/sitemap-0.xml — skipped warming."; fi
+# --- STEP 3b: put pages and files back into Cloudflare's cache, and check that each of them arrived ---
+# Cloudflare drops what is rarely opened (a crawl on 2026-08-23 got MISS on 291 of 294 pages, 1.8 s instead of 0.1), and
+# some requests to the host hang. The script repeats until the answer comes from the cache. See scripts/warm-edge.mjs.
+echo "▶ Warming Cloudflare's cache (pages, scripts, price history)…"
+node scripts/warm-edge.mjs || echo "⚠️ Some files answer 404: they did not reach the host, run the deploy again."
 
 # --- STEP 3c: IndexNow — tell Bing/Copilot (and Yandex) which pages actually changed ---
 # The key file /7397f0c5ed569a8e602961eac8858f4b.txt has been deployed since the Bing Webmaster
@@ -171,18 +168,4 @@ PY
   fi
 else
   echo "ℹ️ Missing dist/sitemap-0.xml or the IndexNow key file — skipping IndexNow."
-fi
-
-# --- STEP 4: verify no _astro chunk 404s through the CDN ---
-echo "▶ Verifying _astro chunks через CDN…"
-miss=0
-for f in $(ls dist/_astro/*.js | xargs -n1 basename); do
-  code=$(curl -s -o /dev/null -w "%{http_code}" "https://cryptocalk.com/_astro/$f" 2>/dev/null || true)
-  if [ "$code" = "404" ]; then echo "  ⚠️ 404 (CDN cache): $f"; miss=$((miss+1)); fi
-done
-if [ "$miss" -gt 0 ]; then
-  echo "⚠️ $miss chunk(s) return 404 via CDN — likely Cloudflare negative-cache."
-  echo "   Files exist on origin. Purge Cloudflare cache for /_astro/* to fix."
-else
-  echo "✅ All chunks 200 via CDN."
 fi

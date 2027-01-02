@@ -13,6 +13,7 @@ const LN_SCENARIOS = [
 ] as const;
 
 function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
+  const sat = lang === 'ru' ? 'сат' : 'sat';
   const [amountSat, setAmountSat] = useState('100000');
   const [baseFeeMsat, setBaseFeeMsat] = useState('1000');
   const [ppm, setPpm] = useState('100');
@@ -103,7 +104,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
                 <button key={p}
                   className={`pill-btn ${amountSat === p ? 'active' : ''}`} aria-pressed={amountSat === p}
                   onClick={() => setAmountSat(p)}>
-                  {parseInt(p).toLocaleString(loc(lang))} sat
+                  {parseInt(p).toLocaleString(loc(lang))} {sat}
                 </button>
               ))}
             </div>
@@ -113,13 +114,13 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
           </div>
 
           <div className="input-group">
-            <label htmlFor="ln-base">{getUiString(lang, 'Base Fee')} (msat)</label>
+            <label htmlFor="ln-base">{getUiString(lang, 'Base Fee')} ({lang === 'ru' ? 'мсат' : 'msat'})</label>
             <div className="pills-row">
               {['0', '1000', '5000'].map((p) => (
                 <button key={p}
                   className={`pill-btn ${baseFeeMsat === p ? 'active' : ''}`} aria-pressed={baseFeeMsat === p}
                   onClick={() => setBaseFeeMsat(p)}>
-                  {p === '0' ? (lang === 'ru' ? '0' : 'Zero') : `${parseInt(p) / 1000} sat`}
+                  {p === '0' ? (lang === 'ru' ? '0' : 'Zero') : `${parseInt(p) / 1000} ${sat}`}
                 </button>
               ))}
             </div>
@@ -178,7 +179,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
             <>
               <div className={`result-hero ${result.feePctOfPayment < 1 ? 'profit' : result.feePctOfPayment < 5 ? '' : 'loss'}`}>
                 <span className="result-hero-label">{getUiString(lang, 'Total LN Fee')}</span>
-                <span className="result-hero-value"><Zap size={28} />{fmtFixed(result.totalFeeSat, 2, lang)} sat</span>
+                <span className="result-hero-value"><Zap size={28} />{fmtFixed(result.totalFeeSat, 2, lang)} {sat}</span>
                 <span className={`result-hero-roi ${result.feePctOfPayment < 1 ? 'profit' : result.feePctOfPayment < 5 ? '' : 'loss'}`}>
                   {formatUSD(result.totalFeeUsd)} · {getUiString(lang, result.rating)}
                 </span>
@@ -187,7 +188,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
               <div className="result-breakdown">
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Fee per hop')}</span>
-                  <span className="result-value">{fmtFixed(result.feePerHopSat, 2, lang)} sat</span>
+                  <span className="result-value">{fmtFixed(result.feePerHopSat, 2, lang)} {sat}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Fee % of payment')}</span>
@@ -202,7 +203,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
                 <div className="result-divider" />
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Typical on-chain fee')}</span>
-                  <span className="result-value">{result.typicalOnchainSat.toLocaleString(loc(lang))} sat ({formatUSD(result.typicalOnchainUsd)})</span>
+                  <span className="result-value">{result.typicalOnchainSat.toLocaleString(loc(lang))} {sat} ({formatUSD(result.typicalOnchainUsd)})</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'LN savings vs on-chain')}</span>

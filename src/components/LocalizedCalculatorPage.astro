@@ -14,6 +14,7 @@ import GpuTables from './GpuTables.astro';
 import AsicTable from './AsicTable.astro';
 import PowerPrices from './PowerPrices.astro';
 import MiningRules from './MiningRules.astro';
+import CoinReturns from './CoinReturns.astro';
 import { POPULAR_BTC } from '../data/asic-miners';
 import DataVerification from "./DataVerification.astro";
 import { LEDGER_COMPONENT_BY_SLUG } from "../data/source-ledger";
@@ -475,6 +476,8 @@ const howToSchema = howToSteps.length >= 3 ? {
         {slug === 'mining-calculator' && <><AsicTable lang={lang === 'ru' ? 'ru' : 'en'} models={POPULAR_BTC} /><PowerPrices lang={lang === 'ru' ? 'ru' : 'en'} />{lang === 'ru' && <MiningRules />}</>}
         {slug === 'asic-mining-calculator' && <AsicTable lang={lang === 'ru' ? 'ru' : 'en'} />}
         {slug === 'gpu-mining-calculator' && <GpuTables lang={lang === 'ru' ? 'ru' : 'en'} />}
+        {slug === 'what-if' && <CoinReturns lang={lang === 'ru' ? 'ru' : 'en'} />}
+        {slug === 'profit-calculator' && <CoinReturns lang={lang === 'ru' ? 'ru' : 'en'} coins={['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'ADA', 'TRX', 'LINK', 'LTC', 'GRAM', 'ZEC']} />}
         {/* On a phone everything below this mark is folded (Layout.astro) */}
         <div data-guide-rest hidden></div>
 

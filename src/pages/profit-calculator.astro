@@ -15,6 +15,16 @@ import TradeWaterfall from '../components/diagrams/TradeWaterfall.astro';
 import LongShortPayoff from '../components/diagrams/LongShortPayoff.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
+import { RETURNS_YEAR, YEAR_SUMMARY, coinReturn } from '../data/coin-returns';
+
+const year = (symbol: string) => {
+  const v = Math.round((coinReturn(symbol).y1 ?? 0) * 100);
+  return `${v < 0 ? '−' : '+'}${Math.abs(v)}%`;
+};
+const below = (symbol: string) => {
+  const { price, peak } = coinReturn(symbol);
+  return peak ? `${((1 - price / peak.price) * 100).toFixed(1)}%` : '—';
+};
 
 // Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
 const buildDate = CALCULATOR_UPDATED['profit-calculator'] ?? '2026-08-23';
@@ -23,7 +33,7 @@ const buildDate = CALCULATOR_UPDATED['profit-calculator'] ?? '2026-08-23';
 const FAQ: FaqItem[] = withMarket([
   { q: "How much profit will I make if Bitcoin goes up 10%?", a: "That depends on your investment amount and fees. If you invested $1,000 in Bitcoin and it rises 10%, your gross profit is $100. After typical exchange fees of 0.1% on entry and exit ($2 total), your net profit is about $98 with an ROI of 9.8%. Use this crypto profit calculator to model any percentage gain with your exact investment amount and fee structure." },
   { q: "How do I calculate my crypto profit and loss?", a: "Multiply your number of coins by the difference between your sell price and buy price, then subtract trading fees. For example, if you bought 0.5 ETH at $2,000 and sold at $2,500, your gross profit is $250 minus fees on both trades. Our calculator handles this automatically, including separate entry and exit fee inputs." },
-  { q: "What is a good ROI on crypto?", a: "ROI benchmarks vary by strategy and timeframe. Day traders typically target 1-5% per trade, while swing traders aim for 10-30% over days or weeks. Bitcoin itself gained 156% in 2023 and 121% in 2024, then lost 6% in 2025 and 44% in 2026, so a single year says little. An ROI above 100% in a single year is considered exceptional." },
+  { q: "What is a good ROI on crypto?", a: "Compare it with simply holding Bitcoin over the same time. Bitcoin gained 156% in 2023 and 121% in 2024, then lost 6% in 2025 and 44% in 2026, so a single year says little. A trade that earned less than holding did, after fees, was not worth its risk." },
   { q: "Should I calculate profit before or after taxes?", a: "This calculator shows pre-tax profit. Your actual take-home profit depends on your country's capital gains tax rate, which ranges from 0% (Germany for holdings over 1 year) to 37% (US short-term). For after-tax estimates, use our <a href=\"/tax-calculator/\">Crypto Tax Calculator</a> alongside this tool to see what you actually keep." },
   { q: "How do exchange fees affect my crypto profit?", a: "Exchange fees reduce your profit on every trade. With 0.1% maker fees on Binance, a $10,000 round-trip trade costs $20 in fees. On Coinbase Advanced at its 0.90% US entry taker fee, that same trade costs $180. Over 50 round trips a month, the gap is $8,000. Always factor in both entry and exit fees when calculating true net profit." },
 ]);
@@ -135,71 +145,101 @@ const LD_1 = faqPageSchema(FAQ);
         <p><strong>Note:</strong> Toggle between Long and Short mode to see how your profit or loss changes based on your trading strategy. The calculator instantly updates all values as you type.</p>
 
         <h2 id="by-coin">Which coin are you calculating profit for?</h2>
-        <p>The arithmetic below is identical for every asset — price in, price out, fees off. What differs per coin is <em>which costs and delays you must include</em> before the number means anything. Search any of these in the calculator above to auto-fill its live price, then apply the caveat in the last column.</p>
+        <p>The arithmetic below is identical for every asset — price in, price out, fees off. What differs per coin is <em>which costs and delays you must include</em> before the number means anything. Search any of these in the calculator above to auto-fill its live price, then apply the caveat in the last column. {RETURNS_YEAR} is the price change over that year, and “Below its peak” compares the price on 31 December {RETURNS_YEAR} with the highest daily close of the coin.</p>
         <div class="table-responsive">
           <table>
             <thead>
-              <tr><th>Coin</th><th>Network &amp; gas token</th><th>What changes your profit math</th></tr>
+              <tr><th>Coin</th><th>Network &amp; gas token</th><th>{RETURNS_YEAR}</th><th>Below its peak</th><th>What changes your profit math</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td id="ada-profit-calculator"><strong>Cardano (ADA)</strong></td>
                 <td>Cardano · fees in ADA</td>
+                <td>{year('ADA')}</td>
+                <td>{below('ADA')}</td>
                 <td>Amounts are denominated to 6 decimals (lovelace). Delegated ADA is never locked, so staking rewards accrue while you hold — count them as part of the return, not just the price difference.</td>
               </tr>
               <tr>
                 <td id="atom-profit-calculator"><strong>Cosmos (ATOM)</strong></td>
                 <td>Cosmos Hub · fees in ATOM</td>
+                <td>{year('ATOM')}</td>
+                <td>{below('ATOM')}</td>
                 <td>Staked ATOM has a <strong>21-day unbonding period</strong>. Your exit price is the price 21 days after you decide to sell, not the price on screen — model the worst case before treating staking yield as free money.</td>
               </tr>
               <tr>
                 <td id="sui-profit-calculator"><strong>Sui (SUI)</strong></td>
                 <td>Sui · fees in SUI (9 decimals, MIST)</td>
+                <td>{year('SUI')}</td>
+                <td>{below('SUI')}</td>
                 <td>Staking runs on epochs, so rewards and withdrawals land on epoch boundaries rather than instantly.</td>
               </tr>
               <tr>
                 <td id="link-profit-calculator"><strong>Chainlink (LINK)</strong></td>
                 <td>Ethereum ERC-20 · gas paid in <strong>ETH</strong></td>
+                <td>{year('LINK')}</td>
+                <td>{below('LINK')}</td>
                 <td>You need an ETH balance to move LINK at all. On-chain entry and exit cost ETH, so your true fee is the exchange fee <em>plus</em> gas priced in a different asset.</td>
               </tr>
               <tr>
                 <td id="bonk-profit-calculator"><strong>Bonk (BONK)</strong></td>
                 <td>Solana SPL · fees in SOL</td>
+                <td>{year('BONK')}</td>
+                <td>{below('BONK')}</td>
                 <td>Prices quote in small fractions of a cent, so rounding and quoted precision matter more than the fee itself. Thin order books mean slippage usually costs more than the 0.1% trading fee.</td>
               </tr>
               <tr>
                 <td id="ckb-profit-calculator"><strong>Nervos (CKB)</strong></td>
                 <td>Nervos CKB · fees in CKB</td>
+                <td>{year('CKB')}</td>
+                <td>{below('CKB')}</td>
                 <td>CKB doubles as on-chain state capacity: coins backing occupied cells are not freely spendable, so your sellable balance can be smaller than your wallet balance.</td>
               </tr>
               <tr>
                 <td id="xtz-profit-calculator"><strong>Tezos (XTZ)</strong></td>
                 <td>Tezos · fees in XTZ (6 decimals, mutez)</td>
+                <td>{year('XTZ')}</td>
+                <td>{below('XTZ')}</td>
                 <td>Delegation pays rewards without locking your coins, but rewards arrive on a cycle delay — include pending cycles when you compute realised return.</td>
               </tr>
               <tr>
                 <td id="icp-profit-calculator"><strong>Internet Computer (ICP)</strong></td>
                 <td>Internet Computer · fees in ICP</td>
+                <td>{year('ICP')}</td>
+                <td>{below('ICP')}</td>
                 <td>Staked ICP sits in a neuron with a <strong>dissolve delay</strong> you chose when staking. Until it dissolves, that position cannot be sold at any price — treat it as illiquid in your profit model.</td>
               </tr>
               <tr>
                 <td id="zil-profit-calculator"><strong>Zilliqa (ZIL)</strong></td>
                 <td>Zilliqa · fees in ZIL</td>
+                <td>{year('ZIL')}</td>
+                <td>{below('ZIL')}</td>
                 <td>Small unit price means exchange minimum-order and withdrawal minimums can eat a visible share of a small position.</td>
               </tr>
               <tr>
                 <td id="ankr-profit-calculator"><strong>Ankr (ANKR)</strong></td>
                 <td>Ethereum ERC-20 · gas paid in <strong>ETH</strong></td>
+                <td>{year('ANKR')}</td>
+                <td>{below('ANKR')}</td>
                 <td>Same ETH-gas rule as LINK: an on-chain round trip on a low-priced token can cost more in gas than the trade earns.</td>
+              </tr>
+              <tr>
+                <td id="sc-profit-calculator"><strong>Siacoin (SC)</strong></td>
+                <td>Sia · fees in SC</td>
+                <td>{year('SC')}</td>
+                <td>{below('SC')}</td>
+                <td>Sia also has a second coin, Siafund (SF), with its own price. SC trades thinly: on 2 January 2027 its turnover on Binance was about $62,000 a day, so a larger order moves the price against you. Add that slippage to the fees.</td>
               </tr>
               <tr>
                 <td id="usdc-profit-calculator"><strong>USD Coin (USDC)</strong></td>
                 <td>Multi-chain · gas in the host chain's token</td>
+                <td>0%</td>
+                <td>—</td>
                 <td>A dollar stablecoin has no price appreciation to calculate. Your return comes from lending or LP yield, and your risk is depeg plus bridge/chain choice — set entry and exit to 1.00 and let fees show you the real cost of moving it.</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p>The same figures for {YEAR_SUMMARY.coins} coins, with the result of a $1,000 purchase three and five years ago, are on the <a href="/what-if/#returns">What If page</a>.</p>
         <p><strong>Meme coins in general:</strong> the calculator handles them the same way, but two inputs dominate the result — slippage on thin liquidity and the exit fee. Model a pessimistic exit price rather than the mid-price you see quoted.</p>
 
         <h2 id="how-to-calculate">How do you calculate crypto profit?</h2>

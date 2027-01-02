@@ -73,14 +73,15 @@ const REFERENCE_DATE = Date.UTC(2026, 11, 27, 19, 19);
 
 /** Network hashrate in TH/s, from the difficulty in the market snapshot. */
 const NETWORK_HASHRATE_THS = NETWORK_EH * 1e6;
-const HASHRATE_PRESETS = ['50', '100', '200', '500', '1000'];
+// S19, S21, S21 XP, S21 XP Hyd and five S21 (src/data/asic-miners.ts); the power buttons follow in the same order.
+const HASHRATE_PRESETS = ['100', '200', '270', '473', '1000'];
 const ELECTRICITY_COST_PRESETS = ['0.04', '0.06', '0.08', '0.10', '0.15'];
-const POWER_PRESETS = ['1800', '2500', '3000', '4500', '6000'];
+const POWER_PRESETS = ['3000', '3500', '3645', '5676', '17500'];
 const BTC_PRICE_PRESETS = ['50000', '75000', '100000', '150000'];
 const HALVING_SCENARIOS = [
-    { label: 'Home Rig', hashrate: '100', electricity: '0.10', power: '3000' },
-    { label: 'ASIC Pro', hashrate: '200', electricity: '0.08', power: '3250' },
-    { label: 'Small Farm', hashrate: '1000', electricity: '0.06', power: '15000' },
+    { label: 'Antminer S21', hashrate: '200', electricity: '0.10', power: '3500' },
+    { label: 'Antminer S21 XP', hashrate: '270', electricity: '0.08', power: '3645' },
+    { label: 'Five Antminer S21', hashrate: '1000', electricity: '0.06', power: '17500' },
 ] as const;
 
 /* ------------------------------------------------------------------ */
@@ -89,9 +90,9 @@ const HALVING_SCENARIOS = [
 
 function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
     // Mining impact inputs
-    const [hashrate, setHashrate] = useState('100');
+    const [hashrate, setHashrate] = useState('200');
     const [electricityCost, setElectricityCost] = useState('0.08');
-    const [powerConsumption, setPowerConsumption] = useState('3000');
+    const [powerConsumption, setPowerConsumption] = useState('3500');
     const [btcPrice, setBtcPrice] = useState('');
 
     const [networkError, setNetworkError] = useState(false);
@@ -177,9 +178,9 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
 
     /* ---- Reset ---- */
     const reset = () => {
-        setHashrate('100');
+        setHashrate('200');
         setElectricityCost('0.08');
-        setPowerConsumption('3000');
+        setPowerConsumption('3500');
         setBtcPrice('');
     };
 
@@ -253,6 +254,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="halving-electricity">
                             <Zap size={14} />
                             {getUiString(lang, 'Electricity Cost')}
+                            <span className="label-hint">{getUiString(lang, 'per kWh')}</span>
                         </label>
                         <div className="input-with-prefix">
                             <input
@@ -264,7 +266,6 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                                 step="0.01"
                                 min="0"
                                 onFocus={(e) => e.target.select()} />
-                            <span className="label-hint">{getUiString(lang, 'per kWh')}</span>
                         </div>
                         <div className="pills-row">
                             {ELECTRICITY_COST_PRESETS.map((value) => (
@@ -303,7 +304,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${powerConsumption === value ? 'active' : ''}`} aria-pressed={powerConsumption === value}
                                     onClick={() => setPowerConsumption(value)}
                                 >
-                                    {Number(value).toLocaleString(loc(lang))}W
+                                    {Number(value).toLocaleString(loc(lang))} {getUiString(lang, 'W')}
                                 </button>
                             ))}
                         </div>

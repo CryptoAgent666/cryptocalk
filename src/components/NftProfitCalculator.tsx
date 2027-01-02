@@ -250,7 +250,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${marketplace === mp.id ? 'active' : ''}`} aria-pressed={marketplace === mp.id}
                                     onClick={() => handleMarketplaceChange(mp.id)}
                                 >
-                                    {mp.label} {mp.id !== 'custom' ? `(${mp.fee}%)` : ''}
+                                    {getUiString(lang, mp.label)} {mp.id !== 'custom' ? `(${mp.fee}%)` : ''}
                                 </button>
                             ))}
                         </div>

@@ -714,6 +714,38 @@
   font-weight: 600;
 }
 
+/* Shown only when the files of a calculator did not arrive (Layout.astro, SuiteTabs.tsx). */
+.calc-stalled {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 1rem;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  color: var(--color-text);
+}
+
+.calc-stalled p {
+  margin: 0;
+  flex: 1 1 220px;
+}
+
+.calc-stalled button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-fill);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .calc-two-col-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1417,9 +1449,13 @@ h2 {
   overflow-wrap: break-word;
 }
 
-main :is(p, h2, h3, h4, strong, .result-hero-label, .result-value, .selected-coin) > svg {
+main :is(p, h2, h3, h4, strong, .result-hero-label, .result-label, .result-value, .selected-coin) > svg {
   display: inline-block;
   vertical-align: -0.15em;
+}
+
+main :is(.result-hero-label, .result-value) > svg:first-child {
+  margin-inline-end: 0.35em;
 }
 
 @media (max-width: 1024px) {

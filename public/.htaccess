@@ -1453,8 +1453,22 @@ AddType font/woff2 .woff2
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 
-  # ── Caching: HTML pages (SSG — safe to edge-cache) ───────────
-  <FilesMatch "\.html$">
-    Header set Cache-Control "public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600"
+  # ── Caching: HTML pages and data files (SSG: they change only with a deploy, and deploy.sh purges Cloudflare) ──
+  # Cloudflare has its own header. "s-maxage" in Cache-Control switched off every "stale-*" directive, so when the host did
+  # not answer (522) visitors got the error although Cloudflare still had yesterday's copy. Now: fresh for a week, then the
+  # old copy is shown while a new one is fetched, and for 30 days when the host returns an error. Not for the 404 page.
+  <FilesMatch "(\.(html|json|txt|xml|webmanifest)|^ru\.js)$">
+    Header set Cache-Control "public, max-age=3600"
+    Header set Cloudflare-CDN-Cache-Control "max-age=604800, stale-while-revalidate=2592000, stale-if-error=2592000"
+  </FilesMatch>
+  <Files "404.html">
+    Header unset Cloudflare-CDN-Cache-Control
+  </Files>
+
+  # A label for deploy.sh: it purges what carries it and leaves the hashed files, which never change, in Cloudflare's cache.
+  # After a full purge every script had to come from the host again, and a hanging one left a dead calculator.
+  Header always set Cache-Tag "page"
+  <FilesMatch "\.[\w-]{8}\.(js|css|woff2)$">
+    Header always unset Cache-Tag
   </FilesMatch>
 </IfModule>

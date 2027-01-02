@@ -12,13 +12,16 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ShareCalculator from '../components/ShareCalculator.astro';
 import '../styles/calculator-page.css';
 import AuthoritativeSources from '../components/AuthoritativeSources.astro';
+import CoinReturns from '../components/CoinReturns.astro';
+import { RETURNS_YEAR, YEAR_SUMMARY } from '../data/coin-returns';
+import PRICE_COINS from '../data/price-history-coins.json';
 
 // Last real content change, shared with the sitemap <lastmod> (src/data/calculator-updated.ts).
 const buildDate = CALCULATOR_UPDATED['what-if'] ?? '2026-03-31';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
-  { q: "Where does the price data come from?", a: "Daily closing prices of 41 large coins are stored on our site: mostly from Binance, and from Bitstamp or CryptoCompare for the years before a coin was listed there. For other coins and recent dates the page asks Binance and CoinGecko. CoinGecko's free data covers only the last 365 days, so a small coin may have no price for an older date." },
+  { q: "Where does the price data come from?", a: "Daily closing prices of " + PRICE_COINS.length + " coins are stored on our site: mostly from Binance, and from Bitstamp or CryptoCompare for the years before a coin was listed there. For other coins and recent dates the page asks Binance and CoinGecko. CoinGecko's free data covers only the last 365 days, so a small coin may have no price for an older date." },
   { q: "How far back can I calculate?", a: "Bitcoin data goes back to 2010. For other coins, data is available from their first listing on major exchanges. If a date is too early, the calculator will let you know." },
   { q: "Does this account for fees and taxes?", a: "No, this is a simplified \"what if\" scenario. Real-world returns would be reduced by exchange fees, network fees, and capital gains taxes. Use our <a href=\"/tax-calculator/\">Tax Calculator</a> to estimate your tax liability." },
   { q: "Should I invest based on past performance?", a: "Never. Past returns are not a guarantee of future results. This calculator is for educational and entertainment purposes. Always do your own research (DYOR) and consult a financial advisor before making investment decisions." },
@@ -50,8 +53,8 @@ const LD_1 = faqPageSchema(FAQ);
 ---
 
 <Layout
-  title='Crypto "What If" Calculator — If I Had Invested'
-  description='See what your investment would be worth today if you had bought Bitcoin, Ethereum, Solana, or any crypto in the past. Free historical ROI calculator with chart.'
+  title={`Crypto What If Calculator, ${RETURNS_YEAR} Returns of ${YEAR_SUMMARY.coins} Coins`}
+  description={`What would a past purchase of Bitcoin, Ethereum or another coin be worth today? With a table: ${RETURNS_YEAR} returns of ${YEAR_SUMMARY.coins} coins and $1,000 after three and five years.`}
   lang="en"
   pageType="calculator"
   dateModified={`${buildDate}T00:00:00+00:00`}
@@ -115,6 +118,10 @@ const LD_1 = faqPageSchema(FAQ);
         <div class="quick-answer">
           <strong>Quick answer:</strong> Model hypothetical crypto scenarios: &ldquo;What if I had bought $1,000 of BTC in 2020?&rdquo; Enter any asset, amount, and historical date to see what your portfolio would be worth today.
         </div>
+        <CoinReturns lang="en" />
+        {/* On a phone everything below this mark is folded (Layout.astro) */}
+        <div data-guide-rest hidden></div>
+
         <h2>How to Use the What If Calculator</h2>
         <ol>
           <li><strong>Select your cryptocurrency</strong>: Search for any coin by name or symbol (Bitcoin, Ethereum, Solana, etc.)</li>
@@ -127,7 +134,7 @@ const LD_1 = faqPageSchema(FAQ);
 
         <h2>What If I Had Invested in Crypto Earlier?</h2>
         <p>One of the most common questions in the crypto world: "What if I had bought Bitcoin at $1?" This calculator lets you answer that question with real daily prices. Enter any amount, pick any supported cryptocurrency, and choose a date in the past to see exactly how your investment would have performed.</p>
-        <p>The results can be eye-opening. Bitcoin bought in July 2010 at $0.08 was up more than 150,000,000% at the peak of October 2025. Ether from the 2014 sale at about $0.31 was up more than 1,500,000% at the peak of August 2025. Even more recent opportunities like Solana in 2020 or Cardano in 2017 delivered life-changing returns for those with patience and conviction.</p>
+        <p>The results can be eye-opening. Bitcoin bought in July 2010 at $0.08 was up more than 150,000,000% at the peak of October 2025. Ether from the 2014 sale at about $0.31 was up more than 1,500,000% at the peak of August 2025. These are the best known winners, chosen after the fact. The table above shows the whole list, and most of it fell in the last year.</p>
 
         <h2>Notable Crypto Returns</h2>
         <div class="returns-table-wrap">

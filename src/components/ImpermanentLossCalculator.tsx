@@ -175,8 +175,8 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
 
     const formatPercent = (n: number) => fmtPercent(n, lang, { decimals: 2, signed: true });
 
-    const tokenALabel = selectedTokenA ? selectedTokenA.symbol.toUpperCase() : 'Token A';
-    const tokenBLabel = selectedTokenB ? selectedTokenB.symbol.toUpperCase() : 'Token B';
+    const tokenALabel = selectedTokenA ? selectedTokenA.symbol.toUpperCase() : getUiString(lang, 'Token A');
+    const tokenBLabel = selectedTokenB ? selectedTokenB.symbol.toUpperCase() : getUiString(lang, 'Token B');
 
     return (
         <div className="calc-wrapper">

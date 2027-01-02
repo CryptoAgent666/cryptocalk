@@ -18,6 +18,8 @@
 // 2027-01-02 (second pass, same date): gpu-mining (70 cards, current coins), asic-mining (38 models, prices of the day),
 // mining (opens with a result, electricity prices, rules for Russia and Kazakhstan), halving (break-even power price, fees),
 // hashrate-converter and difficulty (examples). Labels, wrapping and removed duplicate units do not move a page's date.
+// 2027-01-02 (third pass, same date): what-if and profit (returns of 2026 coin by coin), halving (examples are real miners).
+// Translated labels on Russian pages do not move a page's date.
 // 2026-12-28 (fourth pass): privacy (analytics loads only after consent, own fonts) and updates; both already carried this
 // date. Labels for screen readers, field widths and the removed invisible HowTo schema do not move a page's date.
 // 2026-12-28: tax-calculator (new IRS reporting and cost-basis section, US note under the accounting methods); privacy,

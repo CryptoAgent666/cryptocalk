@@ -202,7 +202,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                             <select value={txType} onChange={(e) => setTxType(e.target.value)} id="gas-tx-type" className="input-select">
                                 {TX_TYPES.map((t) => (
                                     <option key={t.id} value={t.id}>
-                                        {getUiString(lang, t.label)} {t.gas > 0 ? `(${t.gas.toLocaleString(loc(lang))} gas)` : ''}
+                                        {getUiString(lang, t.label)} {t.gas > 0 ? `(${t.gas.toLocaleString(loc(lang))} ${getUiString(lang, 'gas')})` : ''}
                                     </option>
                                 ))}
                             </select>
@@ -341,7 +341,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Gas Limit')}</span>
-                                    <span className="result-value">{gasLimit.toLocaleString(loc(lang))} gas</span>
+                                    <span className="result-value">{gasLimit.toLocaleString(loc(lang))} {getUiString(lang, 'gas')}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Gas Price')}</span>

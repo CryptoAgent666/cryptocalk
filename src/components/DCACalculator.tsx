@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { useToday } from '../utils/use-today';
-import { fmtCoinPrice, fmtDay, fmtFixed, fmtPercent, loc } from '../i18n/format';
+import { fmtCoinPrice, fmtDay, fmtFixed, fmtPercent, loc, fmtSpan } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -524,7 +524,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                                     })()}
                                     onClick={() => setDateYearsAgo(years)}
                                 >
-                                    {years}{getUiString(lang, 'Y ago')}
+                                    {lang === 'ru' ? `${fmtSpan(years, 'y', lang)} назад` : `${years}Y ago`}
                                 </button>
                             ))}
                         </div>

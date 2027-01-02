@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { useToday } from '../utils/use-today';
-import { fmtCoinPrice, fmtCompactUsd, fmtDay, loc, fmtFixed } from '../i18n/format';
+import { fmtCoinPrice, fmtCompactUsd, fmtDay, loc, fmtFixed, fmtSpan } from '../i18n/format';
 
 interface CoinSuggestion {
     id: string;
@@ -49,9 +49,12 @@ export const QUICK_SCENARIOS = [
 const AMOUNT_PILLS = ['100', '500', '1000', '5000', '10000'];
 const DATE_PRESET_YEARS = [1, 2, 3, 5, 10];
 const EARLIEST_DATE = '2010-07-17';
+/** The page opens filled in, so that the first press of Calculate gives an answer and not a complaint. */
+const START_AMOUNT = '1000';
+const START_YEARS = 5;
 
 function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
-    const [amount, setAmount] = useState('');
+    const [amount, setAmount] = useState(START_AMOUNT);
     const [coinId, setCoinId] = useState('bitcoin');
     const [coinName, setCoinName] = useState('Bitcoin');
     const [coinSymbol, setCoinSymbol] = useState('BTC');
@@ -77,6 +80,9 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
         setResult(null);
         setError('');
     };
+
+    // Counted from the visitor's own day, so it is set here and not in the built page
+    useEffect(() => setDateYearsAgo(START_YEARS), []);
 
     // Click outside to close dropdown
     useEffect(() => {
@@ -198,10 +204,8 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
     };
 
     const reset = () => {
-        setAmount('');
-        setDate('');
-        setResult(null);
-        setError('');
+        setAmount(START_AMOUNT);
+        setDateYearsAgo(START_YEARS);
     };
 
     const shareOnX = () => {
@@ -376,7 +380,7 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                                         className={`pill-btn ${date === presetValue ? 'active' : ''}`} aria-pressed={date === presetValue}
                                         onClick={() => setDateYearsAgo(years)}
                                     >
-                                        {years}{getUiString(lang, 'Y ago')}
+                                        {lang === 'ru' ? `${fmtSpan(years, 'y', lang)} назад` : `${years}Y ago`}
                                     </button>
                                 );
                             })}

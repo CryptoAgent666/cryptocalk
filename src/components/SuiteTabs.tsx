@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 
 /**
  * Tab bar for a calculator page that absorbed sibling tools (src/data/calculator-suites.ts).
@@ -44,7 +44,47 @@ const LOADERS: Record<string, () => Promise<{ default: Calc }>> = {
 const LAZY: Record<string, Calc> = {};
 function lazyFor(id: string): Calc | null {
   if (!LOADERS[id]) return null;
-  return (LAZY[id] ??= lazy(LOADERS[id]));
+  return (LAZY[id] ??= lazy(() => LOADERS[id]().catch((e) => {
+    delete LAZY[id]; // the next click on the tab asks for the file again
+    throw e;
+  })));
+}
+
+const PROBLEM: Record<string, [string, string]> = {
+  en: ['This calculator has not loaded yet: the server answers slowly.', 'Reload the page'],
+  ru: ['Калькулятор ещё не загрузился: сервер отвечает медленно.', 'Обновить страницу'],
+};
+
+/** The tab is in the URL hash, so a reload opens the same tool. */
+function Stalled({ lang }: { lang: string }) {
+  const [text, button] = PROBLEM[lang] ?? PROBLEM.en;
+  return (
+    <div className="calc-stalled" role="status">
+      <p>{text}</p>
+      <button type="button" onClick={() => window.location.reload()}>{button}</button>
+    </div>
+  );
+}
+
+/** A file that never arrives would otherwise leave "Loading…" on the screen for good. */
+function Waiting({ lang }: { lang: string }) {
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setLate(true), 8000);
+    return () => clearTimeout(t);
+  }, []);
+  return late ? <Stalled lang={lang} /> : <p className="suite-tabs__loading">{LOADING[lang] ?? LOADING.en}</p>;
+}
+
+/** Without it one file that failed to load took the whole tab bar off the page. */
+class TabBoundary extends Component<{ lang: string; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? <Stalled lang={this.props.lang} /> : this.props.children;
+  }
 }
 
 const ARIA: Record<string, string> = {
@@ -108,9 +148,11 @@ export default function SuiteTabs({ lang = 'en', tabs }: Props) {
       </div>
       {Other && (
         <div role="tabpanel" className="suite-tabs__panel">
-          <Suspense fallback={<p className="suite-tabs__loading">{LOADING[lang] ?? LOADING.en}</p>}>
-            <Other lang={lang} />
-          </Suspense>
+          <TabBoundary key={active} lang={lang}>
+            <Suspense fallback={<Waiting lang={lang} />}>
+              <Other lang={lang} />
+            </Suspense>
+          </TabBoundary>
         </div>
       )}
       <style>{`

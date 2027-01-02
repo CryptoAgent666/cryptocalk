@@ -143,3 +143,14 @@ describe('claims on the ASIC and Bitcoin mining pages', () => {
         for (const m of ASIC_MINERS) expect(asicDay(m, { price: asicDay(m).breakEven }).net, m.name).toBeCloseTo(0, 6);
     });
 });
+
+describe('examples of the mining ROI calculator', () => {
+  it('are miners from the table: one pays back in three years, one later, one never', async () => {
+    const { MINING_ROI_SCENARIOS } = await import('../components/MiningRoiCalculator');
+    const months = MINING_ROI_SCENARIOS.map((s) => Number(s.equipmentCost) / (Number(s.monthlyRevenue) - Number(s.monthlyExpenses)));
+    expect(months[0]).toBeGreaterThan(0);
+    expect(months[0]).toBeLessThan(36);
+    expect(months[1]).toBeGreaterThan(36);
+    expect(months[2]).toBeLessThan(0);
+  });
+});

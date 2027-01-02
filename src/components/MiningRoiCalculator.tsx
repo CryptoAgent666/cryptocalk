@@ -12,7 +12,9 @@ import {
     BarChart3,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc, fmtPeriod } from '../i18n/format';
+import { asicDay } from './AsicMiningCalculator';
+import { asicOf } from '../data/asic-miners';
+import { loc, fmtPeriod, fmtPreset } from '../i18n/format';
 
 type Scenario = 'optimistic' | 'realistic' | 'pessimistic';
 
@@ -35,38 +37,36 @@ interface ScenarioResult {
 }
 
 const EQUIPMENT_PILLS = [
-    { label: '$2K', value: '2000' },
+    { label: '$1K', value: '1000' },
+    { label: '$3K', value: '3000' },
     { label: '$5K', value: '5000' },
     { label: '$10K', value: '10000' },
     { label: '$15K', value: '15000' },
-    { label: '$20K', value: '20000' },
 ];
 
-const MONTHLY_REVENUE_PILLS = ['200', '300', '500', '800'];
-const MONTHLY_EXPENSE_PILLS = ['100', '150', '250', '400'];
-const MINING_ROI_SCENARIOS = [
-    {
-        label: 'Lean Setup',
-        equipmentCost: '5000',
-        monthlyRevenue: '300',
-        monthlyExpenses: '150',
-        activeScenario: 'realistic',
-    },
-    {
-        label: 'Scale Up',
-        equipmentCost: '15000',
-        monthlyRevenue: '800',
-        monthlyExpenses: '250',
-        activeScenario: 'optimistic',
-    },
-    {
-        label: 'Tight Margin',
-        equipmentCost: '10000',
-        monthlyRevenue: '300',
-        monthlyExpenses: '250',
-        activeScenario: 'pessimistic',
-    },
-] as const;
+const MONTHLY_REVENUE_PILLS = ['150', '200', '250', '500'];
+const MONTHLY_EXPENSE_PILLS = ['100', '130', '200', '400'];
+
+/** One miner from our table: its price in the shops, its income of today, electricity and a 1% pool fee. */
+const minerCase = (name: string, price: number) => {
+    const miner = asicOf(name);
+    const day = asicDay(miner, { price });
+    return {
+        name: name.replace('Antminer ', ''),
+        price: price.toFixed(2),
+        equipmentCost: String(miner.price),
+        monthlyRevenue: String(Math.round(day.revenue * 30.44)),
+        monthlyExpenses: String(Math.round((day.electricity + day.poolFee) * 30.44)),
+        activeScenario: 'realistic' as Scenario,
+    };
+};
+/** The first pays back within the three years of the table, the second does not, the third loses money every month. */
+export const MINING_ROI_SCENARIOS = [
+    minerCase('Antminer S21', 0.04),
+    minerCase('Antminer S21 XP', 0.05),
+    minerCase('Antminer S21 XP', 0.08),
+];
+const START = MINING_ROI_SCENARIOS[0];
 
 const SCENARIO_PILLS: { label: string; value: Scenario; hint: string }[] = [
     { label: 'Optimistic', value: 'optimistic', hint: '+20%/yr' },
@@ -120,9 +120,9 @@ function findBreakEvenMonth(data: MonthData[]): number | null {
 }
 
 function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
-    const [equipmentCost, setEquipmentCost] = useState('5000');
-    const [monthlyRevenue, setMonthlyRevenue] = useState('300');
-    const [monthlyExpenses, setMonthlyExpenses] = useState('150');
+    const [equipmentCost, setEquipmentCost] = useState(START.equipmentCost);
+    const [monthlyRevenue, setMonthlyRevenue] = useState(START.monthlyRevenue);
+    const [monthlyExpenses, setMonthlyExpenses] = useState(START.monthlyExpenses);
     const [activeScenario, setActiveScenario] = useState<Scenario>('realistic');
 
     const [scenarios, setScenarios] = useState<ScenarioResult[]>([]);
@@ -190,9 +190,9 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
     }, [calculate]);
 
     const reset = () => {
-        setEquipmentCost('5000');
-        setMonthlyRevenue('300');
-        setMonthlyExpenses('150');
+        setEquipmentCost(START.equipmentCost);
+        setMonthlyRevenue(START.monthlyRevenue);
+        setMonthlyExpenses(START.monthlyExpenses);
         setActiveScenario('realistic');
         setScenarios([]);
     };
@@ -297,11 +297,11 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="pills-row">
                             {MINING_ROI_SCENARIOS.map((scenario) => (
                                 <button
-                                    key={scenario.label}
+                                    key={scenario.name + scenario.price}
                                     className={`pill-btn ${isScenarioActive(scenario) ? 'active' : ''}`} aria-pressed={isScenarioActive(scenario)}
                                     onClick={() => applyScenario(scenario)}
                                 >
-                                    {getUiString(lang, scenario.label)}
+                                    {getUiString(lang, '{miner} at {price}/kWh').replace('{miner}', scenario.name).replace('{price}', `$${fmtPreset(scenario.price, lang)}`)}
                                 </button>
                             ))}
                         </div>
@@ -411,9 +411,9 @@ function MiningRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                     className={`pill-btn ${activeScenario === pill.value ? 'active' : ''}`} aria-pressed={activeScenario === pill.value}
                                     onClick={() => setActiveScenario(pill.value)}
                                 >
-                                    {pill.label}
+                                    {getUiString(lang, pill.label)}
                                     <span style={{ fontSize: '0.75rem', display: 'block' }}>
-                                        {pill.hint}
+                                        {getUiString(lang, pill.hint)}
                                     </span>
                                 </button>
                             ))}

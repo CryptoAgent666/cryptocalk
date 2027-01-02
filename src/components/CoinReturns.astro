@@ -1,0 +1,77 @@
+---
+/** Returns of the coins over the last full year, three and five years. Computed in src/data/coin-returns.ts, nothing is typed here. */
+import { COIN_RETURNS, RETURNS_YEAR, YEAR_SUMMARY, coinReturn } from '../data/coin-returns';
+import { countNoun, fmtNumber } from '../i18n/format';
+
+// `coins`: only these, with a link to the full table (the Russian profit page).
+const { lang = 'en', coins } = Astro.props as { lang?: 'en' | 'ru'; coins?: string[] };
+const ru = lang === 'ru';
+const t = (en: string, r: string) => (ru ? r : en);
+const Y = RETURNS_YEAR;
+const rows = coins ? coins.map(coinReturn).sort((a, b) => (b.y1 ?? -2) - (a.y1 ?? -2)) : COIN_RETURNS;
+// The dollar sign stands first in both languages, as in the $1,000 columns.
+const price = (v: number) => {
+  const d = v >= 1000 ? 0 : v >= 1 ? 2 : v >= 0.01 ? 4 : v >= 0.0001 ? 6 : 8;
+  return `$${fmtNumber(v, lang, { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+};
+const whole = (v: number) => fmtNumber(v, lang, { maximumFractionDigits: 0 });
+const pct = (v: number | null) => (v === null ? '—' : `${v < 0 ? '−' : '+'}${whole(Math.abs(v) * 100)}%`);
+const of1000 = (v: number | null) => (v === null ? '—' : `$${whole(1000 * (1 + v))}`);
+const tone = (v: number | null) => (v === null ? undefined : v >= 0.005 ? 'up' : v <= -0.005 ? 'down' : undefined);
+const month = (day: string) => {
+  const d = new Date(day);
+  return ru
+    ? `${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`
+    : d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+};
+const below = (r: { price: number; peak: { price: number } | null }) =>
+  r.peak ? `${fmtNumber((1 - r.price / r.peak.price) * 100, lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%` : '—';
+const { coins: n, up, median } = YEAR_SUMMARY;
+const btc = pct(coinReturn('BTC').y1);
+---
+
+<h2 id="returns">{t(`Crypto Returns in ${Y}, Coin by Coin`, `Доходность криптовалют за ${Y} год`)}</h2>
+<p>
+  {t(`Of ${n} coins, ${up} ended ${Y} higher than they began it. The middle coin of the list changed by ${pct(median)}, Bitcoin by ${btc}. The $1,000 columns show what a purchase made at the end of ${Y - 3} or ${Y - 5} was worth on 31 December ${Y}.`,
+    `За ${Y} год из ${n} монет подорожали ${up}. У средней монеты списка цена изменилась на ${pct(median)}, у биткоина на ${btc}. Столбцы с $1 000 показывают, во что к 31 декабря ${Y} года превратилась покупка, сделанная в конце ${Y - 3} или ${Y - 5} года.`)}
+</p>
+<div class="table-responsive ref-table coin-returns">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{t('Coin', 'Монета')}</th>
+        <th scope="col">{t(`Price, 31 Dec ${Y}`, `Цена 31.12.${Y}`)}</th>
+        <th scope="col">{t(`Change in ${Y}`, `За ${Y} год`)}</th>
+        <th scope="col">{t(`$1,000 from end of ${Y - 3}`, `$1 000 с конца ${Y - 3}`)}</th>
+        <th scope="col">{t(`$1,000 from end of ${Y - 5}`, `$1 000 с конца ${Y - 5}`)}</th>
+        <th scope="col">{t('Highest close', 'Максимум')}</th>
+        <th scope="col">{t('Below it by', 'Ниже максимума на')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.name === r.symbol ? r.name : `${r.name}, ${r.symbol}`}</th>
+          <td>{price(r.price)}</td>
+          <td class={tone(r.y1)}>{pct(r.y1)}</td>
+          <td>{of1000(r.y3)}</td>
+          <td>{of1000(r.y5)}</td>
+          <td>{r.peak ? `${price(r.peak.price)}, ${month(r.peak.day)}` : '—'}</td>
+          <td>{below(r)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p>
+  {t('Daily closing prices, mostly from Binance, without fees, taxes and staking income. Within a day and on the first days of trading the price could be higher. A dash means that the coin had no price in our history yet, or that it peaked before our history of it begins.',
+    'Цены закрытия дня, в основном с Binance, без комиссий, налогов и дохода от стейкинга. Внутри дня и в первые дни торгов цена могла быть выше. Прочерк значит, что у монеты тогда ещё не было цены в нашей истории или что максимум был раньше её начала.')}
+  {coins && <> {t(`All ${n} coins are on the `, `Все ${n} ${countNoun(n, 'coin', lang)} есть на странице `)}<a href={ru ? '/ru/chto-esli/#returns' : '/what-if/#returns'}>{t('What If page', '«Что если»')}</a>.</>}
+</p>
+
+<style>
+  .coin-returns table { font-size: 0.88rem; }
+  .coin-returns td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .up { color: var(--color-accent-green); font-weight: 600; }
+  .down { color: var(--color-accent-red); font-weight: 600; }
+</style>
