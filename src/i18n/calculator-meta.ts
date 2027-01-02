@@ -4,7 +4,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
   'en': {
     'converter': {
       title: 'Crypto Converter',
-      description: 'Free Crypto Converter. Convert Bitcoin, Ethereum, and 500+ cryptocurrencies to USD, EUR, and 10+ fiat currencies with real-time CoinGecko prices.'
+      description: 'Free Crypto Converter. Convert Bitcoin, Ethereum and any other coin to 16 currencies and back, with live prices and official currency rates.'
     },
     'profit-calculator': {
       title: 'Crypto Profit Calculator',
@@ -226,7 +226,7 @@ export const CALCULATOR_META: Record<Lang, Record<SpecCalculatorSlug, { title: s
   'ru': {
     'converter': {
       title: 'Конвертер криптовалют',
-      description: 'Бесплатный конвертер криптовалют. Конвертируйте Bitcoin, Ethereum и 500+ криптовалют в USD, EUR и 10+ фиатных валют с ценами CoinGecko в реальном времени.'
+      description: 'Переведите биткоин, эфир и любую другую монету в рубли, доллары, евро и ещё 13 валют или обратно: живые цены и официальные курсы ЕЦБ и Банка России.'
     },
     'profit-calculator': {
       title: 'Калькулятор прибыли криптовалют',

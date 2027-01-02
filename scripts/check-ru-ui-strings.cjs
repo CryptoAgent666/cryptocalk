@@ -24,10 +24,13 @@ for (const p of files) {
     if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isTemplateHead(n) || ts.isTemplateMiddle(n) || ts.isTemplateTail(n)) lits.add(n.text);
     else if (ts.isJsxText(n)) lits.add(n.text.trim());
     if (ts.isCallExpression(n) && n.expression.getText() === 'getUiString' && n.arguments[1]) {
-      const a = n.arguments[1];
-      if (ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a)) { if (!ru.has(a.text)) missing.set(a.text, path.basename(p)); }
-      else if (ts.isPropertyAccessExpression(a)) props.add(a.name.text);
-      else if (ts.isIdentifier(a)) vars.add(a.text);
+      (function key(a) {
+        if (ts.isConditionalExpression(a)) { key(a.whenTrue); key(a.whenFalse); } // getUiString(lang, ok ? 'A' : 'B')
+        else if (ts.isParenthesizedExpression(a)) key(a.expression);
+        else if (ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a)) { if (!ru.has(a.text)) missing.set(a.text, path.basename(p)); }
+        else if (ts.isPropertyAccessExpression(a)) props.add(a.name.text);
+        else if (ts.isIdentifier(a)) vars.add(a.text);
+      })(n.arguments[1]);
     }
     ts.forEachChild(n, v);
   })(sf);

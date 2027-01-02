@@ -54,9 +54,9 @@ export const TOOL_INDEX: Record<string, ToolEntry> = {
 
   // ===== Converters =====
   'converter': tool(
-    ['Crypto Converter', 'Any amount of a coin in dollars, euros or another coin at the current rate.'],
-    ['Криптоконвертер', 'Любая сумма в монете — в долларах, евро или другой монете по текущему курсу.'],
-    'exchange rate price bitcoin btc ethereum eth solana sol xrp doge usd eur курс обмен цена биткоин эфир доллар евро рубль'),
+    ['Crypto Converter', 'What an amount of any coin is worth in 16 currencies, or how many coins your money buys.'],
+    ['Криптоконвертер', 'Сколько стоят ваши монеты в рублях, долларах и ещё 14 валютах или сколько монет можно купить.'],
+    'exchange rate price bitcoin btc ethereum eth solana sol xrp doge usdt usd eur gbp cad rub kzt uah курс обмен цена биткоин эфир доллар евро рубль тенге гривна юань'),
   'satoshi-converter': tool(
     ['Satoshi Converter', 'Satoshis to bitcoin, dollars or euros and back.'],
     ['Конвертер сатоши', 'Сатоши в биткоины, доллары или евро и обратно.'],

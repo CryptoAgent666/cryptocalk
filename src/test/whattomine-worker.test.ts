@@ -1,42 +1,16 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-// @ts-expect-error — plain JS Worker module, no type declarations
 import { handleWhattomine } from '../../functions/api/whattomine.js';
+import { workerWithCache } from './worker-cache';
 
 const PAYLOAD = JSON.stringify({ coins: { Bitcoin: { difficulty24: 1.3e14, exchange_rate: 84000 } } });
 
-// Minimal stand-in for the Workers Cache API (caches.default), keyed by URL.
-function memoryCache() {
-  const store = new Map<string, { body: string; headers: [string, string][] }>();
-  return {
-    store,
-    async match(req: Request) {
-      const hit = store.get(req.url);
-      return hit ? new Response(hit.body, { headers: hit.headers }) : undefined;
-    },
-    async put(req: Request, res: Response) {
-      store.set(req.url, { body: await res.text(), headers: [...res.headers.entries()] });
-    },
-  };
-}
-
-let cache: ReturnType<typeof memoryCache>;
 let fetchMock: ReturnType<typeof vi.fn>;
-let pending: Promise<unknown>[];
-const ctx = { waitUntil: (p: Promise<unknown>) => { pending.push(p); } };
-
-async function call(path: string, init: RequestInit = {}) {
-  const res = await handleWhattomine(new Request(`https://cryptocalk.com${path}`, init), ctx);
-  await Promise.all(pending);
-  pending = [];
-  return res as Response;
-}
+let call: ReturnType<typeof workerWithCache>;
 
 beforeEach(() => {
-  cache = memoryCache();
-  pending = [];
   fetchMock = vi.fn(async () => new Response(PAYLOAD, { status: 200 }));
-  vi.stubGlobal('caches', { default: cache });
+  call = workerWithCache(handleWhattomine);
   vi.stubGlobal('fetch', fetchMock);
 });
 
@@ -106,11 +80,11 @@ describe('/api/whattomine relay', () => {
     fetchMock.mockResolvedValueOnce(new Response('<html>Just a moment...</html>', { status: 200 }));
     const res = await call('/api/whattomine?kind=asic');
     expect(res.status).toBe(502);
-    expect(cache.store.size).toBe(0);
+    expect(call.stored()).toBe(0);
 
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ coins: {} }), { status: 200 }));
     expect((await call('/api/whattomine?kind=asic')).status).toBe(502);
-    expect(cache.store.size).toBe(0);
+    expect(call.stored()).toBe(0);
   });
 
   it('allows CORS only for the site and the app shells', async () => {

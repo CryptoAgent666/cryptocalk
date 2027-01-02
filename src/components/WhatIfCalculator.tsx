@@ -1,29 +1,21 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { getUiString } from '../i18n/ui-strings';
 import { getHistoricalPrice, getLatestPrice, getDailyCloses, PriceDataError } from '../utils/cryptoPriceService';
 import {
-    Search,
     Calendar,
     DollarSign,
     TrendingUp,
     Loader2,
     RotateCcw,
     Info,
-    X,
     Share2,
     Sparkles,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { useToday } from '../utils/use-today';
 import { fmtCoinPrice, fmtCompactUsd, fmtDay, loc, fmtFixed, fmtSpan } from '../i18n/format';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    symbol: string;
-    name: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
 
 interface WhatIfResult {
     coinsBought: number;
@@ -62,14 +54,9 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
     const [coinName, setCoinName] = useState('Bitcoin');
     const [coinSymbol, setCoinSymbol] = useState('BTC');
     const [date, setDate] = useState('');
-    const [searchQuery, setSearchQuery] = useState('');
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showDropdown, setShowDropdown] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [result, setResult] = useState<WhatIfResult | null>(null);
-    const dropdownRef = useRef<HTMLDivElement>(null);
-    const searchTimeout = useRef<ReturnType<typeof setTimeout>>(undefined);
     const maxDate = useToday();
 
     const formatISODate = (value: Date) => value.toISOString().split('T')[0];
@@ -87,41 +74,10 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
     // Counted from the visitor's own day, so it is set here and not in the built page
     useEffect(() => setDateYearsAgo(START_YEARS), []);
 
-    // Click outside to close dropdown
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-                setShowDropdown(false);
-            }
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
-
-    // Coin search (still uses CoinGecko search — it's not rate-limited the same way)
-    const searchCoins = useCallback((query: string) => {
-        setSearchQuery(query);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        if (query.length < 2) { setSuggestions([]); setShowDropdown(false); return; }
-        searchTimeout.current = setTimeout(async () => {
-            try {
-                const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`);
-                if (!res.ok) throw new Error('Search failed');
-                const data = await res.json();
-                setSuggestions((data.coins || []).slice(0, 8));
-                setShowDropdown(true);
-            } catch {
-                setSuggestions([]);
-            }
-        }, 300);
-    }, []);
-
-    const selectCoin = (coin: CoinSuggestion) => {
+    const selectCoin = (coin: Coin) => {
         setCoinId(coin.id);
         setCoinName(coin.name);
         setCoinSymbol(coin.symbol.toUpperCase());
-        setSearchQuery('');
-        setShowDropdown(false);
         setResult(null);
     };
 
@@ -331,42 +287,11 @@ function WhatIfCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin */}
-                    <div className="input-group" ref={dropdownRef}>
-                        <SharedCoin name="coin" coin={{ id: coinId, symbol: coinSymbol, name: coinName }} onRestore={(coin) => { if (coin) { setCoinId(coin.id); setCoinName(coin.name); setCoinSymbol(coin.symbol); } }} />
-                        <label htmlFor="whatif-coin-search" className="input-label">
-                            <Search size={14} />
-                            {getUiString(lang, 'IN CRYPTOCURRENCY')}
-                        </label>
-                        <div className="coin-selected">
-                            <span className="coin-selected-name">{coinName} ({coinSymbol})</span>
-                        </div>
-                        <div className="input-with-icon">
-                            <input
-                                type="text"
-                                value={searchQuery} data-share-skip
-                                onChange={(e) => searchCoins(e.target.value)}
-                                onFocus={() => suggestions.length > 0 && setShowDropdown(true)}
-                                placeholder={getUiString(lang, 'Search another coin...')}
-                                id="whatif-coin-search"
-                            />
-                            {searchQuery && (
-                                <button className="input-clear" onClick={() => { setSearchQuery(''); setSuggestions([]); setShowDropdown(false); }}>
-                                    <X size={14} />
-                                </button>
-                            )}
-                        </div>
-                        {showDropdown && suggestions.length > 0 && (
-                            <div className="coin-dropdown">
-                                {suggestions.map(c => (
-                                    <button key={c.id} className="coin-option" onClick={() => selectCoin(c)}>
-                                        {c.thumb && <img src={c.thumb} alt={c.name} width={20} height={20} />}
-                                        <span className="coin-option-name">{c.name}</span>
-                                        <span className="coin-option-symbol">{c.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="whatif-coin-search" label={getUiString(lang, 'IN CRYPTOCURRENCY')}
+                        coin={{ id: coinId, symbol: coinSymbol, name: coinName }} onPick={selectCoin}
+                        share="coin" onRestore={(coin) => { if (coin) { setCoinId(coin.id); setCoinName(coin.name); setCoinSymbol(coin.symbol); } }}
+                    />
 
                     {/* Date */}
                     <div className="input-group">

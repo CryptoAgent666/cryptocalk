@@ -1,29 +1,20 @@
 import { getUiString } from '../i18n/ui-strings';
 import { getDailyCloses, staleDay, PriceDataError, type PricePoint } from '../utils/cryptoPriceService';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
     TrendingUp,
     TrendingDown,
     Calendar,
     DollarSign,
-    ChevronDown,
     RotateCcw,
     Loader2,
     Info,
-    Search,
-    X,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { useToday } from '../utils/use-today';
 import { fmtCoinPrice, fmtDay, fmtFixed, fmtPercent, loc, fmtSpan } from '../i18n/format';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import { coinById, type Coin } from '../data/coins';
 
 interface DCAResult {
     totalInvested: number;
@@ -41,15 +32,6 @@ interface DCAResult {
     /** Day of the last stored price, when today's could not be loaded. */
     pricesUntil: number | null;
 }
-
-const POPULAR_COINS: CoinSuggestion[] = [
-    { id: 'bitcoin', name: 'Bitcoin', symbol: 'BTC' },
-    { id: 'ethereum', name: 'Ethereum', symbol: 'ETH' },
-    { id: 'solana', name: 'Solana', symbol: 'SOL' },
-    { id: 'ripple', name: 'XRP', symbol: 'XRP' },
-    { id: 'dogecoin', name: 'Dogecoin', symbol: 'DOGE' },
-    { id: 'cardano', name: 'Cardano', symbol: 'ADA' },
-];
 
 const FREQUENCIES = [
     { id: 'daily', label: 'Daily', days: 1 },
@@ -73,11 +55,7 @@ function getDateYearsAgo(years: number): string {
 
 function DCACalculator({ lang = 'en' }: { lang?: string }) {
     // Coin search
-    const [coinSearch, setCoinSearch] = useState('');
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(POPULAR_COINS[0]);
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showSuggestions, setShowSuggestions] = useState(false);
-    const searchRef = useRef<HTMLDivElement>(null);
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(coinById('bitcoin')!);
 
     const today = useToday();
     // Inputs
@@ -96,61 +74,8 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
         setStartDate(getDateYearsAgo(1));
     }, []);
 
-    // Close dropdown on outside click
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
-                setShowSuggestions(false);
-            }
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
-
-    // Coin search
-    const searchCoins = useCallback(async (query: string) => {
-        if (query.length < 2) {
-            setSuggestions(POPULAR_COINS);
-            return;
-        }
-        try {
-            const apiKey = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
-            const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${apiKey}`);
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            setSuggestions(
-                (data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                    id: c.id,
-                    name: c.name,
-                    symbol: c.symbol,
-                    thumb: c.thumb,
-                }))
-            );
-        } catch {
-            setSuggestions(POPULAR_COINS);
-        }
-    }, []);
-
-    const handleCoinSearch = (val: string) => {
-        setCoinSearch(val);
-        setShowSuggestions(true);
-        searchCoins(val);
-    };
-
-    const selectCoin = (coin: CoinSuggestion) => {
+    const selectCoin = (coin: Coin | null) => {
         setSelectedCoin(coin);
-        setCoinSearch('');
-        setShowSuggestions(false);
-        setResult(null);
-        setChartData([]);
-    };
-
-    const clearSelectedCoin = (e: React.MouseEvent) => {
-        e.stopPropagation();
-        setSelectedCoin(null);
-        setCoinSearch('');
-        setSuggestions(POPULAR_COINS);
-        setShowSuggestions(true);
         setResult(null);
         setChartData([]);
     };
@@ -159,10 +84,8 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
         setStartDate(getDateYearsAgo(years));
     };
     const applyScenario = (scenario: { label: string; coinId: string; amount: string; frequency: string; yearsAgo: number }) => {
-        const coin = POPULAR_COINS.find((c) => c.id === scenario.coinId) || POPULAR_COINS[0];
+        const coin = coinById(scenario.coinId)!;
         setSelectedCoin(coin);
-        setCoinSearch('');
-        setShowSuggestions(false);
         setAmount(scenario.amount);
         setFrequency(scenario.frequency);
         setStartDate(getDateYearsAgo(scenario.yearsAgo));
@@ -292,8 +215,7 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
 
     // Reset
     const reset = () => {
-        setSelectedCoin(POPULAR_COINS[0]);
-        setCoinSearch('');
+        setSelectedCoin(coinById('bitcoin')!);
         setStartDate(getDateYearsAgo(1));
         setFrequency('monthly');
         setAmount('100');
@@ -457,52 +379,11 @@ function DCACalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Selector */}
-                    <div className="input-group" ref={searchRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={setSelectedCoin} />
-                        <label className="input-label" htmlFor="dca-coin-search">
-                            <Search size={14} />
-                            {getUiString(lang, 'CRYPTOCURRENCY')}
-                        </label>
-                        {selectedCoin && !showSuggestions ? (
-                            <div className="selected-coin" onClick={() => { setShowSuggestions(true); setSuggestions(POPULAR_COINS); }}>
-                                <span className="coin-symbol">{selectedCoin.symbol.toUpperCase()}</span>
-                                <span className="coin-name">{selectedCoin.name}</span>
-                                <button type="button" className="coin-clear" onClick={clearSelectedCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
-                            </div>
-                        ) : (
-                            <div className="search-input-wrap">
-                                <input
-                                    type="text"
-                                    value={coinSearch} data-share-skip
-                                    onChange={(e) => handleCoinSearch(e.target.value)}
-                                    placeholder={getUiString(lang, 'Search cryptocurrency...')}
-                                    className="search-input"
-                                    id="dca-coin-search"
-                                    autoFocus={showSuggestions}
-                                />
-                            </div>
-                        )}
-                        {showSuggestions && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.length > 0 ? (
-                                    suggestions.map((s) => (
-                                        <button
-                                            type="button"
-                                            key={s.id}
-                                            className="suggestion-item"
-                                            onClick={() => selectCoin(s)}
-                                        >
-                                            {s.thumb && <img src={s.thumb} alt={s.name} className="suggestion-thumb" />}
-                                            <span className="suggestion-name">{s.name}</span>
-                                            <span className="suggestion-symbol">{s.symbol.toUpperCase()}</span>
-                                        </button>
-                                    ))
-                                ) : (
-                                    <div className="suggestion-empty">{getUiString(lang, 'No results')}</div>
-                                )}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="dca-coin-search" label={getUiString(lang, 'CRYPTOCURRENCY')} placeholder={getUiString(lang, 'Search cryptocurrency...')}
+                        coin={selectedCoin} onPick={selectCoin} onClear={() => selectCoin(null)}
+                        share="coin" onRestore={setSelectedCoin}
+                    />
 
                     {/* Start Date */}
                     <div className="input-group">

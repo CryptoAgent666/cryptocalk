@@ -1,29 +1,14 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import {
-    Search,
-    DollarSign,
-    Coins,
-    TrendingUp,
-    TrendingDown,
-    Info,
-    RotateCcw,
-    X,
-    Loader2,
-    Globe,
-    Gift,
+    DollarSign, Coins, TrendingUp, TrendingDown, Info, RotateCcw, Globe, Gift,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { AIRDROPS, AIRDROPS_AS_OF, sinceFirstDay } from '../data/airdrops';
 import { countNoun, loc, fmtCoinPrice, fmtDay, fmtDayShort, fmtPctValue, fmtPercent, fmtPreset } from '../i18n/format';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
+import { useCoinPrice } from '../utils/useCoinPrice';
 
 interface TaxCountry {
     label: string;
@@ -53,15 +38,7 @@ const AIRDROP_SCENARIOS = [
 
 function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
     // Coin search state
-    const [searchQuery, setSearchQuery] = useState('');
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showDropdown, setShowDropdown] = useState(false);
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(null);
-    const [fetchingPrice, setFetchingPrice] = useState(false);
-    const [searchError, setSearchError] = useState('');
-    const dropdownRef = useRef<HTMLDivElement>(null);
-    const searchTimeout = useRef<ReturnType<typeof setTimeout>>(undefined);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
 
     // Input state
     const [tokenAmount, setTokenAmount] = useState('');
@@ -71,81 +48,13 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
     const [sellPrice, setSellPrice] = useState('');
     const [taxCountry, setTaxCountry] = useState('usa');
 
-    // Click outside to close dropdown
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-                setShowDropdown(false);
-            }
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
+    const quote = useCoinPrice(lang);
+    const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setCurrentPrice); };
 
-    // Debounced coin search
-    const searchCoins = useCallback((query: string) => {
-        setSearchQuery(query);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        if (query.length < 2) {
-            setSuggestions([]);
-            setShowDropdown(false);
-            return;
-        }
-        searchTimeout.current = setTimeout(async () => {
-            try {
-                setSearchError('');
-                const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`);
-                if (!res.ok) throw new Error('Search failed');
-                const data = await res.json();
-                setSuggestions((data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                    id: c.id,
-                    name: c.name,
-                    symbol: c.symbol,
-                    thumb: c.thumb,
-                })));
-                setShowDropdown(true);
-            } catch {
-                setSuggestions([]);
-                setSearchError(getUiString(lang, 'Failed to search. Check your connection and try again.'));
-            }
-        }, 300);
-    }, []);
-
-    // Select coin and fetch current price
-    const selectCoin = async (coin: CoinSuggestion) => {
-        setSelectedCoin(coin);
-        setSearchQuery(coin.name);
-        setShowDropdown(false);
-        setFetchingPrice(true);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/simple/price?ids=${coin.id}&vs_currencies=usd&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (res.ok) {
-                const data = await res.json();
-                const price = data[coin.id]?.usd;
-                if (price !== undefined) {
-                    setCurrentPrice(String(price));
-                }
-            }
-        } catch {
-            setSearchError(getUiString(lang, 'Failed to fetch price. You can enter it manually.'));
-        }
-        setFetchingPrice(false);
-    };
-
-    const clearCoin = () => {
-        setSelectedCoin(null);
-        setSearchQuery('');
-        setSuggestions([]);
-        setShowDropdown(false);
-        setCurrentPrice('');
-    };
+    const typeCurrentPrice = (value: string) => { quote.cancel(); setCurrentPrice(value); };
+    const clearCoin = () => { setSelectedCoin(null); quote.cancel(); setCurrentPrice(''); };
     const applyScenario = (scenario: (typeof AIRDROP_SCENARIOS)[number]) => {
-        setSelectedCoin(null);
-        setSearchQuery('');
-        setSuggestions([]);
-        setShowDropdown(false);
+        clearCoin();
         setTokenAmount(scenario.tokenAmount);
         setPriceAtReceipt(scenario.priceAtReceipt);
         setCurrentPrice(scenario.currentPrice);
@@ -250,46 +159,12 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Search */}
-                    <div className="input-group" ref={dropdownRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setSearchQuery(coin?.name ?? ''); }} />
-                        <label htmlFor="airdrop-coin-search">
-                            <Search size={14} />
-                            {getUiString(lang, 'Airdrop Token')}
-                            <span className="label-hint">{getUiString(lang, 'Search or enter manually')}</span>
-                        </label>
-                        <div className="coin-search-wrapper">
-                            <input
-                                type="text"
-                                value={searchQuery} data-share-skip
-                                onChange={(e) => searchCoins(e.target.value)}
-                                onFocus={() => suggestions.length > 0 && setShowDropdown(true)}
-                                placeholder={getUiString(lang, 'Search coin (e.g. Uniswap)...')}
-                                id="airdrop-coin-search"
-                            />
-                            {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
-                                    <X size={14} />
-                                </button>
-                            )}
-                        </div>
-                        {showDropdown && suggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.map((coin) => (
-                                    <button key={coin.id} className="suggestion-item" onClick={() => selectCoin(coin)}>
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                        {fetchingPrice && (
-                            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                <Loader2 size={12} className="spin" /> {getUiString(lang, 'Fetching price...')}
-                            </div>
-                        )}
-                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="airdrop-coin-search" label={getUiString(lang, 'Airdrop Token')} hint={getUiString(lang, 'Search or enter manually')}
+                        placeholder={getUiString(lang, 'Search coin (e.g. Uniswap)...')}
+                        coin={selectedCoin} onPick={selectCoin} onClear={clearCoin}
+                        share="coin" onRestore={setSelectedCoin} note={quote.note}
+                    />
 
                     {/* Token Amount */}
                     <div className="input-group">
@@ -364,7 +239,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                                 <button
                                     key={price}
                                     className={`pill-btn ${currentPrice === price ? 'active' : ''}`} aria-pressed={currentPrice === price}
-                                    onClick={() => setCurrentPrice(price)}
+                                    onClick={() => typeCurrentPrice(price)}
                                 >
                                     ${price}
                                 </button>
@@ -374,7 +249,7 @@ function AirdropCalculator({ lang = 'en' }: { lang?: string }) {
                             <input
                                 type="number" inputMode="decimal"
                                 value={currentPrice}
-                                onChange={(e) => setCurrentPrice(e.target.value)}
+                                onChange={(e) => typeCurrentPrice(e.target.value)}
                                 placeholder=""
                                 id="airdrop-current-price"
                                 step="any"

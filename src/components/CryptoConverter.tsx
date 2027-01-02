@@ -1,45 +1,38 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { getUiString } from '../i18n/ui-strings';
 import {
-    Search,
     TrendingUp,
     TrendingDown,
+    ArrowUpDown,
     Loader2,
     RefreshCw,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { loc } from '../i18n/format';
+import { fmtDay, loc } from '../i18n/format';
+import CoinSearch from './CoinSearch';
 import SharedCoin from './SharedCoin';
-
-interface CoinData {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-    current_price?: number;
-    price_change_percentage_24h?: number;
-}
-
-const POPULAR_CRYPTOS: CoinData[] = [
-    { id: 'bitcoin', name: 'Bitcoin', symbol: 'BTC' },
-    { id: 'ethereum', name: 'Ethereum', symbol: 'ETH' },
-    { id: 'solana', name: 'Solana', symbol: 'SOL' },
-    { id: 'ripple', name: 'XRP', symbol: 'XRP' },
-    { id: 'dogecoin', name: 'Dogecoin', symbol: 'DOGE' },
-    { id: 'cardano', name: 'Cardano', symbol: 'ADA' },
-];
+import { coinById, type Coin } from '../data/coins';
+import { getLatestPrice } from '../utils/cryptoPriceService';
+import { getFiatRates, rateSource, STORED_RATES } from '../utils/fiat-rates';
+import { staleNote } from '../utils/useCoinPrice';
 
 const FIAT_CURRENCIES = [
-    { id: 'usd', name: 'US Dollar', symbol: 'USD', flag: '🇺🇸' },
-    { id: 'eur', name: 'Euro', symbol: 'EUR', flag: '🇪🇺' },
-    { id: 'gbp', name: 'British Pound', symbol: 'GBP', flag: '🇬🇧' },
-    { id: 'jpy', name: 'Japanese Yen', symbol: 'JPY', flag: '🇯🇵' },
-    { id: 'aud', name: 'Australian Dollar', symbol: 'AUD', flag: '🇦🇺' },
-    { id: 'cad', name: 'Canadian Dollar', symbol: 'CAD', flag: '🇨🇦' },
-    { id: 'brl', name: 'Brazilian Real', symbol: 'BRL', flag: '🇧🇷' },
-    { id: 'try', name: 'Turkish Lira', symbol: 'TRY', flag: '🇹🇷' },
-    { id: 'inr', name: 'Indian Rupee', symbol: 'INR', flag: '🇮🇳' },
-    { id: 'rub', name: 'Russian Ruble', symbol: 'RUB', flag: '🇷🇺' },
+    { id: 'usd', name: 'US Dollar', symbol: 'USD' },
+    { id: 'eur', name: 'Euro', symbol: 'EUR' },
+    { id: 'gbp', name: 'British Pound', symbol: 'GBP' },
+    { id: 'jpy', name: 'Japanese Yen', symbol: 'JPY' },
+    { id: 'aud', name: 'Australian Dollar', symbol: 'AUD' },
+    { id: 'cad', name: 'Canadian Dollar', symbol: 'CAD' },
+    { id: 'chf', name: 'Swiss Franc', symbol: 'CHF' },
+    { id: 'cny', name: 'Chinese Yuan', symbol: 'CNY' },
+    { id: 'krw', name: 'South Korean Won', symbol: 'KRW' },
+    { id: 'brl', name: 'Brazilian Real', symbol: 'BRL' },
+    { id: 'try', name: 'Turkish Lira', symbol: 'TRY' },
+    { id: 'inr', name: 'Indian Rupee', symbol: 'INR' },
+    { id: 'pln', name: 'Polish Zloty', symbol: 'PLN' },
+    { id: 'rub', name: 'Russian Ruble', symbol: 'RUB' },
+    { id: 'uah', name: 'Ukrainian Hryvnia', symbol: 'UAH' },
+    { id: 'kzt', name: 'Kazakhstani Tenge', symbol: 'KZT' },
 ];
 
 const QUICK_PAIRS = [
@@ -51,153 +44,111 @@ const QUICK_PAIRS = [
     { from: 'dogecoin', to: 'usd', label: 'DOGE → USD' },
 ];
 
+/** Not in the "Share" link as buttons: their places there belong to the pairs above. The coin and the currency are. */
+const MORE_PAIRS: Record<string, typeof QUICK_PAIRS> = {
+    ru: [
+        { from: 'bitcoin', to: 'rub', label: 'BTC → RUB' },
+        { from: 'tether', to: 'rub', label: 'USDT → RUB' },
+        { from: 'tether', to: 'kzt', label: 'USDT → KZT' },
+    ],
+    en: [
+        { from: 'bitcoin', to: 'gbp', label: 'BTC → GBP' },
+        { from: 'ethereum', to: 'eur', label: 'ETH → EUR' },
+        { from: 'tether', to: 'eur', label: 'USDT → EUR' },
+    ],
+};
+
+/** The direction travels in the link the way a chosen coin does: a restored amount must not be converted once more. */
+const REVERSED: Coin = { id: 'reverse', symbol: '', name: 'reverse' };
+
 function CryptoConverter({ lang = 'en' }: { lang?: string }) {
-    // State
     const [amount, setAmount] = useState('1');
-    const [fromCoin, setFromCoin] = useState<CoinData>(POPULAR_CRYPTOS[0]);
+    const [fromCoin, setFromCoin] = useState<Coin>(coinById('bitcoin')!);
     const [toCurrency, setToCurrency] = useState(FIAT_CURRENCIES[0]);
-    const [searchFrom, setSearchFrom] = useState('');
-    const [searchResults, setSearchResults] = useState<CoinData[]>([]);
-    const [showFromDropdown, setShowFromDropdown] = useState(false);
-    const [showToDropdown, setShowToDropdown] = useState(false);
-    const [searchError, setSearchError] = useState('');
-    const [fetchError, setFetchError] = useState('');
+    // The amount is in the currency and the answer in coins
+    const [reverse, setReverse] = useState(false);
 
-    const [conversionRate, setConversionRate] = useState<number | null>(null);
-    const [change24h, setChange24h] = useState<number | null>(null);
-    const [loading, setLoading] = useState(false);
-    const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+    // The price in USD of the coin it was asked for. `stale`: the day it is from, if it is not today's.
+    const [quote, setQuote] = useState<{ id: string; price: number; change: number | null; stale: number | null; at: Date } | null>(null);
+    const [rates, setRates] = useState(STORED_RATES);
+    const [loading, setLoading] = useState(true);
+    const turn = useRef(0);
 
-    const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const fromRef = useRef<HTMLDivElement>(null);
-    const toRef = useRef<HTMLDivElement>(null);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
-
-    // Close dropdowns on outside click
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (fromRef.current && !fromRef.current.contains(e.target as Node)) {
-                setShowFromDropdown(false);
-            }
-            if (toRef.current && !toRef.current.contains(e.target as Node)) {
-                setShowToDropdown(false);
-            }
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
-
-    // Fetch conversion rate
     const fetchRate = useCallback(async () => {
+        const mine = ++turn.current;
         setLoading(true);
-        setFetchError('');
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/simple/price?ids=${fromCoin.id}&vs_currencies=${toCurrency.id}&include_24hr_change=true&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            const coinData = data[fromCoin.id];
-            if (coinData) {
-                setConversionRate(coinData[toCurrency.id] ?? null);
-                setChange24h(coinData[`${toCurrency.id}_24h_change`] ?? null);
-                setLastUpdated(new Date());
-            }
-        } catch {
-            setConversionRate(null);
-            setFetchError(getUiString(lang, 'Failed to fetch price data. Please try again.'));
-        }
+        const [price, fiat] = await Promise.all([getLatestPrice(fromCoin.id, fromCoin.symbol).catch(() => null), getFiatRates()]);
+        if (mine !== turn.current) return;
+        setRates(fiat);
+        setQuote(price && { id: fromCoin.id, ...price, at: new Date() });
         setLoading(false);
-    }, [fromCoin.id, toCurrency.id, lang]);
+    }, [fromCoin.id, fromCoin.symbol]);
 
-    // Fetch rate on coin/currency change
-    useEffect(() => {
-        fetchRate();
-    }, [fetchRate]);
-
-    // Search crypto
-    const searchCrypto = useCallback(async (query: string) => {
-        if (query.length < 2) {
-            setSearchResults(POPULAR_CRYPTOS);
-            return;
-        }
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            setSearchResults(
-                (data.coins || []).slice(0, 10).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                    id: c.id,
-                    name: c.name,
-                    symbol: c.symbol,
-                    thumb: c.thumb,
-                }))
-            );
-        } catch {
-            setSearchResults([]);
-            setSearchError(getUiString(lang, 'Failed to search coins. Please try again.'));
-        }
-    }, [lang]);
-
-    const handleSearchFrom = (value: string) => {
-        setSearchFrom(value);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        searchTimeout.current = setTimeout(() => searchCrypto(value), 350);
-    };
-
-    const selectFromCoin = (coin: CoinData) => {
-        setFromCoin(coin);
-        setSearchFrom('');
-        setShowFromDropdown(false);
-    };
+    useEffect(() => { void fetchRate(); }, [fetchRate]);
 
     const selectQuickPair = (pair: typeof QUICK_PAIRS[0]) => {
-        const coin = POPULAR_CRYPTOS.find((c) => c.id === pair.from);
-        const fiat = FIAT_CURRENCIES.find((f) => f.id === pair.to);
-        if (coin) setFromCoin(coin);
-        if (fiat) setToCurrency(fiat);
+        setFromCoin(coinById(pair.from)!);
+        setToCurrency(FIAT_CURRENCIES.find((f) => f.id === pair.to)!);
+        setReverse(false);
     };
+
+    const isPair = (pair: typeof QUICK_PAIRS[0]) => !reverse && fromCoin.id === pair.from && toCurrency.id === pair.to;
+
+    const [perDollar, rateDay] = rates[toCurrency.symbol] ?? [1, ''];
+    const current = quote?.id === fromCoin.id ? quote : null;
+    const conversionRate = current && current.price * perDollar;
+    const change24h = current?.change ?? null;
+    const bank = rateSource(toCurrency.symbol);
 
     // Calculated result
     const parsedAmount = parseFloat(amount);
-    const convertedAmount =
-        conversionRate !== null && !isNaN(parsedAmount) ? parsedAmount * conversionRate : null;
+    const convertedAmount = conversionRate === null || isNaN(parsedAmount) ? null
+        : reverse ? parsedAmount / conversionRate : parsedAmount * conversionRate;
 
-    const formatNumber = (n: number, decimals = 2) => {
-        if (n >= 1) {
-            return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
-                minimumFractionDigits: decimals,
-                maximumFractionDigits: decimals,
-            }).format(n);
-        }
-        // For small numbers, show more decimals
-        return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 8,
-        }).format(n);
+    const coinCode = fromCoin.symbol.toUpperCase();
+    const formatCoins = (n: number) => `${n.toLocaleString(loc(lang), n >= 1 ? { maximumFractionDigits: 6 } : { maximumSignificantDigits: 6 })} ${coinCode}`;
+    const formatFiat = (n: number) => n.toLocaleString(loc(lang), {
+        style: 'currency', currency: toCurrency.symbol, ...(n !== 0 && n < 1 && { minimumFractionDigits: 2, maximumFractionDigits: 8 }),
+    });
+
+    // The same exchange read from the other side: 1 BTC = $49,000 becomes $49,000 = 1 BTC
+    const swap = () => {
+        if (convertedAmount) setAmount(String(Number(convertedAmount.toFixed(reverse || convertedAmount < 1 ? 8 : 2))));
+        setReverse(!reverse);
     };
 
-    const FIAT_SYMBOLS: Record<string, string> = {
-        USD: '$', EUR: '€', GBP: '£', JPY: '¥', INR: '₹',
-        RUB: '₽', BRL: 'R$', TRY: '₺', AUD: 'A$', CAD: 'C$',
-    };
-
-    const formatFiat = (n: number) => {
-        const sym = FIAT_SYMBOLS[toCurrency.symbol] ?? (toCurrency.symbol + ' ');
-        return `${sym}${formatNumber(n)}`;
-    };
+    const coinField = (
+        <CoinSearch
+            key="coin" lang={lang} id="convert-from" label={getUiString(lang, reverse ? 'To' : 'From')} placeholder={getUiString(lang, 'Search cryptocurrency...')}
+            coin={fromCoin} onPick={setFromCoin}
+            share="from" onRestore={(coin) => { if (coin) setFromCoin(coin); }}
+        />
+    );
+    const currencyField = (
+        <div key="currency" className="input-group">
+            <SharedCoin name="to" coin={toCurrency} onRestore={(coin) => setToCurrency(FIAT_CURRENCIES.find((f) => f.id === coin?.id) ?? FIAT_CURRENCIES[0])} />
+            <label htmlFor="convert-to">{getUiString(lang, reverse ? 'From' : 'To')}</label>
+            <div className="select-wrap">
+                <select
+                    id="convert-to" className="input-select" data-share-skip value={toCurrency.id}
+                    onChange={(e) => setToCurrency(FIAT_CURRENCIES.find((f) => f.id === e.target.value)!)}
+                >
+                    {FIAT_CURRENCIES.map((fiat) => (
+                        <option key={fiat.id} value={fiat.id}>{getUiString(lang, fiat.name)} ({fiat.symbol})</option>
+                    ))}
+                </select>
+            </div>
+        </div>
+    );
 
     return (
         <div className="converter-wrapper">
             {/* Quick Pairs */}
             <div className="quick-pairs">
-                {QUICK_PAIRS.map((pair) => (
+                {[...QUICK_PAIRS, ...(MORE_PAIRS[lang] ?? [])].map((pair, i) => (
                     <button
-                        key={`${pair.from}-${pair.to}`}
-                        className={`quick-pair-btn ${fromCoin.id === pair.from && toCurrency.id === pair.to ? 'active' : ''
-                            }`} aria-pressed={fromCoin.id === pair.from && toCurrency.id === pair.to}
+                        key={`${pair.from}-${pair.to}`} data-share-skip={i >= QUICK_PAIRS.length || undefined}
+                        className={`quick-pair-btn ${isPair(pair) ? 'active' : ''}`} aria-pressed={isPair(pair)}
                         onClick={() => selectQuickPair(pair)}
                     >
                         {pair.label}
@@ -208,8 +159,8 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
             {/* Main Converter Card */}
             <div className="converter-card">
                 {/* Amount Input */}
-                <div className="converter-row">
-                    <label htmlFor="convert-amount" className="converter-label">{getUiString(lang, 'Amount')}</label>
+                <div className="input-group">
+                    <label htmlFor="convert-amount">{getUiString(lang, 'Amount')}</label>
                     <div className="converter-amount-input">
                         <input
                             type="number" inputMode="decimal"
@@ -223,103 +174,22 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                     </div>
                 </div>
 
-                {/* From Selector */}
-                <div className="converter-row" ref={fromRef}>
-                    <SharedCoin name="from" coin={fromCoin} onRestore={(coin) => { if (coin) setFromCoin(POPULAR_CRYPTOS.find((c) => c.id === coin.id) ?? { ...coin, thumb: '' }); }} />
-                    <label htmlFor="to-selector" className="converter-label">{getUiString(lang, 'From')}</label>
-                    <button
-                        className="selector-btn"
-                        onClick={() => {
-                            setShowFromDropdown(!showFromDropdown);
-                            setShowToDropdown(false);
-                            setSearchResults(POPULAR_CRYPTOS);
-                        }}
-                        id="from-selector"
-                    >
-                        {fromCoin.thumb && (
-                            <img src={fromCoin.thumb} alt={fromCoin.name} width={24} height={24} className="selector-icon" />
-                        )}
-                        <span className="selector-name">{fromCoin.name}</span>
-                        <span className="selector-symbol">{fromCoin.symbol.toUpperCase()}</span>
-                    </button>
-                    {showFromDropdown && (
-                        <div className="selector-dropdown">
-                            <div className="selector-search">
-                                <Search size={14} />
-                                <input
-                                    type="text"
-                                    value={searchFrom} data-share-skip
-                                    onChange={(e) => handleSearchFrom(e.target.value)}
-                                    placeholder={getUiString(lang, 'Search cryptocurrency...')}
-                                    autoFocus
-                                />
-                            </div>
-                            <div className="selector-list">
-                                {searchResults.map((coin) => (
-                                    <button
-                                        key={coin.id}
-                                        className={`selector-option ${fromCoin.id === coin.id ? 'selected' : ''}`}
-                                        onClick={() => selectFromCoin(coin)}
-                                    >
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="option-name">{coin.name}</span>
-                                        <span className="option-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                    {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
-                </div>
+                {reverse ? currencyField : coinField}
 
-                {/* Direction Marker */}
                 <div className="swap-row">
+                    <SharedCoin name="reverse" coin={reverse ? REVERSED : null} onRestore={(way) => setReverse(way !== null)} />
                     <div className="swap-line" />
-                    <span className="swap-label">{getUiString(lang, 'Crypto to Fiat')}</span>
+                    <button type="button" className="swap-btn" aria-pressed={reverse} onClick={swap}>
+                        <ArrowUpDown size={14} /> {getUiString(lang, 'Swap direction')}
+                    </button>
                     <div className="swap-line" />
                 </div>
 
-                {/* To Selector */}
-                <div className="converter-row" ref={toRef}>
-                    <SharedCoin name="to" coin={toCurrency} onRestore={(coin) => setToCurrency(FIAT_CURRENCIES.find((f) => f.id === coin?.id) ?? FIAT_CURRENCIES[0])} />
-                    <label className="converter-label">{getUiString(lang, 'To')}</label>
-                    <button
-                        className="selector-btn"
-                        onClick={() => {
-                            setShowToDropdown(!showToDropdown);
-                            setShowFromDropdown(false);
-                        }}
-                        id="to-selector"
-                    >
-                        <span className="selector-flag">{toCurrency.flag}</span>
-                        <span className="selector-name">{getUiString(lang, toCurrency.name)}</span>
-                        <span className="selector-symbol">{toCurrency.symbol}</span>
-                    </button>
-                    {showToDropdown && (
-                        <div className="selector-dropdown">
-                            <div className="selector-list">
-                                {FIAT_CURRENCIES.map((fiat) => (
-                                    <button
-                                        key={fiat.id}
-                                        className={`selector-option ${toCurrency.id === fiat.id ? 'selected' : ''}`}
-                                        onClick={() => {
-                                            setToCurrency(fiat);
-                                            setShowToDropdown(false);
-                                        }}
-                                    >
-                                        <span className="option-flag">{fiat.flag}</span>
-                                        <span className="option-name">{getUiString(lang, fiat.name)}</span>
-                                        <span className="option-symbol">{fiat.symbol}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </div>
+                {reverse ? coinField : currencyField}
 
                 {/* Result */}
                 <div className="converter-result">
-                    {loading ? (
+                    {loading && !current ? (
                         <div className="converter-loading">
                             <Loader2 size={20} className="spin-icon" />
                             <span>{getUiString(lang, 'Fetching rate...')}</span>
@@ -327,55 +197,61 @@ function CryptoConverter({ lang = 'en' }: { lang?: string }) {
                     ) : convertedAmount !== null ? (
                         <>
                             <div className="result-main">
-                                <span className="result-from">{formatNumber(parseFloat(amount || '0'))} {fromCoin.symbol.toUpperCase()} =</span>
-                                <span className="result-to">{formatFiat(convertedAmount)}</span>
+                                <span className="result-from">{reverse ? formatFiat(parsedAmount) : formatCoins(parsedAmount)} =</span>
+                                <span className="result-to">{reverse ? formatCoins(convertedAmount) : formatFiat(convertedAmount)}</span>
                             </div>
                             <div className="result-meta">
                                 <span className="result-rate">
-                                    1 {fromCoin.symbol.toUpperCase()} = {formatFiat(conversionRate!)}
+                                    1 {coinCode} = {formatFiat(conversionRate!)}
                                 </span>
                                 {change24h !== null && (
                                     <span className={`result-change ${change24h >= 0 ? 'up' : 'down'}`}>
                                         {change24h >= 0 ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
-                                        {change24h >= 0 ? '+' : ''}{change24h.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ({getUiString(lang, '24h')})
+                                        {change24h >= 0 ? '+' : ''}{change24h.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ({getUiString(lang, '24h')}{bank ? ', USD' : ''})
                                     </span>
                                 )}
                             </div>
                             <div className="result-actions">
-                                <button className="refresh-btn" onClick={fetchRate} aria-label={getUiString(lang, 'Refresh rate')}>
-                                    <RefreshCw size={14} />
+                                <button className="refresh-btn" onClick={() => void fetchRate()} disabled={loading} aria-label={getUiString(lang, 'Refresh rate')}>
+                                    <RefreshCw size={14} className={loading ? 'spin-icon' : undefined} />
                                     {getUiString(lang, 'Refresh')}
                                 </button>
-                                {lastUpdated && (
+                                {current!.stale === null && (
                                     <span className="last-updated">
-                                        {getUiString(lang, 'Updated')} {lastUpdated.toLocaleTimeString(loc(lang))}
+                                        {getUiString(lang, 'Updated')} {current!.at.toLocaleTimeString(loc(lang))}
                                     </span>
                                 )}
                             </div>
+                            {current!.stale !== null && <p className="converter-note">{staleNote(lang, current!.stale)}</p>}
+                            {bank && <p className="converter-note">{getUiString(lang, 'Currency rate')}: {getUiString(lang, bank)}, {fmtDay(rateDay, lang)}</p>}
                         </>
                     ) : (
                         <div className="converter-loading">
-                            <span>{getUiString(lang, 'Enter an amount to convert')}</span>
+                            <span>{getUiString(lang, current ? 'Enter an amount to convert' : 'Failed to fetch price data. Please try again.')}</span>
+                            {!current && (
+                                <button className="refresh-btn" onClick={() => void fetchRate()}>
+                                    <RefreshCw size={14} />
+                                    {getUiString(lang, 'Refresh')}
+                                </button>
+                            )}
                         </div>
                     )}
                 </div>
-                {fetchError && <div className="input-hint" style={{ color: 'var(--color-accent-orange)', marginTop: '0.5rem' }}>{fetchError}</div>}
-
             </div>
 
             {/* Info Cards */}
             <div className="converter-info-grid">
                 <div className="info-card">
                     <h2>{getUiString(lang, 'Real-Time Prices')}</h2>
-                    <p>{getUiString(lang, 'Rates powered by CoinGecko API, updated in real-time. Click Refresh for the latest price.')}</p>
+                    <p>{getUiString(lang, 'Coin prices come from CoinGecko, or from Binance if CoinGecko does not answer. Press Refresh for the latest price.')}</p>
                 </div>
                 <div className="info-card">
                     <h2>{getUiString(lang, '500+ Cryptocurrencies')}</h2>
                     <p>{getUiString(lang, 'Search and convert any cryptocurrency — from Bitcoin to the latest altcoins and meme tokens.')}</p>
                 </div>
                 <div className="info-card">
-                    <h2>{getUiString(lang, '10+ Fiat Currencies')}</h2>
-                    <p>{getUiString(lang, 'Convert to USD, EUR, GBP, JPY, AUD, BRL, TRY, INR, RUB, and more local currencies.')}</p>
+                    <h2>{getUiString(lang, '16 Currencies')}</h2>
+                    <p>{getUiString(lang, 'Dollars, euros, pounds, yen, roubles, tenge and ten more, at the daily rates of the European Central Bank and the Bank of Russia.')}</p>
                 </div>
             </div>
         </div>

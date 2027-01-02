@@ -14,6 +14,7 @@ import { withErrorBoundary } from './ErrorBoundary';
 import { UnitLabel } from './UnitLabel';
 import { loc, fmtPctValue, fmtPayback, fmtPreset, fmtTiny } from '../i18n/format';
 import { ASIC_MINERS, asicOf } from '../data/asic-miners';
+import { getJson, getLatestPrice, withBackup } from '../utils/cryptoPriceService';
 import { MARKET_SNAPSHOT, MARKET_TEXT } from '../data/market-snapshot';
 
 interface AsicPreset {
@@ -89,32 +90,17 @@ function MiningCalculator({ lang = 'en' }: { lang?: string }) {
     // Start from the snapshot so the result is there at once, then swap in live figures as they arrive.
     useEffect(() => {
         let mounted = true;
-        const get = async <V,>(url: string, read: (r: Response) => Promise<V>): Promise<V | null> => {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 8000);
-            try {
-                const res = await fetch(url, { signal: controller.signal });
-                return res.ok ? await read(res) : null;
-            } catch {
-                return null;
-            } finally {
-                clearTimeout(timer);
-            }
-        };
-        const positive = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null);
         const loadPrice = async () => {
-            const data = await get(
-                `https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`,
-                (r) => r.json(),
-            );
-            const btcPrice = positive(data?.bitcoin?.usd);
-            if (mounted && btcPrice) setNetwork((n) => ({ ...n, btcPrice }));
-            return btcPrice !== null;
+            const now = await getLatestPrice('bitcoin', 'BTC').catch(() => null);
+            if (mounted && now) setNetwork((n) => ({ ...n, btcPrice: now.price }));
+            return now !== null && now.stale === null;
         };
         const loadDifficulty = async () => {
-            const pool = await get('https://mempool.space/api/v1/mining/hashrate/3d', (r) => r.json());
-            const difficulty = positive(pool?.currentDifficulty)
-                ?? positive(parseFloat((await get('https://blockchain.info/q/getdifficulty', (r) => r.text())) ?? ''));
+            const real = (x: unknown) => { if (Number(x) > 1e12) return Number(x); throw new Error('no difficulty'); };
+            const difficulty = await withBackup(
+                async () => real((await getJson('https://mempool.space/api/v1/mining/hashrate/3d', 6_000)).currentDifficulty),
+                async () => real((await getJson('https://blockstream.info/api/blocks/tip', 6_000))[0].difficulty),
+            ).catch(() => null);
             if (mounted && difficulty) setNetwork((n) => ({ ...n, difficulty }));
             return difficulty !== null;
         };

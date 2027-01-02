@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import {
     DollarSign,
     Info,
@@ -12,6 +12,7 @@ import { loc, fmtPctValue, fmtUsdFixed } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 import { ethx } from '../data/market-snapshot';
 import { convertUnits, showUnits } from '../utils/eth-units';
+import { useLivePrice } from '../utils/useCoinPrice';
 
 const UNITS = [
     { id: 'wei', label: 'Wei', exp: 0, alias: '' },
@@ -40,33 +41,12 @@ const GAS_OPERATIONS = [
 function GweiConverter({ lang = 'en' }: { lang?: string }) {
     const [amount, setAmount] = useState('1');
     const [selectedUnit, setSelectedUnit] = useState('gwei');
-    const [ethPrice, setEthPrice] = useState(ethx(1));
-    const [fetchingPrice, setFetchingPrice] = useState(false);
+    const { value: ethPrice, set: setEthPrice, reset: resetEthPrice, note: priceNote } = useLivePrice('ethereum', 'ETH', ethx(1), lang);
 
     const currentUnit = UNITS.find(u => u.id === selectedUnit)!;
     const inputAmount = amount.trim();
     const hasInput = inputAmount !== '' && inputAmount !== '0' && parseFloat(inputAmount) > 0;
     const nativePrice = Math.max(0, parseFloat(ethPrice) || 0);
-
-    // Fetch ETH price from CoinGecko
-    const fetchEthPrice = useCallback(async () => {
-        setFetchingPrice(true);
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`);
-            if (!res.ok) throw new Error('Failed');
-            const data = await res.json();
-            if (data.ethereum?.usd) {
-                setEthPrice(String(data.ethereum.usd));
-            }
-        } catch {
-            // Silently fail, keep default
-        }
-        setFetchingPrice(false);
-    }, []);
-
-    useEffect(() => {
-        fetchEthPrice();
-    }, [fetchEthPrice]);
 
     // Convert current amount to all units
     const conversions = UNITS.map(unit => {
@@ -103,7 +83,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
     const reset = () => {
         setAmount('1');
         setSelectedUnit('gwei');
-        fetchEthPrice();
+        resetEthPrice();
     };
 
     return (
@@ -165,7 +145,7 @@ function GweiConverter({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="gwei-eth-price">
                             <DollarSign size={14} /> {getUiString(lang, 'ETH Price (USD)')}
-                            {fetchingPrice && <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginLeft: '8px' }}>{getUiString(lang, 'fetching...')}</span>}
+                            {priceNote && <span className="label-hint">{priceNote}</span>}
                         </label>
                         <div className="input-with-prefix">
                             <input

@@ -109,13 +109,13 @@ describe('price service', () => {
     const { getDailyCloses, getLatestPrice, staleDay } = await import('../utils/cryptoPriceService');
     const prices = await getDailyCloses('monero', day('2024-01-01'), NOW);
     expect(staleDay(prices.at(-1)![0])).toBe(day('2026-11-01'));
-    expect(await getLatestPrice('monero', 'XMR')).toEqual({ price: 118.7, stale: day('2026-11-01') });
+    expect(await getLatestPrice('monero', 'XMR')).toEqual({ price: 118.7, change: null, stale: day('2026-11-01') });
   });
 
-  it('does not call yesterday\'s close stale', async () => {
+  it('gives the day of a stored price even if it was yesterday: it must not pass for the current one', async () => {
     replies = (url) => (url.includes('/price-history/XMR.json') ? stored('2020-01-01', '2027-01-09', 118.7) : undefined);
     const { getLatestPrice } = await import('../utils/cryptoPriceService');
-    expect(await getLatestPrice('monero')).toEqual({ price: 118.7, stale: null });
+    expect(await getLatestPrice('monero')).toEqual({ price: 118.7, change: null, stale: day('2027-01-09') });
   });
 
   it('refuses when a service answers with a series that ended weeks ago', async () => {

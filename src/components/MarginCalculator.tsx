@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
     TrendingUp,
     TrendingDown,
@@ -7,8 +7,6 @@ import {
     Percent,
     Info,
     RotateCcw,
-    Search,
-    X,
     Shield,
     AlertTriangle,
     Scale,
@@ -18,14 +16,9 @@ import { fmtPercent, loc, fmtPctValue } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 import { finiteOr } from '../utils/input-limits';
 import { MOVES_YEARS, RISK_COLOR, RISK_LABEL, reached, riskByDistance, type RiskLevel } from '../utils/position-risk';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
+import { useCoinPrice } from '../utils/useCoinPrice';
 
 interface Results {
     requiredMargin: number;
@@ -77,10 +70,7 @@ const MARGIN_SCENARIOS = [
 ] as const;
 
 function MarginCalculator({ lang = 'en' }: { lang?: string }) {
-    const [coinSearch, setCoinSearch] = useState('');
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(null);
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [entryPrice, setEntryPrice] = useState('');
     const [positionSize, setPositionSize] = useState('');
     const [leverage, setLeverage] = useState('10');
@@ -88,57 +78,15 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
     const [isShort, setIsShort] = useState(false);
     const [maintenanceRate, setMaintenanceRate] = useState('0.5');
     const [results, setResults] = useState<Results | null>(null);
-    const [loading, setLoading] = useState(false);
-    const [searchError, setSearchError] = useState('');
     const [validationHint, setValidationHint] = useState('');
 
-    const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const suggestionsRef = useRef<HTMLDivElement>(null);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
+    const quote = useCoinPrice(lang);
+    const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setEntryPrice); };
 
-    // Coin search
-    const searchCoins = useCallback(async (query: string) => {
-        if (query.length < 2) { setSuggestions([]); return; }
-        setLoading(true);
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`);
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            setSuggestions((data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id, name: c.name, symbol: c.symbol, thumb: c.thumb,
-            })));
-            setShowSuggestions(true);
-        } catch {
-            setSuggestions([]);
-            setSearchError(getUiString(lang, 'Failed to search. Check your connection and try again.'));
-        }
-        setLoading(false);
-    }, []);
-
-    const handleCoinSearch = (v: string) => {
-        setCoinSearch(v);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        searchTimeout.current = setTimeout(() => searchCoins(v), 400);
-    };
-
-    const selectCoin = async (coin: CoinSuggestion) => {
-        setSelectedCoin(coin);
-        setCoinSearch(coin.name);
-        setShowSuggestions(false);
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${coin.id}&vs_currencies=usd&x_cg_demo_api_key=${CG_KEY}`);
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            if (data[coin.id]?.usd) setEntryPrice(String(data[coin.id].usd));
-        } catch {
-            setSearchError(getUiString(lang, 'Failed to fetch price. You can enter it manually.'));
-        }
-    };
-
-    const clearCoin = () => { setSelectedCoin(null); setCoinSearch(''); setSuggestions([]); };
+    const typeEntryPrice = (value: string) => { quote.cancel(); setEntryPrice(value); };
+    const clearCoin = () => { setSelectedCoin(null); quote.cancel(); };
     const applyScenario = (scenario: (typeof MARGIN_SCENARIOS)[number]) => {
         clearCoin();
-        setShowSuggestions(false);
         setEntryPrice(scenario.entryPrice);
         setPositionSize(scenario.positionSize);
         setLeverage(scenario.leverage);
@@ -154,15 +102,6 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
         && maintenanceRate === scenario.maintenanceRate
         && isShort === scenario.isShort
     );
-
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (suggestionsRef.current && !suggestionsRef.current.contains(e.target as Node))
-                setShowSuggestions(false);
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
 
     // Calculate
     const calculate = useCallback(() => {
@@ -292,29 +231,11 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Search */}
-                    <div className="input-group" ref={suggestionsRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
-                        <label htmlFor="margin-coin-search"><Search size={14} /> {getUiString(lang, 'Cryptocurrency (optional)')}</label>
-                        <div className="coin-search-wrapper">
-                            <input type="text" value={coinSearch} data-share-skip onChange={(e) => handleCoinSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin...')} id="margin-coin-search" />
-                            {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
-                            )}
-                        </div>
-                        {showSuggestions && suggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.map((coin) => (
-                                    <button key={coin.id} className="suggestion-item" onClick={() => selectCoin(coin)}>
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="margin-coin-search" label={getUiString(lang, 'Cryptocurrency (optional)')}
+                        coin={selectedCoin} onPick={selectCoin} onClear={clearCoin}
+                        share="coin" onRestore={setSelectedCoin} note={quote.note}
+                    />
 
                     {/* Direction */}
                     <div className="input-group">
@@ -337,14 +258,14 @@ function MarginCalculator({ lang = 'en' }: { lang?: string }) {
                                 <button
                                     key={preset}
                                     className={`pill-btn ${entryPrice === preset ? 'active' : ''}`} aria-pressed={entryPrice === preset}
-                                    onClick={() => setEntryPrice(preset)}
+                                    onClick={() => typeEntryPrice(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
                                 </button>
                             ))}
                         </div>
                         <div className="input-with-prefix">
-                            <input type="number" inputMode="decimal" value={entryPrice} onChange={(e) => setEntryPrice(e.target.value)}
+                            <input type="number" inputMode="decimal" value={entryPrice} onChange={(e) => typeEntryPrice(e.target.value)}
                                 placeholder="" id="margin-entry" step="any" min="0" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>

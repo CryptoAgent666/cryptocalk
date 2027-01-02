@@ -32,7 +32,7 @@ const LD_0 = [
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Satoshi Converter",
-    "description": "Free Satoshi converter and calculator. Convert between Bitcoin, Satoshis, and USD/EUR instantly with live BTC price from CoinGecko.",
+    "description": "Free Satoshi converter and calculator. Convert between Bitcoin, Satoshis, and USD/EUR instantly with the live BTC price.",
     "url": "https://cryptocalk.com/satoshi-converter/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Any",
@@ -92,7 +92,7 @@ const LD_0 = [
       <div class="section-container">
         <div class="calc-header">
           <h1>Satoshi Converter</h1>
-          <p>Convert between Bitcoin, Satoshis, and fiat currencies instantly. Live prices from CoinGecko with quick reference tables for common amounts.</p>
+          <p>Convert between Bitcoin, Satoshis, and fiat currencies instantly. Live prices with quick reference tables for common amounts.</p>
           <div class="calc-byline">
             <a href="/about/" class="byline-link">
               <span class="byline-by">By</span>
@@ -116,19 +116,19 @@ const LD_0 = [
           <strong>Quick answer:</strong> 1 BTC = 100,000,000 satoshis. Enter any amount in satoshis, BTC, or USD to see instant conversions with a live reference table. At ${market('btc')} per BTC ({marketText('asof')}), 1 satoshi &asymp; ${market('btc/1e8','num:4')}.
         </div>
         <h2>How to Use the Satoshi Converter</h2>
-        <p>Our free Satoshi converter makes it easy to translate between Bitcoin's smallest unit and fiat currencies like USD and EUR. Whether you want to know how many satoshis your dollars can buy or what your sats are worth in Bitcoin, this tool gives you instant answers using live market data from CoinGecko.</p>
+        <p>Our free Satoshi converter makes it easy to translate between Bitcoin's smallest unit and fiat currencies like USD and EUR. Whether you want to know how many satoshis your dollars can buy or what your sats are worth in Bitcoin, this tool answers at once, using the live Bitcoin price.</p>
         <ol>
           <li><strong>Choose your input mode</strong>: select Satoshi, BTC, or USD using the pill buttons at the top of the calculator. This determines which unit you are entering.</li>
           <li><strong>Enter an amount</strong>: type a number or use the quick amount buttons to select common values like 10K sats, 100K sats, or $100.</li>
           <li><strong>Select your fiat currency</strong>: toggle between USD and EUR to see conversions in your preferred currency.</li>
           <li><strong>Read the results</strong>: the converter instantly displays the equivalent value in all three units: satoshis, BTC, and fiat. A quick reference table shows how common fiat and satoshi amounts compare at the current price.</li>
-          <li><strong>Refresh the price</strong>: click the refresh button to fetch the latest BTC price from CoinGecko at any time.</li>
+          <li><strong>Refresh the price</strong>: click the refresh button to load the latest BTC price at any time.</li>
         </ol>
 
         <h3>Key Features</h3>
         <ul>
           <li><strong>Bidirectional conversion</strong>: enter any of the three units (satoshis, BTC, or USD) and instantly see the equivalent in the other two.</li>
-          <li><strong>Live BTC price</strong>: real-time Bitcoin price fetched from CoinGecko's API, aggregated from hundreds of exchanges worldwide.</li>
+          <li><strong>Live BTC price</strong>: the average across exchanges from CoinGecko, or the Binance price if CoinGecko does not answer. Euros use the European Central Bank's rate for the day.</li>
           <li><strong>Quick reference tables</strong>: see at a glance how many satoshis you get for $1, $10, $100, and $1,000, plus the fiat value of 1, 100, 1K, 10K, 100K, and 1M sats.</li>
           <li><strong>Quick amount buttons</strong>: one-click presets for common satoshi amounts (1K to 50M), BTC amounts (0.001 to 1), and USD amounts ($1 to $500).</li>
           <li><strong>Multi-currency support</strong>: toggle between USD and EUR for fiat conversions.</li>

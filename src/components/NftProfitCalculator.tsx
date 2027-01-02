@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
     DollarSign,
     Percent,
@@ -14,6 +14,7 @@ import {
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue, fmtFixed, fmtUsdFixed, fmtPreset } from '../i18n/format';
 import { ethx } from '../data/market-snapshot';
+import { useLivePrice } from '../utils/useCoinPrice';
 
 /**
  * Seller fees on Ethereum, checked 29 December 2026: OpenSea 1% (its developer changelog, and most Seaport sales on chain
@@ -78,15 +79,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
     const [royalty, setRoyalty] = useState('5');
     const [gasBuy, setGasBuy] = useState('0.05');
     const [gasSell, setGasSell] = useState('0.05');
-    const [ethPrice, setEthPrice] = useState(ethx(1));
-
-    // Auto-fetch ETH price on mount
-    useEffect(() => {
-        fetch(`https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`)
-            .then(r => r.json())
-            .then(d => { if (d.ethereum?.usd) setEthPrice(String(d.ethereum.usd)); })
-            .catch(() => { });
-    }, []);
+    const { value: ethPrice, set: setEthPrice, reset: resetEthPrice, note: priceNote } = useLivePrice('ethereum', 'ETH', ethx(1), lang);
 
     // Handle marketplace change
     const handleMarketplaceChange = (id: string) => {
@@ -148,7 +141,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
     const reset = () => {
         setBuyPrice(''); setSellPrice(''); setMarketplace('opensea');
         setMarketplaceFee('1'); setRoyalty('5'); setGasBuy('0.05');
-        setGasSell('0.05'); setEthPrice(ethx(1));
+        setGasSell('0.05'); resetEthPrice();
     };
 
     const formatETH = (n: number) => {
@@ -381,7 +374,7 @@ function NftProfitCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="nft-eth-price">
                             <DollarSign size={14} /> {getUiString(lang, 'ETH Price')} ($)
-                            <span className="label-hint">{getUiString(lang, 'Auto-fetched')}</span>
+                            {priceNote && <span className="label-hint">{priceNote}</span>}
                         </label>
                         <div className="pills-row">
                             {ETH_PRICE_PILLS.map((value) => (

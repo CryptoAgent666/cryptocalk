@@ -6,7 +6,6 @@ import {
     Zap,
     DollarSign,
     TrendingDown,
-    TrendingUp,
     AlertTriangle,
     Info,
     RotateCcw,
@@ -14,6 +13,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { NETWORK_EH } from '../data/market-snapshot';
+import { useLivePrice } from '../utils/useCoinPrice';
 import { loc, fmtFixed, fmtDayShort, fmtPreset, fmtTiny } from '../i18n/format';
 
 /* ------------------------------------------------------------------ */
@@ -93,17 +93,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
     const [hashrate, setHashrate] = useState('200');
     const [electricityCost, setElectricityCost] = useState('0.08');
     const [powerConsumption, setPowerConsumption] = useState('3500');
-    const [btcPrice, setBtcPrice] = useState('');
-
-    const [networkError, setNetworkError] = useState(false);
-
-    // Fetch BTC price on mount
-    useEffect(() => {
-        fetch(`https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`)
-            .then(r => r.json())
-            .then(d => { if (d.bitcoin?.usd) setBtcPrice(String(d.bitcoin.usd)); })
-            .catch(() => { setNetworkError(true); });
-    }, []);
+    const { value: btcPrice, set: setBtcPrice, reset: resetBtcPrice, note: priceNote } = useLivePrice('bitcoin', 'BTC', '', lang);
 
     /* ---- Countdown calculations ----
        Computed on the CLIENT only (post-mount). Date.now() differs between SSR
@@ -181,7 +171,7 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
         setHashrate('200');
         setElectricityCost('0.08');
         setPowerConsumption('3500');
-        setBtcPrice('');
+        resetBtcPrice();
     };
 
     /* ---- Formatters ---- */
@@ -315,15 +305,14 @@ function HalvingCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="halving-btc-price">
                             <DollarSign size={14} />
                             {getUiString(lang, 'Current BTC Price')}
-                            {btcPrice && <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>}
-                            {networkError && !btcPrice && <span className="label-hint" style={{ color: 'var(--color-accent-red)' }}>{getUiString(lang, 'Price fetch failed — enter manually')}</span>}
+                            {priceNote && <span className="label-hint">{priceNote}</span>}
                         </label>
                         <div className="input-with-prefix">
                             <input
                                 type="number" inputMode="decimal"
                                 value={btcPrice}
                                 onChange={(e) => setBtcPrice(e.target.value)}
-                                placeholder={getUiString(lang, 'Fetching...')}
+                                placeholder=""
                                 id="halving-btc-price"
                                 step="any"
                                 min="0"

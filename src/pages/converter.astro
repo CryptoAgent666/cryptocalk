@@ -2,7 +2,7 @@
 import RelatedCalculators from '../components/RelatedCalculators.astro';
 import { CALCULATOR_UPDATED } from '../data/calculator-updated';
 import { faqPageSchema, withMarket, type FaqItem } from '../utils/faq-schema';
-import { market } from '../utils/market-template';
+import { market, marketText } from '../utils/market-template';
 import Layout from '../layouts/Layout.astro';
 import ThemeToggle from '../components/ThemeToggle.tsx';
 import LanguageSwitcher from '../components/LanguageSwitcher.tsx';
@@ -18,11 +18,11 @@ const buildDate = CALCULATOR_UPDATED['converter'] ?? '2026-03-31';
 
 // Visible FAQ and FAQPage schema both come from this list (src/utils/faq-schema.ts).
 const FAQ: FaqItem[] = withMarket([
-  { q: "How much is 1 Bitcoin worth in US dollars right now?", a: "Bitcoin's price changes every few seconds. This converter fetches real-time data from CoinGecko, which aggregates prices across 900+ exchanges. Select BTC and USD, enter 1, and you will see the current global average price. Prices update each time you load the page or click the Refresh button, with CoinGecko updating every 1-2 minutes." },
-  { q: "How do I convert Bitcoin to my local currency?", a: "Select Bitcoin (BTC) in the \"From\" field, then choose your local currency from the \"To\" dropdown. This converter supports 10+ fiat currencies including USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR, and RUB. Enter any amount of BTC and the equivalent fiat value appears instantly using live exchange rates." },
-  { q: "Why is the crypto price different on this converter vs my exchange?", a: "This converter shows a volume-weighted global average from 900+ exchanges via CoinGecko. Your specific exchange may show a slightly different price due to local liquidity, regional demand, and order book depth. Differences are typically under 0.5% for major coins like BTC and ETH, but can reach 1-5% for low-cap tokens on smaller exchanges." },
+  { q: "How much is 1 Bitcoin worth in US dollars right now?", a: "Bitcoin's price changes every few seconds. Select BTC and USD, enter 1, and the converter shows the average price across exchanges from CoinGecko. It loads when you open the page and again when you press Refresh; CoinGecko itself renews its prices about once a minute. If CoinGecko does not answer, the price comes from Binance." },
+  { q: "How do I convert Bitcoin to my local currency?", a: "Select Bitcoin (BTC) in the \"From\" field and your currency in the \"To\" list, then enter the amount. There are 16 currencies: USD, EUR, GBP, JPY, AUD, CAD, CHF, CNY, KRW, BRL, TRY, INR, PLN, RUB, UAH and KZT. The dollar price is multiplied by the daily rate of the European Central Bank (the Bank of Russia for RUB, UAH and KZT), and the day of that rate is shown under the result." },
+  { q: "Why is the crypto price different on this converter vs my exchange?", a: "This converter shows CoinGecko's volume-weighted average across many exchanges, while your exchange shows only its own order book. Small coins with few buyers and sellers differ most. In currencies other than the dollar there is a second reason: we use the central bank's rate for the day, and an exchange or a bank uses its own rate, which includes its margin." },
   { q: "How many satoshis are in 1 Bitcoin?", a: "One Bitcoin equals 100,000,000 satoshis (100 million). A satoshi is the smallest unit of Bitcoin. At a BTC price of {{btc|usd}}, one satoshi equals {{btc/1e8|usd:4}}. This converter lets you enter fractional BTC amounts (like 0.001 BTC) to see the exact fiat equivalent for any amount, down to the satoshi level." },
-  { q: "Can I use this to convert Ethereum to USD?", a: "Yes. Search for Ethereum in the crypto dropdown, select it, and the converter will show the current ETH/USD rate. You can convert any amount in either direction, enter ETH to see USD, or enter USD to see how much ETH you could buy. Over 500 cryptocurrencies are supported including SOL, XRP, DOGE, ADA, and all major tokens." },
+  { q: "Can I use this to convert Ethereum to USD?", a: "Yes. Choose Ethereum and the converter shows the current ETH/USD price. Press \"Swap direction\" to go the other way: enter dollars and see how much ETH they buy. Any coin listed on CoinGecko can be found by its name or ticker." },
 ]);
 
 const LD_0 = {
@@ -37,7 +37,7 @@ const LD_0 = {
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Free crypto converter and price calculator. Convert Bitcoin, Ethereum, and 500+ cryptocurrencies to USD, EUR, GBP, and 10+ fiat currencies instantly.",
+  "description": "Free crypto converter and price calculator. Convert Bitcoin, Ethereum, and 500+ cryptocurrencies to 16 currencies, including USD, EUR and GBP, and back.",
   "datePublished": "2025-11-01",
   "dateModified": buildDate,
   "author": {
@@ -51,7 +51,7 @@ const LD_1 = faqPageSchema(FAQ);
 
 <Layout
   title="Crypto Converter"
-  description="Free crypto converter. Convert Bitcoin, Ethereum, and 500+ cryptocurrencies to USD, EUR, GBP and 10+ fiat currencies instantly. Real-time prices."
+  description="Free crypto converter. Convert Bitcoin, Ethereum, and 500+ cryptocurrencies to 16 currencies, including USD, EUR and GBP, and back. Live prices."
   lang="en"
   pageType="calculator"
   dateModified={`${buildDate}T00:00:00+00:00`}
@@ -91,7 +91,7 @@ const LD_1 = faqPageSchema(FAQ);
       <div class="section-container converter-container">
         <div class="calc-header">
           <h1>Crypto Converter</h1>
-          <p>Convert any cryptocurrency to fiat instantly. Real-time prices from CoinGecko.</p>
+          <p>Convert any cryptocurrency to 16 currencies and back, with live prices.</p>
           <div class="calc-byline">
             <a href="/about/" class="byline-link">
               <span class="byline-by">By</span>
@@ -113,24 +113,24 @@ const LD_1 = faqPageSchema(FAQ);
     <section class="seo-content">
       <div class="section-container">
         <div class="quick-answer">
-          <strong>Quick answer:</strong> Enter any cryptocurrency amount to instantly convert between 500+ coins and fiat currencies using live CoinGecko prices. Supports BTC, ETH, SOL, and all major tokens with real-time exchange rates.
+          <strong>Quick answer:</strong> Choose a coin and a currency and enter the amount. The live dollar price of the coin is multiplied by the central bank's rate for the day. {marketText('asof')}: 1 BTC is about ${market('btc')}. Press "Swap direction" to convert money into coins.
         </div>
         <h2>How to Use the Crypto Converter</h2>
-        <p>Our free crypto converter lets you calculate the value of any cryptocurrency in your local fiat currency. Simply select a coin, choose your target currency, and enter an amount, the conversion happens instantly using live market data from CoinGecko.</p>
+        <p>The converter shows what an amount of any cryptocurrency is worth in your currency, or how many coins an amount of money buys.</p>
         <ol>
           <li><strong>Pick a quick pair</strong>: use the preset buttons (BTC/USD, ETH/USD, SOL/USD, etc.) for the most popular conversions, or search for any coin.</li>
-          <li><strong>Select your currencies</strong>: choose the cryptocurrency you want to convert from and the fiat currency you want to convert to.</li>
-          <li><strong>Enter an amount</strong>: type the number of coins or the fiat amount. The converter works in both directions.</li>
-          <li><strong>Read the result</strong>: see the converted value, the exchange rate, and the 24-hour price change percentage instantly.</li>
+          <li><strong>Select your currencies</strong>: search for the coin by its name or ticker and choose the currency in the list.</li>
+          <li><strong>Enter an amount</strong>: type the number of coins. To start from an amount of money instead, press "Swap direction".</li>
+          <li><strong>Read the result</strong>: see the converted value, the price of one coin, its change over 24 hours, and where the currency rate comes from.</li>
         </ol>
 
         <h3>Key Features</h3>
         <ul>
-          <li><strong>500+ cryptocurrencies</strong>: search and convert any coin tracked by CoinGecko, from Bitcoin to the latest DeFi tokens.</li>
-          <li><strong>10+ fiat currencies</strong>: USD, EUR, GBP, JPY, AUD, CAD, BRL, TRY, INR, RUB, and more.</li>
+          <li><strong>500+ cryptocurrencies</strong>: any coin tracked by CoinGecko. The best-known ones are stored on our site, so they can be found even when CoinGecko does not answer.</li>
+          <li><strong>16 currencies</strong>: USD, EUR, GBP, JPY, AUD, CAD, CHF, CNY, KRW, BRL, TRY, INR, PLN, RUB, UAH and KZT, at official daily rates.</li>
           <li><strong>Quick pair buttons</strong>: one-click access to the most popular conversion pairs.</li>
           <li><strong>24h price change</strong>: see whether the price has gone up or down in the last 24 hours.</li>
-          <li><strong>Swap direction</strong>: instantly reverse the conversion with the swap button.</li>
+          <li><strong>Swap direction</strong>: the same exchange read from the other side, from money to coins.</li>
           <li><strong>Refresh on demand</strong>: click refresh to get the latest price at any time.</li>
         </ul>
 
@@ -138,17 +138,17 @@ const LD_1 = faqPageSchema(FAQ);
         <p>Search from over 500 cryptocurrencies including Bitcoin (BTC), Ethereum (ETH), Solana (SOL), XRP, Dogecoin (DOGE), Cardano (ADA), Polygon (POL), Avalanche (AVAX), Polkadot (DOT), Chainlink (LINK), Gram (GRAM, formerly Toncoin), and all major altcoins and tokens. New coins are added automatically as they appear on CoinGecko.</p>
 
         <h3>Supported Fiat Currencies</h3>
-        <p>Convert to fiat currencies used by the largest crypto markets worldwide: US Dollar (USD), Euro (EUR), British Pound (GBP), Japanese Yen (JPY), Australian Dollar (AUD), Canadian Dollar (CAD), Brazilian Real (BRL), Turkish Lira (TRY), Indian Rupee (INR), and Russian Ruble (RUB). Each currency uses the official exchange rate as reported by CoinGecko.</p>
+        <p>Coins are priced in US dollars. For every other currency we multiply that price by an official daily rate: the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="nofollow noopener noreferrer">European Central Bank's reference rates</a> for the euro, pound, yen, Australian and Canadian dollar, Swiss franc, yuan, won, real, lira, rupee and zloty, and the <a href="https://www.cbr.ru/eng/currency_base/daily/" target="_blank" rel="nofollow noopener noreferrer">Bank of Russia's rates</a> for the rouble, hryvnia and tenge. They are set once per working day, so at a weekend you see Friday's rate; its date is under the result.</p>
 
         <h2>How Cryptocurrency Prices Are Calculated</h2>
-        <p>Cryptocurrency prices are not set by a single authority, they emerge from supply and demand across hundreds of exchanges worldwide. CoinGecko aggregates price data from over 900 exchanges, weighting each by trading volume and liquidity to produce a reliable average price for every trading pair.</p>
+        <p>Cryptocurrency prices are not set by a single authority, they emerge from supply and demand across hundreds of exchanges worldwide. CoinGecko collects the prices of many exchanges and averages them by trading volume.</p>
         <p>The price you see on this converter reflects the volume-weighted average across all exchanges where the coin is traded. This means it may differ slightly from the price on any individual exchange due to factors like regional demand, liquidity depth, and maker/taker ratios.</p>
 
         <h3>Conversion Formula</h3>
         <div class="formula-block">
-          <code>Converted Value = Amount × Current Price in Target Currency</code>
+          <code>Converted Value = Amount × Price in US Dollars × Currency Units per Dollar</code>
         </div>
-        <p>For example, if Bitcoin is trading at ${market('btc')} and you want to convert 0.5 BTC to USD: 0.5 × ${market('btc')} = ${market('0.5*btc')}. The same principle applies to any crypto-to-fiat pair.</p>
+        <p>For example, if Bitcoin is trading at ${market('btc')} and you want to convert 0.5 BTC to USD: 0.5 × ${market('btc')} = ${market('0.5*btc')}. For another currency, multiply the result by its rate to the dollar; from money to coins, divide instead.</p>
 
         <h3>Why Prices Differ Between Exchanges</h3>
         <p>Several factors cause price differences between exchanges. Regional demand can push prices higher in countries with capital controls or strong retail interest. Liquidity depth affects how much the price moves with each trade, thin order books on smaller exchanges lead to wider spreads. Deposit and withdrawal speeds also matter: if it takes hours to move funds between exchanges, arbitrageurs cannot instantly equalize prices.</p>
@@ -238,19 +238,8 @@ const LD_1 = faqPageSchema(FAQ);
     padding: 28px;
   }
 
-  .converter-row {
-    margin-bottom: 4px;
-    position: relative;
-  }
-
-  .converter-label {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 6px;
+  .converter-card > .input-group + .input-group {
+    margin-top: 16px;
   }
 
   .converter-amount-input input {
@@ -271,131 +260,6 @@ const LD_1 = faqPageSchema(FAQ);
     border-color: var(--color-primary);
   }
 
-  /* Selector Button */
-  .selector-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 12px 16px;
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    font-size: 1rem;
-    color: var(--color-text);
-    cursor: pointer;
-    font-family: inherit;
-    transition: border-color 0.2s;
-  }
-
-  .selector-btn:hover {
-    border-color: var(--color-primary);
-  }
-
-  .selector-icon {
-    border-radius: 50%;
-  }
-
-  .selector-flag {
-    font-size: 1.3rem;
-  }
-
-  .selector-name {
-    flex: 1;
-    text-align: left;
-    font-weight: 500;
-  }
-
-  .selector-symbol {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--color-text-muted);
-    background: var(--color-bg-card-hover);
-    padding: 2px 8px;
-    border-radius: 4px;
-  }
-
-  /* Selector Dropdown */
-  .selector-dropdown {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
-    background: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card-hover);
-    z-index: 50;
-    overflow: hidden;
-  }
-
-  .selector-search {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-  }
-
-  .selector-search input {
-    flex: 1;
-    border: none;
-    background: none;
-    outline: none;
-    font-size: 0.9rem;
-    color: var(--color-text);
-    font-family: inherit;
-  }
-
-  .selector-list {
-    max-height: 240px;
-    overflow-y: auto;
-  }
-
-  .selector-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 10px 14px;
-    border: none;
-    background: none;
-    color: var(--color-text);
-    cursor: pointer;
-    font-size: 0.9rem;
-    font-family: inherit;
-    text-align: left;
-    transition: background-color 0.1s;
-  }
-
-  .selector-option:hover {
-    background: var(--color-bg-card-hover);
-  }
-
-  .selector-option.selected {
-    background: var(--color-primary-light);
-  }
-
-  .selector-option img {
-    border-radius: 50%;
-  }
-
-  .option-name {
-    flex: 1;
-    font-weight: 500;
-  }
-
-  .option-symbol {
-    font-size: 0.75rem;
-    color: var(--color-text-muted);
-    font-weight: 600;
-  }
-
-  .option-flag {
-    font-size: 1.1rem;
-  }
-
   /* Swap Button */
   .swap-row {
     display: flex;
@@ -411,23 +275,25 @@ const LD_1 = faqPageSchema(FAQ);
   }
 
   .swap-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
     border: 1px solid var(--color-border);
-    border-radius: 50%;
+    border-radius: 999px;
     background: var(--color-bg);
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: border-color 0.2s, color 0.2s;
   }
 
   .swap-btn:hover {
     border-color: var(--color-primary);
     color: var(--color-primary-text);
-    transform: rotate(180deg);
   }
 
   /* Result */
@@ -540,27 +406,15 @@ const LD_1 = faqPageSchema(FAQ);
     color: var(--color-primary-text);
   }
 
-  .last-updated {
-    font-size: 0.7rem;
+  .last-updated,
+  .converter-note {
+    font-size: 0.75rem;
     color: var(--color-text-muted);
-  }.converter-cta {
-    display: block;
-    text-align: center;
-    padding: 12px 24px;
-    margin-top: 20px;
-    background: linear-gradient(135deg, var(--color-primary-fill), var(--color-primary-fill-2));
-    color: var(--color-on-primary);
-    font-weight: 600;
-    font-size: 0.9rem;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .converter-cta:hover {
-    color: var(--color-on-primary);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(8, 145, 178, 0.3);
+  .converter-note {
+    margin-top: 8px;
+    text-align: center;
   }
 
   /* Info Grid */
@@ -578,7 +432,7 @@ const LD_1 = faqPageSchema(FAQ);
     padding: 20px;
   }
 
-  .info-card h3 {
+  .info-card h2 {
     font-size: 0.9rem;
     font-weight: 700;
     margin-bottom: 6px;

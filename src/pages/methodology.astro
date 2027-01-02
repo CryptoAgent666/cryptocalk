@@ -95,10 +95,13 @@ const datasetSchema = {
 
       <h3>Live market data</h3>
       <p>
-        Prices are fetched when the page loads, mostly from CoinGecko, and cached in your browser for a short time, so they are as fresh as the service they come from. The DCA and What If calculators use daily closing prices stored on our site and ask Binance's public data service for anything newer. The ASIC and GPU mining calculators take network difficulty, hashrate, block reward and coin prices from WhatToMine, fetched through our own server, which keeps a copy for up to ten minutes. If that feed cannot be reached, the calculator falls back to a dated snapshot and shows the snapshot's date on screen.
+        Prices are fetched when the page loads or when you choose a coin. They come from CoinGecko; if it does not answer within three seconds, from Binance; and if neither answers, from the last daily price stored on our site, with its date shown next to the field. The DCA and What If calculators use daily closing prices stored on our site and ask Binance's public data service for anything newer. The ASIC and GPU mining calculators take network difficulty, hashrate, block reward and coin prices from WhatToMine, fetched through our own server, which keeps a copy for up to ten minutes. If that feed cannot be reached, the calculator falls back to a dated snapshot and shows the snapshot's date on screen.
       </p>
       <p>
-        The Bitcoin mining calculator starts from such a snapshot, so you see a result at once. It then loads the current price from CoinGecko and the network difficulty from mempool.space, with blockchain.info as the reserve, and says so if they could not be loaded. The gas fee calculator asks Etherscan for the current Ethereum gas price.
+        The Bitcoin mining calculator starts from such a snapshot, so you see a result at once. It then loads the current price and the network difficulty from mempool.space, with blockstream.info as the reserve, and says so if they could not be loaded. The gas fee calculator shows the gas price that public nodes of each of its seven networks suggest (<code>eth_gasPrice</code>), fetched through our own server and at most a minute old.
+      </p>
+      <p>
+        The converters take the price in US dollars and multiply it by an official daily rate: the European Central Bank's reference rates, or the Bank of Russia's rates for the rouble, the hryvnia and the tenge. The source and the date of the rate are shown under the result. We do not use the currency rates of crypto price services: on 2 January 2027 two of them priced the US dollar at 1.335 Canadian dollars, while the Bank of Canada's rate was 1.4434.
       </p>
       <ul>
         <li><a href="https://www.coingecko.com/en/api/documentation" target="_blank" rel="nofollow noopener noreferrer">CoinGecko API Documentation</a></li>

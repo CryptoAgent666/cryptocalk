@@ -45,37 +45,39 @@
   --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
 }
 
-/* Dark Theme */
-[data-theme="dark"] {
-  --color-bg: #0f1117;
-  --color-bg-card: #1a1d2e;
-  --color-bg-card-hover: #242842;
-  --color-bg-header: rgba(15, 17, 23, 0.9);
-  --color-text: #f0f2f8;
-  --color-text-secondary: #c7cfdf;
-  --color-text-muted: #a8b3c7;
-  --color-border: #2d3148;
-  --color-border-hover: #3d4260;
-  --color-primary: #22d3ee;
-  --color-primary-hover: #06b6d4;
-  --color-primary-light: rgba(6, 182, 212, 0.15);
-  --color-primary-text: #22d3ee;   /* already high-contrast on the dark surfaces */
-  --color-primary-fill: #22d3ee;
-  --color-primary-fill-2: #06b6d4;
-  --color-on-primary: #06222b;
-  --color-on-accent: #0f1117;
-  /* The light-theme accents are tuned for white cards and drop to 2-3:1 on the dark ones. */
-  --color-accent-green: #34d399;
-  --color-accent-red: #f98080;
-  --color-accent-amber: #fbbf24;
-  --color-accent-blue: #93c5fd;
-  --color-accent-purple: #67e8f9;
-  --color-accent-pink: #f9a8d4;
-  --color-accent-teal: #5eead4;
-  --color-accent-orange: #fdba74;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-card-hover: 0 10px 25px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.3);
-  --shadow-header: 0 1px 3px rgba(0, 0, 0, 0.3);
+/* Dark theme. Not on paper: browsers leave the background out and would print light text on white. */
+@media screen {
+  [data-theme="dark"] {
+    --color-bg: #0f1117;
+    --color-bg-card: #1a1d2e;
+    --color-bg-card-hover: #242842;
+    --color-bg-header: rgba(15, 17, 23, 0.9);
+    --color-text: #f0f2f8;
+    --color-text-secondary: #c7cfdf;
+    --color-text-muted: #a8b3c7;
+    --color-border: #2d3148;
+    --color-border-hover: #3d4260;
+    --color-primary: #22d3ee;
+    --color-primary-hover: #06b6d4;
+    --color-primary-light: rgba(6, 182, 212, 0.15);
+    --color-primary-text: #22d3ee;   /* already high-contrast on the dark surfaces */
+    --color-primary-fill: #22d3ee;
+    --color-primary-fill-2: #06b6d4;
+    --color-on-primary: #06222b;
+    --color-on-accent: #0f1117;
+    /* The light-theme accents are tuned for white cards and drop to 2-3:1 on the dark ones. */
+    --color-accent-green: #34d399;
+    --color-accent-red: #f98080;
+    --color-accent-amber: #fbbf24;
+    --color-accent-blue: #93c5fd;
+    --color-accent-purple: #67e8f9;
+    --color-accent-pink: #f9a8d4;
+    --color-accent-teal: #5eead4;
+    --color-accent-orange: #fdba74;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-card-hover: 0 10px 25px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.3);
+    --shadow-header: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
 }
 
 /* ===== Base Styles ===== */
@@ -668,6 +670,20 @@
   pointer-events: none;
 }
 
+/* The list hides the browser's own arrow, so one without an icon next to it looked like a text field */
+.select-wrap:not(:has(> svg))::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: solid var(--color-text-muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
 .toggle-group {
   display: flex;
   flex-wrap: wrap;
@@ -1020,6 +1036,27 @@ input:placeholder-shown {
   line-height: 1;
 }
 
+/* The chosen coin's ticker stands at the right end of the field, before the button that takes the coin away */
+.coin-search-symbol {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.coin-search-symbol.with-clear {
+  right: 48px;
+}
+
+.coin-search-wrapper input:has(~ .coin-search-symbol) {
+  padding-right: 110px;
+  text-overflow: ellipsis;
+}
+
 .suggestions-dropdown {
   position: absolute;
   top: 100%;
@@ -1031,34 +1068,56 @@ input:placeholder-shown {
   box-shadow: var(--shadow-card-hover);
   margin-top: 4px;
   z-index: 50;
-  overflow: hidden;
+  max-height: 336px;
+  overflow-y: auto;
+}
+
+.suggestions-dropdown[hidden] {
+  display: none;
+}
+
+.suggestions-none {
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
 }
 
 .suggestion-item {
-  width: 100%;
-  border: none;
-  background: none;
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: 0.9rem;
-  text-align: left;
-  padding: 10px 14px;
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: var(--color-text);
   cursor: pointer;
 }
 
-.suggestion-item:hover {
+.suggestion-item.marked {
   background-color: var(--color-bg-card-hover);
 }
 
-.suggestion-item img {
+.suggestion-item img,
+.coin-letter {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
+}
+
+/* Stands in for the logo of a coin that is found without a request */
+.coin-letter {
+  display: grid;
+  place-items: center;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-text);
+  font-size: 0.7rem;
+  font-weight: 700;
 }
 
 .suggestion-name {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-weight: 500;
 }
 
@@ -1509,19 +1568,16 @@ main :is(.result-hero-label, .result-value) > svg:first-child {
     margin-left: auto;
   }
 
-  body.calc-mobile-ux .site-header .header-actions astro-island {
-    display: none;
-  }
-
   body.calc-mobile-ux .site-header .header-link {
     min-height: 48px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
     gap: 4px;
-    padding: 0 10px;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   body.calc-mobile-ux .site-header .header-link svg {
@@ -1546,7 +1602,6 @@ main :is(.result-hero-label, .result-value) > svg:first-child {
   body.calc-mobile-ux .calculator-section .quick-pair-btn,
   body.calc-mobile-ux .calculator-section .holding-pill,
   body.calc-mobile-ux .calculator-section .method-pill,
-  body.calc-mobile-ux .calculator-section .selector-btn,
   body.calc-mobile-ux .calculator-section .reset-btn,
   body.calc-mobile-ux .calculator-section .calculate-btn {
     min-height: 48px;
@@ -1578,12 +1633,10 @@ main :is(.result-hero-label, .result-value) > svg:first-child {
   }
 
   body.calc-mobile-ux .calculator-section .suggestion-item,
-  body.calc-mobile-ux .calculator-section .coin-option,
   body.calc-mobile-ux .calculator-section .scenario-chip {
     min-height: 48px;
   }
 
-  body.calc-mobile-ux .calculator-section .input-clear,
   body.calc-mobile-ux .calculator-section .coin-clear {
     min-height: 32px;
     min-width: 32px;
@@ -1902,14 +1955,6 @@ main :is(.result-hero-label, .result-value) > svg:first-child {
   line-height: 1.4;
 }
 
-.swap-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
 .mining-cards-mobile {
   display: none;
 }
@@ -2107,79 +2152,6 @@ main :is(.result-hero-label, .result-value) > svg:first-child {
 .search-input::placeholder {
   color: var(--color-text-muted);
   opacity: 0.72;
-}
-
-.suggestion-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  margin-top: 4px;
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  max-height: 250px;
-  overflow-y: auto;
-  z-index: 10;
-}
-
-.suggestion-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.suggestion-item:hover {
-  background: var(--color-bg);
-}
-
-.suggestion-item img {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-}
-
-.selected-coin {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  cursor: pointer;
-  transition: border-color 0.2s ease;
-}
-
-.selected-coin:hover {
-  border-color: var(--color-primary);
-}
-
-.coin-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.coin-info img {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-}
-
-.coin-name {
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.coin-symbol {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
 }
 
 .input-with-unit {
@@ -2514,4 +2486,80 @@ main :is(.result-hero-label, .result-value) > svg:first-child {
 [data-native='1'] .gplay-badge,
 [data-native='1'] .native-hide {
   display: none !important;
+}
+
+/* The smallest phones: logo, link, language and theme in one row (the same as in SiteHeader.astro) */
+@media (max-width: 350px) {
+  body.calc-mobile-ux .site-header .header-inner {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  body.calc-mobile-ux .site-header .header-actions {
+    gap: 6px;
+  }
+
+  body.calc-mobile-ux .site-header .header-link {
+    font-size: 0.72rem;
+  }
+
+  body.calc-mobile-ux .site-header .header-link svg {
+    display: none;
+  }
+}
+
+/* A phone held sideways: a result taller than what is left under the header would hide its own end */
+@media (max-height: 560px) {
+  .calc-results-panel,
+  .mining-results-panel {
+    position: static !important;   /* six pages set their own sticky panel */
+  }
+}
+
+/* ===== Printing: the numbers entered, the options chosen, the result, then the article ===== */
+@media print {
+  .site-header,
+  .site-footer,
+  .breadcrumb,
+  .cookie-banner,
+  .cc-app-banner,
+  .share-calc-wrapper,
+  .agent-nudge,
+  .suite-tabs__bar,
+  .related,
+  .adsbygoogle,
+  .calc-scope button:not([aria-pressed="true"]),
+  .calc-scope .input-group:not(:has(input, select, textarea, [aria-pressed="true"])) {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  /* Browsers leave the filled background out, and the white text of a chosen option went with it */
+  .calc-scope button[aria-pressed="true"] {
+    background: none !important;
+    border: 1px solid var(--color-text) !important;
+    color: var(--color-text) !important;
+    font-weight: 700;
+  }
+
+  .calc-results-panel,
+  .mining-results-panel {
+    position: static !important;
+  }
+
+  .calculator-section {
+    padding-block: 0 !important;
+  }
+
+  tr,
+  .result-hero {
+    break-inside: avoid;
+  }
 }

@@ -1,26 +1,14 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
-    Search,
-    DollarSign,
-    TrendingUp,
-    Target,
-    Info,
-    RotateCcw,
-    X,
-    BarChart3,
-    Loader2,
+    DollarSign, TrendingUp, Target, Info, RotateCcw, BarChart3,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtCoinPrice, fmtCompactUsd, loc, fmtFixed, fmtPreset } from '../i18n/format';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
+import { useCoinPrice } from '../utils/useCoinPrice';
+import { getCoinMarket } from '../utils/market-cap';
 
 interface CoinMarketData {
     price: number;
@@ -113,10 +101,7 @@ function getProbability(multiplier: number): { label: string; color: string } {
 }
 
 function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
-    const [coinSearch, setCoinSearch] = useState('');
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(null);
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [coinMarketData, setCoinMarketData] = useState<CoinMarketData | null>(null);
 
     const [investmentAmount, setInvestmentAmount] = useState('');
@@ -126,79 +111,21 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
     const [selectedProfitPill, setSelectedProfitPill] = useState('');
 
     const [results, setResults] = useState<Results | null>(null);
-    const [loading, setLoading] = useState(false);
-
-    const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const suggestionsRef = useRef<HTMLDivElement>(null);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
-
-    // Search coins via CoinGecko
-    const searchCoins = useCallback(async (query: string) => {
-        if (query.length < 2) {
-            setSuggestions([]);
-            return;
-        }
-        setLoading(true);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            const coins = (data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id,
-                name: c.name,
-                symbol: c.symbol,
-                thumb: c.thumb,
-            }));
-            setSuggestions(coins);
-            setShowSuggestions(true);
-        } catch {
-            setSuggestions([]);
-        }
-        setLoading(false);
-    }, []);
-
-    // Handle coin search input
-    const handleCoinSearch = (value: string) => {
-        setCoinSearch(value);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        searchTimeout.current = setTimeout(() => searchCoins(value), 400);
-    };
 
     // Select a coin and fetch its price + market cap
     /** `keepFields`: coming back to the page or opening a shared link, where the fields hold the visitor's own numbers. */
-    const selectCoin = async (coin: CoinSuggestion, keepFields = false) => {
+    const quote = useCoinPrice(lang, getCoinMarket);
+    const selectCoin = async (coin: Coin, keepFields = false) => {
         setSelectedCoin(coin);
-        setCoinSearch(coin.name);
-        setShowSuggestions(false);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/simple/price?ids=${coin.id}&vs_currencies=usd&include_market_cap=true&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            const price = data[coin.id]?.usd;
-            const marketCap = data[coin.id]?.usd_market_cap || null;
-            if (price) {
-                if (!keepFields) setCurrentPrice(String(price));
-                setCoinMarketData({ price, marketCap });
-            }
-        } catch {
-            // Silently fail
-        }
+        setCoinMarketData(null);
+        const now = await quote.load(coin, keepFields ? undefined : setCurrentPrice);
+        if (now) setCoinMarketData(now);
     };
 
-    // Clear coin selection
-    const clearCoin = () => {
-        setSelectedCoin(null);
-        setCoinSearch('');
-        setSuggestions([]);
-        setCoinMarketData(null);
-    };
+    const typeCurrentPrice = (value: string) => { quote.cancel(); setCurrentPrice(value); };
+    const clearCoin = () => { setSelectedCoin(null); quote.cancel(); setCoinMarketData(null); };
     const applyScenario = (scenario: (typeof REVERSE_ROI_SCENARIOS)[number]) => {
         clearCoin();
-        setShowSuggestions(false);
         setInvestmentAmount(scenario.investmentAmount);
         setTargetProfit(scenario.targetProfit);
         setCurrentPrice(scenario.currentPrice);
@@ -210,17 +137,6 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
         && targetProfit === scenario.targetProfit
         && currentPrice === scenario.currentPrice
     );
-
-    // Close suggestions on outside click
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (suggestionsRef.current && !suggestionsRef.current.contains(e.target as Node)) {
-                setShowSuggestions(false);
-            }
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
 
     // Calculate results
     const calculate = useCallback(() => {
@@ -355,56 +271,18 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Search */}
-                    <div className="input-group" ref={suggestionsRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { if (coin) void selectCoin(coin as CoinSuggestion, true); else clearCoin(); }} />
-                        <label htmlFor="reverse-roi-coin-search">
-                            <Search size={14} />
-                            {getUiString(lang, 'Cryptocurrency (optional)')}
-                        </label>
-                        <div className="coin-search-wrapper">
-                            <input
-                                type="text"
-                                value={coinSearch} data-share-skip
-                                onChange={(e) => handleCoinSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin (e.g. Bitcoin)...')}
-                                id="reverse-roi-coin-search"
-                            />
-                            {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
-                                    <X size={14} />
-                                </button>
-                            )}
-                        </div>
-                        {showSuggestions && suggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.map((coin) => (
-                                    <button
-                                        key={coin.id}
-                                        className="suggestion-item"
-                                        onClick={() => selectCoin(coin)}
-                                    >
-                                        {coin.thumb && (
-                                            <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />
-                                        )}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                        {loading && (
-                            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                <Loader2 size={12} className="spin" /> {getUiString(lang, 'Searching...')}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="reverse-roi-coin-search" label={getUiString(lang, 'Cryptocurrency (optional)')}
+                        coin={selectedCoin} onPick={selectCoin} onClear={clearCoin}
+                        share="coin" onRestore={(coin) => { if (coin) void selectCoin(coin, true); else clearCoin(); }} note={quote.note}
+                    />
 
                     {/* Current Token Price */}
                     <div className="input-group">
                         <label htmlFor="reverse-roi-price">
                             <DollarSign size={14} />
                             {getUiString(lang, 'Current Token Price')}
-                            {selectedCoin && (
+                            {quote.live && (
                                 <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>
                             )}
                         </label>
@@ -413,7 +291,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                                 <button
                                     key={preset}
                                     className={`pill-btn ${currentPrice === preset ? 'active' : ''}`} aria-pressed={currentPrice === preset}
-                                    onClick={() => setCurrentPrice(preset)}
+                                    onClick={() => typeCurrentPrice(preset)}
                                 >
                                     ${fmtPreset(preset, lang)}
                                 </button>
@@ -423,7 +301,7 @@ function ReverseRoiCalculator({ lang = 'en' }: { lang?: string }) {
                             <input
                                 type="number" inputMode="decimal"
                                 value={currentPrice}
-                                onChange={(e) => setCurrentPrice(e.target.value)}
+                                onChange={(e) => typeCurrentPrice(e.target.value)}
                                 placeholder=""
                                 id="reverse-roi-price"
                                 step="any"

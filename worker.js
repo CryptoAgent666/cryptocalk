@@ -1,4 +1,6 @@
 import { onRequestPost } from "./functions/api/contact.js";
+import { handleFx } from "./functions/api/fx.js";
+import { handleGas } from "./functions/api/gas.js";
 import { handleWhattomine } from "./functions/api/whattomine.js";
 
 function isContactEndpoint(pathname) {
@@ -32,6 +34,14 @@ export default {
 
     if (url.pathname === "/api/whattomine") {
       return handleWhattomine(request, ctx);
+    }
+
+    if (url.pathname === "/api/fx") {
+      return handleFx(request, ctx);
+    }
+
+    if (url.pathname === "/api/gas") {
+      return handleGas(request, ctx);
     }
 
     return env.ASSETS.fetch(request);

@@ -26,10 +26,13 @@ const isOn = (b: HTMLElement) => b.classList.contains('active') || b.getAttribut
 const fields = (scope: Element) =>
   [...scope.querySelectorAll<Field>('input, select'), ...scope.querySelectorAll<Field>('textarea')].filter((f) => visible(f) && f.type !== 'file');
 
-/** Buttons that are one option of several. Lone buttons (reset, remove a row, share) are not choices. */
+/**
+ * Buttons that are one option of several. Lone buttons (reset, remove a row, share) are not choices, and a button marked
+ * `data-share-skip` only sets what the link already holds (the Russian converter has more pairs than the English one).
+ */
 const choices = (scope: Element) =>
   Array.from(scope.querySelectorAll<HTMLButtonElement>('button')).filter(
-    (b) => visible(b) && b.getAttribute('role') !== 'tab' && !b.matches('[data-share-add]') &&
+    (b) => visible(b) && b.getAttribute('role') !== 'tab' && !b.matches('[data-share-add], [data-share-skip]') &&
       (b.parentElement?.querySelectorAll(':scope > button').length ?? 0) > 1,
   );
 

@@ -82,12 +82,15 @@ const allToolsHref = `${homeHref}#categories`;
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
   }
 
   .site-header-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
+    overflow-wrap: anywhere;
     text-decoration: none;
     color: var(--color-text-secondary);
     font-size: 0.84rem;

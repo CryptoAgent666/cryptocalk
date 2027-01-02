@@ -1,28 +1,19 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import {
     DollarSign,
     Percent,
     Info,
     RotateCcw,
-    Search,
-    X,
     AlertTriangle,
     Droplets,
     ArrowUpDown,
     TrendingUp,
-    TrendingDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
 
 const PRICE_CHANGE_PRESETS = [-75, -50, -25, 0, 25, 50, 100, 200, 500];
 const LIQUIDITY_PRESETS = [500, 1000, 5000, 10000, 25000];
@@ -35,26 +26,14 @@ const IL_SCENARIOS = [
 ] as const;
 
 function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
-    const [tokenASearch, setTokenASearch] = useState('');
-    const [tokenBSearch, setTokenBSearch] = useState('');
-    const [selectedTokenA, setSelectedTokenA] = useState<CoinSuggestion | null>(null);
-    const [selectedTokenB, setSelectedTokenB] = useState<CoinSuggestion | null>(null);
-    const [suggestionsA, setSuggestionsA] = useState<CoinSuggestion[]>([]);
-    const [suggestionsB, setSuggestionsB] = useState<CoinSuggestion[]>([]);
-    const [showSuggestionsA, setShowSuggestionsA] = useState(false);
-    const [showSuggestionsB, setShowSuggestionsB] = useState(false);
+    const [selectedTokenA, setSelectedTokenA] = useState<Coin | null>(null);
+    const [selectedTokenB, setSelectedTokenB] = useState<Coin | null>(null);
     const [investmentAmount, setInvestmentAmount] = useState('1000');
     const [priceChangeA, setPriceChangeA] = useState('50');
     const [priceChangeB, setPriceChangeB] = useState('0');
     const [poolFeeApr, setPoolFeeApr] = useState('20');
     const [holdingDays, setHoldingDays] = useState('30');
-    const [loading, setLoading] = useState(false);
-    const [searchError, setSearchError] = useState('');
 
-    const searchTimeoutA = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const searchTimeoutB = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const sugRefA = useRef<HTMLDivElement>(null);
-    const sugRefB = useRef<HTMLDivElement>(null);
     const applyScenario = (scenario: (typeof IL_SCENARIOS)[number]) => {
         setInvestmentAmount(scenario.investmentAmount);
         setPriceChangeA(scenario.priceChangeA);
@@ -69,48 +48,6 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
         && poolFeeApr === scenario.poolFeeApr
         && holdingDays === scenario.holdingDays
     );
-
-    const searchCoins = useCallback(async (query: string, setter: (v: CoinSuggestion[]) => void, showSetter: (v: boolean) => void) => {
-        if (query.length < 2) { setter([]); return; }
-        setLoading(true);
-        setSearchError('');
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`);
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            setter((data.coins || []).slice(0, 6).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id, name: c.name, symbol: c.symbol, thumb: c.thumb,
-            })));
-            showSetter(true);
-        } catch {
-            setter([]);
-            setSearchError(getUiString(lang, 'Failed to search coins. Please try again.'));
-        }
-        setLoading(false);
-    }, [lang]);
-
-    const handleSearchA = (v: string) => {
-        setTokenASearch(v);
-        if (searchTimeoutA.current) clearTimeout(searchTimeoutA.current);
-        searchTimeoutA.current = setTimeout(() => searchCoins(v, setSuggestionsA, setShowSuggestionsA), 400);
-    };
-    const handleSearchB = (v: string) => {
-        setTokenBSearch(v);
-        if (searchTimeoutB.current) clearTimeout(searchTimeoutB.current);
-        searchTimeoutB.current = setTimeout(() => searchCoins(v, setSuggestionsB, setShowSuggestionsB), 400);
-    };
-
-    const selectTokenA = (coin: CoinSuggestion) => { setSelectedTokenA(coin); setTokenASearch(coin.name); setShowSuggestionsA(false); };
-    const selectTokenB = (coin: CoinSuggestion) => { setSelectedTokenB(coin); setTokenBSearch(coin.name); setShowSuggestionsB(false); };
-
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (sugRefA.current && !sugRefA.current.contains(e.target as Node)) setShowSuggestionsA(false);
-            if (sugRefB.current && !sugRefB.current.contains(e.target as Node)) setShowSuggestionsB(false);
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
 
     // Calculations
     const investment = parseFloat(investmentAmount) || 0;
@@ -167,7 +104,6 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
         setInvestmentAmount('1000'); setPriceChangeA('50'); setPriceChangeB('0');
         setPoolFeeApr('20'); setHoldingDays('30');
         setSelectedTokenA(null); setSelectedTokenB(null);
-        setTokenASearch(''); setTokenBSearch('');
     };
 
     const formatUSD = (n: number) => new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
@@ -200,52 +136,18 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Token A Search */}
-                    <div className="input-group" ref={sugRefA}>
-                        <SharedCoin name="tokenA" coin={selectedTokenA} onRestore={(coin) => { setSelectedTokenA(coin); setTokenASearch(coin?.name ?? ''); }} />
-                        <label htmlFor="il-token-a"><Search size={14} /> {getUiString(lang, 'Token A (optional)')}</label>
-                        <div className="coin-search-wrapper">
-                            <input type="text" value={tokenASearch} data-share-skip onChange={(e) => handleSearchA(e.target.value)}
-                                placeholder={getUiString(lang, 'e.g. Ethereum')} id="il-token-a" />
-                            {selectedTokenA && (
-                                <button className="coin-clear" onClick={() => { setSelectedTokenA(null); setTokenASearch(''); }} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
-                            )}
-                        </div>
-                        {showSuggestionsA && suggestionsA.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestionsA.map((coin) => (
-                                    <button key={coin.id} className="suggestion-item" onClick={() => selectTokenA(coin)}>
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="il-token-a" label={getUiString(lang, 'Token A (optional)')} placeholder={getUiString(lang, 'e.g. Ethereum')}
+                        coin={selectedTokenA} onPick={setSelectedTokenA} onClear={() => setSelectedTokenA(null)}
+                        share="tokenA" onRestore={setSelectedTokenA}
+                    />
 
                     {/* Token B Search */}
-                    <div className="input-group" ref={sugRefB}>
-                        <SharedCoin name="tokenB" coin={selectedTokenB} onRestore={(coin) => { setSelectedTokenB(coin); setTokenBSearch(coin?.name ?? ''); }} />
-                        <label htmlFor="il-token-b"><Search size={14} /> {getUiString(lang, 'Token B (optional)')}</label>
-                        <div className="coin-search-wrapper">
-                            <input type="text" value={tokenBSearch} data-share-skip onChange={(e) => handleSearchB(e.target.value)}
-                                placeholder={getUiString(lang, 'e.g. USDC')} id="il-token-b" />
-                            {selectedTokenB && (
-                                <button className="coin-clear" onClick={() => { setSelectedTokenB(null); setTokenBSearch(''); }} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
-                            )}
-                        </div>
-                        {showSuggestionsB && suggestionsB.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestionsB.map((coin) => (
-                                    <button key={coin.id} className="suggestion-item" onClick={() => selectTokenB(coin)}>
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="il-token-b" label={getUiString(lang, 'Token B (optional)')} placeholder={getUiString(lang, 'e.g. USDC')}
+                        coin={selectedTokenB} onPick={setSelectedTokenB} onClear={() => setSelectedTokenB(null)}
+                        share="tokenB" onRestore={setSelectedTokenB}
+                    />
 
                     {/* Investment */}
                     <div className="input-group">

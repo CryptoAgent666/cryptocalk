@@ -1,30 +1,15 @@
 import { getUiString } from '../i18n/ui-strings';
 import { capInput, finiteOr, MAX_YEARS } from '../utils/input-limits';
 import { ethx, solx } from '../data/market-snapshot';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import {
-    DollarSign,
-    Percent,
-    Info,
-    RotateCcw,
-    Search,
-    X,
-    TrendingUp,
-    Calendar,
-    Coins,
-    Lock,
-    Zap,
+    DollarSign, Percent, Info, RotateCcw, TrendingUp, Calendar, Coins, Lock, Zap,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue, fmtFixed, fmtPeriod, fmtSpan } from '../i18n/format';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
+import { useCoinPrice } from '../utils/useCoinPrice';
 
 // APYs re-read 2026-12-12 from first-party data: ETH ~2.8% gross (Lido API net ~2.3% on ordinary days); SOL 5.2%
 // (RPC inflation 3.52% / 64.5% staked, after ~5% commission; Marinade 30d 5.19%, Jito 5.02%); ADA 2.1% (Koios epochs
@@ -76,71 +61,29 @@ const STAKING_SCENARIOS = [
 ] as const;
 
 function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
-    const [coinSearch, setCoinSearch] = useState('');
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(null);
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [stakingAmount, setStakingAmount] = useState('1000');
     const [tokenPrice, setTokenPrice] = useState('');
     const [stakingApy, setStakingApy] = useState('7');
     const [validatorFee, setValidatorFee] = useState('5');
     const [stakingDays, setStakingDays] = useState('365');
     const [autoCompound, setAutoCompound] = useState(true);
-    const [loading, setLoading] = useState(false);
-    const [searchError, setSearchError] = useState('');
 
-    const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const suggestionsRef = useRef<HTMLDivElement>(null);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
-
-    const searchCoins = useCallback(async (query: string) => {
-        if (query.length < 2) { setSuggestions([]); return; }
-        setLoading(true);
-        setSearchError('');
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`);
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            setSuggestions((data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id, name: c.name, symbol: c.symbol, thumb: c.thumb,
-            })));
-            setShowSuggestions(true);
-        } catch {
-            setSuggestions([]);
-            setSearchError(getUiString(lang, 'Failed to search coins. Please try again.'));
-        }
-        setLoading(false);
-    }, [lang]);
-
-    const handleCoinSearch = (v: string) => {
-        setCoinSearch(v);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        searchTimeout.current = setTimeout(() => searchCoins(v), 400);
-    };
-
-    const selectCoin = async (coin: CoinSuggestion) => {
+    const quote = useCoinPrice(lang);
+    const selectCoin = (coin: Coin) => {
         setSelectedCoin(coin);
-        setCoinSearch(coin.name);
-        setShowSuggestions(false);
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${coin.id}&vs_currencies=usd&x_cg_demo_api_key=${CG_KEY}`);
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            if (data[coin.id]?.usd) setTokenPrice(String(data[coin.id].usd));
-        } catch {
-            setSearchError(getUiString(lang, 'Failed to fetch price. Please enter manually.'));
-        }
+        void quote.load(coin, setTokenPrice);
         // Auto-fill APY from popular stakes
         const known = POPULAR_STAKES.find(s => s.id === coin.id);
         if (known) setStakingApy(String(known.apy));
     };
 
-    const clearCoin = () => { setSelectedCoin(null); setCoinSearch(''); setSuggestions([]); setTokenPrice(''); };
+    const typeTokenPrice = (value: string) => { quote.cancel(); setTokenPrice(value); };
+    const clearCoin = () => { setSelectedCoin(null); quote.cancel(); setTokenPrice(''); };
     const applyScenario = (scenario: (typeof STAKING_SCENARIOS)[number]) => {
         clearCoin();
-        setShowSuggestions(false);
         const coin = POPULAR_STAKES.find((s) => s.id === scenario.coinId);
-        if (coin) { setSelectedCoin({ id: coin.id, name: coin.name, symbol: coin.symbol }); setCoinSearch(coin.name); }
+        if (coin) { setSelectedCoin({ id: coin.id, name: coin.name, symbol: coin.symbol }); }
         setStakingAmount(scenario.stakingAmount);
         setTokenPrice(scenario.tokenPrice);
         setStakingApy(scenario.stakingApy);
@@ -157,15 +100,6 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
         && stakingDays === scenario.stakingDays
         && autoCompound === scenario.autoCompound
     );
-
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (suggestionsRef.current && !suggestionsRef.current.contains(e.target as Node))
-                setShowSuggestions(false);
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
 
     // Calculations
     const amount = parseFloat(stakingAmount) || 0;
@@ -275,32 +209,11 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Search */}
-                    <div className="input-group" ref={suggestionsRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
-                        <label htmlFor="stk-coin-search"><Search size={14} /> {getUiString(lang, 'Or search any coin')}</label>
-                        <div className="coin-search-wrapper">
-                            <input type="text" value={coinSearch} data-share-skip onChange={(e) => handleCoinSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin...')} id="stk-coin-search" />
-                            {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
-                            )}
-                        </div>
-                        {showSuggestions && suggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.map((coin) => (
-                                    <button key={coin.id} className="suggestion-item" onClick={() => selectCoin(coin)}>
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                        {loading && (
-                            <span className="input-hint">{getUiString(lang, 'Searching coins...')}</span>
-                        )}
-                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="stk-coin-search" label={getUiString(lang, 'Or search any coin')}
+                        coin={selectedCoin} onPick={selectCoin} onClear={clearCoin}
+                        share="coin" onRestore={setSelectedCoin} note={quote.note}
+                    />
 
                     {/* Amount */}
                     <div className="input-group">
@@ -328,7 +241,7 @@ function StakingRewardsCalculator({ lang = 'en' }: { lang?: string }) {
                         <div className="input-group">
                             <label htmlFor="stk-price"><Coins size={14} /> {getUiString(lang, 'Token Price')}</label>
                             <div className="input-with-prefix">
-                                <input type="number" inputMode="decimal" value={tokenPrice} onChange={(e) => setTokenPrice(e.target.value)}
+                                <input type="number" inputMode="decimal" value={tokenPrice} onChange={(e) => typeTokenPrice(e.target.value)}
                                     placeholder={getUiString(lang, 'Auto')} id="stk-price" step="any" min="0" onFocus={(e) => e.target.select()} />
                             </div>
                         </div>

@@ -1,13 +1,9 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
-    TrendingUp,
-    TrendingDown,
     DollarSign,
     Info,
     RotateCcw,
-    Search,
-    X,
     BarChart3,
     ArrowUpDown,
     Target,
@@ -16,15 +12,11 @@ import {
     XCircle,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { fmtCoinPrice, fmtCompact, fmtCompactUsd, loc, fmtFixed, fmtUsdFixed } from '../i18n/format';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import { fmtCoinPrice, fmtCompact, fmtCompactUsd, fmtFixed, fmtUsdFixed } from '../i18n/format';
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
+import { useCoinPrice } from '../utils/useCoinPrice';
+import { getCoinMarket, getMarketCaps } from '../utils/market-cap';
 
 interface CoinData {
     id: string;
@@ -101,115 +93,42 @@ const MARKET_CAP_SCENARIOS = [
 ] as const;
 
 function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
-    const [coinSearch, setCoinSearch] = useState('');
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(null);
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [coinData, setCoinData] = useState<CoinData | null>(null);
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showSuggestions, setShowSuggestions] = useState(false);
     const [mode, setMode] = useState<'price' | 'marketcap'>('price');
     const [targetMarketCap, setTargetMarketCap] = useState('');
     const [targetPrice, setTargetPrice] = useState('');
     const [circulatingSupply, setCirculatingSupply] = useState('');
     const [results, setResults] = useState<Results | null>(null);
-    const [loading, setLoading] = useState(false);
     const [topCoins, setTopCoins] = useState<ComparisonCoin[]>(TOP_COMPARISON_COINS);
     const [btcMarketCap, setBtcMarketCap] = useState(0);
 
-    const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const suggestionsRef = useRef<HTMLDivElement>(null);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
-
-    // Fetch top coin market caps on mount
+    // Market caps of the large coins: for the comparisons and for the verdict against Bitcoin
     useEffect(() => {
-        const fetchTopCoins = async () => {
-            try {
-                const ids = TOP_COMPARISON_COINS.map(c => c.id).join(',');
-                const res = await fetch(
-                    `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_market_cap=true&x_cg_demo_api_key=${CG_KEY}`
-                );
-                if (!res.ok) return;
-                const data = await res.json();
-                const updated = TOP_COMPARISON_COINS.map(coin => ({
-                    ...coin,
-                    marketCap: data[coin.id]?.usd_market_cap || 0,
-                }));
-                setTopCoins(updated);
-                const btc = updated.find(c => c.id === 'bitcoin');
-                if (btc) setBtcMarketCap(btc.marketCap);
-            } catch {
-                // Silently fail
-            }
-        };
-        fetchTopCoins();
+        let mounted = true;
+        void getMarketCaps(TOP_COMPARISON_COINS.map((coin) => coin.id)).then(({ caps }) => {
+            if (!mounted) return;
+            setTopCoins(TOP_COMPARISON_COINS.map((coin) => ({ ...coin, marketCap: caps[coin.id] ?? 0 })));
+            setBtcMarketCap(caps.bitcoin ?? 0);
+        });
+        return () => { mounted = false; };
     }, []);
-
-    const searchCoins = useCallback(async (query: string) => {
-        if (query.length < 2) {
-            setSuggestions([]);
-            return;
-        }
-        setLoading(true);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            const coins = (data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id,
-                name: c.name,
-                symbol: c.symbol,
-                thumb: c.thumb,
-            }));
-            setSuggestions(coins);
-            setShowSuggestions(true);
-        } catch {
-            setSuggestions([]);
-        }
-        setLoading(false);
-    }, []);
-
-    const handleCoinSearch = (value: string) => {
-        setCoinSearch(value);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        searchTimeout.current = setTimeout(() => searchCoins(value), 400);
-    };
 
     /** `keepFields`: coming back to the page or opening a shared link, where the fields hold the visitor's own numbers. */
-    const selectCoin = async (coin: CoinSuggestion, keepFields = false) => {
+    const quote = useCoinPrice(lang, getCoinMarket);
+    const selectCoin = async (coin: Coin, keepFields = false) => {
         setSelectedCoin(coin);
-        setCoinSearch(coin.name);
-        setShowSuggestions(false);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/simple/price?ids=${coin.id}&vs_currencies=usd&include_market_cap=true&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            const price = data[coin.id]?.usd;
-            const mc = data[coin.id]?.usd_market_cap;
-
-            if (price && mc) {
-                const supply = mc / price;
-                setCoinData({
-                    id: coin.id,
-                    name: coin.name,
-                    symbol: coin.symbol,
-                    price,
-                    marketCap: mc,
-                    circulatingSupply: supply,
-                });
-                if (!keepFields) setCirculatingSupply(String(Math.round(supply)));
-            }
-        } catch {
-            // Silently fail
-        }
+        setCoinData(null);
+        if (!keepFields) setCirculatingSupply('');
+        const now = await quote.load(coin);
+        if (!now) return;
+        setCoinData({ id: coin.id, name: coin.name, symbol: coin.symbol, price: now.price, marketCap: now.marketCap, circulatingSupply: now.supply });
+        if (!keepFields) setCirculatingSupply(String(Math.round(now.supply)));
     };
 
     const clearCoin = () => {
         setSelectedCoin(null);
-        setCoinSearch('');
-        setSuggestions([]);
+        quote.cancel();
         setCoinData(null);
         setCirculatingSupply('');
         setTargetMarketCap('');
@@ -218,7 +137,6 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
     };
     const applyScenario = (scenario: (typeof MARKET_CAP_SCENARIOS)[number]) => {
         clearCoin();
-        setShowSuggestions(false);
         setMode(scenario.mode);
         setTargetMarketCap(scenario.targetMarketCap);
         setTargetPrice(scenario.targetPrice);
@@ -230,16 +148,6 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
         && targetPrice === scenario.targetPrice
         && circulatingSupply === scenario.circulatingSupply
     );
-
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (suggestionsRef.current && !suggestionsRef.current.contains(e.target as Node)) {
-                setShowSuggestions(false);
-            }
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
 
     const getRealism = (targetCap: number): { realism: 'green' | 'yellow' | 'red'; label: string } => {
         if (btcMarketCap <= 0) return { realism: 'yellow', label: getUiString(lang, 'Unable to determine') };
@@ -414,51 +322,18 @@ function MarketCapCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Search */}
-                    <div className="input-group" ref={suggestionsRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { if (coin) void selectCoin(coin as CoinSuggestion, true); else clearCoin(); }} />
-                        <label htmlFor="mcap-coin-search">
-                            <Search size={14} />
-                            {getUiString(lang, 'Select Cryptocurrency')}
-                        </label>
-                        <div className="coin-search-wrapper">
-                            <input
-                                type="text"
-                                value={coinSearch} data-share-skip
-                                onChange={(e) => handleCoinSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin (e.g. Bitcoin)...')}
-                                id="mcap-coin-search"
-                            />
-                            {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
-                                    <X size={14} />
-                                </button>
-                            )}
-                        </div>
-                        {showSuggestions && suggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.map((coin) => (
-                                    <button
-                                        key={coin.id}
-                                        className="suggestion-item"
-                                        onClick={() => selectCoin(coin)}
-                                    >
-                                        {coin.thumb && (
-                                            <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />
-                                        )}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="mcap-coin-search" label={getUiString(lang, 'Select Cryptocurrency')}
+                        coin={selectedCoin} onPick={selectCoin} onClear={clearCoin}
+                        share="coin" onRestore={(coin) => { if (coin) void selectCoin(coin, true); else clearCoin(); }} note={quote.note}
+                    />
 
                     {/* Current coin info */}
                     {coinData && (
                         <div className="input-group">
                             <label>
                                 <Info size={14} />
-                                Current Data ({getUiString(lang, 'Auto-filled')})
+                                {getUiString(lang, 'Current Data')}{quote.live && <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>}
                             </label>
                             <div className="coin-info-grid">
                                 <div className="coin-info-item">

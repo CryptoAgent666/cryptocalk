@@ -1,28 +1,12 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
-    DollarSign,
-    Percent,
-    Info,
-    RotateCcw,
-    Search,
-    X,
-    Clock,
-    TrendingUp,
-    TrendingDown,
-    Calendar,
-    Zap,
+    DollarSign, Percent, Info, RotateCcw, Clock, TrendingUp, TrendingDown, Calendar, Zap,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
 
 interface Results {
     costPerInterval: number;
@@ -79,62 +63,18 @@ const FUNDING_SCENARIOS = [
 ] as const;
 
 function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
-    const [coinSearch, setCoinSearch] = useState('');
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(null);
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [positionSize, setPositionSize] = useState('');
     const [fundingRate, setFundingRate] = useState('0.01');
     const [intervalsPerDay, setIntervalsPerDay] = useState(3);
     const [holdingDays, setHoldingDays] = useState(30);
     const [isShort, setIsShort] = useState(false);
     const [results, setResults] = useState<Results | null>(null);
-    const [loading, setLoading] = useState(false);
-    const [searchError, setSearchError] = useState('');
     const [validationHint, setValidationHint] = useState('');
 
-    const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const suggestionsRef = useRef<HTMLDivElement>(null);
-
-    // Search coins
-    const searchCoins = useCallback(async (query: string) => {
-        if (query.length < 2) { setSuggestions([]); return; }
-        setLoading(true);
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`);
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            setSuggestions((data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id, name: c.name, symbol: c.symbol, thumb: c.thumb,
-            })));
-            setShowSuggestions(true);
-        } catch {
-            setSuggestions([]);
-            setSearchError(getUiString(lang, 'Failed to search. Check your connection and try again.'));
-        }
-        setLoading(false);
-    }, []);
-
-    const handleCoinSearch = (value: string) => {
-        setCoinSearch(value);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        searchTimeout.current = setTimeout(() => searchCoins(value), 400);
-    };
-
-    const selectCoin = (coin: CoinSuggestion) => {
-        setSelectedCoin(coin);
-        setCoinSearch(coin.name);
-        setShowSuggestions(false);
-    };
-
-    const clearCoin = () => {
-        setSelectedCoin(null);
-        setCoinSearch('');
-        setSuggestions([]);
-    };
+    const clearCoin = () => setSelectedCoin(null);
     const applyScenario = (scenario: (typeof FUNDING_SCENARIOS)[number]) => {
         clearCoin();
-        setShowSuggestions(false);
         setPositionSize(scenario.positionSize);
         setFundingRate(scenario.fundingRate);
         setIntervalsPerDay(scenario.intervalsPerDay);
@@ -148,15 +88,6 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
         && holdingDays === scenario.holdingDays
         && isShort === scenario.isShort
     );
-
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (suggestionsRef.current && !suggestionsRef.current.contains(e.target as Node))
-                setShowSuggestions(false);
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
 
     // Calculate
     const calculate = useCallback(() => {
@@ -251,39 +182,11 @@ function FundingRateCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Search */}
-                    <div className="input-group" ref={suggestionsRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
-                        <label htmlFor="funding-coin-search">
-                            <Search size={14} />
-                            {getUiString(lang, 'Cryptocurrency (optional)')}
-                        </label>
-                        <div className="coin-search-wrapper">
-                            <input
-                                type="text"
-                                value={coinSearch} data-share-skip
-                                onChange={(e) => handleCoinSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin (e.g. Bitcoin)...')}
-                                id="funding-coin-search"
-                            />
-                            {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
-                                    <X size={14} />
-                                </button>
-                            )}
-                        </div>
-                        {showSuggestions && suggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.map((coin) => (
-                                    <button key={coin.id} className="suggestion-item" onClick={() => selectCoin(coin)}>
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="funding-coin-search" label={getUiString(lang, 'Cryptocurrency (optional)')}
+                        coin={selectedCoin} onPick={setSelectedCoin} onClear={clearCoin}
+                        share="coin" onRestore={setSelectedCoin}
+                    />
 
                     {/* Position Type */}
                     <div className="input-group">

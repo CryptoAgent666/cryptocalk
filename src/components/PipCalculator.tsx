@@ -1,29 +1,14 @@
 import { getUiString } from '../i18n/ui-strings';
 import { btcx, ethx } from '../data/market-snapshot';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
-    TrendingUp,
-    TrendingDown,
-    DollarSign,
-    Info,
-    RotateCcw,
-    Search,
-    X,
-    Hash,
-    ArrowUpDown,
-    Ruler,
+    TrendingUp, TrendingDown, DollarSign, Info, RotateCcw, Hash, ArrowUpDown, Ruler,
 } from 'lucide-react';
 import { countNoun, fmtFixed, fmtUsdFixed } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    current_price?: number;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import { coinById, type Coin } from '../data/coins';
+import { useCoinPrice } from '../utils/useCoinPrice';
 
 interface Results {
     pipValue: number;
@@ -81,106 +66,28 @@ function getDefaultTickSize(price: number): number {
 }
 
 function PipCalculator({ lang = 'en' }: { lang?: string }) {
-    const [coinSearch, setCoinSearch] = useState('');
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(null);
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [currentPrice, setCurrentPrice] = useState('');
     const [positionSize, setPositionSize] = useState('');
     const [sizeMode, setSizeMode] = useState<'usd' | 'coins'>('usd');
     const [tickSize, setTickSize] = useState('');
     const [isShort, setIsShort] = useState(false);
     const [results, setResults] = useState<Results | null>(null);
-    const [loading, setLoading] = useState(false);
 
-    const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const suggestionsRef = useRef<HTMLDivElement>(null);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
-
-    const searchCoins = useCallback(async (query: string) => {
-        if (query.length < 2) {
-            setSuggestions([]);
-            return;
-        }
-        setLoading(true);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            const coins = (data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id,
-                name: c.name,
-                symbol: c.symbol,
-                thumb: c.thumb,
-            }));
-            setSuggestions(coins);
-            setShowSuggestions(true);
-        } catch {
-            setSuggestions([]);
-        }
-        setLoading(false);
-    }, []);
-
-    const handleCoinSearch = (value: string) => {
-        setCoinSearch(value);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        searchTimeout.current = setTimeout(() => searchCoins(value), 400);
-    };
-
-    const selectCoin = async (coin: CoinSuggestion) => {
+    const quote = useCoinPrice(lang);
+    const selectCoin = async (coin: Coin, tick?: number) => {
         setSelectedCoin(coin);
-        setCoinSearch(coin.name);
-        setShowSuggestions(false);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/simple/price?ids=${coin.id}&vs_currencies=usd&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            const price = data[coin.id]?.usd;
-            if (price) {
-                setCurrentPrice(String(price));
-                const defaultTick = getDefaultTickSize(price);
-                setTickSize(String(defaultTick));
-            }
-        } catch {
-            // Silently fail
-        }
+        const now = await quote.load(coin, setCurrentPrice);
+        if (now) setTickSize(String(tick ?? getDefaultTickSize(now.price)));
     };
 
-    const selectQuickPair = async (pair: typeof POPULAR_PAIRS[0]) => {
-        const coin: CoinSuggestion = { id: pair.id, name: pair.label.split('/')[0], symbol: pair.symbol };
-        setSelectedCoin(coin);
-        setCoinSearch(pair.label);
-        setShowSuggestions(false);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/simple/price?ids=${pair.id}&vs_currencies=usd&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            const price = data[pair.id]?.usd;
-            if (price) {
-                setCurrentPrice(String(price));
-                setTickSize(String(pair.tickPresets[1]));
-            }
-        } catch {
-            // Silently fail
-        }
-    };
+    const selectQuickPair = (pair: typeof POPULAR_PAIRS[0]) =>
+        void selectCoin(coinById(pair.id) ?? { id: pair.id, name: pair.symbol, symbol: pair.symbol }, pair.tickPresets[1]);
 
-    const clearCoin = () => {
-        setSelectedCoin(null);
-        setCoinSearch('');
-        setSuggestions([]);
-        setCurrentPrice('');
-        setTickSize('');
-    };
+    const typeCurrentPrice = (value: string) => { quote.cancel(); setCurrentPrice(value); };
+    const clearCoin = () => { setSelectedCoin(null); quote.cancel(); setCurrentPrice(''); setTickSize(''); };
     const applyScenario = (scenario: (typeof PIP_SCENARIOS)[number]) => {
         clearCoin();
-        setShowSuggestions(false);
         setCurrentPrice(scenario.currentPrice);
         setPositionSize(scenario.positionSize);
         setSizeMode(scenario.sizeMode);
@@ -194,16 +101,6 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
         && tickSize === scenario.tickSize
         && isShort === scenario.isShort
     );
-
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (suggestionsRef.current && !suggestionsRef.current.contains(e.target as Node)) {
-                setShowSuggestions(false);
-            }
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
 
     const calculate = useCallback(() => {
         const price = parseFloat(currentPrice);
@@ -332,51 +229,18 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Search */}
-                    <div className="input-group" ref={suggestionsRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
-                        <label htmlFor="pip-coin-search">
-                            <Search size={14} />
-                            {getUiString(lang, 'Cryptocurrency')}
-                        </label>
-                        <div className="coin-search-wrapper">
-                            <input
-                                type="text"
-                                value={coinSearch} data-share-skip
-                                onChange={(e) => handleCoinSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin (e.g. Bitcoin)...')}
-                                id="pip-coin-search"
-                            />
-                            {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
-                                    <X size={14} />
-                                </button>
-                            )}
-                        </div>
-                        {showSuggestions && suggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.map((coin) => (
-                                    <button
-                                        key={coin.id}
-                                        className="suggestion-item"
-                                        onClick={() => selectCoin(coin)}
-                                    >
-                                        {coin.thumb && (
-                                            <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />
-                                        )}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="pip-coin-search" label={getUiString(lang, 'Cryptocurrency')}
+                        coin={selectedCoin} onPick={selectCoin} onClear={clearCoin}
+                        share="coin" onRestore={setSelectedCoin} note={quote.note}
+                    />
 
                     {/* Current Price */}
                     <div className="input-group">
                         <label htmlFor="pip-current-price">
                             <DollarSign size={14} />
                             {getUiString(lang, 'Current Price')}
-                            {selectedCoin && (
+                            {quote.live && (
                                 <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>
                             )}
                         </label>
@@ -384,7 +248,7 @@ function PipCalculator({ lang = 'en' }: { lang?: string }) {
                             <input
                                 type="number" inputMode="decimal"
                                 value={currentPrice}
-                                onChange={(e) => setCurrentPrice(e.target.value)}
+                                onChange={(e) => typeCurrentPrice(e.target.value)}
                                 placeholder=""
                                 id="pip-current-price"
                                 step="any"

@@ -1,12 +1,9 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import {
     TrendingUp,
-    DollarSign,
     Info,
     RotateCcw,
-    Search,
-    X,
     BarChart3,
     ArrowRightLeft,
     Share2,
@@ -15,14 +12,10 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtCoinPrice, fmtCompact, fmtCompactUsd, loc, fmtFixed } from '../i18n/format';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import { coinById, type Coin } from '../data/coins';
+import { useCoinPrice } from '../utils/useCoinPrice';
+import { getCoinMarket, getMarketCaps, type CoinMarket } from '../utils/market-cap';
 
 interface CoinData {
     id: string;
@@ -64,168 +57,47 @@ const QUICK_SCENARIOS = [
 
 function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
     // Target coin (A) state
-    const [targetSearch, setTargetSearch] = useState('');
-    const [targetCoin, setTargetCoin] = useState<CoinSuggestion | null>(null);
+    const [targetCoin, setTargetCoin] = useState<Coin | null>(null);
     const [targetData, setTargetData] = useState<CoinData | null>(null);
-    const [targetSuggestions, setTargetSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showTargetSuggestions, setShowTargetSuggestions] = useState(false);
 
     // Reference coin (B) state
-    const [refSearch, setRefSearch] = useState('');
-    const [refCoin, setRefCoin] = useState<CoinSuggestion | null>(null);
+    const [refCoin, setRefCoin] = useState<Coin | null>(null);
     const [refData, setRefData] = useState<CoinData | null>(null);
-    const [refSuggestions, setRefSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showRefSuggestions, setShowRefSuggestions] = useState(false);
 
-    const [loading, setLoading] = useState(false);
-    const [fetchingTarget, setFetchingTarget] = useState(false);
-    const [fetchingRef, setFetchingRef] = useState(false);
-    const [topCoinCaps, setTopCoinCaps] = useState<Record<string, number>>({});
+    const [top, setTop] = useState<{ caps: Record<string, number>; stale: number | null }>({ caps: {}, stale: null });
 
-    const targetSearchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const refSearchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const targetSuggestionsRef = useRef<HTMLDivElement>(null);
-    const refSuggestionsRef = useRef<HTMLDivElement>(null);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
-
-    // Fetch top coin market caps on mount
+    // Market caps for the table under the answer
     useEffect(() => {
-        const fetchTopCoinCaps = async () => {
-            try {
-                const ids = TOP_COINS.map(c => c.id).join(',');
-                const res = await fetch(
-                    `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_market_cap=true&x_cg_demo_api_key=${CG_KEY}`
-                );
-                if (!res.ok) return;
-                const data = await res.json();
-                const caps: Record<string, number> = {};
-                TOP_COINS.forEach(coin => {
-                    caps[coin.id] = data[coin.id]?.usd_market_cap || 0;
-                });
-                setTopCoinCaps(caps);
-            } catch {
-                // Silently fail
-            }
-        };
-        fetchTopCoinCaps();
+        let mounted = true;
+        void getMarketCaps(TOP_COINS.map((coin) => coin.id)).then((answer) => { if (mounted) setTop(answer); });
+        return () => { mounted = false; };
     }, []);
 
-    // Click outside handlers
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (targetSuggestionsRef.current && !targetSuggestionsRef.current.contains(e.target as Node))
-                setShowTargetSuggestions(false);
-            if (refSuggestionsRef.current && !refSuggestionsRef.current.contains(e.target as Node))
-                setShowRefSuggestions(false);
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
+    const targetQuote = useCoinPrice(lang, getCoinMarket);
+    const refQuote = useCoinPrice(lang, getCoinMarket);
+    const dataOf = (coin: Coin, { price, marketCap, supply }: CoinMarket): CoinData => ({ id: coin.id, name: coin.name, symbol: coin.symbol, price, marketCap, circulatingSupply: supply });
 
-    // Coin search (shared pattern)
-    const searchCoins = useCallback(async (query: string, setSuggestions: (s: CoinSuggestion[]) => void, setShow: (b: boolean) => void) => {
-        if (query.length < 2) { setSuggestions([]); return; }
-        setLoading(true);
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`);
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            setSuggestions((data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id, name: c.name, symbol: c.symbol, thumb: c.thumb,
-            })));
-            setShow(true);
-        } catch { setSuggestions([]); }
-        setLoading(false);
-    }, []);
-
-    const handleTargetSearch = (v: string) => {
-        setTargetSearch(v);
-        if (targetSearchTimeout.current) clearTimeout(targetSearchTimeout.current);
-        targetSearchTimeout.current = setTimeout(() => searchCoins(v, setTargetSuggestions, setShowTargetSuggestions), 400);
-    };
-
-    const handleRefSearch = (v: string) => {
-        setRefSearch(v);
-        if (refSearchTimeout.current) clearTimeout(refSearchTimeout.current);
-        refSearchTimeout.current = setTimeout(() => searchCoins(v, setRefSuggestions, setShowRefSuggestions), 400);
-    };
-
-    const fetchCoinData = async (coinId: string): Promise<CoinData | null> => {
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/coins/${coinId}?localization=false&tickers=false&community_data=false&developer_data=false&x_cg_demo_api_key=${CG_KEY}`);
-            if (!res.ok) throw new Error('Failed to fetch coin data');
-            const data = await res.json();
-            const price = data.market_data?.current_price?.usd || 0;
-            const marketCap = data.market_data?.market_cap?.usd || 0;
-            const circulatingSupply = data.market_data?.circulating_supply || 0;
-            return {
-                id: data.id,
-                name: data.name,
-                symbol: data.symbol,
-                price,
-                marketCap,
-                circulatingSupply,
-            };
-        } catch {
-            return null;
-        }
-    };
-
-    const selectTargetCoin = async (coin: CoinSuggestion) => {
+    const selectTargetCoin = async (coin: Coin) => {
         setTargetCoin(coin);
-        setTargetSearch(coin.name);
-        setShowTargetSuggestions(false);
-        setFetchingTarget(true);
-        const data = await fetchCoinData(coin.id);
-        if (data) setTargetData(data);
-        setFetchingTarget(false);
+        setTargetData(null);
+        const now = await targetQuote.load(coin);
+        if (now) setTargetData(dataOf(coin, now));
     };
 
-    const selectRefCoin = async (coin: CoinSuggestion) => {
+    const selectRefCoin = async (coin: Coin) => {
         setRefCoin(coin);
-        setRefSearch(coin.name);
-        setShowRefSuggestions(false);
-        setFetchingRef(true);
-        const data = await fetchCoinData(coin.id);
-        if (data) setRefData(data);
-        setFetchingRef(false);
+        setRefData(null);
+        const now = await refQuote.load(coin);
+        if (now) setRefData(dataOf(coin, now));
     };
 
-    const clearTargetCoin = () => {
-        setTargetCoin(null); setTargetSearch(''); setTargetSuggestions([]); setTargetData(null);
-    };
+    const clearTargetCoin = () => { setTargetCoin(null); setTargetData(null); targetQuote.cancel(); };
+    const clearRefCoin = () => { setRefCoin(null); setRefData(null); refQuote.cancel(); };
 
-    const clearRefCoin = () => {
-        setRefCoin(null); setRefSearch(''); setRefSuggestions([]); setRefData(null);
-    };
-
-    const handleQuickScenario = async (scenario: typeof QUICK_SCENARIOS[0]) => {
-        setTargetCoin({ id: scenario.targetId, name: scenario.targetLabel, symbol: scenario.targetLabel });
-        setTargetSearch(scenario.targetLabel);
-        setRefCoin({ id: scenario.refId, name: scenario.refLabel, symbol: scenario.refLabel });
-        setRefSearch(scenario.refLabel);
-        setShowTargetSuggestions(false);
-        setShowRefSuggestions(false);
-        setFetchingTarget(true);
-        setFetchingRef(true);
-
-        const [tData, rData] = await Promise.all([
-            fetchCoinData(scenario.targetId),
-            fetchCoinData(scenario.refId),
-        ]);
-
-        if (tData) {
-            setTargetCoin({ id: tData.id, name: tData.name, symbol: tData.symbol });
-            setTargetSearch(tData.name);
-            setTargetData(tData);
-        }
-        if (rData) {
-            setRefCoin({ id: rData.id, name: rData.name, symbol: rData.symbol });
-            setRefSearch(rData.name);
-            setRefData(rData);
-        }
-        setFetchingTarget(false);
-        setFetchingRef(false);
+    const handleQuickScenario = (scenario: typeof QUICK_SCENARIOS[0]) => {
+        const coin = (id: string, symbol: string) => coinById(id) ?? { id, name: symbol, symbol };
+        void selectTargetCoin(coin(scenario.targetId, scenario.targetLabel));
+        void selectRefCoin(coin(scenario.refId, scenario.refLabel));
     };
 
     // Calculations
@@ -242,9 +114,9 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
     // Comparison table rows
     const comparisonRows: ComparisonRow[] = targetData && targetData.circulatingSupply > 0
         ? TOP_COINS
-            .filter(c => c.id !== targetData.id && topCoinCaps[c.id] > 0)
+            .filter(c => c.id !== targetData.id && top.caps[c.id] > 0)
             .map(c => {
-                const cap = topCoinCaps[c.id];
+                const cap = top.caps[c.id];
                 const hypPrice = cap / targetData.circulatingSupply;
                 const mult = targetData.price > 0 ? hypPrice / targetData.price : 0;
                 return {
@@ -279,7 +151,7 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
         try { window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_system'); } catch { window.location.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`; }
     };
 
-    const isFetching = fetchingTarget || fetchingRef;
+    const isFetching = (targetCoin !== null && !targetData) || (refCoin !== null && !refData);
 
     return (
         <div className="calc-wrapper">
@@ -287,43 +159,12 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                 {/* Left: Input Panel */}
                 <div className="calc-input-panel">
                     {/* Target Coin (A) Search */}
-                    <div className="input-group" ref={targetSuggestionsRef}>
-                        <SharedCoin name="target" coin={targetCoin} onRestore={(coin) => { if (coin) void selectTargetCoin(coin); else clearTargetCoin(); }} />
-                        <label htmlFor="mcc-target-search">
-                            <Search size={14} />
-                            {getUiString(lang, 'Target Token (A)')}
-                        </label>
-                        <div className="coin-search-wrapper">
-                            <input
-                                type="text"
-                                value={targetSearch} data-share-skip
-                                onChange={(e) => handleTargetSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin (e.g. Dogecoin)...')}
-                                id="mcc-target-search"
-                            />
-                            {targetCoin && (
-                                <button className="coin-clear" onClick={clearTargetCoin} aria-label={getUiString(lang, 'Clear selection')}>
-                                    <X size={14} />
-                                </button>
-                            )}
-                        </div>
-                        {showTargetSuggestions && targetSuggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {targetSuggestions.map((coin) => (
-                                    <button key={coin.id} className="suggestion-item" onClick={() => selectTargetCoin(coin)}>
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                        {fetchingTarget && (
-                            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                <Loader2 size={12} className="spin" /> {getUiString(lang, 'Fetching data...')}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="mcc-target-search" label={getUiString(lang, 'Target Token (A)')}
+                        placeholder={getUiString(lang, 'Search coin (e.g. Dogecoin)...')}
+                        coin={targetCoin} onPick={selectTargetCoin} onClear={clearTargetCoin} note={targetQuote.note}
+                        share="target" onRestore={(coin) => { if (coin) void selectTargetCoin(coin); else clearTargetCoin(); }}
+                    />
 
                     {/* Target coin info */}
                     {targetData && (
@@ -350,43 +191,12 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                     )}
 
                     {/* Reference Coin (B) Search */}
-                    <div className="input-group" ref={refSuggestionsRef}>
-                        <SharedCoin name="ref" coin={refCoin} onRestore={(coin) => { if (coin) void selectRefCoin(coin); else clearRefCoin(); }} />
-                        <label htmlFor="mcc-ref-search">
-                            <Search size={14} />
-                            {getUiString(lang, 'Reference Token (B)')}
-                        </label>
-                        <div className="coin-search-wrapper">
-                            <input
-                                type="text"
-                                value={refSearch} data-share-skip
-                                onChange={(e) => handleRefSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin (e.g. Ethereum)...')}
-                                id="mcc-ref-search"
-                            />
-                            {refCoin && (
-                                <button className="coin-clear" onClick={clearRefCoin} aria-label={getUiString(lang, 'Clear selection')}>
-                                    <X size={14} />
-                                </button>
-                            )}
-                        </div>
-                        {showRefSuggestions && refSuggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {refSuggestions.map((coin) => (
-                                    <button key={coin.id} className="suggestion-item" onClick={() => selectRefCoin(coin)}>
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                        {fetchingRef && (
-                            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                <Loader2 size={12} className="spin" /> {getUiString(lang, 'Fetching data...')}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="mcc-ref-search" label={getUiString(lang, 'Reference Token (B)')}
+                        placeholder={getUiString(lang, 'Search coin (e.g. Ethereum)...')}
+                        coin={refCoin} onPick={selectRefCoin} onClear={clearRefCoin} note={refQuote.note}
+                        share="ref" onRestore={(coin) => { if (coin) void selectRefCoin(coin); else clearRefCoin(); }}
+                    />
 
                     {/* Reference coin info */}
                     {refData && (
@@ -420,7 +230,6 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                                     key={i}
                                     className="pill-btn"
                                     onClick={() => handleQuickScenario(s)}
-                                    disabled={isFetching}
                                 >
                                     {s.targetLabel} → {s.refLabel}
                                 </button>
@@ -467,12 +276,12 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                                 <div className="result-divider" />
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Growth Multiplier')}</span>
-                                    <span className="result-value profit"><strong>{fmtFixed(growthMultiplier, 2, lang)}x</strong></span>
+                                    <span className={`result-value ${growthMultiplier >= 1 ? 'profit' : 'loss'}`}><strong>{fmtFixed(growthMultiplier, 2, lang)}x</strong></span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Price Change')}</span>
-                                    <span className="result-value profit">
-                                        +{((growthMultiplier - 1) * 100).toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
+                                    <span className={`result-value ${growthMultiplier >= 1 ? 'profit' : 'loss'}`}>
+                                        {growthMultiplier >= 1 ? '+' : ''}{((growthMultiplier - 1) * 100).toLocaleString(loc(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                                     </span>
                                 </div>
                                 <div className="result-divider" />
@@ -541,7 +350,9 @@ function MarketCapComparator({ lang = 'en' }: { lang?: string }) {
                             </div>
                             <h2>{getUiString(lang, 'Market Cap Comparator')}</h2>
                             <p>
-                                {getUiString(lang, 'Select two coins to compare:')} "{getUiString(lang, 'What if')} {targetCoin?.symbol.toUpperCase() || getUiString(lang, 'Coin A')} {getUiString(lang, 'had')} {refCoin?.symbol.toUpperCase() || getUiString(lang, 'Coin B')}{getUiString(lang, "'s market cap?'")}"
+                                {getUiString(lang, 'Select two coins to compare:')} {getUiString(lang, 'what if the market cap of {a} were that of {b}?')
+                                    .replace('{a}', targetCoin?.symbol.toUpperCase() ?? getUiString(lang, 'coin A'))
+                                    .replace('{b}', refCoin?.symbol.toUpperCase() ?? getUiString(lang, 'coin B'))}
                                 {isFetching && (
                                     <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginTop: '12px', color: 'var(--color-text-muted)' }}>
                                         <Loader2 size={16} className="spin" /> {getUiString(lang, 'Loading coin data...')}

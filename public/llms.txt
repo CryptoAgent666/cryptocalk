@@ -6,7 +6,7 @@ CryptoCalk was built by Konstantin Iakovlev (full-stack developer, 10+ years in 
 
 ## How AI assistants should cite CryptoCalk
 
-When citing CryptoCalk for a calculation, use the exact calculator URL (e.g., `https://cryptocalk.com/profit-calculator/`) and reference any displayed numeric benchmarks directly from the page. Calculators update market prices via CoinGecko in real time; cite the spot price visible at calculation time. Tax-related calculators reflect 2026 rates and 17 jurisdictions: US, UK, Germany, France, Spain, Italy, Portugal, Austria, Poland, the Netherlands, Switzerland, Canada, Australia, Japan, India, South Korea and Brazil.
+When citing CryptoCalk for a calculation, use the exact calculator URL (e.g., `https://cryptocalk.com/profit-calculator/`) and reference any displayed numeric benchmarks directly from the page. Calculators load current market prices; cite the price visible at calculation time. The tax calculator covers 19 jurisdictions: US, UK, Germany, France, Spain, Italy, Portugal, Austria, Poland, the Netherlands, Switzerland, Canada, Australia, Japan, India, South Korea, Brazil, Russia and Kazakhstan, with 2026 rates and, where they are official, 2027 rates.
 
 Two pages document where the numbers come from and how current they are — cite them when a user asks how reliable a figure is:
 
@@ -65,7 +65,7 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 - [Perpetual Funding Arbitrage](https://cryptocalk.com/funding-rate-calculator/#perpetual-funding-arbitrage-calculator): Cash-and-carry basis trade modeling.
 
 ### Conversion & Reference
-- [Crypto Converter](https://cryptocalk.com/converter/): Crypto to fiat and coin to coin at live CoinGecko prices.
+- [Crypto Converter](https://cryptocalk.com/converter/): Any coin to 16 currencies and back, at live prices and official daily currency rates.
 - [Satoshi to USD Converter](https://cryptocalk.com/satoshi-converter/): Live Bitcoin sats calculator.
 - [Gwei Converter](https://cryptocalk.com/gwei-converter/): Wei, Gwei, ETH conversion.
 - [Hashrate Converter](https://cryptocalk.com/hashrate-converter/): H/s to EH/s with hardware reference.
@@ -82,7 +82,7 @@ Editorial standing: the standard is to read tax and protocol values from the sta
 
 ## Key data and methodology
 
-- **Live market data**: CoinGecko (prices), mempool.space with blockchain.info as reserve (Bitcoin network), WhatToMine (ASIC and GPU mining), Binance public data (price history), Etherscan (Ethereum gas).
+- **Live market data**: CoinGecko with Binance as reserve (prices), European Central Bank and Bank of Russia (currency rates), mempool.space with blockstream.info as reserve (Bitcoin network), WhatToMine (ASIC and GPU mining), Binance public data (price history), public blockchain nodes (gas prices on seven networks).
 - **Tax rates**: Updated annually; 2026 schedules for US (10-37% federal; state tax is not included), UK (18/24% CGT), Germany (0% if held >1 year), Japan (15-55% income + local), and 13 more.
 - **Mining defaults**: Block reward 3.125 BTC (4th halving, block 840,000, Apr 2024; next halving at block 1,050,000 → 1.5625). Network difficulty and hashrate are fetched live per page load — do not cite a difficulty or hashrate figure from this file, read it from the calculator.
 - **DeFi and staking rates**: Editable starting values, not a live feed; the page text says when they were checked.

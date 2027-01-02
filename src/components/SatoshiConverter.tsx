@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { loc, fmtFixed, fmtTiny } from '../i18n/format';
+import { loc, fmtDay, fmtFixed, fmtTiny } from '../i18n/format';
 import { useState, useCallback, useEffect } from 'react';
 import {
     DollarSign,
@@ -11,6 +11,9 @@ import {
     ArrowUpDown,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { getLatestPrice } from '../utils/cryptoPriceService';
+import { getFiatRates, STORED_RATES } from '../utils/fiat-rates';
+import { staleNote } from '../utils/useCoinPrice';
 
 const SATS_PER_BTC = 100_000_000;
 
@@ -29,35 +32,23 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
     const [amount, setAmount] = useState('');
     const [fiat, setFiat] = useState<FiatCurrency>('usd');
 
-    const [btcPrice, setBtcPrice] = useState<Record<FiatCurrency, number | null>>({ usd: null, eur: null });
-    const [loading, setLoading] = useState(false);
-    const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+    // The price in USD. `stale`: the day it is from, if it is not today's.
+    const [quote, setQuote] = useState<{ price: number; stale: number | null; at: Date } | null>(null);
+    const [rates, setRates] = useState(STORED_RATES);
+    const [loading, setLoading] = useState(true);
 
-    // Fetch BTC price
     const fetchPrice = useCallback(async () => {
         setLoading(true);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,eur&x_cg_demo_api_key=${import.meta.env.PUBLIC_COINGECKO_API_KEY || ''}`
-            );
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            setBtcPrice({
-                usd: data.bitcoin?.usd ?? null,
-                eur: data.bitcoin?.eur ?? null,
-            });
-            setLastUpdated(new Date());
-        } catch {
-            // keep previous price on error
-        }
+        const [price, fiatRates] = await Promise.all([getLatestPrice('bitcoin', 'BTC').catch(() => null), getFiatRates()]);
+        setRates(fiatRates);
+        if (price) setQuote({ ...price, at: new Date() });
         setLoading(false);
     }, []);
 
-    useEffect(() => {
-        fetchPrice();
-    }, [fetchPrice]);
+    useEffect(() => { void fetchPrice(); }, [fetchPrice]);
 
-    const currentPrice = btcPrice[fiat];
+    const [perDollar, rateDay] = fiat === 'eur' ? rates.EUR : [1, ''];
+    const currentPrice = quote && quote.price * perDollar;
     const parsedAmount = parseFloat(amount) || 0;
 
     // Compute conversions based on input mode
@@ -84,7 +75,6 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
     const hasResult = parsedAmount > 0 && currentPrice !== null;
 
     // Quick reference: how many sats for $1, $10, $100, $1000
-    const satsPerDollar = currentPrice ? SATS_PER_BTC / currentPrice : 0;
     const fiatAmounts = [1, 10, 100, 1000];
     const satAmounts = [1, 100, 1000, 10_000, 100_000, 1_000_000];
 
@@ -93,14 +83,6 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
         setInputMode('satoshi');
         setFiat('usd');
     };
-
-    const formatUSD = (n: number) =>
-        new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
-            style: 'currency',
-            currency: 'USD',
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-        }).format(n);
 
     const formatFiat = (n: number) => {
         if (n < 0.01 && n > 0) return `${FIAT_SYMBOLS[fiat]}${fmtFixed(n, 8, lang)}`;
@@ -208,7 +190,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                         <label><RefreshCw size={14} /> {getUiString(lang, 'BTC Price')}</label>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <span style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--color-text)' }}>
-                                {loading ? (
+                                {loading && !quote ? (
                                     <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--color-text-muted)' }}>
                                         <Loader2 size={14} className="spin-icon" /> {getUiString(lang, 'Fetching...')}
                                     </span>
@@ -230,11 +212,13 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                 <RefreshCw size={12} /> {getUiString(lang, 'Refresh')}
                             </button>
                         </div>
-                        {lastUpdated && (
+                        {quote?.stale === null && (
                             <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginTop: '4px' }}>
-                                {getUiString(lang, 'Updated')} {lastUpdated.toLocaleTimeString(loc(lang))}
+                                {getUiString(lang, 'Updated')} {quote.at.toLocaleTimeString(loc(lang))}
                             </span>
                         )}
+                        {quote && quote.stale !== null && <span className="input-hint">{staleNote(lang, quote.stale)}</span>}
+                        {fiat === 'eur' && <span className="input-hint">{getUiString(lang, 'Currency rate')}: {getUiString(lang, 'European Central Bank')}, {fmtDay(rateDay, lang)}</span>}
                     </div>
 
                     <button className="reset-btn" onClick={reset}>

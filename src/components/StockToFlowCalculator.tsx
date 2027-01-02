@@ -1,15 +1,15 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import {
     DollarSign,
     Info,
     RotateCcw,
     TrendingUp,
-    TrendingDown,
     Layers,
     Activity,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { useLivePrice } from '../utils/useCoinPrice';
 import { loc, fmtFixed } from '../i18n/format';
 import { s2fModelPrice } from '../utils/stock-to-flow';
 
@@ -40,30 +40,7 @@ const SCENARIOS = [
 function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
     const [supply, setSupply] = useState(DEFAULT_SUPPLY);
     const [annualFlow, setAnnualFlow] = useState(DEFAULT_FLOW);
-    const [btcPrice, setBtcPrice] = useState('');
-    const [fetchingPrice, setFetchingPrice] = useState(false);
-    const [priceError, setPriceError] = useState('');
-    const fetchedRef = useRef(false);
-
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
-
-    // Auto-fetch BTC price on mount
-    useEffect(() => {
-        if (fetchedRef.current) return;
-        fetchedRef.current = true;
-        (async () => {
-            setFetchingPrice(true);
-            try {
-                const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&x_cg_demo_api_key=${CG_KEY}`);
-                if (!res.ok) throw new Error('fetch failed');
-                const data = await res.json();
-                if (data.bitcoin?.usd) setBtcPrice(String(data.bitcoin.usd));
-            } catch {
-                setPriceError(getUiString(lang, 'Failed to fetch price. Please enter manually.'));
-            }
-            setFetchingPrice(false);
-        })();
-    }, []);
+    const { value: btcPrice, set: setBtcPrice, reset: resetPrice, note: priceNote } = useLivePrice('bitcoin', 'BTC', '', lang);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setSupply(s.supply);
@@ -92,9 +69,7 @@ function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
     const reset = () => {
         setSupply(DEFAULT_SUPPLY);
         setAnnualFlow(DEFAULT_FLOW);
-        setBtcPrice('');
-        setPriceError('');
-        fetchedRef.current = false;
+        resetPrice();
     };
 
     const formatUSD = (n: number) => {
@@ -146,19 +121,17 @@ function StockToFlowCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="s2f-price">
                             <DollarSign size={14} /> {getUiString(lang, 'BTC Price ($)')}
-                            {fetchingPrice && <span className="label-hint">{getUiString(lang, 'Fetching...')}</span>}
-                            {price > 0 && !fetchingPrice && <span className="label-hint">{getUiString(lang, 'Auto-fetched')}</span>}
+                            {priceNote && <span className="label-hint">{priceNote}</span>}
                         </label>
                         <input type="number" inputMode="decimal" value={btcPrice} onChange={(e) => setBtcPrice(e.target.value)}
                             id="s2f-price" step="any" min="0" onFocus={(e) => e.target.select()} />
-                        {priceError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{priceError}</span>}
                     </div>
 
                     <button className="reset-btn" onClick={reset}>
                         <RotateCcw size={14} /> {getUiString(lang, 'Reset')}
                     </button>
                     <span className="input-hint">
-                        {getUiString(lang, 'Auto-calculates as you type. BTC price fetched automatically from CoinGecko.')}
+                        {getUiString(lang, 'Auto-calculates as you type. The BTC price loads by itself.')}
                     </span>
                 </div>
 

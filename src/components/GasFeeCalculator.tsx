@@ -11,6 +11,9 @@ import {
 import { countNoun, loc, fmtFixed, fmtPctValue } from '../i18n/format';
 import { withErrorBoundary } from './ErrorBoundary';
 import { MARKET_SNAPSHOT, ethx } from '../data/market-snapshot';
+import { coinById } from '../data/coins';
+import { getLiveGas } from '../utils/live-gas';
+import { useCoinPrice } from '../utils/useCoinPrice';
 
 const TX_TYPES = [
     { id: 'transfer', label: 'ETH Transfer', gas: 21000 },
@@ -28,15 +31,15 @@ const TX_TYPES = [
 
 // Gas & price fallbacks measured 2026-12-10: eth_gasPrice/eth_feeHistory on two+ public RPCs per chain
 // (Ethereum: 14-day median base fee 0.148 + ~0.02 tip; drpc/publicnode eth_gasPrice 0.12), native prices
-// CoinGecko + CoinPaprika. Fetch live data when available.
+// CoinGecko + CoinPaprika. Shown until the live figures arrive (utils/live-gas.ts), or if they do not.
 const NETWORKS = [
-    { id: 'ethereum', label: 'Ethereum', symbol: 'ETH', baseGwei: 0.15, defaultPrice: MARKET_SNAPSHOT.eth, color: '#627EEA' },
-    { id: 'polygon', label: 'Polygon', symbol: 'POL', baseGwei: 275, defaultPrice: 0.062, color: '#8247E5' },
-    { id: 'arbitrum', label: 'Arbitrum', symbol: 'ETH', baseGwei: 0.02, defaultPrice: MARKET_SNAPSHOT.eth, color: '#28A0F0' },
-    { id: 'optimism', label: 'Optimism', symbol: 'ETH', baseGwei: 0.001, defaultPrice: MARKET_SNAPSHOT.eth, color: '#FF0420' },
-    { id: 'bsc', label: 'BNB Chain', symbol: 'BNB', baseGwei: 0.05, defaultPrice: 450, color: '#F3BA2F' },
-    { id: 'avalanche', label: 'Avalanche', symbol: 'AVAX', baseGwei: 7.5, defaultPrice: 5.70, color: '#E84142' },
-    { id: 'base', label: 'Base', symbol: 'ETH', baseGwei: 0.006, defaultPrice: MARKET_SNAPSHOT.eth, color: '#0052FF' },
+    { id: 'ethereum', label: 'Ethereum', symbol: 'ETH', baseGwei: 0.15, defaultPrice: MARKET_SNAPSHOT.eth, coin: coinById('ethereum')!, color: '#627EEA' },
+    { id: 'polygon', label: 'Polygon', symbol: 'POL', baseGwei: 275, defaultPrice: 0.062, coin: coinById('polygon-ecosystem-token')!, color: '#8247E5' },
+    { id: 'arbitrum', label: 'Arbitrum', symbol: 'ETH', baseGwei: 0.02, defaultPrice: MARKET_SNAPSHOT.eth, coin: coinById('ethereum')!, color: '#28A0F0' },
+    { id: 'optimism', label: 'Optimism', symbol: 'ETH', baseGwei: 0.001, defaultPrice: MARKET_SNAPSHOT.eth, coin: coinById('ethereum')!, color: '#FF0420' },
+    { id: 'bsc', label: 'BNB Chain', symbol: 'BNB', baseGwei: 0.05, defaultPrice: MARKET_SNAPSHOT.bnb, coin: coinById('binancecoin')!, color: '#F3BA2F' },
+    { id: 'avalanche', label: 'Avalanche', symbol: 'AVAX', baseGwei: 7.5, defaultPrice: 5.70, coin: coinById('avalanche-2')!, color: '#E84142' },
+    { id: 'base', label: 'Base', symbol: 'ETH', baseGwei: 0.006, defaultPrice: MARKET_SNAPSHOT.eth, coin: coinById('ethereum')!, color: '#0052FF' },
 ];
 
 const SPEED_MULTIPLIERS = [
@@ -55,40 +58,24 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
     const [network, setNetwork] = useState('ethereum');
     const [txType, setTxType] = useState('transfer');
     const [customGas, setCustomGas] = useState('21000');
-    const [gasPrice, setGasPrice] = useState('0.15');
+    const [ownGas, setOwnGas] = useState<string | null>(null);
     const [ethPrice, setEthPrice] = useState(ethx(1));
     const [speed, setSpeed] = useState('standard');
     const [txCount, setTxCount] = useState('1');
-    const [liveGas, setLiveGas] = useState(false);
+    const [liveGas, setLiveGas] = useState<Record<string, number>>({});
+    const quote = useCoinPrice(lang);
 
-    // Fetch live ETH gas price + ETH/USD on mount (Ethereum only)
     useEffect(() => {
         let mounted = true;
-        (async () => {
-            try {
-                const [gasRes, priceRes] = await Promise.all([
-                    fetch('https://api.etherscan.io/v2/api?chainid=1&module=gastracker&action=gasoracle').then(r => r.ok ? r.json() : null).catch(() => null),
-                    fetch('https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd').then(r => r.ok ? r.json() : null).catch(() => null),
-                ]);
-                if (!mounted) return;
-                if (gasRes?.result?.SafeGasPrice) {
-                    // Only over the untouched default: the visitor may have picked another network meanwhile.
-                    // Etherscan sends nine decimals; three significant digits are plenty for a fee estimate.
-                    const live = Number(Number(gasRes.result.SafeGasPrice).toPrecision(3));
-                    if (live > 0) setGasPrice((cur) => (cur === '0.15' ? String(live) : cur));
-                }
-                if (priceRes?.ethereum?.usd) {
-                    setEthPrice((cur) => (cur === ethx(1) ? String(priceRes.ethereum.usd) : cur));
-                }
-                if (gasRes?.result?.SafeGasPrice || priceRes?.ethereum?.usd) {
-                    setLiveGas(true);
-                }
-            } catch { /* fallback to hardcoded defaults */ }
-        })();
+        void quote.load(NETWORKS[0].coin, setEthPrice);
+        void getLiveGas().then((gwei) => { if (mounted) setLiveGas(gwei); });
         return () => { mounted = false; };
     }, []);
 
     const currentNetwork = NETWORKS.find(n => n.id === network)!;
+    // The network's own price until the visitor enters another one
+    const gasPrice = ownGas ?? String(liveGas[network] ?? currentNetwork.baseGwei);
+    const isLive = ownGas === null && network in liveGas;
     const currentTx = TX_TYPES.find(t => t.id === txType)!;
     const currentSpeed = SPEED_MULTIPLIERS.find(s => s.id === speed)!;
     const gasPricePresetValues = [0.7, 1, 1.5, 2.5].map((mult) => {
@@ -114,8 +101,9 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
     const handleNetworkChange = (id: string) => {
         setNetwork(id);
         const net = NETWORKS.find(n => n.id === id)!;
-        setGasPrice(String(net.baseGwei));
+        setOwnGas(null);
         setEthPrice(String(net.defaultPrice));
+        void quote.load(net.coin, setEthPrice);
     };
     const applyScenario = (scenario: (typeof GAS_SCENARIOS)[number]) => {
         handleNetworkChange(scenario.network);
@@ -137,8 +125,8 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
     });
 
     const reset = () => {
-        setNetwork('ethereum'); setTxType('transfer'); setCustomGas('21000');
-        setGasPrice('0.15'); setEthPrice(ethx(1)); setSpeed('standard'); setTxCount('1');
+        handleNetworkChange('ethereum'); setTxType('transfer'); setCustomGas('21000');
+        setSpeed('standard'); setTxCount('1');
     };
 
     const formatUSD = (n: number) => {
@@ -220,9 +208,10 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Gas Price */}
                     <div className="input-group">
-                        <label htmlFor="gas-price-gwei"><Zap size={14} /> {getUiString(lang, 'Gas Price (Gwei)')}</label>
+                        <label htmlFor="gas-price-gwei"><Zap size={14} /> {getUiString(lang, 'Gas Price (Gwei)')}
+                            {ownGas === null && <span className="label-hint">{getUiString(lang, isLive ? 'Auto-fetched' : 'Usual price, December 2026')}</span>}</label>
                         <div className="input-with-prefix">
-                            <input type="number" inputMode="decimal" value={gasPrice} onChange={(e) => setGasPrice(e.target.value)}
+                            <input type="number" inputMode="decimal" value={gasPrice} onChange={(e) => setOwnGas(e.target.value)}
                                 placeholder="" id="gas-price-gwei" step="0.1" min="0" onFocus={(e) => e.target.select()} />
                         </div>
                         <div className="pills-row">
@@ -230,7 +219,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                                 <button
                                     key={value}
                                     className={`pill-btn ${gasPrice === String(value) ? 'active' : ''}`} aria-pressed={gasPrice === String(value)}
-                                    onClick={() => setGasPrice(String(value))}
+                                    onClick={() => setOwnGas(String(value))}
                                 >
                                     {fmtPctValue(Number(value), lang)} Gwei
                                 </button>
@@ -253,11 +242,13 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Native Price */}
                     <div className="input-group">
-                        <label htmlFor="gas-eth-price"><DollarSign size={14} /> {currentNetwork.symbol} {getUiString(lang, 'Price (USD)')}</label>
+                        <label htmlFor="gas-eth-price"><DollarSign size={14} /> {currentNetwork.symbol} {getUiString(lang, 'Price (USD)')}
+                            {quote.live && <span className="label-hint">{getUiString(lang, 'Auto-fetched')}</span>}</label>
                         <div className="input-with-prefix">
-                            <input type="number" inputMode="decimal" value={ethPrice} onChange={(e) => setEthPrice(e.target.value)}
+                            <input type="number" inputMode="decimal" value={ethPrice} onChange={(e) => { quote.cancel(); setEthPrice(e.target.value); }}
                                 placeholder="" id="gas-eth-price" step="any" min="0" onFocus={(e) => e.target.select()} />
                         </div>
+                        {quote.note && <span className="input-hint">{quote.note}</span>}
                     </div>
 
                     {/* Transaction Count */}
@@ -295,7 +286,7 @@ function GasFeeCalculator({ lang = 'en' }: { lang?: string }) {
                     {hasInputs ? (
                         <>
                             {/* Live badge */}
-                            {liveGas && network === 'ethereum' && (
+                            {isLive && (
                                 <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '8px' }}>
                                     <span style={{ color: 'var(--color-accent-green)', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(52, 211, 153, 0.1)', padding: '2px 8px', borderRadius: '12px' }}>
                                         <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--color-accent-green)' }}></span>

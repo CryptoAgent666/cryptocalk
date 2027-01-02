@@ -18,7 +18,7 @@
  */
 import COINS from '../data/price-history-coins.json';
 
-const COINGECKO_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
+export const COINGECKO_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
 const COINGECKO = 'https://api.coingecko.com/api/v3';
 const BINANCE = 'https://data-api.binance.vision/api/v3';
 
@@ -57,7 +57,7 @@ export class PriceDataError extends Error {
 const startOfDay = (ms: number) => Math.floor(ms / DAY) * DAY;
 const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
-async function getJson(url: string, timeoutMs = 10_000): Promise<any> {
+export async function getJson(url: string, timeoutMs = 10_000): Promise<any> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -70,7 +70,7 @@ async function getJson(url: string, timeoutMs = 10_000): Promise<any> {
 }
 
 /** Asks the second source when the first one fails or has been silent for 3 seconds. Whoever answers first wins. */
-async function withBackup<T>(first: () => Promise<T>, second: () => Promise<T>): Promise<T> {
+export async function withBackup<T>(first: () => Promise<T>, second: () => Promise<T>): Promise<T> {
     const asked = first();
     const answered = await Promise.race([
         asked.then(() => true, () => false),
@@ -109,12 +109,17 @@ function storedCloses(id: string): Promise<PricePoint[]> {
 
 // ── Binance ─────────────────────────────────────
 
+/** A price in USD and how much it has changed in 24 hours, in percent, if the source says so. */
+interface Ticker { price: number; change: number | null }
+
+const percent = (x: unknown) => (Number.isFinite(Number(x ?? NaN)) ? Number(x) : null);
+
 /** Last price of a pair, or null if Binance does not list it or has closed it. */
-async function livePairPrice(pair: string): Promise<number | null> {
+async function livePairPrice(pair: string): Promise<Ticker | null> {
     try {
         const ticker = await getJson(`${BINANCE}/ticker/24hr?symbol=${pair}`);
         const price = parseFloat(ticker.lastPrice);
-        return price > 0 && Date.now() - ticker.closeTime < PAIR_FRESH_MS ? price : null;
+        return price > 0 && Date.now() - ticker.closeTime < PAIR_FRESH_MS ? { price, change: percent(ticker.priceChangePercent) } : null;
     } catch {
         return null;
     }
@@ -126,13 +131,13 @@ function pairOf(id: string, symbol?: string): Promise<string | null> {
     const source = SOURCES.get(id);
     if (source) return Promise.resolve(source.pair);
     const ticker = (symbol || '').toUpperCase();
-    if (!/^[A-Z0-9]{2,12}$/.test(ticker)) return Promise.resolve(null);
+    if (!/^[A-Z0-9]{2,12}$/.test(ticker) || ticker === 'USDT') return Promise.resolve(null);
     if (!pairCache.has(id)) {
         pairCache.set(id, (async () => {
             const pair = `${ticker}USDT`;
             const [binance, gecko] = await Promise.all([livePairPrice(pair), coinGeckoPrice(id).catch(() => null)]);
             if (!binance || !gecko) return null;
-            return Math.abs(binance / gecko - 1) <= SAME_COIN_TOLERANCE ? pair : null;
+            return Math.abs(binance.price / gecko.price - 1) <= SAME_COIN_TOLERANCE ? pair : null;
         })());
     }
     return pairCache.get(id)!;
@@ -153,11 +158,11 @@ async function binanceCloses(pair: string, fromMs: number, toMs: number): Promis
 
 // ── CoinGecko ───────────────────────────────────
 
-async function coinGeckoPrice(id: string): Promise<number> {
-    const data = await getJson(`${COINGECKO}/simple/price?ids=${encodeURIComponent(id)}&vs_currencies=usd&x_cg_demo_api_key=${COINGECKO_KEY}`);
+async function coinGeckoPrice(id: string): Promise<Ticker> {
+    const data = await getJson(`${COINGECKO}/simple/price?ids=${encodeURIComponent(id)}&vs_currencies=usd&include_24hr_change=true&x_cg_demo_api_key=${COINGECKO_KEY}`);
     const price = data[id]?.usd;
     if (!price) throw new Error('no price');
-    return price;
+    return { price, change: percent(data[id].usd_24h_change) };
 }
 
 /** The free plan refuses ranges older than 365 days, so an earlier start is moved up. */
@@ -240,18 +245,35 @@ export async function getHistoricalPrice(id: string, date: string, symbol?: stri
 
 /**
  * The price now: CoinGecko, then the coin's Binance pair if it still trades, then the last stored close.
- * `stale` is the day of that close when it is too old to pass for today's price.
+ * `stale` is the day of that close, null for a live price.
  */
-export async function getLatestPrice(id: string, symbol?: string): Promise<{ price: number; stale: number | null }> {
+export function getLatestPrice(id: string, symbol?: string): Promise<LatestPrice> {
+    const known = latest.get(id);
+    if (known && Date.now() - known.at < LATEST_FRESH_MS) return known.price;
+    const price = readLatestPrice(id, symbol);
+    latest.set(id, { at: Date.now(), price });
+    price.catch(() => latest.delete(id)); // the next attempt may succeed
+    return price;
+}
+
+export type LatestPrice = Ticker & { stale: number | null };
+
+/** Every visitor shares one request allowance at CoinGecko, which itself renews prices once a minute. */
+const LATEST_FRESH_MS = 30_000;
+const latest = new Map<string, { at: number; price: Promise<LatestPrice> }>();
+
+async function readLatestPrice(id: string, symbol?: string): Promise<LatestPrice> {
     const binance = async () => {
-        const pair = await pairOf(id, symbol);
-        const price = pair ? await livePairPrice(pair) : null;
+        // Binance quotes everything in USDT, so the price of USDT itself is read from the other side
+        const pair = id === 'tether' ? 'USDCUSDT' : await pairOf(id, symbol);
+        let price = pair ? await livePairPrice(pair) : null;
+        if (price && id === 'tether') price = { price: Number((1 / price.price).toFixed(6)), change: price.change && -price.change };
         if (!price) throw new Error('no price');
         return price;
     };
     const live = await withBackup(() => coinGeckoPrice(id), binance).catch(() => null);
-    if (live) return { price: live, stale: null };
+    if (live) return { ...live, stale: null };
     const last = (await storedCloses(id)).at(-1);
     if (!last) throw new PriceDataError('unavailable');
-    return { price: last[1], stale: staleDay(last[0]) };
+    return { price: last[1], change: null, stale: last[0] };
 }

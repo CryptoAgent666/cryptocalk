@@ -79,9 +79,9 @@
  },
  "/converter/": {
   "file": "converter.png",
-  "v": "6204dc6c",
+  "v": "a832f848",
   "name": "Crypto Converter",
-  "about": "Any amount of a coin in dollars, euros or another coin at the current rate."
+  "about": "What an amount of any coin is worth in 16 currencies, or how many coins your money buys."
  },
  "/satoshi-converter/": {
   "file": "satoshi-converter.png",
@@ -463,9 +463,9 @@
  },
  "/ru/kripto-konverter/": {
   "file": "ru/converter.png",
-  "v": "6b8416db",
+  "v": "12c30960",
   "name": "Криптоконвертер",
-  "about": "Любая сумма в монете — в долларах, евро или другой монете по текущему курсу."
+  "about": "Сколько стоят ваши монеты в рублях, долларах и ещё 14 валютах или сколько монет можно купить."
  },
  "/ru/konverter-satoshi/": {
   "file": "ru/satoshi-converter.png",

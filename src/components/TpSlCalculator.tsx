@@ -1,30 +1,15 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import {
-    TrendingUp,
-    TrendingDown,
-    DollarSign,
-    Percent,
-    Info,
-    RotateCcw,
-    Search,
-    X,
-    Target,
-    Crosshair,
-    Layers,
+    TrendingUp, TrendingDown, DollarSign, Percent, Info, RotateCcw, Target, Crosshair, Layers,
 } from 'lucide-react';
 import { TP_LEVEL_MULTIPLES, levelsMakeSense } from '../utils/trade-levels';
 import { withErrorBoundary } from './ErrorBoundary';
 import { fmtPercent, loc, fmtPctValue, fmtFixed, fmtPreset } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
+import { useCoinPrice } from '../utils/useCoinPrice';
 
 interface TpLevel {
     price: string;
@@ -88,10 +73,7 @@ const TPSL_SCENARIOS = [
 ] as const;
 
 function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
-    const [coinSearch, setCoinSearch] = useState('');
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(null);
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [entryPrice, setEntryPrice] = useState('');
     const [positionSize, setPositionSize] = useState('');
     const [isShort, setIsShort] = useState(false);
@@ -100,47 +82,12 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
     const [tpLevelCount, setTpLevelCount] = useState(1);
     const [tpLevels, setTpLevels] = useState<TpLevel[]>([{ price: '', percent: 100 }]);
     const [autoCalcTP, setAutoCalcTP] = useState(true);
-    const [loading, setLoading] = useState(false);
 
-    const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const suggestionsRef = useRef<HTMLDivElement>(null);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
+    const quote = useCoinPrice(lang);
+    const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setEntryPrice); };
 
-    // Coin search
-    const searchCoins = useCallback(async (query: string) => {
-        if (query.length < 2) { setSuggestions([]); return; }
-        setLoading(true);
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`);
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            setSuggestions((data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id, name: c.name, symbol: c.symbol, thumb: c.thumb,
-            })));
-            setShowSuggestions(true);
-        } catch { setSuggestions([]); }
-        setLoading(false);
-    }, []);
-
-    const handleCoinSearch = (v: string) => {
-        setCoinSearch(v);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        searchTimeout.current = setTimeout(() => searchCoins(v), 400);
-    };
-
-    const selectCoin = async (coin: CoinSuggestion) => {
-        setSelectedCoin(coin);
-        setCoinSearch(coin.name);
-        setShowSuggestions(false);
-        try {
-            const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${coin.id}&vs_currencies=usd&x_cg_demo_api_key=${CG_KEY}`);
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            if (data[coin.id]?.usd) setEntryPrice(String(data[coin.id].usd));
-        } catch { }
-    };
-
-    const clearCoin = () => { setSelectedCoin(null); setCoinSearch(''); setSuggestions([]); };
+    const typeEntryPrice = (value: string) => { quote.cancel(); setEntryPrice(value); };
+    const clearCoin = () => { setSelectedCoin(null); quote.cancel(); };
     const areTpLevelsEqual = (
         currentLevels: TpLevel[],
         scenarioLevels: readonly { price: string; percent: number }[]
@@ -152,7 +99,6 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
     };
     const applyScenario = (scenario: (typeof TPSL_SCENARIOS)[number]) => {
         clearCoin();
-        setShowSuggestions(false);
         setEntryPrice(scenario.entryPrice);
         setPositionSize(scenario.positionSize);
         setIsShort(scenario.isShort);
@@ -172,15 +118,6 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
         && autoCalcTP === scenario.autoCalcTP
         && areTpLevelsEqual(tpLevels, scenario.tpLevels)
     );
-
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (suggestionsRef.current && !suggestionsRef.current.contains(e.target as Node))
-                setShowSuggestions(false);
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
 
     // Update TP levels when count changes
     useEffect(() => {
@@ -370,28 +307,11 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Search */}
-                    <div className="input-group" ref={suggestionsRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
-                        <label htmlFor="tpsl-coin-search"><Search size={14} /> {getUiString(lang, 'Cryptocurrency (optional)')}</label>
-                        <div className="coin-search-wrapper">
-                            <input type="text" value={coinSearch} data-share-skip onChange={(e) => handleCoinSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin...')} id="tpsl-coin-search" />
-                            {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}><X size={14} /></button>
-                            )}
-                        </div>
-                        {showSuggestions && suggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.map((coin) => (
-                                    <button key={coin.id} className="suggestion-item" onClick={() => selectCoin(coin)}>
-                                        {coin.thumb && <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="tpsl-coin-search" label={getUiString(lang, 'Cryptocurrency (optional)')}
+                        coin={selectedCoin} onPick={selectCoin} onClear={clearCoin}
+                        share="coin" onRestore={setSelectedCoin} note={quote.note}
+                    />
 
                     {/* Direction */}
                     <div className="input-group">
@@ -408,20 +328,20 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Entry Price */}
                     <div className="input-group">
-                        <label htmlFor="tpsl-entry"><Crosshair size={14} /> {getUiString(lang, 'Entry Price')} {selectedCoin && <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>}</label>
+                        <label htmlFor="tpsl-entry"><Crosshair size={14} /> {getUiString(lang, 'Entry Price')} {quote.live && <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>}</label>
                         <div className="pills-row">
                             {ENTRY_PRICE_PILLS.map((preset) => (
                                 <button
                                     key={preset}
                                     className={`pill-btn ${entryPrice === preset ? 'active' : ''}`} aria-pressed={entryPrice === preset}
-                                    onClick={() => setEntryPrice(preset)}
+                                    onClick={() => typeEntryPrice(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
                                 </button>
                             ))}
                         </div>
                         <div className="input-with-prefix">
-                            <input type="number" inputMode="decimal" value={entryPrice} onChange={(e) => setEntryPrice(e.target.value)}
+                            <input type="number" inputMode="decimal" value={entryPrice} onChange={(e) => typeEntryPrice(e.target.value)}
                                 placeholder="" id="tpsl-entry" step="any" min="0" onFocus={(e) => e.target.select()} />
                         </div>
                     </div>

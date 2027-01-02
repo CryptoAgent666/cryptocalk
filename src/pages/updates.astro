@@ -43,6 +43,23 @@ import { RETURNS_YEAR, YEAR_SUMMARY } from '../data/coin-returns';
         <div class="update-date">
           <time datetime="2027-01-02">January 2, 2027</time>
         </div>
+        <h2>Canadian Dollar Fixed, and Prices That Load Even When a Service Is Down</h2>
+        <ul>
+          <li><strong>Canadian dollar, fixed:</strong> the <a href="/converter/">converter</a> showed prices in Canadian dollars about 7.5% too low. The price service we relied on counted 1.335 Canadian dollars to the US dollar on January 2, while the Bank of Canada's rate was 1.4434. All currencies now use the official daily rates of the European Central Bank and the Bank of Russia, and the result names the source and the date.</li>
+          <li><strong>Converter in both directions:</strong> "Swap direction" shows how many coins an amount of money buys. The page had promised this, but the button was missing. Six currencies are new: the Swiss franc, yuan, won, zloty, hryvnia and tenge.</li>
+          <li><strong>Coin search:</strong> the 17 calculators in which you choose a coin now share one search field. It finds the best-known coins at once by name, ticker or nickname, even when CoinGecko does not answer, and works with the arrow keys and Enter.</li>
+          <li><strong>Prices that never came, fixed:</strong> if CoinGecko was blocked or busy, the <a href="/halving-calculator/">halving</a>, <a href="/stock-to-flow-calculator/">stock-to-flow</a>, <a href="/satoshi-converter/">satoshi</a> and restaking calculators kept waiting for a price, and the gwei, gas and NFT calculators used an old one without saying so. They now turn to Binance, then to the last price stored on our site, and show its date.</li>
+          <li><strong>The right coin's price, fixed:</strong> if you changed your mind quickly, the slow answer for the first coin could land in the field of the second one or replace a price you had typed.</li>
+          <li><strong>Gas on seven networks:</strong> the <a href="/gas-calculator/">gas calculator</a> loads the current gas price for Polygon, Arbitrum, Optimism, BNB Chain, Avalanche and Base too. Only Ethereum had it before.</li>
+          <li><strong>Phones:</strong> the language and light/dark switches are now at the top of calculator pages on small screens too. They used to be hidden there.</li>
+          <li><strong>Printing:</strong> a printed calculator now contains your numbers, the chosen options and the result, without menus and buttons. With the dark theme on, the text used to come out almost white.</li>
+        </ul>
+      </article>
+
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2027-01-02">January 2, 2027</time>
+        </div>
         <h2>The Numbers You Type Stay as You Typed Them</h2>
         <ul>
           <li><strong>Going back, fixed:</strong> after the Back button, and in Firefox after a reload, the fields showed your numbers while the answer next to them was still for our starting example. Now the fields, the chosen buttons, the open tab and the answer come back together.</li>

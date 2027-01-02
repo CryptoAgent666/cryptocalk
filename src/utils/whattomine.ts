@@ -25,7 +25,7 @@ const TIMEOUT_MS = 8000;
 
 // The Android app serves its pages from https://localhost, where a relative /api/ path
 // would hit the app's own file server — it has to call the site by its full origin.
-function apiBase(): string {
+export function apiBase(): string {
     if (typeof document !== 'undefined' && document.documentElement.getAttribute('data-native') === '1') {
         return 'https://cryptocalk.com';
     }

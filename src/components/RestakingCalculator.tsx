@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import {
     DollarSign,
     Percent,
@@ -11,6 +11,7 @@ import {
     AlertTriangle,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { useLivePrice } from '../utils/useCoinPrice';
 import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 // Refreshed 2026-12-28. The large restaking tokens paid 2.3-2.85% in total (weETH, rsETH, ezETH; DefiLlama), at most about
@@ -54,30 +55,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
     const [avsCount, setAvsCount] = useState('3');
     const [avsRewardRate, setAvsRewardRate] = useState('0.1');
     const [protocolFee, setProtocolFee] = useState('10');
-    const [ethPrice, setEthPrice] = useState('');
-    const [fetchingPrice, setFetchingPrice] = useState(false);
-    const [priceError, setPriceError] = useState('');
-    const fetchedRef = useRef(false);
-
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
-
-    // Auto-fetch ETH price on mount
-    useEffect(() => {
-        if (fetchedRef.current) return;
-        fetchedRef.current = true;
-        (async () => {
-            setFetchingPrice(true);
-            try {
-                const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&x_cg_demo_api_key=${CG_KEY}`);
-                if (!res.ok) throw new Error('fetch failed');
-                const data = await res.json();
-                if (data.ethereum?.usd) setEthPrice(String(data.ethereum.usd));
-            } catch {
-                setPriceError(getUiString(lang, 'Failed to fetch price. Please enter manually.'));
-            }
-            setFetchingPrice(false);
-        })();
-    }, []);
+    const { value: ethPrice, set: setEthPrice, reset: resetPrice, note: priceNote } = useLivePrice('ethereum', 'ETH', '', lang);
 
     const applyScenario = (s: (typeof SCENARIOS)[number]) => {
         setEthStaked(s.ethStaked);
@@ -132,7 +110,7 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
     const reset = () => {
         setEthStaked('32'); setBaseApy('2.7'); setRestakingApy('3.5');
         setAvsCount('3'); setAvsRewardRate('2'); setProtocolFee('10');
-        setEthPrice(''); setPriceError(''); fetchedRef.current = false;
+        resetPrice();
     };
 
     const formatUSD = (n: number) => {
@@ -233,12 +211,10 @@ function RestakingCalculator({ lang = 'en' }: { lang?: string }) {
                     <div className="input-group">
                         <label htmlFor="rst-price">
                             <DollarSign size={14} /> {getUiString(lang, 'ETH Price ($)')}
-                            {fetchingPrice && <span className="label-hint">{getUiString(lang, 'Fetching...')}</span>}
-                            {price > 0 && !fetchingPrice && <span className="label-hint">{getUiString(lang, 'Auto-fetched')}</span>}
+                            {priceNote && <span className="label-hint">{priceNote}</span>}
                         </label>
                         <input type="number" inputMode="decimal" value={ethPrice} onChange={(e) => setEthPrice(e.target.value)}
                             id="rst-price" step="any" min="0" onFocus={(e) => e.target.select()} />
-                        {priceError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{priceError}</span>}
                     </div>
 
                     <button className="reset-btn" onClick={reset}>

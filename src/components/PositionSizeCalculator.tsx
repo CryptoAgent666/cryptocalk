@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
     TrendingUp,
     TrendingDown,
@@ -8,8 +8,6 @@ import {
     Percent,
     Info,
     RotateCcw,
-    Search,
-    X,
     AlertTriangle,
     Target,
     Crosshair,
@@ -17,15 +15,9 @@ import {
 import { withErrorBoundary } from './ErrorBoundary';
 import { countNoun, fmtPercent, loc, fmtPctValue, fmtFixed } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
-import SharedCoin from './SharedCoin';
-
-interface CoinSuggestion {
-    id: string;
-    name: string;
-    symbol: string;
-    current_price?: number;
-    thumb?: string;
-}
+import CoinSearch from './CoinSearch';
+import type { Coin } from '../data/coins';
+import { useCoinPrice } from '../utils/useCoinPrice';
 
 interface Results {
     positionSize: number;
@@ -84,10 +76,7 @@ const POSITION_SIZE_SCENARIOS = [
 
 function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
     // Inputs
-    const [coinSearch, setCoinSearch] = useState('');
-    const [selectedCoin, setSelectedCoin] = useState<CoinSuggestion | null>(null);
-    const [suggestions, setSuggestions] = useState<CoinSuggestion[]>([]);
-    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [selectedCoin, setSelectedCoin] = useState<Coin | null>(null);
     const [accountBalance, setAccountBalance] = useState('');
     const [riskPercent, setRiskPercent] = useState('2');
     const [entryPrice, setEntryPrice] = useState('');
@@ -97,76 +86,15 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
     const [exchangeFee, setExchangeFee] = useState('0.1');
     const [isShort, setIsShort] = useState(false);
     const [results, setResults] = useState<Results | null>(null);
-    const [loading, setLoading] = useState(false);
-    const [searchError, setSearchError] = useState('');
     const [validationHint, setValidationHint] = useState('');
 
-    const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const suggestionsRef = useRef<HTMLDivElement>(null);
-    const CG_KEY = import.meta.env.PUBLIC_COINGECKO_API_KEY || '';
+    const quote = useCoinPrice(lang);
+    const selectCoin = (coin: Coin) => { setSelectedCoin(coin); void quote.load(coin, setEntryPrice); };
 
-    // Search coins via CoinGecko
-    const searchCoins = useCallback(async (query: string) => {
-        if (query.length < 2) {
-            setSuggestions([]);
-            return;
-        }
-        setLoading(true);
-        setSearchError('');
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(query)}&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Search failed');
-            const data = await res.json();
-            const coins = (data.coins || []).slice(0, 8).map((c: { id: string; name: string; symbol: string; thumb: string }) => ({
-                id: c.id,
-                name: c.name,
-                symbol: c.symbol,
-                thumb: c.thumb,
-            }));
-            setSuggestions(coins);
-            setShowSuggestions(true);
-        } catch {
-            setSuggestions([]);
-            setSearchError(getUiString(lang, 'Failed to search coins. Please try again.'));
-        }
-        setLoading(false);
-    }, [lang]);
-
-    const handleCoinSearch = (value: string) => {
-        setCoinSearch(value);
-        if (searchTimeout.current) clearTimeout(searchTimeout.current);
-        searchTimeout.current = setTimeout(() => searchCoins(value), 400);
-    };
-
-    const selectCoin = async (coin: CoinSuggestion) => {
-        setSelectedCoin(coin);
-        setCoinSearch(coin.name);
-        setShowSuggestions(false);
-        try {
-            const res = await fetch(
-                `https://api.coingecko.com/api/v3/simple/price?ids=${coin.id}&vs_currencies=usd&x_cg_demo_api_key=${CG_KEY}`
-            );
-            if (!res.ok) throw new Error('Failed to fetch price');
-            const data = await res.json();
-            const price = data[coin.id]?.usd;
-            if (price) {
-                setEntryPrice(String(price));
-            }
-        } catch {
-            setSearchError(getUiString(lang, 'Failed to fetch price. Please enter manually.'));
-        }
-    };
-
-    const clearCoin = () => {
-        setSelectedCoin(null);
-        setCoinSearch('');
-        setSuggestions([]);
-    };
+    const typeEntryPrice = (value: string) => { quote.cancel(); setEntryPrice(value); };
+    const clearCoin = () => { setSelectedCoin(null); quote.cancel(); };
     const applyScenario = (scenario: (typeof POSITION_SIZE_SCENARIOS)[number]) => {
         clearCoin();
-        setShowSuggestions(false);
         setAccountBalance(scenario.accountBalance);
         setRiskPercent(scenario.riskPercent);
         setEntryPrice(scenario.entryPrice);
@@ -186,17 +114,6 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
         && exchangeFee === scenario.exchangeFee
         && isShort === scenario.isShort
     );
-
-    // Close suggestions on outside click
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (suggestionsRef.current && !suggestionsRef.current.contains(e.target as Node)) {
-                setShowSuggestions(false);
-            }
-        };
-        document.addEventListener('mousedown', handler);
-        return () => document.removeEventListener('mousedown', handler);
-    }, []);
 
     // Calculate results
     const calculate = useCallback(() => {
@@ -348,45 +265,11 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                     </div>
 
                     {/* Coin Search */}
-                    <div className="input-group" ref={suggestionsRef}>
-                        <SharedCoin name="coin" coin={selectedCoin} onRestore={(coin) => { setSelectedCoin(coin); setCoinSearch(coin?.name ?? ''); }} />
-                        <label htmlFor="position-coin-search">
-                            <Search size={14} />
-                            {getUiString(lang, 'Cryptocurrency (optional)')}
-                        </label>
-                        <div className="coin-search-wrapper">
-                            <input
-                                type="text"
-                                value={coinSearch} data-share-skip
-                                onChange={(e) => handleCoinSearch(e.target.value)}
-                                placeholder={getUiString(lang, 'Search coin (e.g. Bitcoin)...')}
-                                id="position-coin-search"
-                            />
-                            {selectedCoin && (
-                                <button className="coin-clear" onClick={clearCoin} aria-label={getUiString(lang, 'Clear selection')}>
-                                    <X size={14} />
-                                </button>
-                            )}
-                        </div>
-                        {showSuggestions && suggestions.length > 0 && (
-                            <div className="suggestions-dropdown">
-                                {suggestions.map((coin) => (
-                                    <button
-                                        key={coin.id}
-                                        className="suggestion-item"
-                                        onClick={() => selectCoin(coin)}
-                                    >
-                                        {coin.thumb && (
-                                            <img src={coin.thumb} alt={coin.name} width={20} height={20} loading="lazy" />
-                                        )}
-                                        <span className="suggestion-name">{coin.name}</span>
-                                        <span className="suggestion-symbol">{coin.symbol.toUpperCase()}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-                        {searchError && <span className="input-hint" style={{ color: 'var(--color-accent-orange)' }}>{searchError}</span>}
-                    </div>
+                    <CoinSearch
+                        lang={lang} id="position-coin-search" label={getUiString(lang, 'Cryptocurrency (optional)')}
+                        coin={selectedCoin} onPick={selectCoin} onClear={clearCoin}
+                        share="coin" onRestore={setSelectedCoin} note={quote.note}
+                    />
 
                     {/* Position Type */}
                     <div className="input-group">
@@ -475,7 +358,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                         <label htmlFor="entry-price">
                             <Crosshair size={14} />
                             {getUiString(lang, 'Entry Price')}
-                            {selectedCoin && (
+                            {quote.live && (
                                 <span className="label-hint">{getUiString(lang, 'Auto-filled')}</span>
                             )}
                         </label>
@@ -484,7 +367,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                                 <button
                                     key={preset}
                                     className={`pill-btn ${entryPrice === preset ? 'active' : ''}`} aria-pressed={entryPrice === preset}
-                                    onClick={() => setEntryPrice(preset)}
+                                    onClick={() => typeEntryPrice(preset)}
                                 >
                                     ${Number(preset).toLocaleString(loc(lang))}
                                 </button>
@@ -494,7 +377,7 @@ function PositionSizeCalculator({ lang = 'en' }: { lang?: string }) {
                             <input
                                 type="number" inputMode="decimal"
                                 value={entryPrice}
-                                onChange={(e) => setEntryPrice(e.target.value)}
+                                onChange={(e) => typeEntryPrice(e.target.value)}
                                 placeholder=""
                                 id="entry-price"
                                 step="any"
