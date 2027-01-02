@@ -202,7 +202,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
 
                     {/* Pool APY/APR */}
                     <div className="input-group">
-                        <label htmlFor="yf-rate"><Percent size={14} /> {getUiString(lang, 'Pool')} {rateType}</label>
+                        <label htmlFor="yf-rate"><Percent size={14} /> {rateType === 'APY' ? getUiString(lang, 'Pool APY') : getUiString(lang, 'Pool APR')}</label>
                         <div className="toggle-group">
                             <button className={`toggle-btn ${rateType === 'APY' ? 'active' : ''}`} aria-pressed={rateType === 'APY'}
                                 onClick={() => setRateType('APY')}>
@@ -371,7 +371,7 @@ function YieldFarmingCalculator({ lang = 'en' }: { lang?: string }) {
                                     <span className="result-value">{formatUSD(depositVal)}</span>
                                 </div>
                                 <div className="result-row">
-                                    <span className="result-label">{getUiString(lang, 'Pool')} {rateType}</span>
+                                    <span className="result-label">{rateType === 'APY' ? getUiString(lang, 'Pool APY') : getUiString(lang, 'Pool APR')}</span>
                                     <span className="result-value">{fmtPctValue(poolRate, lang)}%</span>
                                 </div>
                                 <div className="result-divider" />

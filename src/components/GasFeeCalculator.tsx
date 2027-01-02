@@ -34,11 +34,11 @@ const TX_TYPES = [
 // CoinGecko + CoinPaprika. Shown until the live figures arrive (utils/live-gas.ts), or if they do not.
 const NETWORKS = [
     { id: 'ethereum', label: 'Ethereum', symbol: 'ETH', baseGwei: 0.15, defaultPrice: MARKET_SNAPSHOT.eth, coin: coinById('ethereum')!, color: '#627EEA' },
-    { id: 'polygon', label: 'Polygon', symbol: 'POL', baseGwei: 275, defaultPrice: 0.062, coin: coinById('polygon-ecosystem-token')!, color: '#8247E5' },
+    { id: 'polygon', label: 'Polygon', symbol: 'POL', baseGwei: 275, defaultPrice: 0.052, coin: coinById('polygon-ecosystem-token')!, color: '#8247E5' },
     { id: 'arbitrum', label: 'Arbitrum', symbol: 'ETH', baseGwei: 0.02, defaultPrice: MARKET_SNAPSHOT.eth, coin: coinById('ethereum')!, color: '#28A0F0' },
     { id: 'optimism', label: 'Optimism', symbol: 'ETH', baseGwei: 0.001, defaultPrice: MARKET_SNAPSHOT.eth, coin: coinById('ethereum')!, color: '#FF0420' },
     { id: 'bsc', label: 'BNB Chain', symbol: 'BNB', baseGwei: 0.05, defaultPrice: MARKET_SNAPSHOT.bnb, coin: coinById('binancecoin')!, color: '#F3BA2F' },
-    { id: 'avalanche', label: 'Avalanche', symbol: 'AVAX', baseGwei: 7.5, defaultPrice: 5.70, coin: coinById('avalanche-2')!, color: '#E84142' },
+    { id: 'avalanche', label: 'Avalanche', symbol: 'AVAX', baseGwei: 7.5, defaultPrice: 5.30, coin: coinById('avalanche-2')!, color: '#E84142' },
     { id: 'base', label: 'Base', symbol: 'ETH', baseGwei: 0.006, defaultPrice: MARKET_SNAPSHOT.eth, coin: coinById('ethereum')!, color: '#0052FF' },
 ];
 

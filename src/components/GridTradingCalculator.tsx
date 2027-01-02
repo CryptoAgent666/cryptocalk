@@ -29,7 +29,7 @@ const SCENARIOS = [
     investment: '5000',
     gridType: 'arithmetic' as const,
     tradingFee: '0.1',
-    volatility: '80',
+    volatility: '65',
     spot: ethx(1),
   },
   {
@@ -40,7 +40,7 @@ const SCENARIOS = [
     investment: '3000',
     gridType: 'geometric' as const,
     tradingFee: '0.1',
-    volatility: '120',
+    volatility: '65',
     spot: solx(1),
   },
 ] as const;

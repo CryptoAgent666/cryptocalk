@@ -17,12 +17,12 @@ import type { Coin } from '../data/coins';
 
 const PRICE_CHANGE_PRESETS = [-75, -50, -25, 0, 25, 50, 100, 200, 500];
 const LIQUIDITY_PRESETS = [500, 1000, 5000, 10000, 25000];
-const POOL_FEE_PRESETS = [5, 10, 20, 50, 100];
+const POOL_FEE_PRESETS = [1, 5, 12, 20, 50];
 const HOLDING_DAY_PRESETS = [7, 30, 90, 180, 365];
 const IL_SCENARIOS = [
-    { label: 'Stable Pair', investmentAmount: '1000', priceChangeA: '0', priceChangeB: '0', poolFeeApr: '8', holdingDays: '30' },
-    { label: 'ETH Rally', investmentAmount: '5000', priceChangeA: '50', priceChangeB: '0', poolFeeApr: '20', holdingDays: '30' },
-    { label: 'Volatile Season', investmentAmount: '10000', priceChangeA: '100', priceChangeB: '-25', poolFeeApr: '50', holdingDays: '180' },
+    { label: 'Stable Pair', investmentAmount: '1000', priceChangeA: '0', priceChangeB: '0', poolFeeApr: '1', holdingDays: '30' },
+    { label: 'ETH Rally', investmentAmount: '5000', priceChangeA: '50', priceChangeB: '0', poolFeeApr: '12', holdingDays: '30' },
+    { label: 'Volatile Season', investmentAmount: '10000', priceChangeA: '100', priceChangeB: '-25', poolFeeApr: '20', holdingDays: '180' },
 ] as const;
 
 function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
@@ -31,7 +31,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
     const [investmentAmount, setInvestmentAmount] = useState('1000');
     const [priceChangeA, setPriceChangeA] = useState('50');
     const [priceChangeB, setPriceChangeB] = useState('0');
-    const [poolFeeApr, setPoolFeeApr] = useState('20');
+    const [poolFeeApr, setPoolFeeApr] = useState('12');
     const [holdingDays, setHoldingDays] = useState('30');
 
     const applyScenario = (scenario: (typeof IL_SCENARIOS)[number]) => {
@@ -102,7 +102,7 @@ function ImpermanentLossCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setInvestmentAmount('1000'); setPriceChangeA('50'); setPriceChangeB('0');
-        setPoolFeeApr('20'); setHoldingDays('30');
+        setPoolFeeApr('12'); setHoldingDays('30');
         setSelectedTokenA(null); setSelectedTokenB(null);
     };
 

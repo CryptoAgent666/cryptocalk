@@ -32,3 +32,24 @@ export function blackScholes(spot: number, strike: number, daysToExpiry: number,
         return { price, delta: normalCDF(d1) - 1 };
     }
 }
+
+/** Volatility (percent a year) at which Black-Scholes gives this call premium; null if no volatility does. */
+export function impliedCallVol(spot: number, strike: number, daysToExpiry: number, premium: number): number | null {
+    if (!(premium > Math.max(0, spot - strike)) || premium >= spot) return null;
+    let lo = 0.1;
+    let hi = 2000;
+    for (let i = 0; i < 60; i++) {
+        const mid = (lo + hi) / 2;
+        if (blackScholes(spot, strike, daysToExpiry, mid, true).price < premium) lo = mid;
+        else hi = mid;
+    }
+    return hi > 1999 ? null : hi;
+}
+
+/** Chance (0-1) that the price ends above the strike, as the premium itself implies it: N(d2) at the implied volatility. */
+export function chanceAboveStrike(spot: number, strike: number, daysToExpiry: number, premium: number): number | null {
+    const iv = impliedCallVol(spot, strike, daysToExpiry, premium);
+    if (iv === null) return null;
+    const s = (iv / 100) * Math.sqrt(daysToExpiry / 365);
+    return normalCDF(Math.log(spot / strike) / s - s / 2);
+}

@@ -63,7 +63,7 @@ const SCENARIOS = [
         positions: [
             { coin: 'BTC', buyPrice: '30000', currentPrice: btcx(1), quantity: '0.2' },
             { coin: 'ETH', buyPrice: '4000', currentPrice: ethx(1), quantity: '3' },
-            { coin: 'AVAX', buyPrice: '50', currentPrice: '5.70', quantity: '100' },
+            { coin: 'AVAX', buyPrice: '50', currentPrice: '5.30', quantity: '100' },
         ],
         taxBracket: '22',
         realizedGains: '5000',
@@ -74,7 +74,7 @@ const SCENARIOS = [
         positions: [
             { coin: 'BTC', buyPrice: btcx(1.07), currentPrice: btcx(1), quantity: '0.3' },
             { coin: 'LINK', buyPrice: '9.50', currentPrice: '7.77', quantity: '200' },
-            { coin: 'DOT', buyPrice: '0.70', currentPrice: '0.54', quantity: '500' },
+            { coin: 'DOT', buyPrice: '0.70', currentPrice: '0.50', quantity: '500' },
         ],
         taxBracket: '32',
         realizedGains: '',

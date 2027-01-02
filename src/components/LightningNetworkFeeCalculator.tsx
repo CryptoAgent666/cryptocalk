@@ -6,9 +6,9 @@ import { loc, fmtFixed } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
 
 const LN_SCENARIOS = [
-  { label: 'Strike Direct (1 hop)', amountSat: '100000', baseFeeMsat: '1000', ppm: '100', hops: '1' },
-  { label: 'Wallet of Satoshi (~3 hops)', amountSat: '50000', baseFeeMsat: '1000', ppm: '500', hops: '3' },
-  { label: 'Phoenix Self-routed', amountSat: '500000', baseFeeMsat: '0', ppm: '300', hops: '4' },
+  { label: 'Short route (1 hop)', amountSat: '100000', baseFeeMsat: '1000', ppm: '100', hops: '1' },
+  { label: 'Expensive channels (3 hops)', amountSat: '50000', baseFeeMsat: '1000', ppm: '500', hops: '3' },
+  { label: 'Large payment (4 hops)', amountSat: '500000', baseFeeMsat: '0', ppm: '300', hops: '4' },
   { label: 'Tiny Tip (10 sats)', amountSat: '10', baseFeeMsat: '1000', ppm: '100', hops: '2' },
 ] as const;
 
@@ -56,7 +56,8 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
     // mempool fills but are not typical. History: 200 sats/vB until 2026-10-13 (~20x overstated), then 10.
     const typicalOnchainSat = 560;
     const typicalOnchainUsd = (typicalOnchainSat / 1e8) * price;
-    const savingsVsOnchainPct = typicalOnchainSat > 0 ? ((typicalOnchainSat - totalFeeSat) / typicalOnchainSat) * 100 : 0;
+    // A large payment over several hops costs more than a flat on-chain fee, so this can be negative.
+    const savingSat = typicalOnchainSat - totalFeeSat;
 
     let rating = 'Reasonable';
     if (feePctOfPayment > 5) rating = 'High fee %';
@@ -66,7 +67,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
 
     return {
       feePerHopSat, totalFeeSat, totalFeeUsd, amountUsd, feePctOfPayment,
-      typicalOnchainSat, typicalOnchainUsd, savingsVsOnchainPct, rating,
+      typicalOnchainSat, typicalOnchainUsd, savingSat, rating,
     };
   }, [amountSat, baseFeeMsat, ppm, hops, btcPrice]);
 
@@ -77,7 +78,7 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
 
   const formatUSD = (v: number) =>
     new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
-      style: 'currency', currency: 'USD', minimumFractionDigits: v < 1 ? 4 : 2, maximumFractionDigits: v < 1 ? 6 : 2,
+      style: 'currency', currency: 'USD', minimumFractionDigits: v < 1 ? 4 : 2, maximumFractionDigits: v < 0.01 ? 6 : v < 1 ? 4 : 2,
     }).format(v);
 
   return (
@@ -206,15 +207,17 @@ function LightningNetworkFeeCalculator({ lang = 'en' }: { lang?: string }) {
                   <span className="result-value">{result.typicalOnchainSat.toLocaleString(loc(lang))} {sat} ({formatUSD(result.typicalOnchainUsd)})</span>
                 </div>
                 <div className="result-row">
-                  <span className="result-label">{getUiString(lang, 'LN savings vs on-chain')}</span>
-                  <span className={`result-value ${result.savingsVsOnchainPct > 0 ? 'profit' : 'loss'}`}>
-                    {result.savingsVsOnchainPct > 0 ? '+' : ''}{result.savingsVsOnchainPct.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
+                  <span className="result-label">
+                    {result.savingSat >= 0 ? getUiString(lang, 'Cheaper than on-chain by') : getUiString(lang, 'More expensive than on-chain by')}
+                  </span>
+                  <span className={`result-value ${result.savingSat >= 0 ? 'profit' : 'loss'}`}>
+                    {fmtFixed(Math.abs(result.savingSat), 0, lang)} {sat} ({formatUSD((Math.abs(result.savingSat) / 1e8) * Number(btcPrice))})
                   </span>
                 </div>
               </div>
 
               <p className="calc-disclaimer"><Info size={14} />
-                {getUiString(lang, 'Routing fees vary by path. Self-hosted nodes can route at near-zero cost. Custodial wallets typically charge 0.1-1% spread on top of LN fees.')}
+                {getUiString(lang, 'Routing fees vary by path. A payment over a direct channel has no routing fee. A wallet service may add its own margin.')}
               </p>
             </>
           ) : (

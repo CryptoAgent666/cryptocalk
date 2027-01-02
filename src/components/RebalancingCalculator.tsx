@@ -313,12 +313,8 @@ function RebalancingCalculator({ lang = 'en' }: { lang?: string }) {
                       <span className="result-value">{formatUSD(row.currentValue)} / {formatUSD(row.targetValue)}</span>
                     </div>
                     <div className="result-row">
-                      <span className="result-label">{getUiString(lang, 'Buy')}</span>
-                      <span className="result-value profit">+{formatUSD(row.buy)}</span>
-                    </div>
-                    <div className="result-row">
-                      <span className="result-label">{getUiString(lang, 'Sell')}</span>
-                      <span className="result-value fee">-{formatUSD(row.sell)}</span>
+                      <span className="result-label">{row.sell >= 0.005 ? getUiString(lang, 'Sell') : row.buy >= 0.005 ? getUiString(lang, 'Buy') : getUiString(lang, 'No trade needed')}</span>
+                      <span className={`result-value ${row.sell >= 0.005 ? 'fee' : 'profit'}`}>{row.sell >= 0.005 ? formatUSD(row.sell) : row.buy >= 0.005 ? formatUSD(row.buy) : '—'}</span>
                     </div>
                   </div>
                 ))}

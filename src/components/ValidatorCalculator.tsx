@@ -23,15 +23,15 @@ interface NetworkConfig {
 }
 
 const NETWORKS: Record<string, NetworkConfig> = {
-  // Prices refreshed 2026-12-10 (CoinGecko/CoinPaprika): ETH ~1,497, SOL 61.1, DOT 0.54, ATOM 1.02, AVAX 5.74.
+  // Small-coin prices: Binance, 2027-01-02 (DOT 0.498, ATOM 0.889, AVAX 5.30).
   // Gross APYs re-read 2026-12-12 (before commission): SOL 5.8 (3.52% inflation / 64.5% staked + fees/tips), DOT 2.8
   // (after the 14 Mar 2026 issuance cut), ATOM 15.4 (10% x 0.98 / 63.5% bonded), AVAX 6.0 (1-year stake, supply 477.2M).
   ethereum: { name: 'Ethereum', ticker: 'ETH', defaultApy: 2.8, defaultPrice: MARKET_SNAPSHOT.eth, minStake: 32, defaultHardware: 50, networkFee: 0 },
   // Solana networkFee: admission ticket ~0.8 SOL a day (SIMD-0357 + SIMD-0525, live since 21 Oct 2026).
   solana: { name: 'Solana', ticker: 'SOL', defaultApy: 5.8, defaultPrice: MARKET_SNAPSHOT.sol, minStake: 1, defaultHardware: 300, networkFee: 290 },
-  polkadot: { name: 'Polkadot', ticker: 'DOT', defaultApy: 2.8, defaultPrice: 0.54, minStake: 250, defaultHardware: 30, networkFee: 0 },
-  cosmos: { name: 'Cosmos', ticker: 'ATOM', defaultApy: 15.4, defaultPrice: 1.02, minStake: 1, defaultHardware: 20, networkFee: 0 },
-  avalanche: { name: 'Avalanche', ticker: 'AVAX', defaultApy: 6.0, defaultPrice: 5.7, minStake: 2000, defaultHardware: 100, networkFee: 0 },
+  polkadot: { name: 'Polkadot', ticker: 'DOT', defaultApy: 2.8, defaultPrice: 0.5, minStake: 250, defaultHardware: 30, networkFee: 0 },
+  cosmos: { name: 'Cosmos', ticker: 'ATOM', defaultApy: 15.4, defaultPrice: 0.89, minStake: 1, defaultHardware: 20, networkFee: 0 },
+  avalanche: { name: 'Avalanche', ticker: 'AVAX', defaultApy: 6.0, defaultPrice: 5.3, minStake: 2000, defaultHardware: 100, networkFee: 0 },
 };
 
 const SCENARIOS = [
@@ -63,7 +63,7 @@ const SCENARIOS = [
     label: 'AVAX Validator',
     network: 'avalanche',
     stakeAmount: '2000',
-    tokenPrice: '5.7',
+    tokenPrice: '5.3',
     apy: '6.0',
     hardwareCost: '100',
     commission: '2',

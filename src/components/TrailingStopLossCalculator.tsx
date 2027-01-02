@@ -2,18 +2,19 @@ import { getUiString } from '../i18n/ui-strings';
 import { useMemo, useState } from 'react';
 import { TrendingDown, Info, RotateCcw, Target } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { btcx, ethx } from '../data/market-snapshot';
 import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 
 const TS_PRESETS = [
-  { label: 'BTC Conservative', entry: '95000', current: '105000', trailingPct: '5', positionSize: '10000' },
-  { label: 'ETH Active', entry: '3500', current: '4200', trailingPct: '8', positionSize: '5000' },
+  { label: 'BTC Conservative', entry: btcx(0.9), current: btcx(1), trailingPct: '5', positionSize: '10000' },
+  { label: 'ETH Active', entry: ethx(0.85), current: ethx(1), trailingPct: '8', positionSize: '5000' },
   { label: 'Altcoin Volatile', entry: '1.50', current: '2.40', trailingPct: '15', positionSize: '3000' },
-  { label: 'Tight Scalp', entry: '95000', current: '96500', trailingPct: '2', positionSize: '20000' },
+  { label: 'Tight Scalp', entry: btcx(0.985), current: btcx(1), trailingPct: '2', positionSize: '20000' },
 ] as const;
 
 function TrailingStopLossCalculator({ lang = 'en' }: { lang?: string }) {
-  const [entry, setEntry] = useState('95000');
-  const [current, setCurrent] = useState('105000');
+  const [entry, setEntry] = useState<string>(TS_PRESETS[0].entry);
+  const [current, setCurrent] = useState<string>(TS_PRESETS[0].current);
   const [trailingPct, setTrailingPct] = useState('5');
   const [positionSize, setPositionSize] = useState('10000');
   const [side, setSide] = useState<'long' | 'short'>('long');

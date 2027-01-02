@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc } from '../i18n/format';
-import { btcx, ethx, solx } from '../data/market-snapshot';
+import { btcx } from '../data/market-snapshot';
 
 interface Results {
     grossSpread: number;
@@ -25,10 +25,11 @@ interface Results {
     breakEvenSpread: number;
 }
 
-// Exchanges whose entry taker fee is 0.1% (exchange-fees.ts). At 0.8-0.9% (Kraken, Coinbase) such a gap loses money.
+// On Binance, Bybit, OKX and Gate the hourly BTC price differed by 0.01% (median) and never by more than 0.1% in 2026,
+// so the first example is a rare gap and the second a real one. Entry taker fees of 0.1% (exchange-fees.ts). At 0.8-0.9% (Kraken, Coinbase) such a gap loses money.
 const SCENARIOS = [
     {
-        label: 'BTC Binance→Bybit',
+        label: 'Bitcoin, 0.5% gap',
         buyPrice: btcx(1),
         sellPrice: btcx(1 + 0.0052),
         feeA: '0.1',
@@ -37,22 +38,22 @@ const SCENARIOS = [
         tradeAmount: '5000',
     },
     {
-        label: 'ETH OKX→Bitget',
-        buyPrice: ethx(1),
-        sellPrice: ethx(1 + 0.00733),
+        label: 'Bitcoin, 0.1% gap',
+        buyPrice: btcx(1),
+        sellPrice: btcx(1 + 0.001),
         feeA: '0.1',
         feeB: '0.1',
-        withdrawalFee: '0.12',
-        tradeAmount: '3000',
+        withdrawalFee: '1',
+        tradeAmount: '5000',
     },
     {
-        label: 'SOL Bybit→KuCoin',
-        buyPrice: solx(1, 2),
-        sellPrice: solx(1 + 0.009, 2),
+        label: 'Small coin, 1.5% gap',
+        buyPrice: '0.02',
+        sellPrice: '0.0203',
         feeA: '0.1',
         feeB: '0.1',
-        withdrawalFee: '0.06',
-        tradeAmount: '2000',
+        withdrawalFee: '2',
+        tradeAmount: '1000',
     },
 ] as const;
 /** The page opens with it, so that the answer is there before the first number is typed. Reset empties the fields. */

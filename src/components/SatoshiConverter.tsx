@@ -1,5 +1,5 @@
 import { getUiString } from '../i18n/ui-strings';
-import { loc, fmtDay, fmtFixed, fmtTiny } from '../i18n/format';
+import { loc, fmtDay, fmtTiny } from '../i18n/format';
 import { useState, useCallback, useEffect } from 'react';
 import {
     DollarSign,
@@ -22,7 +22,6 @@ type InputMode = 'satoshi' | 'btc' | 'usd';
 type FiatCurrency = 'usd' | 'eur';
 
 const FIAT_LABELS: Record<FiatCurrency, string> = { usd: 'USD', eur: 'EUR' };
-const FIAT_SYMBOLS: Record<FiatCurrency, string> = { usd: '$', eur: '\u20ac' };
 
 const QUICK_SATS = [1000, 10_000, 100_000, 1_000_000, 10_000_000, 50_000_000];
 const QUICK_USD = [1, 5, 10, 50, 100, 500];
@@ -85,18 +84,18 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
         setFiat('usd');
     };
 
-    const formatFiat = (n: number) => {
-        if (n < 0.01 && n > 0) return `${FIAT_SYMBOLS[fiat]}${fmtFixed(n, 8, lang)}`;
-        return new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: n < 1 ? 8 : 2,
+    /** Money with the currency sign where the language puts it: $46.89, 46,89 $. One satoshi needs eight decimals. */
+    const money = (n: number, digits = n > 0 && n < 0.01 ? 8 : n < 1 ? 4 : 2) =>
+        new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang, {
+            style: 'currency', currency: fiat.toUpperCase(), minimumFractionDigits: digits === 4 ? 2 : digits, maximumFractionDigits: digits,
         }).format(n);
-    };
 
     const formatSats = (n: number) =>
         new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
             maximumFractionDigits: 0,
         }).format(Math.round(n));
+
+    const satText = (n: number) => `${formatSats(n)} ${lang === 'ru' ? 'сат' : Math.round(n) === 1 ? 'sat' : 'sats'}`;
 
     const formatBTC = (n: number) => {
         if (n === 0) return '0';
@@ -196,7 +195,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                         <Loader2 size={14} className="spin-icon" /> {getUiString(lang, 'Fetching...')}
                                     </span>
                                 ) : (
-                                    `${FIAT_SYMBOLS[fiat]}${new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US').format(currentPrice)}`
+                                    money(currentPrice, 0)
                                 )}
                             </span>
                             <button
@@ -235,18 +234,16 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                 <span className="result-hero-value">
                                     <Zap size={28} />
                                     {inputMode === 'satoshi'
-                                        ? `${FIAT_SYMBOLS[fiat]}${formatFiat(fiatValue)}`
-                                        : inputMode === 'btc'
-                                            ? `${formatSats(sats)} sats`
-                                            : `${formatSats(sats)} sats`
+                                        ? money(fiatValue)
+                                        : satText(sats)
                                     }
                                 </span>
                                 <span className="result-hero-roi" style={{ color: 'var(--color-text-secondary)' }}>
                                     {inputMode === 'satoshi'
-                                        ? `${formatSats(sats)} sats = ${formatBTC(btc)} BTC`
+                                        ? `${satText(sats)} = ${formatBTC(btc)} BTC`
                                         : inputMode === 'btc'
-                                            ? `${formatBTC(btc)} BTC = ${FIAT_SYMBOLS[fiat]}${formatFiat(fiatValue)}`
-                                            : `${FIAT_SYMBOLS[fiat]}${formatFiat(fiatValue)} = ${formatBTC(btc)} BTC`
+                                            ? `${formatBTC(btc)} BTC = ${money(fiatValue)}`
+                                            : `${money(fiatValue)} = ${formatBTC(btc)} BTC`
                                     }
                                 </span>
                             </div>
@@ -255,7 +252,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                             <div className="result-breakdown">
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Satoshis')}</span>
-                                    <span className="result-value">{formatSats(sats)} sats</span>
+                                    <span className="result-value">{satText(sats)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'Bitcoin')}</span>
@@ -263,16 +260,16 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{FIAT_LABELS[fiat]} {getUiString(lang, 'Value')}</span>
-                                    <span className="result-value">{FIAT_SYMBOLS[fiat]}{formatFiat(fiatValue)}</span>
+                                    <span className="result-value">{money(fiatValue)}</span>
                                 </div>
                                 <div className="result-divider" />
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, 'BTC Price')}</span>
-                                    <span className="result-value">{FIAT_SYMBOLS[fiat]}{new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US').format(currentPrice)}</span>
+                                    <span className="result-value">{money(currentPrice, 0)}</span>
                                 </div>
                                 <div className="result-row">
                                     <span className="result-label">{getUiString(lang, '1 Sat Value')}</span>
-                                    <span className="result-value">{FIAT_SYMBOLS[fiat]}{fmtFixed((currentPrice / SATS_PER_BTC), 8, lang)}</span>
+                                    <span className="result-value">{money(currentPrice / SATS_PER_BTC, 8)}</span>
                                 </div>
                             </div>
 
@@ -296,7 +293,7 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                                 const b = val / currentPrice;
                                                 return (
                                                     <tr key={val} style={{ borderBottom: '1px solid var(--color-border)' }}>
-                                                        <td style={{ padding: '8px', fontWeight: 500 }}>{FIAT_SYMBOLS[fiat]}{val}</td>
+                                                        <td style={{ padding: '8px', fontWeight: 500 }}>{money(val, 0)}</td>
                                                         <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>{formatSats(s)}</td>
                                                         <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>{formatBTC(b)}</td>
                                                     </tr>
@@ -327,8 +324,8 @@ function SatoshiConverter({ lang = 'en' }: { lang?: string }) {
                                                 const f = b * currentPrice;
                                                 return (
                                                     <tr key={val} style={{ borderBottom: '1px solid var(--color-border)' }}>
-                                                        <td style={{ padding: '8px', fontWeight: 500 }}>{formatSats(val)} sats</td>
-                                                        <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>{FIAT_SYMBOLS[fiat]}{formatFiat(f)}</td>
+                                                        <td style={{ padding: '8px', fontWeight: 500 }}>{satText(val)}</td>
+                                                        <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>{money(f)}</td>
                                                         <td style={{ padding: '8px', textAlign: 'right', color: 'var(--color-text-secondary)' }}>{formatBTC(b)}</td>
                                                     </tr>
                                                 );

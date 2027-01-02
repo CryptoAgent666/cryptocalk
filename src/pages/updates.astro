@@ -20,7 +20,7 @@ const webPageSchema = {
   description: 'See what\'s new on CryptoCalk, new calculators, features, and improvements to our free crypto calculator suite.',
   url: 'https://cryptocalk.com/updates/',
   inLanguage: 'en',
-  dateModified: '2027-01-02T00:00:00+00:00',
+  dateModified: '2027-01-03T00:00:00+00:00',
 };
 import { RETURNS_YEAR, YEAR_SUMMARY } from '../data/coin-returns';
 ---
@@ -38,6 +38,22 @@ import { RETURNS_YEAR, YEAR_SUMMARY } from '../data/coin-returns';
     </header>
 
     <div class="updates-content">
+
+      <article class="update-entry">
+        <div class="update-date">
+          <time datetime="2027-01-03">January 3, 2027</time>
+        </div>
+        <h2>Measured Figures Instead of "Usually"</h2>
+        <ul>
+          <li><strong>Figures with a date:</strong> we went through the sentences that said "usually 5%" or "typically 10&ndash;20%" and could not say where the number came from. More than 100 of them now give our own measurement and its date. One example from the <a href="/slippage-calculator/">slippage calculator</a>: on January 2, buying $100,000 of Bitcoin at market on Binance moved the price by less than 0.001%, while the same order in Gala moved it by 14%.</li>
+          <li><strong>Arbitrage, a sober picture:</strong> through the whole of 2026 the hourly Bitcoin price on Binance, Bybit, OKX and Gate never differed by more than 0.1%. The <a href="/arbitrage-calculator/">arbitrage calculator</a> now has an example with such a gap, and it loses money.</li>
+          <li><strong>Covered call:</strong> the largest number on this <a href="/options-calculator/#covered-call-calculator">options tab</a> was a yearly yield that assumed you could repeat the same sale all year. It is now the premium itself, next to the chance that your coin is sold, worked out from that premium. The premiums in the examples were too low for the market of early January and have been replaced.</li>
+          <li><strong>Lightning, fixed:</strong> for a large payment the <a href="/lightning-network-fee-calculator/">Lightning calculator</a> showed savings with a minus sign. It now says by how much Lightning is cheaper or more expensive than an ordinary transfer.</li>
+          <li><strong>Mining difficulty, fixed:</strong> the "network share" field in the <a href="/difficulty-calculator/">difficulty calculator</a> changed nothing in the answer. It is gone, and the calculator itself tells you which hashrate earns the income you typed.</li>
+          <li><strong>Facts instead of grades:</strong> <a href="/tp-sl-calculator/">TP/SL</a> and risk/reward no longer call a ratio "excellent". They show what share of trades has to win for you to break even. The <a href="/portfolio-calculator/">portfolio calculator</a> shows how much you lose if your largest coin halves in price.</li>
+          <li><strong>Current examples:</strong> the trailing stop, futures basis, gas savings, grid bot, liquidity pool and validator examples now use prices, rates and volatility of early January 2027.</li>
+        </ul>
+      </article>
 
       <article class="update-entry">
         <div class="update-date">

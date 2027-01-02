@@ -29,8 +29,8 @@ const PRINCIPAL_PRESETS = [1000, 5000, 10000, 25000];
 type ConversionMode = 'apr-to-apy' | 'apy-to-apr';
 const APY_APR_SCENARIOS = [
     { label: 'Savings', mode: 'apr-to-apy', rateInput: '5', compoundFreq: 'monthly', principal: '5000', years: '1' },
-    { label: 'Staking', mode: 'apr-to-apy', rateInput: '12', compoundFreq: 'daily', principal: '10000', years: '3' },
-    { label: 'DeFi Yield', mode: 'apr-to-apy', rateInput: '30', compoundFreq: 'daily', principal: '10000', years: '1' },
+    { label: 'Staking', mode: 'apr-to-apy', rateInput: '5.2', compoundFreq: 'daily', principal: '10000', years: '3' },
+    { label: 'High-rate pool', mode: 'apr-to-apy', rateInput: '30', compoundFreq: 'daily', principal: '10000', years: '1' },
     { label: 'APY Check', mode: 'apy-to-apr', rateInput: '20', compoundFreq: 'monthly', principal: '10000', years: '1' },
 ] as const;
 

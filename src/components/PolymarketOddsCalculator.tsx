@@ -5,7 +5,7 @@ import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtFixed, fmtUsdFixed } from '../i18n/format';
 
 const PM_PRESETS = [
-  { label: 'Trump 2024 Final', priceYes: '0.65', betSize: '500', side: 'yes' as const },
+  { label: 'Favorite at 65%', priceYes: '0.65', betSize: '500', side: 'yes' as const },
   { label: 'Coin Flip', priceYes: '0.50', betSize: '100', side: 'yes' as const },
   { label: 'Long Shot 10%', priceYes: '0.10', betSize: '50', side: 'yes' as const },
   { label: 'Heavy Favorite 90%', priceYes: '0.90', betSize: '900', side: 'yes' as const },

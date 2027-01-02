@@ -4,14 +4,21 @@ import { TrendingUp, Info, RotateCcw, BarChart3 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { loc, fmtPctValue, fmtFixed } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
+import { blackScholes } from '../utils/black-scholes';
+
+/** Black-Scholes premium as a share of spot, at the implied volatility the options tab uses (Deribit DVOL: 61 on 2027-01-01). */
+const premiumAt = (strike: number, days: number, call = true, iv = 60) => btcx(blackScholes(1, strike, days, iv, call).price);
+/** 30 days to expiry. The third example is the same trade sold while volatility is high. */
+const condor = (sp: number, lp: number, sc: number, lc: number, iv = 60) => ({
+  spot: btcx(1), shortPut: btcx(sp), longPut: btcx(lp), shortCall: btcx(sc), longCall: btcx(lc),
+  putPremiumShort: premiumAt(sp, 30, false, iv), putPremiumLong: premiumAt(lp, 30, false, iv),
+  callPremiumShort: premiumAt(sc, 30, true, iv), callPremiumLong: premiumAt(lc, 30, true, iv), contracts: '1',
+});
 
 const IC_SCENARIOS = [
-  { label: 'Tight Wings', spot: btcx(1), shortPut: btcx(0.9), longPut: btcx(0.84), shortCall: btcx(1.1), longCall: btcx(1.16),
-    putPremiumShort: btcx(0.019), putPremiumLong: btcx(0.009), callPremiumShort: btcx(0.018), callPremiumLong: btcx(0.0088), contracts: '1' },
-  { label: 'Wide Wings', spot: btcx(1), shortPut: btcx(0.8), longPut: btcx(0.68), shortCall: btcx(1.2), longCall: btcx(1.32),
-    putPremiumShort: btcx(0.009), putPremiumLong: btcx(0.004), callPremiumShort: btcx(0.0084), callPremiumLong: btcx(0.0038), contracts: '1' },
-  { label: 'High IV Crush', spot: btcx(1), shortPut: btcx(0.87), longPut: btcx(0.78), shortCall: btcx(1.14), longCall: btcx(1.23),
-    putPremiumShort: btcx(0.032), putPremiumLong: btcx(0.014), callPremiumShort: btcx(0.03), callPremiumLong: btcx(0.013), contracts: '1' },
+  { label: 'Tight Wings', ...condor(0.9, 0.84, 1.1, 1.16) },
+  { label: 'Wide Wings', ...condor(0.8, 0.68, 1.2, 1.32) },
+  { label: 'High IV Crush', ...condor(0.87, 0.78, 1.14, 1.23, 90) },
 ] as const;
 
 function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
@@ -20,10 +27,10 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
   const [longPut, setLongPut] = useState(btcx(0.84));
   const [shortCall, setShortCall] = useState(btcx(1.1));
   const [longCall, setLongCall] = useState(btcx(1.16));
-  const [putPremiumShort, setPutPremiumShort] = useState(btcx(0.019));
-  const [putPremiumLong, setPutPremiumLong] = useState(btcx(0.009));
-  const [callPremiumShort, setCallPremiumShort] = useState(btcx(0.018));
-  const [callPremiumLong, setCallPremiumLong] = useState(btcx(0.0088));
+  const [putPremiumShort, setPutPremiumShort] = useState<string>(IC_SCENARIOS[0].putPremiumShort);
+  const [putPremiumLong, setPutPremiumLong] = useState<string>(IC_SCENARIOS[0].putPremiumLong);
+  const [callPremiumShort, setCallPremiumShort] = useState<string>(IC_SCENARIOS[0].callPremiumShort);
+  const [callPremiumLong, setCallPremiumLong] = useState<string>(IC_SCENARIOS[0].callPremiumLong);
   const [contracts, setContracts] = useState('1');
 
   const applyScenario = (s: (typeof IC_SCENARIOS)[number]) => {
@@ -118,8 +125,8 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
   const reset = () => {
     setSpot(btcx(1)); setShortPut(btcx(0.9)); setLongPut(btcx(0.84));
     setShortCall(btcx(1.1)); setLongCall(btcx(1.16));
-    setPutPremiumShort(btcx(0.019)); setPutPremiumLong(btcx(0.009));
-    setCallPremiumShort(btcx(0.018)); setCallPremiumLong(btcx(0.0088));
+    setPutPremiumShort(IC_SCENARIOS[0].putPremiumShort); setPutPremiumLong(IC_SCENARIOS[0].putPremiumLong);
+    setCallPremiumShort(IC_SCENARIOS[0].callPremiumShort); setCallPremiumLong(IC_SCENARIOS[0].callPremiumLong);
     setContracts('1');
   };
 
@@ -304,7 +311,7 @@ function IronCondorCalculator({ lang = 'en' }: { lang?: string }) {
               </table>
 
               <p className="calc-disclaimer"><Info size={14} />
-                {getUiString(lang, 'Iron Condors profit from time decay and low volatility. Exit before assignment risk peaks (typically 21-7 days to expiry).')}
+                {getUiString(lang, 'The full profit needs the price to stay between the two short strikes until expiry. Options on Deribit, Binance and OKX can be exercised only at expiry, so nobody can claim them from you earlier.')}
               </p>
             </>
           ) : (

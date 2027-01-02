@@ -468,7 +468,7 @@ function TpSlCalculator({ lang = 'en' }: { lang?: string }) {
                                 <span className="result-hero-roi" style={{
                                     color: overallRR >= 2 ? 'var(--color-accent-green)' : overallRR >= 1 ? 'var(--color-accent-amber)' : 'var(--color-accent-red)'
                                 }}>
-                                    {overallRR >= 2 ? getUiString(lang, 'Excellent ratio') : overallRR >= 1.5 ? getUiString(lang, 'Good ratio') : overallRR >= 1 ? getUiString(lang, 'Acceptable') : getUiString(lang, 'Poor — consider adjusting')}
+                                    {getUiString(lang, 'Breaks even if {pct} of trades win').replace('{pct}', fmtPercent(100 / (1 + overallRR), lang, { decimals: 1 }))}
                                 </span>
                             </div>
 

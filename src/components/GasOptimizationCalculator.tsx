@@ -9,6 +9,7 @@ import {
     Layers,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
+import { ethx } from '../data/market-snapshot';
 import { fmtPercent, fmtFixed } from '../i18n/format';
 
 interface Results {
@@ -30,7 +31,7 @@ const SCENARIOS = [
         numTxs: '10',
         gasPerTx: '21000',
         gasPrice: '0.14',
-        ethPrice: '1820',
+        ethPrice: ethx(1),
         batchSize: '5',
     },
     {
@@ -38,7 +39,7 @@ const SCENARIOS = [
         numTxs: '10',
         gasPerTx: '150000',
         gasPrice: '0.14',
-        ethPrice: '1820',
+        ethPrice: ethx(1),
         batchSize: '5',
     },
     {
@@ -46,7 +47,7 @@ const SCENARIOS = [
         numTxs: '10',
         gasPerTx: '200000',
         gasPrice: '0.14',
-        ethPrice: '1820',
+        ethPrice: ethx(1),
         batchSize: '5',
     },
 ] as const;
@@ -55,7 +56,7 @@ function GasOptimizationCalculator({ lang = 'en' }: { lang?: string }) {
     const [numTxs, setNumTxs] = useState('10');
     const [gasPerTx, setGasPerTx] = useState('21000');
     const [gasPrice, setGasPrice] = useState('0.14');
-    const [ethPrice, setEthPrice] = useState('1820');
+    const [ethPrice, setEthPrice] = useState(ethx(1));
     const [batchSize, setBatchSize] = useState('5');
 
     const loc = lang === 'en' ? 'en-US' : lang;
@@ -139,7 +140,7 @@ function GasOptimizationCalculator({ lang = 'en' }: { lang?: string }) {
         setNumTxs('10');
         setGasPerTx('21000');
         setGasPrice('0.14');
-        setEthPrice('1820');
+        setEthPrice(ethx(1));
         setBatchSize('5');
     };
 

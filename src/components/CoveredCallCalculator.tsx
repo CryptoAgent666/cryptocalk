@@ -3,21 +3,25 @@ import { useMemo, useState } from 'react';
 import { TrendingUp, Info, RotateCcw, Layers } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
 import { finiteOr } from '../utils/input-limits';
-import { loc, fmtPctValue, fmtSpan } from '../i18n/format';
+import { loc, fmtPctValue, fmtPeriod, fmtSpan } from '../i18n/format';
 import { btcx } from '../data/market-snapshot';
+import { blackScholes, chanceAboveStrike } from '../utils/black-scholes';
+
+/** Black-Scholes premium as a share of spot, at the implied volatility the options tab uses (Deribit DVOL: 61 on 2027-01-01). */
+const premiumAt = (strike: number, days: number, call = true, iv = 60) => btcx(blackScholes(1, strike, days, iv, call).price);
 
 const CC_SCENARIOS = [
-  { label: 'OTM 5% / 30d', spot: btcx(1), costBasis: btcx(0.78), strike: btcx(1.05), premium: btcx(0.0195), daysToExpiry: '30', shares: '1' },
-  { label: 'ATM / 14d', spot: btcx(1), costBasis: btcx(0.91), strike: btcx(1), premium: btcx(0.0286), daysToExpiry: '14', shares: '1' },
-  { label: 'Premium-rich ITM', spot: btcx(1), costBasis: btcx(0.65), strike: btcx(0.91), premium: btcx(0.11), daysToExpiry: '30', shares: '1' },
-  { label: 'Deep OTM / 60d', spot: btcx(1), costBasis: btcx(0.91), strike: btcx(1.23), premium: btcx(0.0156), daysToExpiry: '60', shares: '1' },
+  { label: 'OTM 5% / 30d', spot: btcx(1), costBasis: btcx(0.78), strike: btcx(1.05), premium: premiumAt(1.05, 30), daysToExpiry: '30', shares: '1' },
+  { label: 'ATM / 14d', spot: btcx(1), costBasis: btcx(0.91), strike: btcx(1), premium: premiumAt(1, 14), daysToExpiry: '14', shares: '1' },
+  { label: 'Premium-rich ITM', spot: btcx(1), costBasis: btcx(0.65), strike: btcx(0.91), premium: premiumAt(0.91, 30), daysToExpiry: '30', shares: '1' },
+  { label: 'Deep OTM / 60d', spot: btcx(1), costBasis: btcx(0.91), strike: btcx(1.23), premium: premiumAt(1.23, 60), daysToExpiry: '60', shares: '1' },
 ] as const;
 
 function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
   const [spot, setSpot] = useState(btcx(1));
   const [costBasis, setCostBasis] = useState(btcx(0.78));
   const [strike, setStrike] = useState(btcx(1.05));
-  const [premium, setPremium] = useState(btcx(0.0195));
+  const [premium, setPremium] = useState<string>(CC_SCENARIOS[0].premium);
   const [daysToExpiry, setDaysToExpiry] = useState('30');
   const [shares, setShares] = useState('1');
 
@@ -41,45 +45,24 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
     const totalPremium = prem * sh;
     const sharePosition = sp * sh;
 
-    // Scenarios at expiry:
-    // Case A: spot ≤ strike → keep shares + premium (unrealized = current spot)
-    // Case B: spot > strike → called away at strike + premium
-
-    // Scenario A: BTC stays at spot (no assignment if spot ≤ strike)
-    const stayAtSpotPnL = sp <= k
-      ? (sp - cb) * sh + totalPremium  // unrealized + premium
-      : (k - cb) * sh + totalPremium;  // capped at strike + premium
-
     // Best case (called away at strike, premium kept): max profit
     const calledAwayProfit = (k - cb) * sh + totalPremium;
-    // Worst case if called: same as max profit (capped) — opportunity cost is upside above strike + premium
-    const opportunityCostAt2x = sp * 2 > k
-      ? (sp * 2 - k) * sh - 0 // missed gain above strike (premium already kept)
-      : 0;
 
     // Yield calculations
     const premiumYieldPct = (totalPremium / (cb * sh)) * 100; // on cost basis
-    const annualizedYield = premiumYieldPct * (365 / dte);
     const premiumYieldOnSpot = (totalPremium / sharePosition) * 100;
+    const annualizedYield = premiumYieldOnSpot * (365 / dte);
 
     // Effective sale price if called
     const effectiveSalePrice = k + prem;
-    const effectiveSaleProfit = effectiveSalePrice - cb;
     const effectiveSaleROI = ((effectiveSalePrice - cb) / cb) * 100;
 
     // Breakeven (downside protection): cost_basis - premium
     const breakeven = cb - prem;
     const downsideProtectionPct = sp > 0 ? ((sp - breakeven) / sp) * 100 : 0;
 
-    // Strike vs spot ratio (OTM/ATM/ITM classification)
-    const strikeRatio = k / sp;
-    const moneyness = strikeRatio > 1.02 ? 'OTM' : strikeRatio < 0.98 ? 'ITM' : 'ATM';
-
-    // Probability of being called: rough heuristic (will not use BS without IV)
-    let assignmentRisk: 'Low' | 'Medium' | 'High';
-    if (strikeRatio > 1.10) assignmentRisk = 'Low';
-    else if (strikeRatio > 1.02) assignmentRisk = 'Medium';
-    else assignmentRisk = 'High';
+    // How likely the coin is to be sold: the buyer's premium already contains the answer.
+    const callChance = chanceAboveStrike(sp, k, dte, prem);
 
     // Payoff at various spot prices
     const payoffPoints = [-30, -20, -10, 0, 10, 20, 30, 50].map((pct) => {
@@ -94,15 +77,16 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
     return {
       totalPremium, calledAwayProfit, premiumYieldPct, annualizedYield, premiumYieldOnSpot,
       effectiveSalePrice, effectiveSaleROI, breakeven, downsideProtectionPct,
-      moneyness, assignmentRisk, payoffPoints, opportunityCostAt2x,
+      callChance, payoffPoints, days: dte,
     };
   }, [spot, costBasis, strike, premium, daysToExpiry, shares]);
 
   const reset = () => {
     setSpot(btcx(1)); setCostBasis(btcx(0.78)); setStrike(btcx(1.05));
-    setPremium(btcx(0.0195)); setDaysToExpiry('30'); setShares('1');
+    setPremium(CC_SCENARIOS[0].premium); setDaysToExpiry('30'); setShares('1');
   };
 
+  const pct = (n: number, d = 2) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: d, maximumFractionDigits: d })}%`;
   const formatUSD = (v: number) =>
     new Intl.NumberFormat((typeof lang !== 'undefined' && lang) ? (lang === 'en' ? 'en-US' : lang) : 'en-US', {
       style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
@@ -178,7 +162,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
 
           <button className="reset-btn" onClick={reset}><RotateCcw size={14} /> {getUiString(lang, 'Reset')}</button>
           <span className="input-hint">
-            {getUiString(lang, 'Covered call: hold the asset, sell a call option above current price. Premium = guaranteed income; risk = capping upside.')}
+            {getUiString(lang, 'You hold a coin and sell the right to buy it from you at the strike price. The premium is yours either way, but above the strike your profit stops growing, and if the price falls, the premium covers only part of the loss.')}
           </span>
         </div>
 
@@ -186,25 +170,25 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
           {result ? (
             <>
               <div className="result-hero profit">
-                <span className="result-hero-label">{getUiString(lang, 'Annualized Yield')}</span>
-                <span className="result-hero-value"><Layers size={28} />{finiteOr(result.annualizedYield, (n) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`)}</span>
+                <span className="result-hero-label">{getUiString(lang, 'Premium received (total)')}</span>
+                <span className="result-hero-value"><Layers size={28} />+{formatUSD(result.totalPremium)}</span>
                 <span className="result-hero-roi profit">
-                  {getUiString(lang, result.moneyness)} · {getUiString(lang, result.assignmentRisk)} {getUiString(lang, 'assignment risk')}
+                  {getUiString(lang, '{pct} of the price in {period}').replace('{pct}', pct(result.premiumYieldOnSpot)).replace('{period}', fmtPeriod(result.days, 'd', lang))}
                 </span>
               </div>
 
               <div className="result-breakdown">
                 <div className="result-row">
-                  <span className="result-label">{getUiString(lang, 'Premium received (total)')}</span>
-                  <span className="result-value profit">+{formatUSD(result.totalPremium)}</span>
+                  <span className="result-label">{getUiString(lang, 'Chance that the coin is sold')}</span>
+                  <span className="result-value">{result.callChance === null ? '—' : `≈ ${pct(result.callChance * 100, 0)}`}</span>
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Premium yield (on cost)')}</span>
-                  <span className="result-value">{finiteOr(result.premiumYieldPct, (n) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`)}</span>
+                  <span className="result-value">{finiteOr(result.premiumYieldPct, (n) => pct(n))}</span>
                 </div>
                 <div className="result-row">
-                  <span className="result-label">{getUiString(lang, 'Premium yield (on spot)')}</span>
-                  <span className="result-value">{result.premiumYieldOnSpot.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
+                  <span className="result-label">{getUiString(lang, 'Yearly rate if every sale went like this')}</span>
+                  <span className="result-value">{finiteOr(result.annualizedYield, (n) => pct(n))}</span>
                 </div>
                 <div className="result-divider" />
                 <div className="result-row">
@@ -217,7 +201,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Effective sale ROI')}</span>
-                  <span className="result-value profit">{finiteOr(result.effectiveSaleROI, (n) => `${n.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`)}</span>
+                  <span className="result-value profit">{finiteOr(result.effectiveSaleROI, (n) => pct(n))}</span>
                 </div>
                 <div className="result-divider" />
                 <div className="result-row">
@@ -226,7 +210,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
                 </div>
                 <div className="result-row">
                   <span className="result-label">{getUiString(lang, 'Downside protection from spot')}</span>
-                  <span className="result-value">{result.downsideProtectionPct.toLocaleString(loc(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
+                  <span className="result-value">{pct(result.downsideProtectionPct)}</span>
                 </div>
               </div>
 
@@ -257,7 +241,7 @@ function CoveredCallCalculator({ lang = 'en' }: { lang?: string }) {
               </table>
 
               <p className="calc-disclaimer"><Info size={14} />
-                {getUiString(lang, 'Covered calls cap your upside above the strike. Best for sideways/mild bull markets. Wheel strategy: get assigned, then sell cash-secured puts to re-enter.')}
+                {getUiString(lang, 'The chance of a sale is worked out from your premium with the Black-Scholes model. Options on Deribit, Binance and OKX can be exercised only at expiry, so the coin is not taken from you earlier.')}
               </p>
             </>
           ) : (

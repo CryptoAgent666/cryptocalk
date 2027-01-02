@@ -47,7 +47,7 @@ const PIP_SCENARIOS = [
     },
     {
         label: 'XRP Short',
-        currentPrice: '0.81',
+        currentPrice: '0.72',
         positionSize: '20000',
         sizeMode: 'usd' as const,
         tickSize: '0.01',

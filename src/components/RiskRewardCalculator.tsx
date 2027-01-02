@@ -212,12 +212,9 @@ function RiskRewardCalculator({ lang = 'en' }: { lang?: string }) {
         return 'var(--color-accent-red)';
     };
 
-    const getRRLabel = (rr: number): string => {
-        if (rr >= 3) return getUiString(lang, 'Excellent ratio');
-        if (rr >= 2) return getUiString(lang, 'Good ratio');
-        if (rr >= 1) return getUiString(lang, 'Acceptable');
-        return getUiString(lang, 'Poor — consider adjusting');
-    };
+    // A ratio is neither good nor bad by itself: it says how often you have to be right.
+    const getRRLabel = (rr: number): string =>
+        getUiString(lang, 'Breaks even if {pct} of trades win').replace('{pct}', fmtPercent(100 / (1 + rr), lang, { decimals: 1 }));
 
     const getRRClass = (rr: number): string => {
         if (rr >= 2) return 'profit';

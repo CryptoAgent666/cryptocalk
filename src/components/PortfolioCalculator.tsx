@@ -11,7 +11,7 @@ import {
     AlertTriangle,
 } from 'lucide-react';
 import { withErrorBoundary } from './ErrorBoundary';
-import { countNoun, loc, fmtPctValue } from '../i18n/format';
+import { loc, fmtPctValue, fmtPercent } from '../i18n/format';
 
 interface Asset {
     id: number;
@@ -367,33 +367,16 @@ function PortfolioCalculator({ lang = 'en' }: { lang?: string }) {
                                 </table>
                             </div>
 
-                            {/* Diversification Score */}
-                            <div style={{ marginTop: '16px' }}>
-                                {(() => {
-                                    const maxPct = Math.max(...assetData.map(a => a.actualPct));
-                                    const count = assetData.length;
-                                    let score = getUiString(lang, 'Poor');
-                                    let scoreColor = 'var(--color-accent-red)';
-                                    if (count >= 4 && maxPct < 50) { score = getUiString(lang, 'Good'); scoreColor = 'var(--color-accent-green)'; }
-                                    else if (count >= 3 && maxPct < 60) { score = getUiString(lang, 'Moderate'); scoreColor = 'var(--color-accent-amber)'; }
-                                    return (
-                                        <div style={{
-                                            padding: '12px 16px', borderRadius: '10px',
-                                            border: `1px solid color-mix(in srgb, ${scoreColor} 19%, transparent)`,
-                                            background: `color-mix(in srgb, ${scoreColor} 3%, transparent)`,
-                                            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                                        }}>
-                                            <div>
-                                                <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', marginBottom: '2px' }}>{getUiString(lang, 'Diversification')}</div>
-                                                <div style={{ fontSize: '1rem', fontWeight: 700, color: scoreColor }}>{score}</div>
-                                            </div>
-                                            <div style={{ textAlign: 'right' }}>
-                                                <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>{count} {countNoun(count, 'asset', lang)}, {getUiString(lang, 'largest')} {maxPct.toLocaleString(loc(lang), { minimumFractionDigits: 0, maximumFractionDigits: 0 })}%</div>
-                                            </div>
-                                        </div>
-                                    );
-                                })()}
-                            </div>
+                            {/* What the largest position can do to the whole; a stablecoin is not expected to halve */}
+                            {(() => {
+                                const top = [...assetData].filter(a => a.name.trim() && !/stable|usd[ct]?\b|стейбл/i.test(a.name)).sort((a, b) => b.actualPct - a.actualPct)[0];
+                                return top ? (
+                                    <p className="input-hint" style={{ marginTop: '16px', fontSize: '0.85rem' }}>
+                                        {getUiString(lang, 'Your largest position is {name}, {share} of the portfolio. If it falls by half, the whole portfolio loses {loss}.')
+                                            .replace('{name}', top.name).replace('{share}', fmtPercent(top.actualPct, lang, { decimals: 0 })).replace('{loss}', fmtPercent(top.actualPct / 2, lang, { decimals: 1 }))}
+                                    </p>
+                                ) : null;
+                            })()}
 
                             <p className="calc-disclaimer">
                                 <Info size={12} />

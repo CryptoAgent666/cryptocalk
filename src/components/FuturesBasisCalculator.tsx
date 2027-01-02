@@ -25,15 +25,13 @@ interface Results {
     totalFees: number;
 }
 
-// Prices: spot moved to ~$50,000 BTC / ~$1,500 ETH on 10 Dec 2026 (CoinGecko/CoinPaprika; was $65,000 / $1,800 on
-// 17 Nov). No new futures quotes were taken: each futures price keeps the basis % of the 17 Nov 2026 reading, when
-// Deribit BTC quarterlies traded at ~5.5% annualized basis, so the default and 'BTC Quarterly' sit near 5.6%, 'ETH
-// Monthly' near 5.4%, and 'Contango Hot' keeps the old ~37% to show an overheated market.
+// Basis read on Binance, 2027-01-02: BTC March futures 1.04% above spot with 82 days left (4.7% a year), ETH 0.76%
+// (3.4% a year). The first two examples keep those yearly rates; 'Contango Hot' stays at ~37% to show an overheated market.
 const SCENARIOS = [
     {
         label: 'BTC Quarterly',
         spotPrice: btcx(1),
-        futuresPrice: btcx(1 + 0.0138),
+        futuresPrice: btcx(1 + 0.0115),
         daysToExpiry: '90',
         positionSize: '10000',
         tradingFee: '0.05',
@@ -41,7 +39,7 @@ const SCENARIOS = [
     {
         label: 'ETH Monthly',
         spotPrice: ethx(1),
-        futuresPrice: ethx(1 + 0.00447, 1),
+        futuresPrice: ethx(1 + 0.0028, 1),
         daysToExpiry: '30',
         positionSize: '10000',
         tradingFee: '0.05',
@@ -67,7 +65,7 @@ const ELSEWHERE = { ethStaking: 2.4, usdcLending: 3.6, treasuryBills: 4.4 };
 
 function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
     const [spotPrice, setSpotPrice] = useState(btcx(1));
-    const [futuresPrice, setFuturesPrice] = useState(btcx(1 + 0.0046));
+    const [futuresPrice, setFuturesPrice] = useState(btcx(1 + 0.0038));
     const [daysToExpiry, setDaysToExpiry] = useState('30');
     const [positionSize, setPositionSize] = useState('10000');
     const [tradingFee, setTradingFee] = useState('0.05');
@@ -132,7 +130,7 @@ function FuturesBasisCalculator({ lang = 'en' }: { lang?: string }) {
 
     const reset = () => {
         setSpotPrice(btcx(1));
-        setFuturesPrice(btcx(1 + 0.0046));
+        setFuturesPrice(btcx(1 + 0.0038));
         setDaysToExpiry('30');
         setPositionSize('10000');
         setTradingFee('0.05');
