@@ -6,7 +6,7 @@
  * one of its scripts hangs shows a calculator that does not react. A file that has reached the cache is safe, so every
  * address is asked again until Cloudflare answers from its cache (HIT), for at most MAX_MINUTES.
  *
- *   node scripts/warm-edge.mjs            # pages of the sitemap, hashed assets, dictionary, price history
+ *   node scripts/warm-edge.mjs            # pages of the sitemap, hashed assets, dictionary, price history, link pictures
  *   MAX_MINUTES=5 node scripts/warm-edge.mjs
  *
  * Exit code 1 when a file answers 404 (it did not reach the host), 0 otherwise: a cold page is not a failed deploy.
@@ -24,7 +24,13 @@ const pages = [...fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8').matc
 const filesOf = (dir) => (fs.existsSync(path.join(DIST, dir)) ? fs.readdirSync(path.join(DIST, dir)) : [])
   .filter((f) => fs.statSync(path.join(DIST, dir, f)).isFile())
   .map((f) => `${SITE}/${dir}/${f}`);
-const all = [...filesOf('_astro'), `${SITE}/i18n/ru.js`, ...pages, ...filesOf('data/price-history')];
+// Pictures for links, with the ?v= the pages name them by: a messenger asks once and does not come back.
+const pictures = new Set(pages.flatMap((url) => {
+  const html = path.join(DIST, new URL(url).pathname, 'index.html');
+  return fs.existsSync(html) ? (fs.readFileSync(html, 'utf8').match(/(?<=property="og:image" content=")[^"]+/) ?? []) : [];
+}));
+const all = [...filesOf('_astro'), `${SITE}/i18n/ru.js`, ...pages, ...filesOf('data/price-history'),
+  ...pictures];
 
 const state = new Map(all.map((url) => [url, 'not asked']));
 
